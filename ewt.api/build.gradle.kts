@@ -377,6 +377,45 @@ if (!evolveAvailable) {
     }
 }
 
+// --- EWT ↔ Swing-Evolve integration source set (#59) ---
+// The comm-only mirror of the `evolve` source set (ADR-0010): SwingEvolveComm + EwtSwingRegion,
+// which drive an EWT subtree into a swing-evolve ForeignRegion over comm (no FFM). Gated on the
+// sibling swing-evolve module jars (compileOnly), so base ewt.api still builds without them.
+// -PswingEvolveHome wins; otherwise probe the conventional dev layouts, picking the first that
+// actually holds swing-evolve (swing-lib/).
+val swingEvolveHome = (project.findProperty("swingEvolveHome") as String?)
+    ?.let { rootProject.projectDir.resolve(it) }
+    ?: listOf("../swing-evolve", "../../swing-evolve", "../../../swing-evolve", "../../../../swing-evolve")
+        .map { rootProject.projectDir.resolve(it) }
+        .firstOrNull { it.resolve("swing-lib").isDirectory }
+    ?: rootProject.projectDir.resolve("../../../swing-evolve")
+val swingEvolveModules = listOf("engine", "bridge", "repaint", "laf", "toolkit", "modpatch", "graphics")
+// Whatever version the checkout builds (swing-evolve versions its jars per release), one per module;
+// the -sources/-javadoc jars are not classpath.
+fun swingEvolveJar(module: String): File? =
+    swingEvolveHome.resolve("swing-lib/$module/build/libs")
+        .listFiles { f -> f.name.startsWith("$module-") && f.name.endsWith(".jar") &&
+            !f.name.endsWith("-sources.jar") && !f.name.endsWith("-javadoc.jar") }
+        ?.maxByOrNull { it.lastModified() }
+val swingEvolveJars = files(swingEvolveModules.mapNotNull { swingEvolveJar(it) })
+val swingEvolveAvailable = swingEvolveJar("engine") != null
+
+if (swingEvolveAvailable) {
+    // Compile against the foreign-free release-11 core (compileCore11), NOT the full compileJava
+    // output: this layer uses only core types, and at run time it sits on the release-11 core on
+    // JDK 17/21 (swing-evolve's floor, below the FFM floor). This also sidesteps the FFM layer,
+    // which needs the regenerated jextract bindings to compile.
+    val core11Classes = files(layout.buildDirectory.dir("classes/java/core11"))
+    val swingevolve by sourceSets.creating {
+        compileClasspath += core11Classes + sourceSets.main.get().compileClasspath + swingEvolveJars
+        runtimeClasspath += core11Classes + swingEvolveJars
+    }
+    tasks.named<JavaCompile>("compileSwingevolveJava") {
+        dependsOn("compileCore11")
+        options.release.set(17)
+    }
+}
+
 tasks.test {
     useJUnitPlatform {
         // @Tag("native") tests need a live Flutter runtime and the shared
