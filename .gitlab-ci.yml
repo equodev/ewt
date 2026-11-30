@@ -967,7 +967,7 @@ upload_to_gcs:
 # Assemble the CLI-installable p2 repo — ONE combined addon (each per-OS fragment carries BOTH the
 # desktop and web bundle + both SPI providers, so it works whichever mode the POC renders). ONE repo,
 # pinned to dev.equo.swt.evolve.feat.hybrid.feature.group at the Evolve tag version (per Matias: the CLI
-# always installs feat.hybrid, in both modes; its version is the same on every Eclipse line). p2 is
+# always installs feat.hybrid, in both modes; each line's is <release>.swt<SWT release>). p2 is
 # fail-closed on a mismatched Evolve — a bad refresh keeps the prior working repo. Published to
 # <bucket>/ewt-evolve/latest/p2. The p2 publisher is OS-agnostic Java, so this ONE Linux job builds it
 # from whatever per-OS fragment artifacts arrived.
@@ -1034,7 +1034,7 @@ ewt_evolve_p2:
         EVOLVE_VERSION="${EVOLVE_REF#v}"
         echo "feat.hybrid pin from release tag $EVOLVE_REF: $EVOLVE_VERSION"
       else
-        EVOLVE_VERSION=$(grep -oE "dev\.equo\.swt\.evolve\.feat\.hybrid\.feature\.group' version='[0-9][0-9.]*'" evolve-p2meta/content.xml | sed "s/.*version='//; s/'//" | sort -V | tail -1)
+        EVOLVE_VERSION=$(grep -oE "dev\.equo\.swt\.evolve\.feat\.hybrid\.feature\.group' version='[0-9]+\.[0-9]+\.[0-9]+(\.swt[0-9_]+)?'" evolve-p2meta/content.xml | sed "s/.*version='//; s/'//; s/\.swt[0-9_]*$//" | sort -V | tail -1)
         echo "EVOLVE_REF='$EVOLVE_REF' is not a release tag — pinning latest feat.hybrid at $VERIFY_P2_URL: $EVOLVE_VERSION"
       fi
       test -n "$EVOLVE_VERSION" || { echo "Could not determine a feat.hybrid pin version"; exit 1; }
@@ -1045,7 +1045,7 @@ ewt_evolve_p2:
         rm -rf verify-p2meta && mkdir verify-p2meta
         curl -fsSL "$url/content.jar" -o verify-content.jar && unzip -o -q verify-content.jar -d verify-p2meta \
           || { echo "Could not read the p2 metadata at $url — aborting"; exit 1; }
-        grep -q "dev.equo.swt.evolve.feat.hybrid.feature.group' version='$EVOLVE_VERSION'" verify-p2meta/content.xml \
+        grep -qE "dev\.equo\.swt\.evolve\.feat\.hybrid\.feature\.group' version='$EVOLVE_VERSION(\.swt[0-9_]+)?'" verify-p2meta/content.xml \
           || { echo "feat.hybrid $EVOLVE_VERSION not published at $url yet — aborting"; exit 1; }
         echo "feat.hybrid $EVOLVE_VERSION is published at $url"
       done
