@@ -13,7 +13,7 @@ extension _CEmit on WidgetGen {
 
   void writeCFactory(String factory, FunctionTypedElement node, String retType) {
     _ensureStructOpened();
-    ctx.headerFile.writeln('    ${CLang(types).field(factory, types.type4C(node.returnType), params: node.parameters)}');
+    ctx.headerFile.writeln('    ${CLang(types).field(factory, types.type4C(node.returnType), params: node.formalParameters)}');
   }
 }
 

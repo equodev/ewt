@@ -11,7 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
   args: ^2.5.0
-  analyzer: ^7.3.0
+  analyzer: ^14.7.0
   path: ^1.9.1
   widgets_ext:
     path: ../widgets_ext

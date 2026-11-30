@@ -2,7 +2,7 @@ part of 'gen.dart';
 
 class Params {
   Types types;
-  List<ParameterElement> parameters;
+  List<FormalParameterElement> parameters;
 
   late String names = "";
   late String builderDecl = "";
@@ -11,9 +11,9 @@ class Params {
   late String requiredNames = "";
   bool allTypes;
 
-  Params(this.types, List<ParameterElement> rawParameters,
-      String Function(Types, ParameterElement, {bool annotated, bool wrap}) paramDef,
-      {this.allTypes = false, String Function(Types, ParameterElement) paramValue = _paramName, String Function(Types, ParameterElement) escape = _paramName, bool relaxOnSurface = true}) : parameters = relaxOnSurface ? relaxFactoryParams(rawParameters) : List.of(rawParameters) {
+  Params(this.types, List<FormalParameterElement> rawParameters,
+      String Function(Types, FormalParameterElement, {bool annotated, bool wrap}) paramDef,
+      {this.allTypes = false, String Function(Types, FormalParameterElement) paramValue = _paramName, String Function(Types, FormalParameterElement) escape = _paramName, bool relaxOnSurface = true}) : parameters = relaxOnSurface ? relaxFactoryParams(rawParameters) : List.of(rawParameters) {
     var filtered = (allTypes ? parameters : parameters.where((p) => types.supportedType(p.type)))
         .where((p) => !hasPrivateDefault(p));
     // Empty string is the "skip" sentinel (see paramValueJson / _paramValueJsonRaw); filter out
@@ -26,7 +26,7 @@ class Params {
     requiredNames = mandatory.map((p) => paramValue(types, p)).join(', ');
   }
 
-  static String paramDef4J(Types generation, ParameterElement param, {bool annotated = false, bool wrap = false}) {
+  static String paramDef4J(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) {
     // Value handlers that mirror an inner type (WidgetStatePropertyHandler)
     // must select the primitive-optional wrapper based on the INNER type,
     // otherwise `WSP<double?>?` widens to the invalid `Optional<double>`
@@ -54,7 +54,7 @@ class Params {
     return t;
   }
 
-  static String paramDef4JBuilder(Types generation, ParameterElement param, {bool annotated = false, bool wrap = false}) {
+  static String paramDef4JBuilder(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) {
     // Value handlers that mirror an inner type on the Java surface (e.g.,
     // WidgetStatePropertyHandler exposing `WSP<Color?>?` as `Optional<Color>`)
     // must have the builder-interface derived from the inner type too. Without
@@ -103,7 +103,7 @@ class Params {
     return paramDef4J(generation, param, annotated: annotated, wrap: wrap);
   }
 
-  static String paramDef4C(Types generation, ParameterElement param, {bool annotated = false, bool wrap = false}) {
+  static String paramDef4C(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) {
     var t ='${annotated ? '' : ''}${generation.type4C(param.type)}';
     if (t.endsWith('ObjSt')) {
       t = 'DartObj';
@@ -114,7 +114,7 @@ class Params {
     return t;
   }
 
-  static String paramDef4D(Types generation, ParameterElement param, {bool annotated = false, bool wrap = false}) {
+  static String paramDef4D(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) {
     var t ='${annotated ? '' : ''}${generation.type4D(param.type)}';
     if (wrap && !param.type.isDartCoreString) {
       if (t.endsWith('ObjSt')) {
@@ -132,32 +132,32 @@ class Params {
     return t;
   }
 
-  static String _paramName(Types types, ParameterElement param) => param.name;
+  static String _paramName(Types types, FormalParameterElement param) => param.callName;
 
-  static String escape4J(Types types, ParameterElement param) => (param.name == 'package') ? '_package' : ensureName(param);
+  static String escape4J(Types types, FormalParameterElement param) => (param.callName == 'package') ? '_package' : ensureName(param);
 
   /// Dart source expression for a factory param on the Dart side of the
   /// bridge. Body lives in the [FfiToDart] strategy
   /// (emit/serialize/to_dart.dart).
-  static String paramValue4D(Types types, ParameterElement param) =>
+  static String paramValue4D(Types types, FormalParameterElement param) =>
       const FfiToDart().apply(types, param);
 
   /// Dart source expression that decodes a param from the JSON node map.
   /// Body lives in the [JsonToDart] strategy (emit/serialize/to_json.dart).
   /// Handles the "skip sentinel" for un-crossable optionals and the
   /// named-param prefix; the strategy's apply() returns the bare expression.
-  static String paramValueJson(Types types, ParameterElement param) {
+  static String paramValueJson(Types types, FormalParameterElement param) {
     final value = const JsonToDart().apply(types, param);
     // Empty string is the "skip" sentinel (e.g. optional value-returning fn
     // params) — propagate as-is so Params.names can filter it out; avoid
     // emitting "name: " for skipped params.
     if (value.isEmpty) return '';
-    return param.isNamed ? '${param.name}: $value' : value;
+    return param.isNamed ? '${param.callName}: $value' : value;
   }
 
   /// Dart source expression that marshals a Dart param INTO C.
   /// Body lives in the [DartToC] strategy (emit/serialize/to_c.dart).
-  static String paramValueDtoC(Types ctx, ParameterElement param, {bool fromCallback = false}) =>
+  static String paramValueDtoC(Types ctx, FormalParameterElement param, {bool fromCallback = false}) =>
       DartToC(fromCallback: fromCallback).apply(ctx, param);
 
 
@@ -186,9 +186,9 @@ class Params {
     return 'byId.get(e.getId())';
   }
 
-  static String paramValueSerialize(Types types, ParameterElement param) {
+  static String paramValueSerialize(Types types, FormalParameterElement param) {
     final name = Params.escape4J(types, param);
-    final key = param.name;
+    final key = param.callName;
     final t = param.type;
     final h = types.getHandler(t);
     // Value handlers that mirror an inner type (WidgetStatePropertyHandler)
@@ -272,7 +272,7 @@ class Params {
     return 'p.put("$key", $name);';
   }
 
-  static String? defaultEnumCode(ParameterElement param) {
+  static String? defaultEnumCode(FormalParameterElement param) {
     var defaultValue = param.defaultValueCode!;
     return defaultValue.replaceFirst('ui.', '');
   }
@@ -288,7 +288,7 @@ class Params {
   /// source verbatim (a latent codegen bug for widgets that hit the pattern).
   /// If this ever becomes recursive, add a `Set<String>` visited guard —
   /// `_kA = _kB; _kB = _kA` would otherwise loop.
-  static String? _inlinePrivateRefs(ParameterElement param, String defaultValue) {
+  static String? _inlinePrivateRefs(FormalParameterElement param, String defaultValue) {
     if (!defaultValue.contains('_')) return defaultValue;
     var out = defaultValue;
     var targetParam = (param is SuperFormalParameterElement) ? param.superConstructorParameter! : param;
@@ -304,14 +304,11 @@ class Params {
       final name = match.group(0)!;
       String? replacement;
       final field = owner?.getField(name);
-      if (field is ConstFieldElementImpl && field.constantInitializer != null) {
+      if (field != null && field.constantInitializer != null) {
         replacement = field.constantInitializer.toString();
       } else {
-        final top = targetParam.library2?.getTopLevelVariable(name);
-        if (top != null && top.firstFragment is ConstTopLevelVariableElementImpl) {
-          final init = (top.firstFragment as ConstTopLevelVariableElementImpl).constantInitializer;
-          if (init != null) replacement = init.toString();
-        }
+        final init = targetParam.library?.getTopLevelVariable(name)?.constantInitializer;
+        if (init != null) replacement = init.toString();
       }
       if (replacement == null) return null;
       buf.write(defaultValue.substring(lastEnd, match.start));
@@ -323,7 +320,7 @@ class Params {
     return out;
   }
 
-  static String? defaultDoubleCode(ParameterElement param) {
+  static String? defaultDoubleCode(FormalParameterElement param) {
     if (param.defaultValueCode == null) {
       // No source default — some factory ctors leave optionals bare; caller
       // handles null by leaving the param unset at the Java layer.
@@ -357,7 +354,7 @@ class Params {
     return '${param.thisOrAncestorOfType<ClassElement>()!.name}.$defaultValue';
   }
 
-  static String? defaultObjCode(ParameterElement param) {
+  static String? defaultObjCode(FormalParameterElement param) {
     if (param.defaultValueCode == null) {
       return null;
     }
@@ -377,7 +374,7 @@ class Params {
     return defaultValue;
   }
 
-  static String paramValue4JCallback(Types types, ParameterElement param) {
+  static String paramValue4JCallback(Types types, FormalParameterElement param) {
     final t = param.type;
     var value = escape4J(types, param);
     if (t is FunctionType) {
@@ -386,7 +383,7 @@ class Params {
     return value;
   }
 
-  static String paramValue4JOptional(Types types, ParameterElement param) {
+  static String paramValue4JOptional(Types types, FormalParameterElement param) {
     if (param.isOptional) {
       var t = '';
       if (param.type.isDartCoreDouble) {
@@ -403,7 +400,7 @@ class Params {
     }
   }
 
-  static String paramValue4JBuilder(Types types, ParameterElement param) {
+  static String paramValue4JBuilder(Types types, FormalParameterElement param) {
     // Mirror the unwrap done in [paramDef4JBuilder] so the `.map(NameI::build)`
     // callsite references the inner type's builder interface (`ColorI::build`)
     // rather than the wrapper's (`WidgetStatePropertyI::build`).
@@ -474,7 +471,7 @@ extension Case on String {
 /// or `Text(this.data, ...)` — stay raw so they remain leading @Builder.Parameter
 /// positional args and don't collapse to a no-arg builder that would collide
 /// with instance accessors of the same name (`Icon.icon()` static vs `IconData icon()` getter).
-extension WrapPolicy on ParameterElement {
+extension WrapPolicy on FormalParameterElement {
   bool get isOptionalOnSurface =>
       isOptional ||
       (isNamed && type.nullabilitySuffix == NullabilitySuffix.question);
@@ -482,7 +479,7 @@ extension WrapPolicy on ParameterElement {
 
 /// Substitutes each `{required T?}` named param with a synthetic optional-named
 /// counterpart (`{T? foo}`). Downstream code that keys on
-/// [ParameterElement.isOptional] — Params ctor's `mandatory` / `wrap`
+/// [FormalParameterElement.isOptional] — Params ctor's `mandatory` / `wrap`
 /// decisions, paramValue* helpers, FFI serialize strategies, FFM marshalers —
 /// then treats the param as `Optional<T>` at the Java surface and as a nullable
 /// pointer at the C/Dart FFI boundary without any per-caller flag plumbing.
@@ -493,9 +490,9 @@ extension WrapPolicy on ParameterElement {
 /// receives the boxed value directly, and swapping them to nullable pointers
 /// would break the FFM callback body (nullable `int?` in a callback arg has no
 /// pointer-marshaller implementation).
-List<ParameterElement> relaxFactoryParams(Iterable<ParameterElement> params) =>
+List<FormalParameterElement> relaxFactoryParams(Iterable<FormalParameterElement> params) =>
     params.map((p) {
       if (!p.isRequiredNamed) return p;
       if (p.type.nullabilitySuffix != NullabilitySuffix.question) return p;
-      return paramElement(p.name, p.type, ParameterKind.NAMED);
+      return paramElement(p.callName, p.type, ParameterKind.NAMED);
     }).toList();

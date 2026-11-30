@@ -2,7 +2,6 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:analyzer/dart/element/type_visitor.dart';
-import 'package:analyzer/dart/element/visitor.dart';
 import 'package:analyzer/src/utilities/extensions/string.dart';
 import 'package:generator/types.dart';
 
@@ -13,7 +12,7 @@ class CLang {
 
   CLang(this.generation);
 
-  field(String name, String ret, {List<ParameterElement>? params, bool relaxOnSurface = true}) {
+  field(String name, String ret, {List<FormalParameterElement>? params, bool relaxOnSurface = true}) {
     if (params != null) {
       final cParams = Params(generation, params, Params.paramDef4C, relaxOnSurface: relaxOnSurface);
       return '$ret (*$name)(${cParams.decl.ifNotEmptyOrElse('void')});';
@@ -36,13 +35,13 @@ class JLang {
           collect(ta);
         }
       } else if (t is FunctionType) {
-        for (final p in t.parameters) {
+        for (final p in t.formalParameters) {
           collect(p.type);
         }
         collect(t.returnType);
       }
     }
-    for (var p in fnType.parameters) {
+    for (var p in fnType.formalParameters) {
       collect(p.type);
     }
     collect(fnType.returnType);

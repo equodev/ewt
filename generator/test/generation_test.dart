@@ -10,7 +10,6 @@
 // dart lambdas, raw build() return type) will be picked up on that branch.
 
 import 'package:analyzer/dart/element/element.dart';
-import 'package:analyzer/dart/element/element2.dart';
 import 'package:test/test.dart';
 
 import '../bin/generator.dart' show widgetsToGenerate, getSdkPath;
@@ -110,8 +109,8 @@ Future<void> main() async {
     test('returns null when the param has no default value code', () {
       final textClass = widgets.firstWhere((w) => w.name == 'Text');
       final textCtor = textClass.constructors.firstWhere(
-          (c) => c.parameters.any((p) => p.name == 'data'));
-      final data = textCtor.parameters.firstWhere((p) => p.name == 'data');
+          (c) => c.formalParameters.any((p) => p.name == 'data'));
+      final data = textCtor.formalParameters.firstWhere((p) => p.name == 'data');
 
       // `data` is a required positional String — no default value.
       expect(data.defaultValueCode, isNull);

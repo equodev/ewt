@@ -18,8 +18,8 @@ class WidgetGen implements AGen {
   ClassElement? methodsCompanion;
 
   WidgetGen(this.types, this.dartClass):
-        widgetClass = dartClass.name,
-        widgetField = escapeReserved('${dartClass.name[0].toLowerCase()}${dartClass.name.substring(1)}');
+        widgetClass = dartClass.name!,
+        widgetField = escapeReserved('${dartClass.name![0].toLowerCase()}${dartClass.name!.substring(1)}');
 
   String objType() => 'DartObj';
 
@@ -27,7 +27,7 @@ class WidgetGen implements AGen {
   String dartToC(String theVar) => '_addWidget($theVar)';
 
   bool _isSupportedFactory(FunctionTypedElement n) =>
-      !n.parameters.any((p) => p.isRequired && !types.supportedType(p.type)) &&
+      !n.formalParameters.any((p) => p.isRequired && !types.supportedType(p.type)) &&
       types.supportedType(n.returnType);
 
   /// True for abstract *classes* (not interfaces) that expose Dart `factory`
@@ -56,7 +56,7 @@ class WidgetGen implements AGen {
   /// would not satisfy a `T extends NativeObj` constraint).
   String _sanitizeTypeParam(TypeParameterElement tp) {
     final bound = tp.bound;
-    if (bound == null || bound.isDartCoreObject) return tp.name;
+    if (bound == null || bound.isDartCoreObject) return tp.name!;
     return '${tp.name} extends ${types.type4J(bound)}';
   }
 
@@ -192,7 +192,7 @@ class WidgetGen implements AGen {
   void gen() {
     var constructors = dartClass.constructors.where((f) => f.isPublic);
     var staticMethods = dartClass.methods.where((m) => m.isStatic && m.isPublic && !_isCollectionReturn(m.returnType));
-    var consts = dartClass.fields.where((f) => f.isStatic && f.isConst).whereType<ConstFieldElementImpl>();
+    var consts = dartClass.fields.where((f) => f.isStatic && f.isConst);
     var companionMethods = methodsCompanion?.methods.where((m) => m.isStatic && m.isPublic && _isCompanionInstanceMethod(m)) ?? const <MethodElement>[];
     // Abstract classes can still expose Dart `factory` constructors (e.g.
     // `ImageFilter.blur(...)` is a factory on the abstract `ImageFilter`);
@@ -227,7 +227,7 @@ class WidgetGen implements AGen {
     // normal method inheritance, so a companion on PointerEvent surfaces on
     // every concrete Pointer*Event class.
     for (var method in companionMethods) {
-      writeInstanceMethod(method, methodsCompanion!.name);
+      writeInstanceMethod(method, methodsCompanion!.name!);
     }
     // .of(context) affordance: for widgets listed in contextBoundWidgets,
     // walk the state class returned by `Widget.of(BuildContext)` and emit
@@ -304,7 +304,7 @@ class WidgetGen implements AGen {
     // landmine that blocked `DropdownMenuItem`). Symmetric with the skip in
     // `Types.addRequiredType`, so the private class is never queued at all.
     InterfaceType? effectiveSupertype = dartClass.supertype;
-    while (effectiveSupertype != null && effectiveSupertype.element.name.startsWith('_')) {
+    while (effectiveSupertype != null && effectiveSupertype.element.name!.startsWith('_')) {
       effectiveSupertype = effectiveSupertype.element.supertype;
     }
     if (effectiveSupertype != null && !effectiveSupertype.isDartCoreObject) {
@@ -418,10 +418,11 @@ class WidgetGen implements AGen {
   }
 
   void writeFactory(FunctionTypedElement node) {
-    if (node.parameters.any((p) => p.isRequired && !types.supportedType(p.type)) || !types.supportedType(node.returnType)) {
+    if (node.formalParameters.any((p) => p.isRequired && !types.supportedType(p.type)) || !types.supportedType(node.returnType)) {
       return;
     }
-    String factory = (node.name!.isEmpty) ? widgetField : node.name!;
+    final elementName = factoryElementName(node);
+    String factory = elementName.isEmpty ? widgetField : elementName;
     String factoryName = '$widgetField${factory.firstUpper()}';
     // Immutables derives the builder name from the @Builder.Factory method, so
     // it has to be built from factoryName rather than from widgetClass. The two
@@ -455,16 +456,16 @@ class WidgetGen implements AGen {
   /// public static on the target's Java class — the companion body typically
   /// looks up state via `Target.of(context)`).
   bool _isCompanionInstanceMethod(MethodElement m) =>
-      m.parameters.isNotEmpty &&
-      (m.parameters.first.type.element == dartClass.thisType.element
+      m.formalParameters.isNotEmpty &&
+      (m.formalParameters.first.type.element == dartClass.thisType.element
           || _isContextReceiver(m));
 
   /// True when the first companion parameter is BuildContext — the method is
   /// meant to be invoked as `Target.methodName(ctx, ...)` in Java, letting the
   /// companion body dispatch through the ambient `Target.of(context)`.
   static bool _isContextReceiver(MethodElement m) =>
-      m.parameters.isNotEmpty &&
-      m.parameters.first.type.element?.name == 'BuildContext';
+      m.formalParameters.isNotEmpty &&
+      m.formalParameters.first.type.element?.name == 'BuildContext';
 
   /// Emits a companion method. Instance-style (self-receiver) becomes an
   /// instance method; context-style (BuildContext-receiver) becomes a public
@@ -472,7 +473,7 @@ class WidgetGen implements AGen {
   /// the Java surface + serializer coverage differ.
   void writeInstanceMethod(FunctionTypedElement node, String companionClassName) {
     if (!_isCompanionInstanceMethod(node as MethodElement)) return;
-    if (node.parameters.any((p) => p.isRequired && !types.supportedType(p.type)) || !types.supportedType(node.returnType)) {
+    if (node.formalParameters.any((p) => p.isRequired && !types.supportedType(p.type)) || !types.supportedType(node.returnType)) {
       return;
     }
     String factory = node.name!;
@@ -511,8 +512,8 @@ class WidgetGen implements AGen {
   void writeContextBoundStateMethods() {
     final ofMethod = dartClass.methods.where((m) =>
         m.isStatic && m.isPublic && m.name == 'of' &&
-        m.parameters.length == 1 &&
-        m.parameters.first.type.element?.name == 'BuildContext').firstOrNull;
+        m.formalParameters.length == 1 &&
+        m.formalParameters.first.type.element?.name == 'BuildContext').firstOrNull;
     if (ofMethod == null) {
       warn('$widgetClass: listed in contextBoundWidgets but has no static .of(BuildContext)');
       return;
@@ -532,7 +533,7 @@ class WidgetGen implements AGen {
       // (e.g. `ScaffoldFeatureController` from `showSnackBar`) that Java callers
       // don't need. Skipping them entirely would drop the useful surface.
       final coerceVoid = !types.supportedType(method.returnType);
-      if (method.parameters.any((p) => p.isRequired && !types.supportedType(p.type))) continue;
+      if (method.formalParameters.any((p) => p.isRequired && !types.supportedType(p.type))) continue;
       _emitContextBoundStateMethod(method, buildContextClass, coerceVoid: coerceVoid);
     }
   }
@@ -541,10 +542,10 @@ class WidgetGen implements AGen {
   /// Dart FFI adapter) for a single state-class method reached through
   /// `<Widget>.of(context)`.
   void _emitContextBoundStateMethod(MethodElement stateMethod, ClassElement buildContextClass, {bool coerceVoid = false}) {
-    final factory = stateMethod.name;
+    final factory = stateMethod.name!;
     final factoryName = '$widgetField${factory.firstUpper()}';
     final ctxParam = paramElement('context', buildContextClass.thisType, ParameterKind.REQUIRED);
-    final combinedParams = [ctxParam, ...stateMethod.parameters];
+    final combinedParams = [ctxParam, ...stateMethod.formalParameters];
     final requiredParams = combinedParams.where((p) => !p.isOptionalOnSurface).toList();
     final jParamsDecl = Params(types, requiredParams, Params.paramDef4JBuilder, paramValue: Params.paramValue4JBuilder, escape: Params.escape4J);
     final jParamsCall = Params(types, combinedParams, Params.paramDef4JBuilder, paramValue: Params.paramValue4JOptional, escape: Params.escape4J);
@@ -554,7 +555,7 @@ class WidgetGen implements AGen {
     // When the state method returns something the generator can't marshal, we
     // still expose it — the Java signature becomes void and the Dart adapter
     // ignores the return.
-    final ret = coerceVoid ? types.widgetElement!.library!.typeProvider.voidType : stateMethod.returnType;
+    final ret = coerceVoid ? types.widgetElement!.library.typeProvider.voidType : stateMethod.returnType;
 
     // 1) Java: public static on widget class.
     ctx.javaFile
@@ -602,7 +603,7 @@ class WidgetGen implements AGen {
     // 4) Dart FFI adapter — dispatches through `<Widget>.of(context).method(args)`.
     ctx.dartAssigns
         .writeln('  f.$widgetField.$factory = ffi.Pointer.fromFunction($factoryName${retGen == null || ret.isDartCoreString || retGen.objType().endsWith('ObjSt') ? '' : ', ${exception(ret)}'});');
-    final stateArgs = Params(types, stateMethod.parameters, Params.paramDef4D, paramValue: Params.paramValue4D).names;
+    final stateArgs = Params(types, stateMethod.formalParameters, Params.paramDef4D, paramValue: Params.paramValue4D).names;
     ctx.dartFns
       ..writeln('${types.type4DRet(ret)} $factoryName(${dartParams.decl}) {')
       ..writeln('  ${retGen == null ? '' : 'final w = '}$widgetClass.of(${Params.paramValue4D(types, ctxParam)}).$factory($stateArgs);');
@@ -619,7 +620,7 @@ class WidgetGen implements AGen {
 
   void writeDFactory(String factory, String factoryName, FunctionTypedElement node) {
     var gen = node.returnType is! VoidType ? types.getGen(node.returnType.element!) : null;
-    final dartParams = Params(types, node.parameters, Params.paramDef4D, paramValue: Params.paramValue4D);
+    final dartParams = Params(types, node.formalParameters, Params.paramDef4D, paramValue: Params.paramValue4D);
     ctx.dartAssigns
         .writeln('  f.$widgetField.$factory = ffi.Pointer.fromFunction($factoryName${gen == null || node.returnType.isDartCoreString || gen.objType().endsWith('ObjSt') ? '' : ', ${exception(node.returnType)}'});');
     // Native callbacks wired through ffi.Pointer.fromFunction must return a
@@ -630,7 +631,7 @@ class WidgetGen implements AGen {
     final ctorClass = dartFactoryCtorClass(node);
     ctx.dartFns
       ..writeln('${types.type4DRet(node.returnType)} $factoryName(${dartParams.decl}) {')
-      ..writeln('  ${gen == null ? '' : 'final w = '}$ctorClass${node.name!.isEmpty ? '' : '.$factory'}(${dartParams.names});');
+      ..writeln('  ${gen == null ? '' : 'final w = '}$ctorClass${factoryElementName(node).isEmpty ? '' : '.$factory'}(${dartParams.names});');
     if (gen == null) {
     }
     else if (gen.objType().endsWith('ObjSt')) {
@@ -644,9 +645,9 @@ class WidgetGen implements AGen {
 
   void writeJavaFactory(FunctionTypedElement node, String factoryName, String builderClass, String factory) {
     String builderFactory = factoryName;
-    final jParams = Params(types, node.parameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
-    final jParamsDecl = Params(types, node.parameters, Params.paramDef4JBuilder, paramValue: Params.paramValue4JBuilder, escape: Params.escape4J);
-    final jParamsFFM = Params(types, node.parameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
+    final jParams = Params(types, node.formalParameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
+    final jParamsDecl = Params(types, node.formalParameters, Params.paramDef4JBuilder, paramValue: Params.paramValue4JBuilder, escape: Params.escape4J);
+    final jParamsFFM = Params(types, node.formalParameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
     final tpp = _factoryTypeParamPrefix.isEmpty ? '' : '${_factoryTypeParamPrefix} ';
     final retTpp = _typeParamPrefix; // <T> for return-type parameterization (raw class name would be a raw type).
     if (node is ConstructorElement) {
@@ -672,7 +673,7 @@ class WidgetGen implements AGen {
     writeJavaFactoryMethod(factoryName, jParams, factory, jParamsFFM, node);
     if (node is ConstructorElement) {
       ctx.javaStatics
-        ..writeln('  public static $tpp$builderClass$retTpp $widgetClass${node.name.isEmpty ? '' : '_$factory'}(${jParamsDecl.required}) {')
+        ..writeln('  public static $tpp$builderClass$retTpp $widgetClass${factoryElementName(node).isEmpty ? '' : '_$factory'}(${jParamsDecl.required}) {')
         ..writeln('    return $builderClass.$builderFactory(${jParams.requiredNames});')
         ..writeln('  }');
     }
@@ -700,18 +701,18 @@ class WidgetGen implements AGen {
 
 
 
-  bool isPrivateConst(ConstFieldElementImpl fld) {
+  bool isPrivateConst(FieldElement fld) {
     var initializer = fld.constantInitializer;
     if (initializer is InstanceCreationExpression) {
       var creationExpression = initializer as InstanceCreationExpression;
-      return (creationExpression.constructorName.staticElement!.isPrivate ||
+      return (creationExpression.constructorName.element!.isPrivate ||
           creationExpression.staticType!.element!.isPrivate);
     }
     return false;
   }
 
-  void writeConst(ConstFieldElementImpl fld, int constId) {
-    String factory = _escape4D(fld.name);
+  void writeConst(FieldElement fld, int constId) {
+    String factory = _escape4D(fld.name!);
     var initializer = fld.constantInitializer;
     // Dart `int` is unbounded but Java `int` is 32-bit; large numeric consts
     // (e.g. DateTime._maxMillisecondsSinceEpoch = 8640000000000000) overflow
@@ -731,11 +732,11 @@ class WidgetGen implements AGen {
     // inlined as a primitive. Skip rather than calling a non-existent Java method.
     if (initializer is SimpleIdentifier) {
       final si = initializer as SimpleIdentifier;
-      var el = si.staticElement;
+      var el = si.element;
       VariableElement? fieldEl;
       if (el is FieldElement) { fieldEl = el; }
-      else if (el is PropertyAccessorElement && el.isGetter && el.variable2 is FieldElement) {
-        fieldEl = el.variable2 as FieldElement;
+      else if (el is GetterElement && el.variable is FieldElement) {
+        fieldEl = el.variable as FieldElement;
       }
       if (fieldEl != null && fieldEl.isConst && fieldEl.isPrivate) {
         var val = fieldEl.computeConstantValue();
@@ -768,7 +769,7 @@ class WidgetGen implements AGen {
         .writeln('  ${fld.isPublic ? 'public' : 'private'} static ${fld.type} $factory() {');
     if (initializer is InstanceCreationExpression) {
       // isPrivateConst must be true here (non-private was handled above)
-      String factoryName = '$widgetField${fld.name.firstUpper()}';
+      String factoryName = '$widgetField${fld.name!.firstUpper()}';
       _ensureStructOpened();
       ctx.headerFile.writeln('    ${CLang(types).field(factory, types.getGen(fld.type.element!).objType())}');
       ctx.dartAssigns
@@ -808,18 +809,18 @@ class WidgetGen implements AGen {
       // positionally; only optional named args become builder chain calls.
       var requiredPositional = nodeList
           .where((a) => a.correspondingParameter?.isRequiredPositional == true)
-          .map((a) => dartExptrToJava(a.unParenthesized))
+          .map((a) => dartExptrToJava(a.argumentExpression.unParenthesized))
           .toList();
       var requiredNamed = nodeList
-          .whereType<NamedExpression>()
+          .whereType<NamedArgument>()
           .where((a) => a.correspondingParameter?.isRequiredNamed == true)
-          .map((a) => dartExptrToJava(a.expression.unParenthesized))
+          .map((a) => dartExptrToJava(a.argumentExpression.unParenthesized))
           .toList();
       var requiredArgs = [...requiredPositional, ...requiredNamed].join(', ');
       var otherArgs = nodeList
-          .whereType<NamedExpression>()
+          .whereType<NamedArgument>()
           .where((a) => a.correspondingParameter?.isRequiredNamed != true)
-          .map((a) => '.${a.name.label}(${dartExptrToJava(a.expression)})')
+          .map((a) => '.${a.name.lexeme}(${dartExptrToJava(a.argumentExpression)})')
           .join('');
 
       // var clazz = dartClass != e.constructorName.type.element ? '.${e.constructorName.toString().firstLower()}' : '';
@@ -834,12 +835,12 @@ class WidgetGen implements AGen {
       return 'Map.ofEntries(${e.elements.whereType<MapLiteralEntry>().map((e) => 'Map.entry(${e.key}, ${dartExptrToJava(e.value)})').join(', ')})';
     }
     else if (e is SimpleIdentifier) {
-      var el = e.staticElement;
+      var el = e.element;
       TopLevelVariableElement? varEl;
       if (el is TopLevelVariableElement) {
         varEl = el;
-      } else if (el is PropertyAccessorElement && el.isGetter && el.variable2 is TopLevelVariableElement) {
-        varEl = el.variable2 as TopLevelVariableElement;
+      } else if (el is GetterElement && el.variable is TopLevelVariableElement) {
+        varEl = el.variable as TopLevelVariableElement;
       }
       if (varEl != null && varEl.isConst && varEl.isPrivate) {
         var val = varEl.computeConstantValue();
@@ -854,8 +855,8 @@ class WidgetGen implements AGen {
       // writeConst and are correctly called via _fieldName().
       VariableElement? fieldEl;
       if (el is FieldElement) { fieldEl = el; }
-      else if (el is PropertyAccessorElement && el.isGetter && el.variable2 is FieldElement) {
-        fieldEl = el.variable2 as FieldElement;
+      else if (el is GetterElement && el.variable is FieldElement) {
+        fieldEl = el.variable as FieldElement;
       }
       if (fieldEl != null && fieldEl.isConst && fieldEl.isPrivate) {
         var val = fieldEl.computeConstantValue();
@@ -873,12 +874,12 @@ class WidgetGen implements AGen {
     else if (e is PrefixedIdentifier) {
       // For statics on classes not in the generated set, try to inline the const value.
       // Handles CupertinoColors.systemRed and similar cross-class references.
-      var prefixEl = e.prefix.staticElement;
+      var prefixEl = e.prefix.element;
       if (prefixEl is ClassElement && types.widgets.every((w) => w.name != prefixEl.name)) {
-        var accessorEl = e.identifier.staticElement;
+        var accessorEl = e.identifier.element;
         VariableElement? varEl;
-        if (accessorEl is PropertyAccessorElement && accessorEl.isGetter) {
-          varEl = accessorEl.variable2;
+        if (accessorEl is GetterElement) {
+          varEl = accessorEl.variable;
         } else if (accessorEl is FieldElement) {
           varEl = accessorEl as VariableElement;
         }
@@ -916,7 +917,7 @@ class WidgetGen implements AGen {
     return e.toString();
   }
 
-  String toJavaClassUngeneric(InterfaceType interfaceType) => interfaceType.element.name;
+  String toJavaClassUngeneric(InterfaceType interfaceType) => interfaceType.element.name!;
   String toJavaClass(DartType dartType) {
     if (dartType.isDartCoreInt) {
       return 'Integer';
@@ -933,10 +934,10 @@ class WidgetGen implements AGen {
     else if (dartType is TypeParameterType) {
       // Unbound type parameter (e.g. T) — use its name directly so generic class
       // declarations like `class Radio<T> extends StatefulWidget` render correctly.
-      return dartType.element.name;
+      return dartType.element.name!;
     }
     else if (dartType is InterfaceType) {
-      var s = dartType.element.name;
+      var s = dartType.element.name!;
       if (dartType.typeArguments.isNotEmpty) {
         s += '<${dartType.typeArguments.map((t) => toJavaClass(t)).join(', ')}>';
       }

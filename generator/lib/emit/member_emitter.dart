@@ -47,7 +47,7 @@ class ImmutableMemberEmitter implements MemberEmitter {
     gen.writeStructHeader();
 
     for (final field in gen.callableFields()) {
-      gen.ctx.objectsHFile.writeln('  ${CLang(gen.types).field(field.name, gen.types.type4C(field.type))}');
+      gen.ctx.objectsHFile.writeln('  ${CLang(gen.types).field(field.name!, gen.types.type4C(field.type))}');
       gen.writeJavaFieldAccessor(field);
     }
 
@@ -90,14 +90,14 @@ class SubclassMemberEmitter implements MemberEmitter {
         ret = '<${returnType.typeArguments.map((p) => '${p.getDisplayString()[0]} extends ${p.getDisplayString()}').join(', ')}> ${returnType.element.name}<${returnType.typeArguments.map((p) => p.element?.name.toString()[0]).join(', ')}>';
         retBuilder = '<${returnType.typeArguments.map((p) => '${p.getDisplayString()[0]} extends ${p.getDisplayString()}').join(', ')}> ${returnType.element.name}<${returnType.typeArguments.map((p) => p.element?.name.toString()[0]).join(', ')}>';
       }
-      final jParams = Params(gen.types, method.parameters, Params.paramDef4J, paramValue: Params.paramValue4JBuilder, escape: Params.escape4J);
+      final jParams = Params(gen.types, method.formalParameters, Params.paramDef4J, paramValue: Params.paramValue4JBuilder, escape: Params.escape4J);
       // Preserve `T` on the *public* hook so `didUpdateWidget(T oldWidget)` gives user code
       // the concrete widget type (needed for widget().<prop> access). Keep `NativeObj` on the
       // `Fn` shim so its method reference matches the Consumer<NativeObj> parameter that
       // WidgetConstructors emits (type4J widens TypeParameterType → NativeObj globally, and
       // the shim must honor that contract — the cast is unchecked but safe under generic
       // erasure since T extends StatefulWidget and NativeObj carries the id).
-      final publicDecl = method.parameters
+      final publicDecl = method.formalParameters
           .where((p) => gen.types.supportedType(p.type) && !hasPrivateDefault(p))
           .map((p) {
             final typeStr = p.type is TypeParameterType && !p.isOptional
@@ -105,14 +105,14 @@ class SubclassMemberEmitter implements MemberEmitter {
                 : Params.paramDef4J(gen.types, p, wrap: p.isOptional);
             return '$typeStr ${Params.escape4J(gen.types, p)}';
           }).join(', ');
-      final callArgs = method.parameters
+      final callArgs = method.formalParameters
           .where((p) => gen.types.supportedType(p.type) && !hasPrivateDefault(p))
           .map((p) => p.type is TypeParameterType && !p.isOptional
               ? '(${(p.type as TypeParameterType).element.name}) ${Params.escape4J(gen.types, p)}'
               : Params.paramValue4JBuilder(gen.types, p))
           .where((v) => v.isNotEmpty)
           .join(', ');
-      final hasTpParam = method.parameters.any((p) => p.type is TypeParameterType && !p.isOptional);
+      final hasTpParam = method.formalParameters.any((p) => p.type is TypeParameterType && !p.isOptional);
       gen.ctx.javaFile.writeln('  protected ${method.isAbstract ? 'abstract ' : ''}$retBuilder ${method.name}($publicDecl)${method.isAbstract ? ';' : ' {}'}');
       if (hasTpParam) {
         gen.ctx.javaFile.writeln('  @SuppressWarnings("unchecked")');
@@ -129,13 +129,13 @@ class SubclassMemberEmitter implements MemberEmitter {
     gen.writeStructHeader();
 
     for (final field in gen.callableFields()) {
-      gen.ctx.objectsHFile.writeln('  ${CLang(gen.types).field(field.name, gen.types.type4C(field.type), params: [])}');
+      gen.ctx.objectsHFile.writeln('  ${CLang(gen.types).field(field.name!, gen.types.type4C(field.type), params: [])}');
       gen.writeJavaFieldAccessor(field, useInvoke: true);
     }
 
     for (final method in gen.callableMethods()) {
-      gen.ctx.objectsHFile.writeln('  ${CLang(gen.types).field(method.name, '${method.returnType}', params: method.parameters)}');
-      final jParams = Params(gen.types, method.parameters, Params.paramDef4J, paramValue: gen.types.paramValue4FFM, escape: Params.escape4J);
+      gen.ctx.objectsHFile.writeln('  ${CLang(gen.types).field(method.name!, '${method.returnType}', params: method.formalParameters)}');
+      final jParams = Params(gen.types, method.formalParameters, Params.paramDef4J, paramValue: gen.types.paramValue4FFM, escape: Params.escape4J);
       gen.ctx.javaFile
         ..writeln('  protected ${method.returnType} ${method.name}(${jParams.decl}) {');
       if (method.name == 'setState') gen.emitSetStateWebPrelude();
@@ -143,7 +143,7 @@ class SubclassMemberEmitter implements MemberEmitter {
       // above; on FFM (java22) setState delegates to the FFM impl, which reads the struct back from
       // its id->struct map. Other callable methods (rare) have no comm/id path yet, so they throw.
       if (method.name == 'setState') {
-        final rawParams = Params(gen.types, method.parameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
+        final rawParams = Params(gen.types, method.formalParameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
         final args = rawParams.names.isEmpty ? 'getId()' : 'getId(), ${rawParams.names}';
         final stateFactory = '${gen.widgetClass.substring(0, 1).toLowerCase()}${gen.widgetClass.substring(1)}SetState';
         gen.ctx.javaFile

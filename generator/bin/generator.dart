@@ -2,11 +2,9 @@ import 'dart:io';
 // import 'package:_fe_analyzer_shared/src/type_inference/nullability_suffix.dart';
 // import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer/src/dart/element/element.dart';
 // import 'package:analyzer/src/generated/utilities_dart.dart';
 // import 'package:analyzer/src/utilities/extensions/string.dart';
 // import 'package:collection/collection.dart';
-import 'package:analyzer/dart/element/element2.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:generator/diagnostics.dart';
 import 'package:generator/gen.dart';
@@ -76,9 +74,9 @@ Future<(Iterable<ClassElement>, Iterable<PrefixedIdentifier>)> widgetsToGenerate
   var session = ctx.currentSession;
   var unitResult = await session.getResolvedUnit(index);
   if (unitResult is ResolvedUnitResult) {
-    var widgetsToGenerate = unitResult.unit.declaredElement!.topLevelVariables;
+    var widgetsToGenerate = unitResult.libraryElement.topLevelVariables;
     var dartClasses = widgetsToGenerate.where((w) => w.type.element is ClassElement).map((w) => w.type.element as ClassElement);
-    var dartTopFunctions = widgetsToGenerate.whereType<ConstVariableElement>().map((e) => e.constantInitializer as PrefixedIdentifier);
+    var dartTopFunctions = widgetsToGenerate.where((e) => e.isConst).map((e) => e.constantInitializer as PrefixedIdentifier);
     return (dartClasses, dartTopFunctions);
   }
   return (<ClassElement>[], <PrefixedIdentifier>[]);

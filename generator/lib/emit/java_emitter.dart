@@ -12,12 +12,12 @@ extension _JavaEmit on WidgetGen {
   /// params reach the FFM factory as-is. Wired via
   /// [WidgetGen.writeInstanceMethod].
   void writeJavaInstanceMethod(FunctionTypedElement node, String factoryName, String factory) {
-    final restParams = node.parameters.skip(1).toList();
+    final restParams = node.formalParameters.skip(1).toList();
     final restRequired = restParams.where((p) => !p.isOptionalOnSurface).toList();
     final jParamsDecl = Params(types, restRequired, Params.paramDef4JBuilder, paramValue: Params.paramValue4JBuilder, escape: Params.escape4J);
     final jParamsValuesOpt = Params(types, restParams, Params.paramDef4JBuilder, paramValue: Params.paramValue4JOptional, escape: Params.escape4J);
-    final jParams = Params(types, node.parameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
-    final jParamsFFM = Params(types, node.parameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
+    final jParams = Params(types, node.formalParameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
+    final jParamsFFM = Params(types, node.formalParameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
 
     // Java interfaces (`_isInterface == true`) can't hold plain `public`
     // method bodies — they need `default` (or `static`). Companion methods
@@ -66,11 +66,11 @@ extension _JavaEmit on WidgetGen {
   /// user-facing; the FFM factory receives them verbatim. The Dart-side
   /// companion body performs the `Target.of(context).X(...)` dispatch.
   void writeJavaStaticContextMethod(FunctionTypedElement node, String factoryName, String factory) {
-    final requiredParams = node.parameters.where((p) => !p.isOptionalOnSurface).toList();
+    final requiredParams = node.formalParameters.where((p) => !p.isOptionalOnSurface).toList();
     final jParamsDecl = Params(types, requiredParams, Params.paramDef4JBuilder, paramValue: Params.paramValue4JBuilder, escape: Params.escape4J);
-    final jParamsCall = Params(types, node.parameters, Params.paramDef4JBuilder, paramValue: Params.paramValue4JOptional, escape: Params.escape4J);
-    final jParams = Params(types, node.parameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
-    final jParamsFFM = Params(types, node.parameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
+    final jParamsCall = Params(types, node.formalParameters, Params.paramDef4JBuilder, paramValue: Params.paramValue4JOptional, escape: Params.escape4J);
+    final jParams = Params(types, node.formalParameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
+    final jParamsFFM = Params(types, node.formalParameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
 
     ctx.javaFile
         .writeln('  public static ${types.type4J(node.returnType)} $factory(${jParamsDecl.decl}) {');
@@ -92,11 +92,11 @@ extension _JavaEmit on WidgetGen {
   /// whose returned widget/value is threaded through Immutables (via
   /// [writeJavaInstanceBody]).
   void writeJavaFactoryForStatic(FunctionTypedElement node, String factoryName, String factory) {
-    var params = node.parameters.where((p) => !p.isOptionalOnSurface).toList();
-    final jParams = Params(types, node.parameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
+    var params = node.formalParameters.where((p) => !p.isOptionalOnSurface).toList();
+    final jParams = Params(types, node.formalParameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
     final jParamsDecl = Params(types, params, Params.paramDef4JBuilder, paramValue: Params.paramValue4JBuilder, escape: Params.escape4J);
-    final jParamsValuesOpt = Params(types, node.parameters, Params.paramDef4JBuilder, paramValue: Params.paramValue4JOptional, escape: Params.escape4J);
-    final jParamsFFM = Params(types, node.parameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
+    final jParamsValuesOpt = Params(types, node.formalParameters, Params.paramDef4JBuilder, paramValue: Params.paramValue4JOptional, escape: Params.escape4J);
+    final jParamsFFM = Params(types, node.formalParameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
     ctx.javaFile
         .writeln('  public static ${types.type4J(node.returnType)} $factory(${jParamsDecl.decl}) {');
     var gen = node.returnType is VoidType ? null : types.getGen(node.returnType.element!);
@@ -116,7 +116,7 @@ extension _JavaEmit on WidgetGen {
   /// plain DartObj returns). The signature matches the WidgetConstructors method
   /// exactly so @Override resolves at compile time.
   void writeJavaSerializer(FunctionTypedElement node, String factoryName, String factory) {
-    final jParamsFFM = Params(types, node.parameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
+    final jParamsFFM = Params(types, node.formalParameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
     final retType = types.type4FFMRet(node.returnType);
     if (retType == 'void') return;
     // java-11 split: ObjSt widgets/value-objects marshal as a foreign-free int id now (not a
@@ -158,7 +158,7 @@ extension _JavaEmit on WidgetGen {
     // Relax `{required T?}` before dispatch so `Params.paramValueSerialize`'s
     // `.isPresent()` / `.ifPresent()` branches match the Optional-wrapped
     // signature emitted by jParamsFFM.decl above (issue #44).
-    for (final param in relaxFactoryParams(node.parameters).where((p) => types.supportedType(p.type) && !hasPrivateDefault(p))) {
+    for (final param in relaxFactoryParams(node.formalParameters).where((p) => types.supportedType(p.type) && !hasPrivateDefault(p))) {
       final stmt = Params.paramValueSerialize(types, param);
       if (stmt.isNotEmpty) {
         ctx.javaSerializer.writeln('    $stmt');
@@ -227,7 +227,7 @@ extension _JavaEmit on WidgetGen {
   }
 
   /// Emits the FFM-facing accessor for a private const value.
-  void writeJavaConstMethod(String factoryName, String factory, ConstFieldElementImpl node) {
+  void writeJavaConstMethod(String factoryName, String factory, FieldElement node) {
     var gen = types.getGen(node.type.element!);
     var isObjSt = gen.objType().endsWith('ObjSt');
     var read = 'WidgetFactories.${widgetClass}St.$factory(st)';
@@ -252,7 +252,7 @@ extension _JavaEmit on WidgetGen {
   ///   (b) emit a web decoder mapping factoryName to the matching Flutter const,
   ///       which is exactly `WidgetClass.fieldName` (the field is a public
   ///       const of the Flutter class; only its initializer's constructor is private).
-  void writeConstSerializerAndDecoder(ConstFieldElementImpl fld, String factoryName) {
+  void writeConstSerializerAndDecoder(FieldElement fld, String factoryName) {
     // java-11 split: foreign-free int handle; the const node is recorded and its id returned
     // (no ObjSt struct allocation), matching the FFM impl's int return.
     ctx.javaSerializer

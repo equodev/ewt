@@ -73,7 +73,7 @@ class DartSubclassGen {
     for (final method in methods) {
       dartSubclass.writeln('  final ${method.type} ${method.name}Fn;');
     }
-    var params = dartClass.constructors.first.parameters.map((p) => '${p is SuperFormalParameterElement ? 'super.' : 'this.'}${p.name}').toList();
+    var params = dartClass.constructors.first.formalParameters.map((p) => '${p is SuperFormalParameterElement ? 'super.' : 'this.'}${p.callName}').toList();
     var overrideable = methods.map((m) => 'required this.${m.name}Fn').toList();
     final initializer = customizeCtor(params);
     dartSubclass
@@ -81,10 +81,10 @@ class DartSubclassGen {
     for (final method in methods) {
       dartSubclass.writeln('  @override');
       dartSubclass.writeln('  $method { ');
-      if (method.hasMustCallSuper) {
-        dartSubclass.writeln('    super.${method.name}(${method.parameters.map((p) => p.name).join(', ')});');
+      if (method.metadata.hasMustCallSuper) {
+        dartSubclass.writeln('    super.${method.name}(${method.formalParameters.map((p) => p.callName).join(', ')});');
       }
-      dartSubclass.writeln('    ${method.returnType is VoidType ? '' : 'return '}${method.name}Fn(${method.parameters.map((p) => p.name).join(', ')});');
+      dartSubclass.writeln('    ${method.returnType is VoidType ? '' : 'return '}${method.name}Fn(${method.formalParameters.map((p) => p.callName).join(', ')});');
       dartSubclass.writeln('  }');
     }
     dartSubclass

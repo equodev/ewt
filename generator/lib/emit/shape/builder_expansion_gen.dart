@@ -47,8 +47,8 @@ class BuilderExpansionGen extends ImmutableGen {
       ..writeln('      }')
       ..writeln('      p.put("children", __children);')
       ..writeln('    }');
-    for (final param in relaxFactoryParams(node.parameters).where((p) => types.supportedType(p.type) && !hasPrivateDefault(p))) {
-      if (param.name == 'itemBuilder' || param.name == 'itemCount') continue;
+    for (final param in relaxFactoryParams(node.formalParameters).where((p) => types.supportedType(p.type) && !hasPrivateDefault(p))) {
+      if (param.callName == 'itemBuilder' || param.callName == 'itemCount') continue;
       final stmt = Params.paramValueSerialize(types, param);
       if (stmt.isNotEmpty) ctx.javaSerializer.writeln('    $stmt');
     }

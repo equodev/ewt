@@ -8,13 +8,13 @@ class JsonToDart extends SerializeStrategy {
   const JsonToDart();
 
   @override
-  String apply(Types types, ParameterElement param) {
+  String apply(Types types, FormalParameterElement param) {
     // Optional un-crossable params are omitted from the constructor call
     // (empty "skip" sentinel, filtered by Params.names); the widget uses
     // its own default. See _webSkippable.
     if (_webSkippable(param)) return '';
     final t = param.type;
-    final key = param.name;
+    final key = param.callName;
     final read = "p['$key']";
     final h = types.getHandler(t);
     if (h != null) {
@@ -37,15 +37,15 @@ class JsonToDart extends SerializeStrategy {
   }
 
   /// Reads `p['<name>']`, the JSON slot for this param.
-  String _read(ParameterElement param) => "p['${param.name}']";
+  String _read(FormalParameterElement param) => "p['${param.callName}']";
 
   /// Whether an optional param is *non-nullable* — i.e. it has a default
   /// value. Governs whether the decoder must emit a `?? default` fallback.
-  bool _nonNullableOptional(InterfaceType t, ParameterElement param) =>
+  bool _nonNullableOptional(InterfaceType t, FormalParameterElement param) =>
       param.isOptional && t.nullabilitySuffix == NullabilitySuffix.none;
 
   @override
-  String onString(Types types, ParameterElement param, InterfaceType t) {
+  String onString(Types types, FormalParameterElement param, InterfaceType t) {
     final read = _read(param);
     if (!param.isOptional) return '$read as String';
     return _nonNullableOptional(t, param)
@@ -54,7 +54,7 @@ class JsonToDart extends SerializeStrategy {
   }
 
   @override
-  String onBool(Types types, ParameterElement param, InterfaceType t) {
+  String onBool(Types types, FormalParameterElement param, InterfaceType t) {
     final read = _read(param);
     if (!param.isOptional) return '$read as bool';
     return _nonNullableOptional(t, param)
@@ -63,7 +63,7 @@ class JsonToDart extends SerializeStrategy {
   }
 
   @override
-  String onInt(Types types, ParameterElement param, InterfaceType t) {
+  String onInt(Types types, FormalParameterElement param, InterfaceType t) {
     final read = _read(param);
     if (!param.isOptional) return '$read as int';
     return _nonNullableOptional(t, param)
@@ -72,7 +72,7 @@ class JsonToDart extends SerializeStrategy {
   }
 
   @override
-  String onDouble(Types types, ParameterElement param, InterfaceType t) {
+  String onDouble(Types types, FormalParameterElement param, InterfaceType t) {
     final read = _read(param);
     if (!param.isOptional) return '($read as num).toDouble()';
     return _nonNullableOptional(t, param)
@@ -81,15 +81,15 @@ class JsonToDart extends SerializeStrategy {
   }
 
   @override
-  String onList(Types types, ParameterElement param, InterfaceType t) =>
+  String onList(Types types, FormalParameterElement param, InterfaceType t) =>
       _jsonListDecode(_read(param), t);
 
   @override
-  String onMap(Types types, ParameterElement param, InterfaceType t) =>
+  String onMap(Types types, FormalParameterElement param, InterfaceType t) =>
       _jsonMapDecode(_read(param), t);
 
   @override
-  String onEnum(Types types, ParameterElement param, InterfaceType t) {
+  String onEnum(Types types, FormalParameterElement param, InterfaceType t) {
     final read = _read(param);
     final name = t.element.name;
     if (!param.isOptional) return '$name.values[$read as int]';
@@ -99,9 +99,9 @@ class JsonToDart extends SerializeStrategy {
   }
 
   @override
-  String onObject(Types types, ParameterElement param, InterfaceType t) {
+  String onObject(Types types, FormalParameterElement param, InterfaceType t) {
     final read = _read(param);
-    final name = t.element.name;
+    final name = t.element.name!;
     if (!param.isOptional) return _jsonObjDecode(read, name);
     return _nonNullableOptional(t, param)
         ? '$read == null ? ${Params.defaultObjCode(param)} : ${_jsonObjDecode(read, name)}'
@@ -123,7 +123,7 @@ String _jsonListDecode(String read, InterfaceType listType) {
   if (elem is InterfaceType && elem.isDartCoreString) {
     return '$base.cast<String>().toList()';
   }
-  final elemName = (elem is InterfaceType) ? elem.element.name : 'dynamic';
+  final elemName = (elem is InterfaceType) ? elem.element.name! : 'dynamic';
   return '$base.map((e) => ${_jsonObjDecode('e', elemName)}).toList()';
 }
 

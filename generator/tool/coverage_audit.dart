@@ -61,12 +61,12 @@ Future<void> main() async {
   final indexed = indexedTypes();
   final sections = <String, (List<String>, List<String>)>{};
 
-  for (final lib in unit.libraryElement.importedLibraries) {
-    final uri = lib.source.uri.toString();
+  for (final lib in unit.libraryElement.firstFragment.importedLibraries) {
+    final uri = lib.uri.toString();
     if (!libraries.contains(uri)) continue;
 
     final owned = <ClassElement>[];
-    for (final element in lib.exportNamespace.definedNames.values) {
+    for (final element in lib.exportNamespace.definedNames2.values) {
       if (element is! ClassElement) continue;
       if (element.isPrivate || element.isAbstract) continue;
       if (!isWidget(element)) continue;
@@ -74,8 +74,8 @@ Future<void> main() async {
       owned.add(element);
     }
 
-    final covered = owned.where((c) => indexed.contains(c.name)).map((c) => c.name).toList()..sort();
-    final missing = owned.where((c) => !indexed.contains(c.name)).map((c) => c.name).toList()..sort();
+    final covered = owned.where((c) => indexed.contains(c.name)).map((c) => c.name!).toList()..sort();
+    final missing = owned.where((c) => !indexed.contains(c.name)).map((c) => c.name!).toList()..sort();
     sections[uri] = (covered, missing);
   }
 
@@ -172,7 +172,7 @@ bool isWidget(ClassElement element) {
 /// A class re-exported by several libraries is attributed to the one that
 /// declares it (material re-exports much of widgets).
 bool declaredIn(ClassElement c, String uri) {
-  final src = c.library.source.uri.toString();
+  final src = c.library.uri.toString();
   return switch (uri) {
     'package:flutter/widgets.dart' => src.startsWith('package:flutter/src/widgets/'),
     'package:flutter/material.dart' => src.startsWith('package:flutter/src/material/'),

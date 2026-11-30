@@ -310,7 +310,7 @@ class VariantsEmitter {
   ///   - deferred widgets (deny-list)
   ///   - widgets whose required params have no sample value
   void emitForWidget(ClassElement dartClass) {
-    final name = dartClass.name;
+    final name = dartClass.name!;
 
     // Skip non-widget infrastructure
     if (_nonWidgetClasses.contains(name)) return;
@@ -338,7 +338,7 @@ class VariantsEmitter {
 
     // Collect all constructors (same filter as WidgetGen.gen)
     final constructors = dartClass.constructors
-        .where((c) => c.isPublic && !c.parameters.any((p) => p.isRequired && !_isSupported(p.type)))
+        .where((c) => c.isPublic && !c.formalParameters.any((p) => p.isRequired && !_isSupported(p.type)))
         .where((c) => c.isFactory || !dartClass.isAbstract)
         .toList();
 
@@ -348,7 +348,7 @@ class VariantsEmitter {
             m.isStatic &&
             m.isPublic &&
             m.returnType.element == dartClass &&
-            !m.parameters.any((p) => p.isRequired && !_isSupported(p.type)))
+            !m.formalParameters.any((p) => p.isRequired && !_isSupported(p.type)))
         .toList();
 
     final allFactories = [...constructors.cast<FunctionTypedElement>(), ...staticMethods.cast<FunctionTypedElement>()];
@@ -374,7 +374,7 @@ class VariantsEmitter {
     // Process each factory
     for (final node in allFactories) {
       final factoryLabel =
-          (node.name == null || node.name!.isEmpty) ? widgetField : node.name!;
+          factoryElementName(node).isEmpty ? widgetField : factoryElementName(node);
 
       // Skip factories on the deny-list (e.g. DefaultTextStyle.fallback —
       // sentinel-only, asserts on mount).
@@ -393,7 +393,7 @@ class VariantsEmitter {
       // param is Dart-required-but-null-allowed and lands as `Optional<T>` on
       // the Java surface (issue #44) — Immutables never asks for it at build
       // time, so exclude it from the "truly required" sample check.
-      final allRequiredRaw = node.parameters
+      final allRequiredRaw = node.formalParameters
           .where((p) => p.isRequired && !p.isOptionalOnSurface)
           .toList();
       String? requiredSkipReason;
@@ -412,7 +412,7 @@ class VariantsEmitter {
       // params that are Dart-required AND non-nullable become @Builder.Parameter
       // positional args — nullable-required ones now flow through the Optional
       // chain like the analyzer-optional params.
-      final supportedParams = node.parameters
+      final supportedParams = node.formalParameters
           .where((p) => _isSupported(p.type))
           .where((p) => !hasPrivateDefault(p))
           .toList();
@@ -466,7 +466,7 @@ class VariantsEmitter {
       final optsWithBoundaries = optionalParams
           .map((p) {
             final raw = _boundaryCode(p.type,
-                widget: name, factory: factoryLabel, param: p.name);
+                widget: name, factory: factoryLabel, param: p.callName);
             if (raw == null) return (p, null);
             // Symmetric with _sampleForParam: sliver-host slots must contain
             // a RenderSliver, not a raw RenderBox.
@@ -718,7 +718,7 @@ class VariantsEmitter {
   /// `SliverToBoxAdapter` wrapping the same SizedBox. Same treatment for
   /// `List<Widget>` positional params on sliver hosts (`SliverMainAxisGroup`,
   /// `SliverCrossAxisGroup`).
-  String? _sampleForParam(String widgetName, ParameterElement p,
+  String? _sampleForParam(String widgetName, FormalParameterElement p,
       {bool forOptionalChain = false}) {
     final base = _sampleCode(p.type, forOptionalChain: forOptionalChain);
     if (base == null) return null;
@@ -730,11 +730,11 @@ class VariantsEmitter {
   /// sliver slot on a sliver-container host. Box-child hosts (SliverList,
   /// SliverGrid, PinnedHeaderSliver, etc.) pass through unwrapped — they
   /// want raw RenderBox children.
-  String _sliverWrapSample(String widgetName, ParameterElement p, String base) {
+  String _sliverWrapSample(String widgetName, FormalParameterElement p, String base) {
     if (_sliverBoxChildHosts.contains(widgetName)) return base;
     final pTypeName = p.type.element?.name;
     // Direct Widget slot with sliver-named param: wrap.
-    if (pTypeName == 'Widget' && p.name.toLowerCase().contains('sliver')) {
+    if (pTypeName == 'Widget' && p.callName.toLowerCase().contains('sliver')) {
       return 'SliverToBoxAdapter.sliverToBoxAdapter().child($base).build()';
     }
     // List<Widget> positional slot on a sliver-container host: children must
@@ -774,7 +774,7 @@ class VariantsEmitter {
   ///       `SliverGrid.count/extent` → inject a single-element list of the
   ///       host's expected child shape.
   String _requiredSliverInjections(
-      String widgetName, List<ParameterElement> optionalParams) {
+      String widgetName, List<FormalParameterElement> optionalParams) {
     if (!_isSliverHost(widgetName)) return '';
     final buf = StringBuffer();
     final defaultChild = _defaultChildForHost(widgetName);
@@ -797,10 +797,10 @@ class VariantsEmitter {
   /// Returns true when [p] is a param that [_requiredSliverInjections] will
   /// set for [widgetName]. Used to filter the natural optional chain so
   /// injected params aren't set twice.
-  bool _isInjectedSliverParam(String widgetName, ParameterElement p) {
+  bool _isInjectedSliverParam(String widgetName, FormalParameterElement p) {
     if (!_isSliverHost(widgetName)) return false;
     final pTypeName = p.type.element?.name;
-    final lname = p.name.toLowerCase();
+    final lname = p.callName.toLowerCase();
     final isBoxHost = _sliverBoxChildHosts.contains(widgetName);
     // (a) Sliver-container: any `Widget?` slot whose name hints "sliver".
     if (!isBoxHost && pTypeName == 'Widget' && lname.contains('sliver')) {
@@ -829,7 +829,7 @@ class VariantsEmitter {
   String? _sampleCode(DartType t, {bool forOptionalChain = false}) {
     // List<T>: skip in optional chains (Immutables uses addAll vs direct setter
     // depending on whether the Dart param was required or optional, and that
-    // distinction is lost by the time we see ParameterElement.isOptional).
+    // distinction is lost by the time we see FormalParameterElement.isOptional).
     if (t is InterfaceType && t.isDartCoreList) {
       if (forOptionalChain) return null;
       // For required args: build a typed list expression
@@ -900,8 +900,8 @@ class VariantsEmitter {
   }
 
   /// Escaped parameter name (matching Java identifier rules).
-  String _escapedName(ParameterElement p) {
-    final name = p.name;
+  String _escapedName(FormalParameterElement p) {
+    final name = p.callName;
     // Java reserved word escaping
     if (name == 'class') return 'class_';
     if (name == 'default') return 'default_';
@@ -913,13 +913,13 @@ class VariantsEmitter {
   /// Build a PropExpectation list string for the given (param, sampleCode) pairs.
   /// Function-type params are skipped (lambdas can't be equality-checked).
   /// Complex types use `notNull`; primitives / strings / enums use `equalTo`.
-  String _buildExpectations(List<(ParameterElement, String?)> opts) {
+  String _buildExpectations(List<(FormalParameterElement, String?)> opts) {
     final parts = <String>[];
     for (final (p, sample) in opts) {
       if (sample == null) continue;
       // Skip function-type params — lambdas can't be checked for equality
       if (p.type is FunctionType) continue;
-      final name = p.name;
+      final name = p.callName;
       final t = p.type;
       if (_isPrimitiveOrEnum(t)) {
         parts.add('PropExpectation.equalTo("$name", $sample)');
@@ -989,7 +989,7 @@ String _firstUpper(String s) => s.isEmpty ? '' : s[0].toUpperCase() + s.substrin
 // is NOT safe.
 // ---------------------------------------------------------------------------
 bool _callbackParamsSafe(FunctionType ft) {
-  for (final p in ft.parameters) {
+  for (final p in ft.formalParameters) {
     if (!_isCallbackParamSafe(p.type)) return false;
   }
   return true;

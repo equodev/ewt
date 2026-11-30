@@ -156,7 +156,7 @@ class TypeSamples {
   ///   1-arg  → `(_a0) -> {}`
   ///   n-arg  → `(_a0, _a1, …) -> {}`
   String _lambdaFor(FunctionType f) {
-    final arity = f.parameters.length;
+    final arity = f.formalParameters.length;
     if (arity == 0) return '() -> {}';
     final args = List.generate(arity, (i) => '_a$i').join(', ');
     return '($args) -> {}';

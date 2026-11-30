@@ -8,7 +8,7 @@ part of '../gen.dart';
 extension _DartEmit on WidgetGen {
   void writeDInstanceMethod(String factory, String factoryName, FunctionTypedElement node, String companionClassName) {
     var gen = node.returnType is! VoidType ? types.getGen(node.returnType.element!) : null;
-    final dartParams = Params(types, node.parameters, Params.paramDef4D, paramValue: Params.paramValue4D);
+    final dartParams = Params(types, node.formalParameters, Params.paramDef4D, paramValue: Params.paramValue4D);
     ctx.dartAssigns
         .writeln('  f.$widgetField.$factory = ffi.Pointer.fromFunction($factoryName${gen == null || node.returnType.isDartCoreString || gen.objType().endsWith('ObjSt') ? '' : ', ${exception(node.returnType)}'});');
     ctx.dartFns

@@ -33,7 +33,7 @@ abstract class ObjStGen extends WidgetGen {
   /// int-backed concrete (Color) similarly. Enum/primitive/String/abstract accessors throw on web.
   void writeJavaFieldAccessor(FieldElement field, {bool useInvoke = false}) {
     final retJ = types.type4J(field.type);
-    final factoryName = '$widgetField${field.name.firstUpper()}';
+    final factoryName = '$widgetField${field.name!.firstUpper()}';
     final gen = types.getGen(field.type.element!);
     final objType = gen.objType();
     final isObjSt = objType.endsWith('ObjSt');
@@ -115,8 +115,8 @@ abstract class ObjStGen extends WidgetGen {
 
   /// Shared callable fields filter logic
   Iterable<FieldElement> getCallableFields(ClassElement sourceClass) =>
-      sourceClass.fields.where((f) =>
-          !f.getter!.hasOverride && f.isPublic && !f.isStatic
+      fieldsInEmitOrder(sourceClass).where((f) =>
+          !f.getter!.metadata.hasOverride && f.isPublic && !f.isStatic
           && f.type is! FunctionType && f.type is! TypeParameterType
           && !f.type.isDartCoreList && !f.type.isDartCoreObject
           /*&& !isInterface(f.type.element)*/ && types.supportedType(f.type) && f.type != sourceClass.thisType
@@ -127,5 +127,5 @@ abstract class ObjStGen extends WidgetGen {
           // wrapper, not the inner T, so it can't populate an inline `IconObjSt`
           // slot or a primitive `double` slot without an additional
           // `.resolve(const {})` unwrap that we don't emit today. Skip.
-          && (types.getHandler(f.type)?.unwrapParam(paramElement(f.name, f.type)) == null));
+          && (types.getHandler(f.type)?.unwrapParam(paramElement(f.name!, f.type)) == null));
 }

@@ -7,11 +7,10 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/token.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/dart/element/element.dart';
-import 'package:analyzer/dart/element/element2.dart';
 import 'package:analyzer/dart/element/type.dart';
-import 'package:analyzer/src/dart/ast/to_source_visitor.dart';
+import 'package:generator/transpiler/v1_to_source_visitor.dart';
 import 'package:analyzer/src/dart/ast/ast.dart';
-import 'package:_fe_analyzer_shared/src/scanner/token_impl.dart';
+import 'package:generator/element_model.dart';
 import 'package:path/path.dart' as path;
 
 // Get theath
@@ -135,7 +134,7 @@ Future<String> format(String code, String output) async {
 }
 
 // class FlutterToJavaTranslator extends UnifyingAstVisitor<void> {
-class Dart2JavaVisitor extends ToSourceVisitor {
+class Dart2JavaVisitor extends V1ToSourceVisitor {
   final Set<String> _imports = {};
   // late StringBuffer _code = StringBuffer();
   final String _className;
@@ -231,7 +230,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     var type = node.function.staticType;
     if (type is FunctionType) {
       var fnMethod = 'apply';
-      if (type.parameters.isEmpty && type.returnType is VoidType) {
+      if (type.formalParameters.isEmpty && type.returnType is VoidType) {
         fnMethod = 'run';
       // } else if (type.parameters.length == 1) {
       //   fnMethod = 'apply';
@@ -346,7 +345,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     var cons = node.thisOrAncestorOfType<ConstructorDeclaration>();
     if (cons != null) {
       write(node, '(');
-      var nodes = isUserClass(cons.returnType) ? node.parameters.where((a) => isRequiredUserParam(a)).toList() : node.parameters;
+      var nodes = isUserClass(cons.typeName!) ? node.parameters.where((a) => isRequiredUserParam(a)).toList() : node.parameters;
       _visitNodeList(nodes, separator: ', ');
       write(node, ')');
       return;
@@ -370,8 +369,8 @@ class Dart2JavaVisitor extends ToSourceVisitor {
       final method = node.parent as MethodDeclaration;
       if (isPrivateToken(method.name)) {
         write(node, 'private ');
-      } else if (method.declaredElement!.hasProtected ||
-          method.declaredElement!.hasOverride) {
+      } else if (method.declaredFragment!.element.metadata.hasProtected ||
+          method.declaredFragment!.element.metadata.hasOverride) {
         write(node, 'protected ');
       }
     }
@@ -402,10 +401,6 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     }
   }
 
-  @override
-  void visitDefaultFormalParameter(DefaultFormalParameter node) {
-    writeParameter(node);
-  }
 
   @override
   void visitSuperFormalParameter(SuperFormalParameter node) {
@@ -418,7 +413,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
   }
 
   void writeParameter(FormalParameter node) {
-    var type = node.declaredElement!.type;
+    var type = node.declaredFragment!.element.type;
     String t = javaType(type);
     write(node, '$t ${node.name}');
   }
@@ -432,12 +427,12 @@ class Dart2JavaVisitor extends ToSourceVisitor {
       t = '${type.name}<${type.typeArguments.map((p) => javaType(p, boxed: true)).join(', ')}>';
     }
     else if (type is FunctionType) {
-      if (type.parameters.isEmpty && type.returnType is VoidType) {
+      if (type.formalParameters.isEmpty && type.returnType is VoidType) {
         t = 'Runnable';
-      } else if (type.parameters.length == 1) {
-        t = 'Function<${javaType(type.parameters[0].type)}, ${javaType(type.returnType)}>';
-      } else if (type.parameters.length == 2) {
-        t = 'BiFunction<${javaType(type.parameters[0].type)}, ${javaType(type.parameters[1].type)}, ${javaType(type.returnType)}>';
+      } else if (type.formalParameters.length == 1) {
+        t = 'Function<${javaType(type.formalParameters[0].type)}, ${javaType(type.returnType)}>';
+      } else if (type.formalParameters.length == 2) {
+        t = 'BiFunction<${javaType(type.formalParameters[0].type)}, ${javaType(type.formalParameters[1].type)}, ${javaType(type.returnType)}>';
       }
     }
     if (boxed) {
@@ -480,7 +475,12 @@ class Dart2JavaVisitor extends ToSourceVisitor {
         _visitNode(node.methodName);
       }
       _visitNode(node.typeArguments);
-      _visitNode(replace?.$5 ?? node.argumentList);
+      final writeArguments = replace?.$5;
+      if (writeArguments != null) {
+        writeArguments();
+      } else {
+        _visitNode(node.argumentList);
+      }
       if (replace?.$3 != null) {
         write(node, replace!.$3);
       }
@@ -505,19 +505,19 @@ class Dart2JavaVisitor extends ToSourceVisitor {
         if (!isUser) {
           List<FormalParameterElement> mandatory = [];
           if (parent is InstanceCreationExpression) {
-            mandatory = parent.constructorName.element!.formalParameters.where((p) => 'key' != p.name3).takeWhile((p) => p.isRequired).toList(growable: false);
+            mandatory = parent.constructorName.element!.formalParameters.where((p) => 'key' != p.callName).takeWhile((p) => p.isRequired).toList(growable: false);
           }
           else if (parent is MethodInvocation) {
             // mandatory = parent.target
-            mandatory = (parent.staticInvokeType as FunctionType).formalParameters.where((p) => 'key' != p.name3).where((p) => p.isRequired).toList(growable: false);
+            mandatory = (parent.staticInvokeType as FunctionType).formalParameters.where((p) => 'key' != p.callName).where((p) => p.isRequired).toList(growable: false);
           }
-          if (argument is NamedExpression && mandatory.contains(argument.correspondingParameter)) {
+          if (argument is NamedArgument && mandatory.contains(argument.correspondingParameter)) {
             if (close && i != 0) {
               write(node, ', ');
             }
-            argument.expression.accept(this);
+            argument.argumentExpression.accept(this);
           }
-          else if (close && argument is NamedExpression) {
+          else if (close && argument is NamedArgument) {
             write(node, ')');
             close = false;
             argument.accept(this);
@@ -532,8 +532,8 @@ class Dart2JavaVisitor extends ToSourceVisitor {
           if (i != 0) {
             write(node, ', ');
           }
-          if (argument is NamedExpression) {
-            argument.expression.accept(this);
+          if (argument is NamedArgument) {
+            argument.argumentExpression.accept(this);
           } else {
             argument.accept(this);
           }
@@ -546,19 +546,29 @@ class Dart2JavaVisitor extends ToSourceVisitor {
   }
 
   @override
-  void visitNamedExpression(NamedExpression node) {
+  void visitNamedArgument(NamedArgument node) {
     writeln(node);
-    write(node, '.${node.name.label}(');
-    node.expression.accept(this);
+    write(node, '.${node.name.lexeme}(');
+    node.argumentExpression.accept(this);
     write(node, ')');
   }
 
   @override
-  void visitSimpleFormalParameter(SimpleFormalParameter node) {
+  void visitRegularFormalParameter(RegularFormalParameter node) {
+    // Optional and named parameters are written as `Type name`, like field
+    // and super formals; a function-typed positional one keeps its Dart form.
+    if (node.isOptional || node.isNamed) {
+      writeParameter(node);
+      return;
+    }
+    if (node.functionTypedSuffix != null) {
+      super.visitRegularFormalParameter(node);
+      return;
+    }
     _visitNodeList(node.metadata, separator: ' ', suffix: ' ');
     _visitToken(node.requiredKeyword, suffix: ' ');
     _visitToken(node.covariantKeyword, suffix: ' ');
-    _visitToken(node.keyword, suffix: ' ');
+    _visitToken(node.constFinalOrVarKeyword, suffix: ' ');
     _visitNode(node.type);
     if (node.type != null && node.name != null) {
       sink.write(' ');
@@ -572,8 +582,8 @@ class Dart2JavaVisitor extends ToSourceVisitor {
 
   @override
   void visitSimpleIdentifier(SimpleIdentifier node) {
-    if ((node.parent is NamedExpression || node.parent is ConditionalExpression)) {
-      if (node.element is MethodElement2) {
+    if ((node.parent is NamedArgument || node.parent is ConditionalExpression)) {
+      if (node.element is MethodElement) {
         write(node, 'this::');
       } else if (node.element is TopLevelFunctionElement) {
         write(node, '$_className::');
@@ -581,10 +591,10 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     }
     super.visitSimpleIdentifier(node);
     if (node.parent is! MethodInvocation && node.parent?.parent is! AssignmentExpression) {
-      if (node.element is GetterElement && !(node.element as GetterElement).isSynthetic) {
+      if (node.element is GetterElement && (node.element as GetterElement).isOriginDeclaration) {
         write(node, '()');
       }
-      else if (node.staticType?.element is! EnumElement && node.element is! EnumElement2 && node.element is! ClassElement2 && !isUserClass(node)) {
+      else if (node.staticType?.element is! EnumElement && node.element is! EnumElement && node.element is! ClassElement && !isUserClass(node)) {
         write(node, '()');
       }
 
@@ -628,7 +638,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
         return;
       }
     }
-    write(node, javaifyToken(node.type.name2));
+    write(node, javaifyToken(node.type.name));
     if (node.name != null) {
       write(node, '_${node.name}');
     }
@@ -636,17 +646,17 @@ class Dart2JavaVisitor extends ToSourceVisitor {
 
   @override
   void visitClassDeclaration(ClassDeclaration node) {
-    if (isPrivateToken(node.name)) {
+    if (isPrivateToken(node.namePart.typeName)) {
       // write(node, 'private ');
     }
-    write(node, 'class ${javaifyToken(node.name)}');
-    node.typeParameters?.accept(this);
+    write(node, 'class ${javaifyToken(node.namePart.typeName)}');
+    node.namePart.typeParameters?.accept(this);
     node.extendsClause?.accept(this);
     node.withClause?.accept(this);
     node.implementsClause?.accept(this);
     node.nativeClause?.accept(this);
     writeln(node, ' {');
-    node.members.accept(this);
+    node.body.members.accept(this);
     writeln(node, '}');
   }
 
@@ -657,7 +667,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
 
   @override
   void visitWithClause(WithClause node) {
-    write(node, ' implements ${node.mixinTypes.map((m) => m.name2).join(', ')}');
+    write(node, ' implements ${node.mixinTypes.map((m) => m.name).join(', ')}');
   }
 
   @override
@@ -671,7 +681,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     // }
     write(node, 'public ');
     // _visitToken(node.factoryKeyword, suffix: ' ');
-    _visitNode(node.returnType);
+    _visitNode(node.typeName);
     // _visitToken(node.name, prefix: '.');
     _visitNode(node.parameters);
     // _visitNodeList(node.initializers, prefix: ' : ', separator: ', ');
@@ -689,15 +699,11 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     writeln(node, ' {');
     final cons = node.thisOrAncestorOfType<ConstructorDeclaration>()!;
     for (final param in cons.parameters.parameters) {
-      if (param is DefaultFormalParameter) {
-        if (param.parameter is SuperFormalParameter) {
-        }
-        else if (param.parameter is FieldFormalParameter) {
-          if (isRequiredUserParam(param)) {
-            writeln(node, 'this.${param.name} = ${param.name};');
-          } else {
-            writeln(node, 'this.${param.name} = ${param.defaultValue};');
-          }
+      if (param is FieldFormalParameter && (param.isOptional || param.isNamed)) {
+        if (isRequiredUserParam(param)) {
+          writeln(node, 'this.${param.name} = ${param.name};');
+        } else {
+          writeln(node, 'this.${param.name} = ${param.defaultClause?.value};');
         }
       }
     }
@@ -709,8 +715,8 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     if (node.metadata.isEmpty) {
       if (isPrivateToken(node.name)) {
         write(node, 'private ');
-      } else if (node.declaredElement!.hasProtected ||
-          node.declaredElement!.hasOverride) {
+      } else if (node.declaredFragment!.element.metadata.hasProtected ||
+          node.declaredFragment!.element.metadata.hasOverride) {
         write(node, 'protected ');
       }
     }
@@ -776,7 +782,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
       final replace = replacementForMethod(node.target?.staticType, node.propertyName.name);
       if (replace != null) {
         write(node, replace.$2);
-        if (!isUserLibrary2(node.propertyName.element?.library2)) {
+        if (!isUserLibrary2(node.propertyName.element?.library)) {
           write(node, '()');
         }
       } else {
@@ -795,7 +801,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     final replace = replacementForMethod(node.prefix.staticType, node.identifier.name);
     if (replace != null) {
       write(node, replace.$2);
-      if (node.staticType?.element is! EnumElement && !isUserLibrary2(node.identifier.element?.library2)) {
+      if (node.staticType?.element is! EnumElement && !isUserLibrary2(node.identifier.element?.library)) {
         write(node, '()');
       }
     } else {
@@ -917,7 +923,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
 
   bool isUserClass(Expression node) {
     if (node is SimpleIdentifier) {
-      var lib = node.element?.library2;
+      var lib = node.element?.library;
       return isUserLibrary2(lib);
     }
     if (node is PropertyAccess) {
@@ -929,7 +935,7 @@ class Dart2JavaVisitor extends ToSourceVisitor {
 
   bool isUserLibrary(LibraryElement? lib) => lib == null || !lib.isDartCore && isUserLibraryId(lib.identifier);
   bool isUserLibraryId(String id) => !id.startsWith('dart:') && !id.startsWith('package:flutter') && !id.startsWith('package:widgets');
-  bool isUserLibrary2(LibraryElement2? lib) => lib == null || isUserLibraryId(lib.identifier);
+  bool isUserLibrary2(LibraryElement? lib) => lib == null || isUserLibraryId(lib.identifier);
 
   void writeln(AstNode node, [Object? obj = ""]) {
     buffer.writeln(obj);
@@ -964,7 +970,9 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     return code.toString();
   }
 
-  (String?, String, String?, String?, ArgumentList?)? replacementForMethod(DartType? staticType, String? name, {MethodInvocation? node}) {
+  /// The Java rewrite of a Dart method or property: prefix, replacement name,
+  /// suffix, import, and a writer that replaces the argument list.
+  (String?, String, String?, String?, void Function()?)? replacementForMethod(DartType? staticType, String? name, {MethodInvocation? node}) {
     if (staticType == null) {
       return null;
     }
@@ -986,15 +994,21 @@ class Dart2JavaVisitor extends ToSourceVisitor {
     return null;
   }
 
-  (String?, String, String?, String?, ArgumentList?) subListMethod(
+  /// Dart's `sublist(start)` has an implicit end; Java's `subList` needs
+  /// `subList(start, list.size())`.
+  (String?, String, String?, String?, void Function()?) subListMethod(
       MethodInvocation node) {
-    var argList = (node.argumentList.arguments.length == 1) ?
-      ArgumentListImpl(leftParenthesis: node.beginToken, arguments:
-        List.of(
-            List.castFrom<Expression, ExpressionImpl>(node.argumentList.arguments))
-          ..add(PropertyAccessImpl(target: node.target as ExpressionImpl, operator: Token(TokenType.PERIOD, 0), propertyName: SimpleIdentifierImpl(StringTokenImpl.fromString(TokenType.IDENTIFIER, 'size()', 0)))), rightParenthesis: node.beginToken)
-      : null;
-    return (null, 'subList', null, null, argList);
+    void writeArguments() {
+      final argumentList = node.argumentList;
+      write(argumentList, '(');
+      argumentList.arguments.first.accept(this);
+      write(argumentList, ', ');
+      _visitNode(node.target);
+      write(argumentList, '.size()');
+      write(argumentList, ')');
+    }
+    return (null, 'subList', null, null,
+        node.argumentList.arguments.length == 1 ? writeArguments : null);
   }
 
   String? replacementForConstructor(DartType? staticType, SimpleIdentifier? name) {

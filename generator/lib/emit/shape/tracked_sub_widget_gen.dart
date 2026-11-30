@@ -13,7 +13,7 @@ class TrackedSubWidgetGen extends SubclassGen {
   TrackedSubWidgetGen(super.types, super.dartClass);
 
   @override
-  String dartFactoryCtorClass(FunctionTypedElement node) => '_Tracked${node.displayName}';
+  String dartFactoryCtorClass(FunctionTypedElement node) => '_Tracked${invocationName(node)}';
 
   @override
   void emitExtraJavaSerializerFields(String factoryName, String objStClass) {

@@ -28,7 +28,7 @@ const reservedIdentifiers = {
 String escapeReserved(String name) =>
     reservedIdentifiers.contains(name) ? '${name}_' : name;
 
-bool canBeImplInJava(m) => m.isAbstract || (m.hasMustCallSuper && m.hasProtected);
+bool canBeImplInJava(m) => m.isAbstract || (m.metadata.hasMustCallSuper && m.metadata.hasProtected);
 
 /// A non-nullable optional param whose default is a private symbol we can't
 /// inline to a literal (e.g. `const _HeroTag(...)`, a private class) has no
@@ -38,7 +38,7 @@ bool canBeImplInJava(m) => m.isAbstract || (m.hasMustCallSuper && m.hasProtected
 /// and stay settable. Common across Cupertino widgets (CupertinoNavigationBar's
 /// non-null `heroTag`, etc.).
 final _privateSymbol = RegExp(r'(^|[^A-Za-z0-9_])_[A-Za-z0-9_]');
-bool hasPrivateDefault(ParameterElement p) {
+bool hasPrivateDefault(FormalParameterElement p) {
   final code = p.defaultValueCode;
   if (code == null || !_privateSymbol.hasMatch(code)) return false;
   // Function params are marshalled as function pointers, not value defaults, so
@@ -66,7 +66,7 @@ bool _isZeroArgCallback(DartType t) {
     ft = t.alias!.element.aliasedType as FunctionType;
   }
   if (ft == null) return false;
-  return ft.parameters.isEmpty;
+  return ft.formalParameters.isEmpty;
 }
 
 // A value callback carries a single scalar arg the generator can coerce on the Java side.
@@ -82,8 +82,8 @@ String? _valueCallbackJavaType(DartType t) {
   // A value callback (ValueChanged<T>) takes one arg and returns void; a value-RETURNING function
   // (e.g. SemanticFormatterCallback = String Function(double)) is not one — it can't be reduced to
   // an id + arg round-trip and must not be wired as a Consumer.
-  if (ft == null || ft.parameters.length != 1 || ft.returnType is! VoidType) return null;
-  final at = ft.parameters.first.type;
+  if (ft == null || ft.formalParameters.length != 1 || ft.returnType is! VoidType) return null;
+  final at = ft.formalParameters.first.type;
   if (at is InterfaceType) {
     if (at.isDartCoreBool) return 'Boolean';
     if (at.isDartCoreString) return 'String';
@@ -108,7 +108,7 @@ String _valueCallbackCoerce(String vt, String v) {
   }
 }
 
-String ensureName(ParameterElement param) => param.name.isNotEmpty ? param.name : param.type.element!.name![0].toLowerCase();
+String ensureName(FormalParameterElement param) => param.callName.isNotEmpty ? param.callName : param.type.element!.name![0].toLowerCase();
 
 /// Renders a Dart type preserving nullability. Necessary because
 /// `DartType.toString()` and `getDisplayString(withNullability: true)` both
