@@ -31,7 +31,7 @@ class SubclassGen extends ObjStGen {
   void emitExtraStateJavaMembers() {}
 
   @override
-  String dartFactoryCtorClass(FunctionTypedElement node) => node.displayName;
+  String dartFactoryCtorClass(FunctionTypedElement node) => invocationName(node);
 
   @override
   MemberEmitter get memberEmitter => const SubclassMemberEmitter();
@@ -42,13 +42,13 @@ class SubclassGen extends ObjStGen {
   }
 
   Iterable<MethodElement> callableMethods() => dartClass.supertype!.element.methods
-      .where((m) => !m.isAbstract && m.hasProtected && !m.hasMustCallSuper);
+      .where((m) => !m.isAbstract && m.metadata.hasProtected && !m.metadata.hasMustCallSuper);
 
   @override
   void writeJavaFactory(FunctionTypedElement node, String factoryName, String builderClass, String factory) {
-    final fnParams = Params(types, node.parameters, Params.paramDef4J, paramValue: Params.paramValue4JCallback, escape: Params.escape4J);
-    final jParams = Params(types, node.parameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
-    final jParamsFFM = Params(types, node.parameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
+    final fnParams = Params(types, node.formalParameters, Params.paramDef4J, paramValue: Params.paramValue4JCallback, escape: Params.escape4J);
+    final jParams = Params(types, node.formalParameters, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
+    final jParamsFFM = Params(types, node.formalParameters, Params.paramDef4J, paramValue: types.paramValue4FFM, escape: Params.escape4J);
     // java-11 split: the subclass holds only a foreign-free int id (factory returns int).
     ctx.javaFile
       ..writeln('  protected $widgetClass() {')
@@ -61,7 +61,7 @@ class SubclassGen extends ObjStGen {
 
   @override
   void writeDFactory(String factory, String factoryName, FunctionTypedElement node) {
-    final dartParams = Params(types, node.parameters, Params.paramDef4D, paramValue: Params.paramValue4D);
+    final dartParams = Params(types, node.formalParameters, Params.paramDef4D, paramValue: Params.paramValue4D);
     ctx.dartAssigns
         .writeln('  f.$widgetField.$factory = ffi.Pointer.fromFunction($factoryName);');
     final ctorClass = dartFactoryCtorClass(node);

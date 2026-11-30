@@ -12,8 +12,8 @@ public final class SliverIgnorePointerVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("sliverIgnorePointer_allSet", List.of(PropExpectation.equalTo("ignoring", true), PropExpectation.equalTo("ignoringSemantics", true))),
-          Map.entry("sliverIgnorePointer_boundary", List.of(PropExpectation.equalTo("ignoring", false), PropExpectation.equalTo("ignoringSemantics", false)))
+          Map.entry("sliverIgnorePointer_allSet", List.of(PropExpectation.equalTo("ignoring", true))),
+          Map.entry("sliverIgnorePointer_boundary", List.of(PropExpectation.equalTo("ignoring", false)))
       );
 
   public static Widget sliverIgnorePointer_required() {
@@ -21,11 +21,11 @@ public final class SliverIgnorePointerVariants {
   }
 
   public static Widget sliverIgnorePointer_allSet() {
-    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverIgnorePointer.sliverIgnorePointer().sliver(SliverToBoxAdapter.sliverToBoxAdapter().child(SizedBox().width(1.0).height(1.0).build()).build()).ignoring(true).ignoringSemantics(true).build())).build();
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverIgnorePointer.sliverIgnorePointer().sliver(SliverToBoxAdapter.sliverToBoxAdapter().child(SizedBox().width(1.0).height(1.0).build()).build()).ignoring(true).build())).build();
   }
 
   public static Widget sliverIgnorePointer_boundary() {
-    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverIgnorePointer.sliverIgnorePointer().sliver(SliverToBoxAdapter.sliverToBoxAdapter().child(SizedBox().width(1.0).height(1.0).build()).build()).ignoring(false).ignoringSemantics(false).build())).build();
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverIgnorePointer.sliverIgnorePointer().sliver(SliverToBoxAdapter.sliverToBoxAdapter().child(SizedBox().width(1.0).height(1.0).build()).build()).ignoring(false).build())).build();
   }
 
 }

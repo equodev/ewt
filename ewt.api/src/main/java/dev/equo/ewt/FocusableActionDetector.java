@@ -11,11 +11,12 @@ public class FocusableActionDetector extends StatefulWidget implements Focusable
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static FocusableActionDetector focusableActionDetectorFocusableActionDetector(Optional<Boolean> enabled, Optional<Boolean> autofocus, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Consumer<Boolean>> onShowFocusHighlight, Optional<Consumer<Boolean>> onShowHoverHighlight, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> includeFocusSemantics, WidgetI child) {
+  static FocusableActionDetector focusableActionDetectorFocusableActionDetector(Optional<Boolean> enabled, Optional<Boolean> autofocus, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Boolean> skipTraversal, Optional<Consumer<Boolean>> onShowFocusHighlight, Optional<Consumer<Boolean>> onShowHoverHighlight, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> includeFocusSemantics, WidgetI child) {
     int id = factories.focusableActionDetectorFocusableActionDetector(enabled,
       autofocus,
       descendantsAreFocusable,
       descendantsAreTraversable,
+      skipTraversal,
       onShowFocusHighlight,
       onShowHoverHighlight,
       onFocusChange,
@@ -42,6 +43,10 @@ public class FocusableActionDetector extends StatefulWidget implements Focusable
   public boolean descendantsAreTraversable() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorDescendantsAreTraversable not supported on web");
     return factories.FocusableActionDetector_readBack_descendantsAreTraversable(nativeStruct);
+  }
+  public boolean skipTraversal() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorSkipTraversal not supported on web");
+    return factories.FocusableActionDetector_readBack_skipTraversal(nativeStruct);
   }
   public boolean includeFocusSemantics() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorIncludeFocusSemantics not supported on web");

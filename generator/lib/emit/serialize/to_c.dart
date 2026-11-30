@@ -16,7 +16,7 @@ class DartToC extends SerializeStrategy {
   const DartToC({this.fromCallback = false});
 
   @override
-  String apply(Types types, ParameterElement param) {
+  String apply(Types types, FormalParameterElement param) {
     var t = param.type;
     if (t is TypeParameterType) {
       final value = ensureName(param);
@@ -54,15 +54,15 @@ class DartToC extends SerializeStrategy {
     // is kept alive by the enclosing _runBuildScope arena's lifecycle.
     if (fromCallback && t is FunctionType) {
       final value = ensureName(param);
-      if (t.returnType is VoidType && t.parameters.isEmpty) {
+      if (t.returnType is VoidType && t.formalParameters.isEmpty) {
         // void () → VoidCallback pointer.
         return 'ffi.NativeCallable<ffi.Void Function()>.isolateLocal($value).nativeFunction';
       }
       if (t.returnType is VoidType &&
-          t.parameters.length == 1 &&
-          t.parameters[0].type is FunctionType) {
-        final inner = t.parameters[0].type as FunctionType;
-        if (inner.returnType is VoidType && inner.parameters.isEmpty) {
+          t.formalParameters.length == 1 &&
+          t.formalParameters[0].type is FunctionType) {
+        final inner = t.formalParameters[0].type as FunctionType;
+        if (inner.returnType is VoidType && inner.formalParameters.isEmpty) {
           // void (VoidCallback) → StateSetter pointer. The inner argument
           // reaches the Dart-side closure as a Pointer<NativeFunction<...>>.
           // Adapt inline: unwrap the pointer back into a Dart `void ()`
@@ -80,33 +80,33 @@ class DartToC extends SerializeStrategy {
     if (!param.isOptional) return inner;
     if (!isPrimitive(t) && t.element is! EnumElement) return inner;
     final nul = (t.isDartCoreString || t.isDartCoreList) ? 'ffi.nullptr' : '0';
-    return '(${param.name} != null) ? $inner : $nul';
+    return '(${param.callName} != null) ? $inner : $nul';
   }
 
   /// Adds `!` to the param name when the source is optional or nullable —
   /// matches the null-safety cast the FFI stub requires.
-  String _v(ParameterElement param, InterfaceType t) {
+  String _v(FormalParameterElement param, InterfaceType t) {
     final value = ensureName(param);
     final needsBang = param.isOptional || t.nullabilitySuffix == NullabilitySuffix.question;
     return needsBang ? '$value!' : value;
   }
 
   @override
-  String onString(Types types, ParameterElement param, InterfaceType t) =>
+  String onString(Types types, FormalParameterElement param, InterfaceType t) =>
       '${_v(param, t)}.toNativeUtf8().cast<ffi.Char>()';
 
   @override
-  String onBool(Types types, ParameterElement param, InterfaceType t) =>
+  String onBool(Types types, FormalParameterElement param, InterfaceType t) =>
       '${_v(param, t)}.toInt()';
 
   @override
-  String onInt(Types types, ParameterElement param, InterfaceType t) => _v(param, t);
+  String onInt(Types types, FormalParameterElement param, InterfaceType t) => _v(param, t);
 
   @override
-  String onDouble(Types types, ParameterElement param, InterfaceType t) => _v(param, t);
+  String onDouble(Types types, FormalParameterElement param, InterfaceType t) => _v(param, t);
 
   @override
-  String onList(Types types, ParameterElement param, InterfaceType t) {
+  String onList(Types types, FormalParameterElement param, InterfaceType t) {
     final arrayType = t.typeArguments[0];
     return isPrimitive(arrayType)
         ? '${_v(param, t)}.strListToC()'
@@ -114,11 +114,11 @@ class DartToC extends SerializeStrategy {
   }
 
   @override
-  String onEnum(Types types, ParameterElement param, InterfaceType t) =>
+  String onEnum(Types types, FormalParameterElement param, InterfaceType t) =>
       '${_v(param, t)}.index';
 
   @override
-  String onObject(Types types, ParameterElement param, InterfaceType t) {
+  String onObject(Types types, FormalParameterElement param, InterfaceType t) {
     // On the callback path, C hands us a plain int id (per the C typedef —
     // see FunctionHandler.type4C which maps everything through DartObj).
     // Emitting `_create<Widget>ObjSt(value)` would push a struct through

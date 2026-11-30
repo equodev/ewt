@@ -11,7 +11,7 @@ public class Text extends StatelessWidget implements TextI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static Text textText(@Builder.Parameter String data, Optional<TextStyleI> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<ColorI> selectionColor) {
+  static Text textText(@Builder.Parameter String data, Optional<TextStyleI> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<ColorI> selectionColor) {
     int id = factories.textText(data,
       style.map(TextStyleI::build),
       textAlign,
@@ -23,6 +23,7 @@ public class Text extends StatelessWidget implements TextI {
       semanticsLabel,
       semanticsIdentifier,
       textWidthBasis,
+      hyphens,
       selectionColor.map(ColorI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget Text");
     return new Text(id);
@@ -31,7 +32,7 @@ public class Text extends StatelessWidget implements TextI {
     return TextTextBuilder.textText(data);
   }
   @Builder.Factory
-  static Text textRich(@Builder.Parameter InlineSpanI textSpan, Optional<TextStyleI> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<ColorI> selectionColor) {
+  static Text textRich(@Builder.Parameter InlineSpanI textSpan, Optional<TextStyleI> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<ColorI> selectionColor) {
     int id = factories.textRich(textSpan.build(),
       style.map(TextStyleI::build),
       textAlign,
@@ -43,6 +44,7 @@ public class Text extends StatelessWidget implements TextI {
       semanticsLabel,
       semanticsIdentifier,
       textWidthBasis,
+      hyphens,
       selectionColor.map(ColorI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget Text");
     return new Text(id);
@@ -101,6 +103,10 @@ public class Text extends StatelessWidget implements TextI {
   public TextWidthBasis textWidthBasis() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("textTextWidthBasis not supported on web");
     return factories.Text_readBack_textWidthBasis(nativeStruct);
+  }
+  public Hyphens hyphens() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("textHyphens not supported on web");
+    return factories.Text_readBack_hyphens(nativeStruct);
   }
   public Color selectionColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {

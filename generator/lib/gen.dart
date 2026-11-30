@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:_fe_analyzer_shared/src/type_inference/nullability_suffix.dart';
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/analysis/session.dart';
-import 'package:analyzer/dart/element/element2.dart';
 import 'package:analyzer/src/dart/element/element.dart';
 import 'package:analyzer/src/generated/utilities_dart.dart';
 import 'package:analyzer/src/utilities/extensions/string.dart';
@@ -18,10 +17,13 @@ import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 
 import 'diagnostics.dart';
+import 'element_model.dart';
 import 'emit/emit_context.dart';
 import 'lang_writers.dart';
 import 'types.dart';
 import 'context_bindings.dart';
+
+export 'element_model.dart';
 
 part 'emit/base/a_gen.dart';
 part 'emit/base/widget_gen.dart';

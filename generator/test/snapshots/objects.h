@@ -63,6 +63,7 @@ typedef struct {
   char* semanticsLabel;
   char* semanticsIdentifier;
   int textWidthBasis;
+  int hyphens;
   DartObj selectionColor;
 } TextObjSt;
 typedef struct {
@@ -87,6 +88,7 @@ typedef struct {
   int overflow;
   int maxLines;
   int textWidthBasis;
+  int hyphens;
   DartObj selectionColor;
   double textScaleFactor;
 } RichTextObjSt;
@@ -472,12 +474,10 @@ typedef struct {
 typedef struct {
   int id;
   int absorbing;
-  int ignoringSemantics;
 } AbsorbPointerObjSt;
 typedef struct {
   int id;
   int ignoring;
-  int ignoringSemantics;
 } IgnorePointerObjSt;
 typedef struct {
   int id;
@@ -849,7 +849,6 @@ typedef struct {
 typedef struct {
   int id;
   int ignoring;
-  int ignoringSemantics;
 } SliverIgnorePointerObjSt;
 typedef struct {
   int id;
@@ -4160,6 +4159,7 @@ typedef struct {
   int matchTextDirection;
   int excludeFromSemantics;
   char* imageSemanticLabel;
+  int transition;
 } FadeInImageObjSt;
 typedef struct {
   int id;
@@ -4182,6 +4182,7 @@ typedef struct {
   int matchTextDirection;
   int invertColors;
   int isAntiAlias;
+  int blendMode;
 } RawImageObjSt;
 typedef struct {
   int id;
@@ -4283,6 +4284,7 @@ typedef struct {
   int autofocus;
   int descendantsAreFocusable;
   int descendantsAreTraversable;
+  int skipTraversal;
   int includeFocusSemantics;
   DartObj child;
 } FocusableActionDetectorObjSt;

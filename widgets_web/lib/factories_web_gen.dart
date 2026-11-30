@@ -164,6 +164,7 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       semanticsLabel: p['semanticsLabel'] as String?,
       semanticsIdentifier: p['semanticsIdentifier'] as String?,
       textWidthBasis: p['textWidthBasis'] == null ? null : TextWidthBasis.values[p['textWidthBasis'] as int],
+      hyphens: p['hyphens'] == null ? null : Hyphens.values[p['hyphens'] as int],
       selectionColor: p['selectionColor'] == null ? null : decodeEwtNode(p['selectionColor'] as Map<String,dynamic>) as Color),
   'textRich': (p) => Text.rich(decodeEwtNode(p['textSpan'] as Map<String,dynamic>) as InlineSpan,
       style: p['style'] == null ? null : decodeEwtNode(p['style'] as Map<String,dynamic>) as TextStyle,
@@ -176,6 +177,7 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       semanticsLabel: p['semanticsLabel'] as String?,
       semanticsIdentifier: p['semanticsIdentifier'] as String?,
       textWidthBasis: p['textWidthBasis'] == null ? null : TextWidthBasis.values[p['textWidthBasis'] as int],
+      hyphens: p['hyphens'] == null ? null : Hyphens.values[p['hyphens'] as int],
       selectionColor: p['selectionColor'] == null ? null : decodeEwtNode(p['selectionColor'] as Map<String,dynamic>) as Color),
 
   'textSpanTextSpan': (p) => TextSpan(text: p['text'] as String?,
@@ -261,6 +263,7 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       textScaleFactor: ((p['textScaleFactor'] as num?)?.toDouble()) ?? 1.0,
       maxLines: p['maxLines'] as int?,
       textWidthBasis: p['textWidthBasis'] == null ? TextWidthBasis.parent : TextWidthBasis.values[p['textWidthBasis'] as int],
+      hyphens: p['hyphens'] == null ? Hyphens.manual : Hyphens.values[p['hyphens'] as int],
       selectionColor: p['selectionColor'] == null ? null : decodeEwtNode(p['selectionColor'] as Map<String,dynamic>) as Color),
   'richTextSelectionColor': (p) => (decodeEwtNode(p['receiver'] as Map<String,dynamic>) as RichText).selectionColor,
 
@@ -907,11 +910,9 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       child: p['child'] == null ? null : decodeEwtWidget(p['child'] as Map<String,dynamic>)),
 
   'absorbPointerAbsorbPointer': (p) => AbsorbPointer(absorbing: (p['absorbing'] as bool?) ?? true,
-      ignoringSemantics: p['ignoringSemantics'] as bool?,
       child: p['child'] == null ? null : decodeEwtWidget(p['child'] as Map<String,dynamic>)),
 
   'ignorePointerIgnorePointer': (p) => IgnorePointer(ignoring: (p['ignoring'] as bool?) ?? true,
-      ignoringSemantics: p['ignoringSemantics'] as bool?,
       child: p['child'] == null ? null : decodeEwtWidget(p['child'] as Map<String,dynamic>)),
 
   'repaintBoundaryRepaintBoundary': (p) => RepaintBoundary(child: p['child'] == null ? null : decodeEwtWidget(p['child'] as Map<String,dynamic>)),
@@ -1324,7 +1325,6 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       sliver: p['sliver'] == null ? null : decodeEwtWidget(p['sliver'] as Map<String,dynamic>)),
 
   'sliverIgnorePointerSliverIgnorePointer': (p) => SliverIgnorePointer(ignoring: (p['ignoring'] as bool?) ?? true,
-      ignoringSemantics: p['ignoringSemantics'] as bool?,
       sliver: p['sliver'] == null ? null : decodeEwtWidget(p['sliver'] as Map<String,dynamic>)),
 
   'sliverOffstageSliverOffstage': (p) => SliverOffstage(offstage: (p['offstage'] as bool?) ?? true,
@@ -6259,8 +6259,8 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       imageScale: ((p['imageScale'] as num?)?.toDouble()) ?? 1.0,
       excludeFromSemantics: (p['excludeFromSemantics'] as bool?) ?? false,
       imageSemanticLabel: p['imageSemanticLabel'] as String?,
-      fadeOutDuration: p['fadeOutDuration'] == null ? const Duration(milliseconds: 300) : decodeEwtNode(p['fadeOutDuration'] as Map<String,dynamic>) as Duration,
-      fadeOutCurve: p['fadeOutCurve'] == null ? Curves.easeOut : decodeEwtNode(p['fadeOutCurve'] as Map<String,dynamic>) as Curve,
+      fadeOutDuration: p['fadeOutDuration'] == null ? null : decodeEwtNode(p['fadeOutDuration'] as Map<String,dynamic>) as Duration,
+      fadeOutCurve: p['fadeOutCurve'] == null ? null : decodeEwtNode(p['fadeOutCurve'] as Map<String,dynamic>) as Curve,
       fadeInDuration: p['fadeInDuration'] == null ? const Duration(milliseconds: 700) : decodeEwtNode(p['fadeInDuration'] as Map<String,dynamic>) as Duration,
       fadeInCurve: p['fadeInCurve'] == null ? Curves.easeIn : decodeEwtNode(p['fadeInCurve'] as Map<String,dynamic>) as Curve,
       width: (p['width'] as num?)?.toDouble(),
@@ -6276,10 +6276,12 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       alignment: p['alignment'] == null ? Alignment.center : decodeEwtNode(p['alignment'] as Map<String,dynamic>) as AlignmentGeometry,
       repeat: p['repeat'] == null ? ImageRepeat.noRepeat : ImageRepeat.values[p['repeat'] as int],
       matchTextDirection: (p['matchTextDirection'] as bool?) ?? false,
+      transition: p['transition'] == null ? FadeInImageTransition.sequential : FadeInImageTransition.values[p['transition'] as int],
       placeholderCacheWidth: p['placeholderCacheWidth'] as int?,
       placeholderCacheHeight: p['placeholderCacheHeight'] as int?,
       imageCacheWidth: p['imageCacheWidth'] as int?,
-      imageCacheHeight: p['imageCacheHeight'] as int?),
+      imageCacheHeight: p['imageCacheHeight'] as int?,
+      useLogicalCacheSize: (p['useLogicalCacheSize'] as bool?) ?? false),
 
   'navigatorPopHandlerNavigatorPopHandler': (p) => NavigatorPopHandler(onPop: ewtWireCallback(p['onPop']),
       onPopWithResult: ([Object? a, Object? b, Object? c]) {},
@@ -6362,6 +6364,7 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       autofocus: (p['autofocus'] as bool?) ?? false,
       descendantsAreFocusable: (p['descendantsAreFocusable'] as bool?) ?? true,
       descendantsAreTraversable: (p['descendantsAreTraversable'] as bool?) ?? true,
+      skipTraversal: p['skipTraversal'] as bool?,
       onShowFocusHighlight: ewtWireValueCallback(p['onShowFocusHighlight']),
       onShowHoverHighlight: ewtWireValueCallback(p['onShowHoverHighlight']),
       onFocusChange: ewtWireValueCallback(p['onFocusChange']),

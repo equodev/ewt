@@ -24,13 +24,13 @@ class EnumGen implements AGen {
       ..writeln('public enum ${enumType.name} {');
     javaFile.writeln(enumType.fields
         .where((f) => f.isEnumConstant)
-        .map((f) => _escape4D(f.name))
+        .map((f) => _escape4D(f.name!))
         .join(', '));
     javaFile.writeln('}');
     return javaFile.toString();
   }
 
   void write() {
-    _writeJ(enumType.name, javaFile.toString());
+    _writeJ(enumType.name!, javaFile.toString());
   }
 }

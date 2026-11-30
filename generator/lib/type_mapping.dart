@@ -99,7 +99,7 @@ class TypeMapping {
       // Concrete classes: Java uses the element name; C/FFI-Dart use the
       // corresponding *ObjSt struct name (or DartObj for id-passthrough).
       final objType = _t.getGen(t.element).objType();
-      return TypeTriple(t.element.name, objType, objType);
+      return TypeTriple(t.element.name!, objType, objType);
     }
     // Fallback: unreachable for supported types, but symmetric across surfaces.
     final display = t.getDisplayString(withNullability: false);

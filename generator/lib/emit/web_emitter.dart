@@ -15,8 +15,8 @@ extension _WebEmit on WidgetGen {
     // because they're eager-expanded at serialize time) opt in here.
     if (tryEmitCustomWebDecoder(factory, factoryName, node)) return;
     if (!_webDecodable(node)) return;
-    final jsonParams = Params(types, node.parameters, Params.paramDef4D, paramValue: Params.paramValueJson);
-    final ctor = '$widgetClass${node.name!.isEmpty ? '' : '.$factory'}';
+    final jsonParams = Params(types, node.formalParameters, Params.paramDef4D, paramValue: Params.paramValueJson);
+    final ctor = '$widgetClass${factoryElementName(node).isEmpty ? '' : '.$factory'}';
     ctx.dartWebDecoders.writeln("  '$factoryName': (p) => $ctor(${jsonParams.names}),");
   }
 
@@ -28,10 +28,10 @@ extension _WebEmit on WidgetGen {
     if (node.returnType is VoidType) return;
     if (!shouldEmitWebInstanceDecoder(factory)) return;
     if (!_webDecodable(node)) return;
-    final recv = node.parameters.first;
+    final recv = node.formalParameters.first;
     final recvType = recv.type is InterfaceType ? (recv.type as InterfaceType).element.name : 'dynamic';
-    final recvExpr = "decodeEwtNode(p['${recv.name}'] as Map<String,dynamic>) as $recvType";
-    final rest = node.parameters.skip(1).toList();
+    final recvExpr = "decodeEwtNode(p['${recv.callName}'] as Map<String,dynamic>) as $recvType";
+    final rest = node.formalParameters.skip(1).toList();
     final call = rest.isEmpty
         ? '.$factory'
         : '.$factory(${Params(types, rest, Params.paramDef4D, paramValue: Params.paramValueJson).names})';
@@ -49,7 +49,7 @@ extension _WebEmit on WidgetGen {
     if (widgetClass.startsWith('Sub') || widgetClass.endsWith('ParentData')) return false;
     // Dialogs are shown imperatively (showDialog + BuildContext), not placed in a static tree.
     if (widgetClass.endsWith('Dialog')) return false;
-    for (final p in node.parameters.where((p) => types.supportedType(p.type))) {
+    for (final p in node.formalParameters.where((p) => types.supportedType(p.type))) {
       // Optional params that can't cross the wire are omitted from the decoder (the widget uses
       // its default), so they don't disqualify the widget — see _webSkippable / _paramValueJsonRaw.
       if (_webSkippable(p)) continue;
@@ -90,7 +90,7 @@ extension _WebEmit on WidgetGen {
 ///
 /// Free function rather than a static method on WidgetGen — it has no
 /// receiver and both [_WebEmit._webDecodable] and [Params] call it.
-bool _webSkippable(ParameterElement p) {
+bool _webSkippable(FormalParameterElement p) {
   if (!p.isOptional) return false;
   final t = p.type;
   final ft = t is FunctionType

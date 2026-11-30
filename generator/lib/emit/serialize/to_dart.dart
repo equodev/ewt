@@ -8,81 +8,81 @@ class FfiToDart extends SerializeStrategy {
   const FfiToDart();
 
   @override
-  String apply(Types types, ParameterElement param) {
+  String apply(Types types, FormalParameterElement param) {
     final t = param.type;
-    var value = param.name;
+    var value = param.callName;
     final h = types.getHandler(t);
     if (h != null) {
       value = h.value4D(param);
     } else if (t is InterfaceType) {
       value = dispatchInterface(types, param, t);
     }
-    if (param.isNamed) value = '${param.name}: $value';
+    if (param.isNamed) value = '${param.callName}: $value';
     return value;
   }
 
   @override
-  String onString(Types types, ParameterElement param, InterfaceType t) {
-    if (!param.isOptional) return '${param.name}.cast<Utf8>().toDartString()';
+  String onString(Types types, FormalParameterElement param, InterfaceType t) {
+    if (!param.isOptional) return '${param.callName}.cast<Utf8>().toDartString()';
     return t.nullabilitySuffix == NullabilitySuffix.none
-        ? '${param.name}.strOr(${param.defaultValueCode})'
-        : '${param.name}.strOrNul()';
+        ? '${param.callName}.strOr(${param.defaultValueCode})'
+        : '${param.callName}.strOrNul()';
   }
 
   @override
-  String onBool(Types types, ParameterElement param, InterfaceType t) {
-    if (!param.isOptional) return '${param.name}.toBool()';
+  String onBool(Types types, FormalParameterElement param, InterfaceType t) {
+    if (!param.isOptional) return '${param.callName}.toBool()';
     return t.nullabilitySuffix == NullabilitySuffix.none
-        ? '${param.name}.boolOr(${param.defaultValueCode ?? 'false'})'
-        : '${param.name}.boolOrNul()';
+        ? '${param.callName}.boolOr(${param.defaultValueCode ?? 'false'})'
+        : '${param.callName}.boolOrNul()';
   }
 
   @override
-  String onInt(Types types, ParameterElement param, InterfaceType t) {
-    if (!param.isOptional) return param.name;
+  String onInt(Types types, FormalParameterElement param, InterfaceType t) {
+    if (!param.isOptional) return param.callName;
     return t.nullabilitySuffix == NullabilitySuffix.none
-        ? '${param.name}.intOr(${param.defaultValueCode})'
-        : '${param.name}.intOrNul()';
+        ? '${param.callName}.intOr(${param.defaultValueCode})'
+        : '${param.callName}.intOrNul()';
   }
 
   @override
-  String onDouble(Types types, ParameterElement param, InterfaceType t) {
-    if (!param.isOptional) return param.name;
+  String onDouble(Types types, FormalParameterElement param, InterfaceType t) {
+    if (!param.isOptional) return param.callName;
     return t.nullabilitySuffix == NullabilitySuffix.none
-        ? '${param.name}.doubleOr(${Params.defaultDoubleCode(param)})'
-        : '${param.name}.doubleOrNul()';
+        ? '${param.callName}.doubleOr(${Params.defaultDoubleCode(param)})'
+        : '${param.callName}.doubleOrNul()';
   }
 
   @override
-  String onList(Types types, ParameterElement param, InterfaceType t) {
-    if (!param.isOptional) return '${param.name}.listOrEmpty()';
+  String onList(Types types, FormalParameterElement param, InterfaceType t) {
+    if (!param.isOptional) return '${param.callName}.listOrEmpty()';
     return t.nullabilitySuffix == NullabilitySuffix.none
-        ? '${param.name}.listOrEmpty()'
-        : '${param.name}.listOrNul()';
+        ? '${param.callName}.listOrEmpty()'
+        : '${param.callName}.listOrNul()';
   }
 
   @override
-  String onEnum(Types types, ParameterElement param, InterfaceType t) {
+  String onEnum(Types types, FormalParameterElement param, InterfaceType t) {
     // A required enum arrives as its raw int index, so decode it from the
     // enum's values. Without this it falls through to the _widgetsMap
     // lookup below and is wrongly treated as a widget id (Flex.direction).
-    if (!param.isOptional) return '${t.element.name}.values[${param.name}]';
+    if (!param.isOptional) return '${t.element.name}.values[${param.callName}]';
     return t.nullabilitySuffix == NullabilitySuffix.none
-        ? '${param.name}.enumOr(${t.element.name}.values, ${Params.defaultEnumCode(param)})'
-        : '${param.name}.enumOrNul(${t.element.name}.values)';
+        ? '${param.callName}.enumOr(${t.element.name}.values, ${Params.defaultEnumCode(param)})'
+        : '${param.callName}.enumOrNul(${t.element.name}.values)';
   }
 
   @override
-  String onObject(Types types, ParameterElement param, InterfaceType t) {
-    if (isPrimitive(t)) return param.name;
+  String onObject(Types types, FormalParameterElement param, InterfaceType t) {
+    if (isPrimitive(t)) return param.callName;
     if (!param.isOptional) {
       final targetType = t.typeArguments.isNotEmpty && t.typeArguments.any((p) => p is TypeParameterType)
           ? t.element.name
           : t.toString();
-      return '_widgetsMap[${param.name}]! as $targetType';
+      return '_widgetsMap[${param.callName}]! as $targetType';
     }
     return t.nullabilitySuffix == NullabilitySuffix.none
-        ? '${param.name}.objOr(${Params.defaultObjCode(param)})'
-        : '${param.name}.objOrNul()';
+        ? '${param.callName}.objOr(${Params.defaultObjCode(param)})'
+        : '${param.callName}.objOrNul()';
   }
 }

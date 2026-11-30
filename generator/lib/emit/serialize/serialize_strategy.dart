@@ -36,12 +36,12 @@ abstract class SerializeStrategy {
   const SerializeStrategy();
 
   /// Emit the Dart expression for [param] under this strategy.
-  String apply(Types types, ParameterElement param);
+  String apply(Types types, FormalParameterElement param);
 
   /// Shared kind switch over an [InterfaceType]. Called by concrete
   /// `apply()` implementations once they've handled their strategy-specific
   /// pre-cases.
-  String dispatchInterface(Types types, ParameterElement param, InterfaceType t) {
+  String dispatchInterface(Types types, FormalParameterElement param, InterfaceType t) {
     if (t.isDartCoreString) return onString(types, param, t);
     if (t.isDartCoreBool) return onBool(types, param, t);
     if (t.isDartCoreInt) return onInt(types, param, t);
@@ -52,17 +52,17 @@ abstract class SerializeStrategy {
     return onObject(types, param, t);
   }
 
-  String onString(Types types, ParameterElement param, InterfaceType t);
-  String onBool(Types types, ParameterElement param, InterfaceType t);
-  String onInt(Types types, ParameterElement param, InterfaceType t);
-  String onDouble(Types types, ParameterElement param, InterfaceType t);
-  String onList(Types types, ParameterElement param, InterfaceType t);
-  String onEnum(Types types, ParameterElement param, InterfaceType t);
-  String onObject(Types types, ParameterElement param, InterfaceType t);
+  String onString(Types types, FormalParameterElement param, InterfaceType t);
+  String onBool(Types types, FormalParameterElement param, InterfaceType t);
+  String onInt(Types types, FormalParameterElement param, InterfaceType t);
+  String onDouble(Types types, FormalParameterElement param, InterfaceType t);
+  String onList(Types types, FormalParameterElement param, InterfaceType t);
+  String onEnum(Types types, FormalParameterElement param, InterfaceType t);
+  String onObject(Types types, FormalParameterElement param, InterfaceType t);
 
   /// Default: strategies that never see a `Map<K, V>` param at runtime
   /// (currently DartToC and FfiToDart — MapHandler intercepts `Map<int, X>`
   /// upstream) can fall through to [onObject]. JsonToDart overrides.
-  String onMap(Types types, ParameterElement param, InterfaceType t) =>
+  String onMap(Types types, FormalParameterElement param, InterfaceType t) =>
       onObject(types, param, t);
 }

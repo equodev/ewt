@@ -22,13 +22,13 @@ class Generation {
   Generation(Iterable<ClassElement> widgets, Iterable<PrefixedIdentifier> this.topFunctions) :
         widgets = widgets.skip(1).toList(),
         types = Types(widgets) {
-    for (final w in this.widgets.where((w) => w.name.endsWith('Methods'))) {
-      final target = w.name.substring(0, w.name.length - 'Methods'.length);
+    for (final w in this.widgets.where((w) => w.name!.endsWith('Methods'))) {
+      final target = w.name!.substring(0, w.name!.length - 'Methods'.length);
       methodsCompanions[target] = w;
     }
     // Companions are processed indirectly via their target — drop them from the
     // main list so processWidget doesn't try to emit a standalone Java class.
-    this.widgets.removeWhere((w) => w.name.endsWith('Methods'));
+    this.widgets.removeWhere((w) => w.name!.endsWith('Methods'));
   }
 
   void gen() {
@@ -107,8 +107,8 @@ class Generation {
     for (final top in topFunctions) {
       var node = top.element as TopLevelFunctionElement;
       var gen = types.getGen(node.returnType.element!);
-      String factory = node.name3!;
-      String factoryName = '${path.basenameWithoutExtension(node.library2.identifier)}${factory.firstUpper()}';
+      String factory = node.name!;
+      String factoryName = '${path.basenameWithoutExtension(node.library.identifier)}${factory.firstUpper()}';
       // `Pointer.fromFunction` requires an exceptional-return sentinel for
       // scalar returns (int/double/bool) but rejects it for Pointer/struct
       // returns. Suppress the sentinel for ObjSt (struct) and String
@@ -205,15 +205,15 @@ class Generation {
 
   void addTypeDefs() {
     for (var td in types.typeDefs) {
-      var fnType = td.element.aliasedType;
-      var aliasName = td.element.name;
+      var fnType = td.aliasedType;
+      var aliasName = td.name;
       var ourName = '${aliasName}FFI';
       if (fnType is FunctionType) {
         final h = types.getHandler(fnType) as FunctionHandler;
         var aliasName = h.getInstantiatedAliasName(td);
         var ourName = h.getInstantiatedAliasName(td, withSuffix: true);
-        var boundPositionalParams = bindTypeParameters(fnType.parameters.where((p) => p.isPositional).toList(), td.typeArguments);
-        var boundNamedParams = bindTypeParameters(fnType.parameters.where((p) => p.isNamed).toList(), td.typeArguments);
+        var boundPositionalParams = bindTypeParameters(fnType.formalParameters.where((p) => p.isPositional).toList(), td.typeArguments);
+        var boundNamedParams = bindTypeParameters(fnType.formalParameters.where((p) => p.isNamed).toList(), td.typeArguments);
         var allParams = boundPositionalParams+boundNamedParams;
         // Callback typedef processing keeps the analyzer's isOptional/nullable
         // distinction verbatim — relaxing `{required T?}` here would turn e.g.
@@ -235,7 +235,7 @@ class Generation {
           } else if (t is InterfaceType) {
             for (final ta in t.typeArguments) _collectTp(ta);
           } else if (t is FunctionType) {
-            for (final pp in t.parameters) _collectTp(pp.type);
+            for (final pp in t.formalParameters) _collectTp(pp.type);
             _collectTp(t.returnType);
           }
         }
@@ -244,8 +244,7 @@ class Generation {
         var tp = _tpList.map((t) => t.getDisplayString(withNullability: false)).join(', ');
         var rtp = td.typeArguments.isEmpty ? '' : '<${td.typeArguments.join(', ')}>';
         tp = tp.isEmpty ? '' : '<$tp>';
-          var isFlutterAlias = td.element.aliasedElement != null;
-          var retType = (isFlutterAlias) ? '${td.element.name}$rtp' : fnType; // custom aliases
+          var retType = td.isFlutterAlias ? '${td.name}$rtp' : fnType; // custom aliases
           // Callbacks that build widget sub-trees must be wrapped in _runBuildScope so that
           // every intermediate widget ID added during the Java→Dart call is removed from
           // _widgetsMap once the callback returns and Flutter holds the tree directly.
@@ -260,7 +259,7 @@ class Generation {
           // in that case fails to compile (see FormFieldValidator<String>).
           DartType _substTypeParam(DartType t) {
             if (t is TypeParameterType && td.typeArguments.isNotEmpty) {
-              final idx = td.element.typeParameters
+              final idx = td.typeParameters
                   .indexWhere((p) => p == t.element);
               if (idx >= 0 && idx < td.typeArguments.length) {
                 return td.typeArguments[idx];
@@ -273,7 +272,7 @@ class Generation {
                                                    // only known collapse today.
           final _allSlotsPointerShaped =
               _isPointerShaped(fnType.returnType) &&
-              fnType.parameters.every((p) => _isPointerShaped(p.type));
+              fnType.formalParameters.every((p) => _isPointerShaped(p.type));
           final _dartFnTypeName = _allSlotsPointerShaped
               ? '${aliasName}FFIFunction'
               : 'Dart${aliasName}FFIFunction';
@@ -721,8 +720,8 @@ final Set<String> unsupportedFactories = {};
     if (node.formalParameters.any((p) => p.isRequired && !types.supportedType(p.type)) || !types.supportedType(node.returnType)) {
       return;
     }
-    String factory = node.name3!;
-    String factoryName = '${path.basenameWithoutExtension(node.library2.identifier)}${factory.firstUpper()}';
+    String factory = node.name!;
+    String factoryName = '${path.basenameWithoutExtension(node.library.identifier)}${factory.firstUpper()}';
     // For non-widget primitive returns (String / int / bool / double / enum),
     // the C typedef must use the primitive's C type (e.g. `char*` for String)
     // rather than DartObj — otherwise the value would be treated as a widget
@@ -787,7 +786,7 @@ final Set<String> unsupportedFactories = {};
   }
 
   void writeJavaFactoryForStatic(TopLevelFunctionElement node, String factoryName, String factory) {
-    List<ParameterElement> allParams = sortParameters(node);
+    List<FormalParameterElement> allParams = sortParameters(node);
     var params = allParams.where((p) => !p.isOptionalOnSurface).toList();
     final jParams = Params(types, allParams, Params.paramDef4J, paramValue: Params.escape4J, escape: Params.escape4J);
     final jParamsDecl = Params(types, params, Params.paramDef4JBuilder, paramValue: Params.paramValue4JBuilder, escape: Params.escape4J);
@@ -807,9 +806,9 @@ final Set<String> unsupportedFactories = {};
     writeJavaFactoryMethod(factoryName, jParams, factory, jParamsFFM, node);
   }
 
-  List<ParameterElement> sortParameters(TopLevelFunctionElement node) {
-    var allParams = node.type.parameters;
-    allParams.sort((e1, e2) => node.formalParameters.indexOf(e1.element).compareTo(node.formalParameters.indexOf(e2.element)));
+  List<FormalParameterElement> sortParameters(TopLevelFunctionElement node) {
+    var allParams = List.of(node.type.formalParameters);
+    allParams.sort((e1, e2) => node.formalParameters.indexOf(e1.baseElement).compareTo(node.formalParameters.indexOf(e2.baseElement)));
     return allParams;
   }
 

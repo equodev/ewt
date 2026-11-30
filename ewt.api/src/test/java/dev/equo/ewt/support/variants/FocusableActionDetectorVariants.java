@@ -12,8 +12,8 @@ public final class FocusableActionDetectorVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("focusableActionDetector_allSet", List.of(PropExpectation.equalTo("enabled", true), PropExpectation.equalTo("autofocus", true), PropExpectation.equalTo("descendantsAreFocusable", true), PropExpectation.equalTo("descendantsAreTraversable", true), PropExpectation.equalTo("includeFocusSemantics", true))),
-          Map.entry("focusableActionDetector_boundary", List.of(PropExpectation.equalTo("enabled", false), PropExpectation.equalTo("autofocus", false), PropExpectation.equalTo("descendantsAreFocusable", false), PropExpectation.equalTo("descendantsAreTraversable", false), PropExpectation.equalTo("includeFocusSemantics", false)))
+          Map.entry("focusableActionDetector_allSet", List.of(PropExpectation.equalTo("enabled", true), PropExpectation.equalTo("autofocus", true), PropExpectation.equalTo("descendantsAreFocusable", true), PropExpectation.equalTo("descendantsAreTraversable", true), PropExpectation.equalTo("skipTraversal", true), PropExpectation.equalTo("includeFocusSemantics", true))),
+          Map.entry("focusableActionDetector_boundary", List.of(PropExpectation.equalTo("enabled", false), PropExpectation.equalTo("autofocus", false), PropExpectation.equalTo("descendantsAreFocusable", false), PropExpectation.equalTo("descendantsAreTraversable", false), PropExpectation.equalTo("skipTraversal", false), PropExpectation.equalTo("includeFocusSemantics", false)))
       );
 
   public static Widget focusableActionDetector_required() {
@@ -21,11 +21,11 @@ public final class FocusableActionDetectorVariants {
   }
 
   public static Widget focusableActionDetector_allSet() {
-    return FocusableActionDetector.focusableActionDetector().child(SizedBox().width(1.0).height(1.0).build()).enabled(true).autofocus(true).descendantsAreFocusable(true).descendantsAreTraversable(true).onShowFocusHighlight((_a0) -> {}).onShowHoverHighlight((_a0) -> {}).onFocusChange((_a0) -> {}).includeFocusSemantics(true).build();
+    return FocusableActionDetector.focusableActionDetector().child(SizedBox().width(1.0).height(1.0).build()).enabled(true).autofocus(true).descendantsAreFocusable(true).descendantsAreTraversable(true).skipTraversal(true).onShowFocusHighlight((_a0) -> {}).onShowHoverHighlight((_a0) -> {}).onFocusChange((_a0) -> {}).includeFocusSemantics(true).build();
   }
 
   public static Widget focusableActionDetector_boundary() {
-    return FocusableActionDetector.focusableActionDetector().child(SizedBox().width(1.0).height(1.0).build()).enabled(false).autofocus(false).descendantsAreFocusable(false).descendantsAreTraversable(false).onShowFocusHighlight((_a0) -> {}).onShowHoverHighlight((_a0) -> {}).onFocusChange((_a0) -> {}).includeFocusSemantics(false).build();
+    return FocusableActionDetector.focusableActionDetector().child(SizedBox().width(1.0).height(1.0).build()).enabled(false).autofocus(false).descendantsAreFocusable(false).descendantsAreTraversable(false).skipTraversal(false).onShowFocusHighlight((_a0) -> {}).onShowHoverHighlight((_a0) -> {}).onFocusChange((_a0) -> {}).includeFocusSemantics(false).build();
   }
 
   public static Widget focusableActionDetector_callbackWired() {

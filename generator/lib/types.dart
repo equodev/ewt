@@ -13,7 +13,7 @@ import 'type_mapping.dart';
 class Types {
   Set<DartType> unsupportedTypes = {};
   Set<DartType> requiredTypes = {};
-  Set<InstantiatedTypeAliasElement> typeDefs = {};
+  Set<CallbackTypeDef> typeDefs = {};
   Iterable<ClassElement> widgets;
   ClassElement? widgetElement;
   late List<TypeHandler> handlers;
@@ -59,7 +59,7 @@ class Types {
         case 'ColorFilter':
           return AbstractFactoryHostGen(this, dartClass);
       }
-      if ((dartClass.hasImmutable || dartClass.allSupertypes.any((s) => s.element.hasImmutable)) && !dartClass.isAbstract) {
+      if ((dartClass.metadata.hasImmutable || dartClass.allSupertypes.any((s) => s.element.metadata.hasImmutable)) && !dartClass.isAbstract) {
         return ImmutableGen(this, dartClass);
       }
       return WidgetGen(this, dartClass);
@@ -73,13 +73,13 @@ class Types {
     throw UnsupportedError('No AGen for $dartClass');
   }
 
-  void addTypeDef(InstantiatedTypeAliasElement t) {
-    equals(InstantiatedTypeAliasElement d) =>
+  void addTypeDef(CallbackTypeDef t) {
+    equals(CallbackTypeDef d) =>
         d == t ||
-            (d.element.name == t.element.name && ListEquality().equals(d.typeArguments, t.typeArguments)) ||
+            (d.name == t.name && ListEquality().equals(d.typeArguments, t.typeArguments)) ||
             // Two entries with the same element name and same type-argument *names* (e.g. both T→T) are
             // structurally identical even if the TypeParameterElement instances differ across generic widgets.
-            (d.element.name == t.element.name &&
+            (d.name == t.name &&
                 d.typeArguments.length == t.typeArguments.length &&
                 _listsEqualByName(d.typeArguments, t.typeArguments));
     if (!typeDefs.any(equals)) {
@@ -248,7 +248,7 @@ class Types {
   /// FFI-Dart surface of a Dart type. Shim over [TypeMapping.resolve].
   String type4D(DartType namedType) => TypeMapping(this).resolve(namedType).dart;
 
-  String paramValue4FFM(Types types, ParameterElement param) {
+  String paramValue4FFM(Types types, FormalParameterElement param) {
     final t = param.type;
     var value = Params.escape4J(types, param);
     final h = getHandler(t);
@@ -367,7 +367,7 @@ class Types {
   /// [fromCallback] marks the upcall path, where a nullable bool is declared as
   /// `int*` in the typedef and so arrives as a pointer. Struct field getters
   /// read the same bool back as a plain int, hence the distinction.
-  String paramValueFFMtoJ(Types types, ParameterElement param, {bool fromCallback = false}) {
+  String paramValueFFMtoJ(Types types, FormalParameterElement param, {bool fromCallback = false}) {
     // Value handlers that mirror an inner type on the Java surface
     // (WidgetStatePropertyHandler) need this Java-side coercion to see the
     // inner type — otherwise the field-accessor emitter constructs the outer
@@ -452,16 +452,16 @@ class Types {
       // Function(VoidCallback) in StatefulBuilder.builder). The FFI stub
       // hands us the inner callback as a MemorySegment (native fn pointer);
       // wrap it as a Java lambda that downcalls the C address.
-      if (t.returnType is VoidType && t.parameters.isEmpty) {
+      if (t.returnType is VoidType && t.formalParameters.isEmpty) {
         // void () — simplest Runnable shape.
         return 'memToVoidCallback($value)';
       }
-      final ps = t.parameters;
+      final ps = t.formalParameters;
       if (t.returnType is VoidType &&
           ps.length == 1 &&
           ps[0].type is FunctionType) {
         final inner = ps[0].type as FunctionType;
-        if (inner.returnType is VoidType && inner.parameters.isEmpty) {
+        if (inner.returnType is VoidType && inner.formalParameters.isEmpty) {
           // void (VoidCallback) — StateSetter shape.
           return 'memToStateSetter($value)';
         }
@@ -530,11 +530,42 @@ bool isInterface(Element? dartClass) {
             (dartClass.isAbstract &&
                 (dartClass.interfaces.any((i) => i.element is ClassElement) ||
                     (dartClass.methods.every((m) => m.isAbstract) &&
-                        (dartClass.fields.isEmpty || dartClass.fields.every((f) => f.getter!.isAbstract))
+                        dartClass.fields.where((f) => !_isMutableStatic(f)).every((f) => f.getter!.isAbstract)
                         && dartClass.allSupertypes.every((s) => isInterface(s.element))))
                 ));
   }
   return false;
+}
+
+/// A static variable that is neither final nor const is a global hook (e.g.
+/// `Listenable.onError` in package:listen), not part of the type's surface, so
+/// it doesn't stop an otherwise abstract class from being a Java interface.
+bool _isMutableStatic(FieldElement f) => f.isStatic && !f.isFinal && !f.isConst;
+
+/// A callback typedef the generator emits: a Flutter typedef instantiated with
+/// its type arguments, or one synthesized for an inline function type and
+/// named after its signature.
+class CallbackTypeDef {
+  final String name;
+  final DartType aliasedType;
+  final List<DartType> typeArguments;
+  final List<TypeParameterElement> typeParameters;
+  final bool isFlutterAlias;
+
+  CallbackTypeDef.ofAlias(InstantiatedTypeAliasElement alias)
+      : name = alias.element.name!,
+        aliasedType = alias.element.aliasedType,
+        typeArguments = alias.typeArguments,
+        typeParameters = alias.element.typeParameters,
+        // A typedef that renames another one (`typedef A = VoidCallback;`) is
+        // emitted as the function type it stands for, not under its own name.
+        isFlutterAlias = alias.element.aliasedType is FunctionType &&
+            alias.element.aliasedType.alias == null;
+
+  CallbackTypeDef.synthetic(this.name, FunctionType this.aliasedType)
+      : typeArguments = const [],
+        typeParameters = const [],
+        isFlutterAlias = false;
 }
 
 mixin TypeHandler {
@@ -543,8 +574,8 @@ mixin TypeHandler {
   String type4C(DartType t);
   String type4D(DartType t);
   String type4J(DartType t);
-  String value4D(ParameterElement param);
-  String value4FFM(ParameterElement param);
+  String value4D(FormalParameterElement param);
+  String value4FFM(FormalParameterElement param);
 
   /// Web-decoder (`JsonToDart`) expression, or null to fall back to the
   /// strategy's callback-shape defaults. Value-carrying handlers
@@ -552,7 +583,7 @@ mixin TypeHandler {
   /// and wrap it; callback handlers (`FunctionHandler`) leave it null so the
   /// strategy's `_isZeroArgCallback` / `_valueCallbackJavaType` dispatch keeps
   /// producing the inert / wired closure shapes it always has.
-  String? value4Json(ParameterElement param) => null;
+  String? value4Json(FormalParameterElement param) => null;
 
   /// For handlers that mirror an inner type on the Java surface (aliases
   /// like `WidgetStateProperty<T>` → `T`), return a synthetic parameter of
@@ -560,7 +591,7 @@ mixin TypeHandler {
   /// notably `Params.paramDef4JBuilder`, which extracts `type.element.name`
   /// to build the `<Name>I` builder-interface — see the underlying type
   /// rather than the wrapper. Callback handlers leave it null.
-  ParameterElement? unwrapParam(ParameterElement param) => null;
+  FormalParameterElement? unwrapParam(FormalParameterElement param) => null;
 }
 
 class MapHandler with TypeHandler {
@@ -573,9 +604,9 @@ class MapHandler with TypeHandler {
   @override
   String type4J(DartType t) => 'Map<Integer, ${(t as ParameterizedType).typeArguments[1]}>';
   @override
-  String value4D(ParameterElement param) => '${param.name}.toMap()';
+  String value4D(FormalParameterElement param) => '${param.callName}.toMap()';
   @override
-  String value4FFM(ParameterElement param) => 'ptrMap(${Params.escape4J(types, param)})';
+  String value4FFM(FormalParameterElement param) => 'ptrMap(${Params.escape4J(types, param)})';
 }
 
 /// `Future<T>` — an in-flight async result. Preserves `T` on the Java surface
@@ -626,7 +657,7 @@ class FutureHandler with TypeHandler {
   String type4D(DartType t) => 'DartObj';
 
   @override
-  String value4D(ParameterElement param) {
+  String value4D(FormalParameterElement param) {
     // Mirror `FfiToDart.onObject`'s target-type selection so Dart's strict
     // generic-cast check (introduced in Dart 3) accepts the emitted body.
     // For a callback returning `Future<bool>`, an `as Future` raw cast is
@@ -637,10 +668,10 @@ class FutureHandler with TypeHandler {
             t.typeArguments.any((p) => p is TypeParameterType)
         ? t.element.name
         : t.toString();
-    return '_widgetsMap[${param.name}]! as $target';
+    return '_widgetsMap[${param.callName}]! as $target';
   }
   @override
-  String value4FFM(ParameterElement param) =>
+  String value4FFM(FormalParameterElement param) =>
       param.isOptional ? 'ptrObj(${Params.escape4J(types, param)})'
                        : '${Params.escape4J(types, param)}.getId()';
 
@@ -677,12 +708,12 @@ class FutureOrHandler with TypeHandler {
 
   DartType _inner(DartType t) => (t as ParameterizedType).typeArguments[0];
 
-  ParameterElement _synth(ParameterElement param) {
+  FormalParameterElement _synth(FormalParameterElement param) {
     final inner = _inner(param.type);
     final kind = param.isOptional
         ? ParameterKind.POSITIONAL
         : ParameterKind.REQUIRED;
-    return paramElement(param.name, inner, kind);
+    return paramElement(param.callName, inner, kind);
   }
 
   @override
@@ -693,19 +724,19 @@ class FutureOrHandler with TypeHandler {
   String type4J(DartType t) => types.type4J(_inner(t));
 
   @override
-  String value4D(ParameterElement param) =>
+  String value4D(FormalParameterElement param) =>
       const FfiToDart().apply(types, _synth(param));
 
   @override
-  String value4FFM(ParameterElement param) =>
+  String value4FFM(FormalParameterElement param) =>
       types.paramValue4FFM(types, _synth(param));
 
   @override
-  String? value4Json(ParameterElement param) =>
+  String? value4Json(FormalParameterElement param) =>
       const JsonToDart().apply(types, _synth(param));
 
   @override
-  ParameterElement? unwrapParam(ParameterElement param) => _synth(param);
+  FormalParameterElement? unwrapParam(FormalParameterElement param) => _synth(param);
 }
 
 /// `Iterable<T>` is `List<T>`'s supertype. Every Flutter constructor that
@@ -732,19 +763,19 @@ class IterableHandler with TypeHandler {
   DartType _inner(DartType t) => (t as ParameterizedType).typeArguments[0];
 
   /// Synthesizes a `List<T>` `DartType` from the analyzer's core-lib type
-  /// provider so the returned `ParameterElement` can pass through code paths
+  /// provider so the returned `FormalParameterElement` can pass through code paths
   /// that inspect `t.isDartCoreList` (paramValueSerialize, paramValue4JBuilder,
   /// FfiToDart.dispatchInterface, DartToC.dispatchInterface, …) as if the
   /// original Flutter param had been typed `List<T>` all along.
-  ParameterElement _synth(ParameterElement param) {
+  FormalParameterElement _synth(FormalParameterElement param) {
     final inner = _inner(param.type);
-    final tp = types.widgetElement!.library!.typeProvider;
+    final tp = types.widgetElement!.library.typeProvider;
     final listT = tp.listType(inner);
     final kind = param.isOptional
         ? ParameterKind.POSITIONAL
         : ParameterKind.REQUIRED;
     return paramElement(
-      param.name,
+      param.callName,
       param.type.nullabilitySuffix == NullabilitySuffix.question
           ? (listT as InterfaceTypeImpl).withNullability(NullabilitySuffix.question)
           : listT,
@@ -760,19 +791,19 @@ class IterableHandler with TypeHandler {
   String type4J(DartType t) => types.type4J(_synth(paramElement('', t)).type);
 
   @override
-  String value4D(ParameterElement param) =>
+  String value4D(FormalParameterElement param) =>
       const FfiToDart().apply(types, _synth(param));
 
   @override
-  String value4FFM(ParameterElement param) =>
+  String value4FFM(FormalParameterElement param) =>
       types.paramValue4FFM(types, _synth(param));
 
   @override
-  String? value4Json(ParameterElement param) =>
+  String? value4Json(FormalParameterElement param) =>
       const JsonToDart().apply(types, _synth(param));
 
   @override
-  ParameterElement? unwrapParam(ParameterElement param) => _synth(param);
+  FormalParameterElement? unwrapParam(FormalParameterElement param) => _synth(param);
 }
 
 /// `WidgetStateProperty<T>` is Flutter's way of letting a value vary by widget
@@ -804,14 +835,14 @@ class WidgetStatePropertyHandler with TypeHandler {
 
   DartType _inner(DartType t) => (t as ParameterizedType).typeArguments[0];
 
-  ParameterElement _synth(ParameterElement param) {
+  FormalParameterElement _synth(FormalParameterElement param) {
     final inner = _inner(param.type);
     // Preserve the ORIGINAL param's optionality so the synth flows through
     // FfiToDart / paramValue4FFM as if it were a plain-T param.
     final kind = param.isOptional
         ? ParameterKind.POSITIONAL
         : ParameterKind.REQUIRED;
-    return paramElement(param.name, inner, kind);
+    return paramElement(param.callName, inner, kind);
   }
 
   @override
@@ -822,7 +853,7 @@ class WidgetStatePropertyHandler with TypeHandler {
   String type4J(DartType t) => types.type4J(_inner(t));
 
   @override
-  String value4D(ParameterElement param) {
+  String value4D(FormalParameterElement param) {
     final innerExpr = const FfiToDart().apply(types, _synth(param));
     // Preserve the outer nullability on the generic argument so
     // `WidgetStateProperty<Color?>?` reads back as `WidgetStatePropertyAll<Color?>`.
@@ -837,14 +868,14 @@ class WidgetStatePropertyHandler with TypeHandler {
   }
 
   @override
-  String value4FFM(ParameterElement param) =>
+  String value4FFM(FormalParameterElement param) =>
       types.paramValue4FFM(types, _synth(param));
 
   @override
-  ParameterElement? unwrapParam(ParameterElement param) => _synth(param);
+  FormalParameterElement? unwrapParam(FormalParameterElement param) => _synth(param);
 
   @override
-  String value4Json(ParameterElement param) {
+  String value4Json(FormalParameterElement param) {
     final innerExpr = const JsonToDart().apply(types, _synth(param));
     final innerDisplay =
         _inner(param.type).getDisplayString(withNullability: true);
@@ -871,36 +902,34 @@ class FunctionHandler with TypeHandler {
 
   @override
   bool matches(DartType t) =>
-      t is FunctionType && (t.parameters.isEmpty ||
-          t.parameters.every((p) => types.supportedType(p.type) || p.type is TypeParameterType)) &&
+      t is FunctionType && (t.formalParameters.isEmpty ||
+          t.formalParameters.every((p) => types.supportedType(p.type) || p.type is TypeParameterType)) &&
           (t.returnType is VoidType || types.supportedType(t.returnType));
   @override
   String type4C(DartType t) {
     var fn = t as FunctionType;
     var alias = fn.alias;
-    if (fn.alias == null) {
-      String aliasName = getAliasName(fn);
-      alias = InstantiatedTypeAliasElementImpl(element: TypeAliasElementImpl(aliasName, 0)..aliasedType = fn, typeArguments: []);
-    }
-    types.addTypeDef(alias!);
+    types.addTypeDef(alias != null
+        ? CallbackTypeDef.ofAlias(alias)
+        : CallbackTypeDef.synthetic(getAliasName(fn), fn));
     return getAliasName(fn, withSuffix: true);
   }
   String getAliasName(FunctionType fn, {bool withSuffix = false}) {
     var alias = fn.alias;
     if (alias != null) {
-      return getInstantiatedAliasName(alias, withSuffix: withSuffix);
+      return getInstantiatedAliasName(CallbackTypeDef.ofAlias(alias), withSuffix: withSuffix);
     }
     final ret = _effectiveReturn(fn.returnType);
     final cbRet = (ret is VoidType) ? 'Void' : _identSafe(types.type4C(ret));
-    final aliasName = '${cbRet}Callback${fn.parameters.map((p) => _identSafe(types.type4C(p.type))).join('')}';
+    final aliasName = '${cbRet}Callback${fn.formalParameters.map((p) => _identSafe(types.type4C(p.type))).join('')}';
     return '$aliasName${withSuffix ? 'FFI' : ''}';
   }
-  String getInstantiatedAliasName(InstantiatedTypeAliasElement alias, {bool withSuffix = false}) {
+  String getInstantiatedAliasName(CallbackTypeDef alias, {bool withSuffix = false}) {
     // Nullability is part of the identity: ValueChanged<bool> (Switch.onChanged)
     // and ValueChanged<bool?> (Checkbox.onChanged, which is tristate) are kept as
     // distinct typedefs, so dropping the `?` here would name both
     // ValueChangedForBool and emit the same helper twice.
-    return '${alias.element.name}${alias.typeArguments.isEmpty ? '' : 'For${alias.typeArguments.map((t) => '${t.element!.name!.firstUpper()}${t.nullabilitySuffix == NullabilitySuffix.question ? 'Opt' : ''}').join()}'}${withSuffix ? 'FFI' : ''}';
+    return '${alias.name}${alias.typeArguments.isEmpty ? '' : 'For${alias.typeArguments.map((t) => '${t.element!.name!.firstUpper()}${t.nullabilitySuffix == NullabilitySuffix.question ? 'Opt' : ''}').join()}'}${withSuffix ? 'FFI' : ''}';
   }
   // Sanitize a C type expression into a valid identifier fragment for typedef
   // names (e.g. `char*` -> `charPtr`), so a String-arg inline callback does not
@@ -919,7 +948,7 @@ class FunctionHandler with TypeHandler {
   @override
   String type4J(DartType t, [List<DartType>? typeArguments]) {
     var fn = t as FunctionType;
-    var params = bindTypeParameters(fn.parameters, typeArguments ?? []).map((p) => boxedType(types.type4J(p.type).firstUpper())).join(', ');
+    var params = bindTypeParameters(fn.formalParameters, typeArguments ?? []).map((p) => boxedType(types.type4J(p.type).firstUpper())).join(', ');
     // Bind the return type against the alias's type arguments too: for
     // `ValueGetter<T>` instantiated with `T = Future<bool>`, the wrapper's
     // Java signature should read `Supplier<Future>` — matching the widget
@@ -937,12 +966,12 @@ class FunctionHandler with TypeHandler {
     }
     final ret = _effectiveReturn(boundReturn);
     if (ret is VoidType) {
-      if (fn.parameters.isEmpty) {
+      if (fn.formalParameters.isEmpty) {
         return 'Runnable';
       }
       // Consumer only takes one type argument, so the arity has to pick the
       // matching interface the same way the value-returning branch does.
-      final arity = switch(fn.parameters.length) {
+      final arity = switch(fn.formalParameters.length) {
         1 => '',
         2 => 'Bi',
         3 => 'Tri',
@@ -955,10 +984,10 @@ class FunctionHandler with TypeHandler {
       // Return type also has to be boxed when it sits inside Function<>,
       // otherwise a bool return leaks as `boolean` — invalid inside generics.
       var retType4j = boxedType(types.type4J(ret).firstUpper());
-      if (fn.parameters.isEmpty) {
+      if (fn.formalParameters.isEmpty) {
         return 'Supplier<$retType4j>';
       }
-      final arity = switch(fn.parameters.length) {
+      final arity = switch(fn.formalParameters.length) {
         1 => '',
         2 => 'Bi',
         3 => 'Tri',
@@ -970,9 +999,9 @@ class FunctionHandler with TypeHandler {
     }
   }
   @override
-  String value4D(ParameterElement param) {
+  String value4D(FormalParameterElement param) {
     final t = param.type as FunctionType;
-    var value = param.name;
+    var value = param.callName;
     value = '$value.to${getAliasName(t)}Fn()';
     // Optional params arrive as a nullable pointer, so .toFn() is nullable.
     // When the Flutter parameter type is a NON-nullable function (it carries a
@@ -1000,14 +1029,14 @@ class FunctionHandler with TypeHandler {
       if (usableDefault) {
         value = '($value ?? $defaultCode)';
       } else {
-        final lambdaParams = List.generate(t.parameters.length, (i) => 'p$i').join(', ');
+        final lambdaParams = List.generate(t.formalParameters.length, (i) => 'p$i').join(', ');
         value = '($value ?? ($lambdaParams) => null)';
       }
     }
     return value;
   }
   @override
-  String value4FFM(ParameterElement param) {
+  String value4FFM(FormalParameterElement param) {
     var value = Params.escape4J(types, param);
     final t = param.type as FunctionType;
     if (param.isOptional) {
@@ -1024,9 +1053,9 @@ class FunctionHandler with TypeHandler {
   String functionMethod(FunctionType t) {
     String functional;
     if (t.returnType is VoidType) {
-      functional = t.parameters.isEmpty ? 'run' : 'accept';
+      functional = t.formalParameters.isEmpty ? 'run' : 'accept';
     } else {
-      functional = t.parameters.isEmpty ? 'get' : 'apply';
+      functional = t.formalParameters.isEmpty ? 'get' : 'apply';
     }
     return functional;
   }
@@ -1039,13 +1068,13 @@ String boxedType(String name) => switch (name.toLowerCase()) {
   _ => name
 };
 
-ParameterElement paramElement(String name, DartType type, [ParameterKind? kind]) => ParameterElementImpl.synthetic(name, type, kind ?? (type.nullabilitySuffix == NullabilitySuffix.question ? ParameterKind.POSITIONAL : ParameterKind.REQUIRED));
+FormalParameterElement paramElement(String name, DartType type, [ParameterKind? kind]) => FormalParameterElementImpl.synthetic(name, type as TypeImpl, kind ?? (type.nullabilitySuffix == NullabilitySuffix.question ? ParameterKind.POSITIONAL : ParameterKind.REQUIRED));
 
-List<ParameterElement> bindTypeParameters(List<ParameterElement> parameters, List<DartType> typeArguments) {
+List<FormalParameterElement> bindTypeParameters(List<FormalParameterElement> parameters, List<DartType> typeArguments) {
   if (typeArguments.isEmpty) {
     return parameters;
   }
-  List<ParameterElement> newParams = List.of(parameters, growable: false);
+  List<FormalParameterElement> newParams = List.of(parameters, growable: false);
   var tpi = 0;
   for (var i=0; i < parameters.length; i++) {
     var parameter = parameters[i];
@@ -1069,7 +1098,7 @@ List<ParameterElement> bindTypeParameters(List<ParameterElement> parameters, Lis
           arg is InterfaceTypeImpl) {
         boundType = arg.withNullability(NullabilitySuffix.question);
       }
-      newParams[i] = paramElement(parameter.name, boundType);
+      newParams[i] = paramElement(parameter.callName, boundType);
     }
   }
   return newParams;

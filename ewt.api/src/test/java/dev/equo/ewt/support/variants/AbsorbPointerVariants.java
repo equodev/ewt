@@ -12,8 +12,8 @@ public final class AbsorbPointerVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("absorbPointer_allSet", List.of(PropExpectation.equalTo("absorbing", true), PropExpectation.equalTo("ignoringSemantics", true), PropExpectation.notNull("child"))),
-          Map.entry("absorbPointer_boundary", List.of(PropExpectation.equalTo("absorbing", false), PropExpectation.equalTo("ignoringSemantics", false), PropExpectation.notNull("child")))
+          Map.entry("absorbPointer_allSet", List.of(PropExpectation.equalTo("absorbing", true), PropExpectation.notNull("child"))),
+          Map.entry("absorbPointer_boundary", List.of(PropExpectation.equalTo("absorbing", false), PropExpectation.notNull("child")))
       );
 
   public static Widget absorbPointer_required() {
@@ -21,11 +21,11 @@ public final class AbsorbPointerVariants {
   }
 
   public static Widget absorbPointer_allSet() {
-    return AbsorbPointer.absorbPointer().absorbing(true).ignoringSemantics(true).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return AbsorbPointer.absorbPointer().absorbing(true).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget absorbPointer_boundary() {
-    return AbsorbPointer.absorbPointer().absorbing(false).ignoringSemantics(false).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return AbsorbPointer.absorbPointer().absorbing(false).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
 }

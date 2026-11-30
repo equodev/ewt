@@ -459,7 +459,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int textText(String data, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Color> selectionColor) {
+  public int textText(String data, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<Color> selectionColor) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("data", data);
@@ -473,12 +473,13 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     semanticsLabel.ifPresent(v -> p.put("semanticsLabel", v));
     semanticsIdentifier.ifPresent(v -> p.put("semanticsIdentifier", v));
     textWidthBasis.ifPresent(v -> p.put("textWidthBasis", v.ordinal()));
+    hyphens.ifPresent(v -> p.put("hyphens", v.ordinal()));
     selectionColor.ifPresent(v -> p.put("selectionColor", byId.get(v.getId())));
     record(id, "textText", p);
     return id;
   }
   @Override
-  public int textRich(InlineSpan textSpan, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Color> selectionColor) {
+  public int textRich(InlineSpan textSpan, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<Color> selectionColor) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("textSpan", byId.get(textSpan.getId()));
@@ -492,6 +493,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     semanticsLabel.ifPresent(v -> p.put("semanticsLabel", v));
     semanticsIdentifier.ifPresent(v -> p.put("semanticsIdentifier", v));
     textWidthBasis.ifPresent(v -> p.put("textWidthBasis", v.ordinal()));
+    hyphens.ifPresent(v -> p.put("hyphens", v.ordinal()));
     selectionColor.ifPresent(v -> p.put("selectionColor", byId.get(v.getId())));
     record(id, "textRich", p);
     return id;
@@ -671,7 +673,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int richTextRichText(InlineSpan text, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<TextWidthBasis> textWidthBasis, Optional<Color> selectionColor) {
+  public int richTextRichText(InlineSpan text, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<Color> selectionColor) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("text", byId.get(text.getId()));
@@ -682,6 +684,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (textScaleFactor.isPresent()) { p.put("textScaleFactor", textScaleFactor.getAsDouble()); }
     if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); }
     textWidthBasis.ifPresent(v -> p.put("textWidthBasis", v.ordinal()));
+    hyphens.ifPresent(v -> p.put("hyphens", v.ordinal()));
     selectionColor.ifPresent(v -> p.put("selectionColor", byId.get(v.getId())));
     record(id, "richTextRichText", p);
     return id;
@@ -2686,22 +2689,20 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int absorbPointerAbsorbPointer(Optional<Boolean> absorbing, Optional<Boolean> ignoringSemantics, Optional<Widget> child) {
+  public int absorbPointerAbsorbPointer(Optional<Boolean> absorbing, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     absorbing.ifPresent(v -> p.put("absorbing", v));
-    ignoringSemantics.ifPresent(v -> p.put("ignoringSemantics", v));
     child.ifPresent(v -> p.put("child", byId.get(v.getId())));
     record(id, "absorbPointerAbsorbPointer", p);
     return id;
   }
 
   @Override
-  public int ignorePointerIgnorePointer(Optional<Boolean> ignoring, Optional<Boolean> ignoringSemantics, Optional<Widget> child) {
+  public int ignorePointerIgnorePointer(Optional<Boolean> ignoring, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     ignoring.ifPresent(v -> p.put("ignoring", v));
-    ignoringSemantics.ifPresent(v -> p.put("ignoringSemantics", v));
     child.ifPresent(v -> p.put("child", byId.get(v.getId())));
     record(id, "ignorePointerIgnorePointer", p);
     return id;
@@ -3774,11 +3775,10 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int sliverIgnorePointerSliverIgnorePointer(Optional<Boolean> ignoring, Optional<Boolean> ignoringSemantics, Optional<Widget> sliver) {
+  public int sliverIgnorePointerSliverIgnorePointer(Optional<Boolean> ignoring, Optional<Widget> sliver) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     ignoring.ifPresent(v -> p.put("ignoring", v));
-    ignoringSemantics.ifPresent(v -> p.put("ignoringSemantics", v));
     sliver.ifPresent(v -> p.put("sliver", byId.get(v.getId())));
     record(id, "sliverIgnorePointerSliverIgnorePointer", p);
     return id;
@@ -10742,7 +10742,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int imageNetwork(String src, OptionalDouble scale, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<WebHtmlElementStrategy> webHtmlElementStrategy) {
+  public int imageNetwork(String src, OptionalDouble scale, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<Boolean> useLogicalCacheSize, Optional<WebHtmlElementStrategy> webHtmlElementStrategy) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("src", src);
@@ -10764,12 +10764,13 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     isAntiAlias.ifPresent(v -> p.put("isAntiAlias", v));
     if (cacheWidth.isPresent()) { p.put("cacheWidth", cacheWidth.getAsInt()); }
     if (cacheHeight.isPresent()) { p.put("cacheHeight", cacheHeight.getAsInt()); }
+    useLogicalCacheSize.ifPresent(v -> p.put("useLogicalCacheSize", v));
     webHtmlElementStrategy.ifPresent(v -> p.put("webHtmlElementStrategy", v.ordinal()));
     record(id, "imageNetwork", p);
     return id;
   }
   @Override
-  public int imageAsset(String name, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble scale, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<Boolean> isAntiAlias, Optional<String> _package, Optional<FilterQuality> filterQuality, OptionalInt cacheWidth, OptionalInt cacheHeight) {
+  public int imageAsset(String name, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble scale, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<Boolean> isAntiAlias, Optional<String> _package, Optional<FilterQuality> filterQuality, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<Boolean> useLogicalCacheSize) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("name", name);
@@ -10792,6 +10793,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     filterQuality.ifPresent(v -> p.put("filterQuality", v.ordinal()));
     if (cacheWidth.isPresent()) { p.put("cacheWidth", cacheWidth.getAsInt()); }
     if (cacheHeight.isPresent()) { p.put("cacheHeight", cacheHeight.getAsInt()); }
+    useLogicalCacheSize.ifPresent(v -> p.put("useLogicalCacheSize", v));
     record(id, "imageAsset", p);
     return id;
   }
@@ -12351,7 +12353,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int fadeInImageAssetNetwork(String placeholder, String image, OptionalDouble placeholderScale, OptionalDouble imageScale, Optional<Boolean> excludeFromSemantics, Optional<String> imageSemanticLabel, Optional<Duration> fadeOutDuration, Optional<Curve> fadeOutCurve, Optional<Duration> fadeInDuration, Optional<Curve> fadeInCurve, OptionalDouble width, OptionalDouble height, Optional<BoxFit> fit, Optional<Color> color, Optional<BlendMode> colorBlendMode, Optional<Color> placeholderColor, Optional<BlendMode> placeholderColorBlendMode, Optional<BoxFit> placeholderFit, Optional<FilterQuality> filterQuality, Optional<FilterQuality> placeholderFilterQuality, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, OptionalInt placeholderCacheWidth, OptionalInt placeholderCacheHeight, OptionalInt imageCacheWidth, OptionalInt imageCacheHeight) {
+  public int fadeInImageAssetNetwork(String placeholder, String image, OptionalDouble placeholderScale, OptionalDouble imageScale, Optional<Boolean> excludeFromSemantics, Optional<String> imageSemanticLabel, Optional<Duration> fadeOutDuration, Optional<Curve> fadeOutCurve, Optional<Duration> fadeInDuration, Optional<Curve> fadeInCurve, OptionalDouble width, OptionalDouble height, Optional<BoxFit> fit, Optional<Color> color, Optional<BlendMode> colorBlendMode, Optional<Color> placeholderColor, Optional<BlendMode> placeholderColorBlendMode, Optional<BoxFit> placeholderFit, Optional<FilterQuality> filterQuality, Optional<FilterQuality> placeholderFilterQuality, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<FadeInImageTransition> transition, OptionalInt placeholderCacheWidth, OptionalInt placeholderCacheHeight, OptionalInt imageCacheWidth, OptionalInt imageCacheHeight, Optional<Boolean> useLogicalCacheSize) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("placeholder", placeholder);
@@ -12377,10 +12379,12 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     alignment.ifPresent(v -> p.put("alignment", byId.get(v.getId())));
     repeat.ifPresent(v -> p.put("repeat", v.ordinal()));
     matchTextDirection.ifPresent(v -> p.put("matchTextDirection", v));
+    transition.ifPresent(v -> p.put("transition", v.ordinal()));
     if (placeholderCacheWidth.isPresent()) { p.put("placeholderCacheWidth", placeholderCacheWidth.getAsInt()); }
     if (placeholderCacheHeight.isPresent()) { p.put("placeholderCacheHeight", placeholderCacheHeight.getAsInt()); }
     if (imageCacheWidth.isPresent()) { p.put("imageCacheWidth", imageCacheWidth.getAsInt()); }
     if (imageCacheHeight.isPresent()) { p.put("imageCacheHeight", imageCacheHeight.getAsInt()); }
+    useLogicalCacheSize.ifPresent(v -> p.put("useLogicalCacheSize", v));
     record(id, "fadeInImageAssetNetwork", p);
     return id;
   }
@@ -12398,7 +12402,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int rawImageRawImage(Optional<String> debugImageLabel, OptionalDouble width, OptionalDouble height, OptionalDouble scale, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> invertColors, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias) {
+  public int rawImageRawImage(Optional<String> debugImageLabel, OptionalDouble width, OptionalDouble height, OptionalDouble scale, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> invertColors, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, Optional<BlendMode> blendMode) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     debugImageLabel.ifPresent(v -> p.put("debugImageLabel", v));
@@ -12415,6 +12419,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     invertColors.ifPresent(v -> p.put("invertColors", v));
     filterQuality.ifPresent(v -> p.put("filterQuality", v.ordinal()));
     isAntiAlias.ifPresent(v -> p.put("isAntiAlias", v));
+    blendMode.ifPresent(v -> p.put("blendMode", v.ordinal()));
     record(id, "rawImageRawImage", p);
     return id;
   }
@@ -12644,13 +12649,14 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int focusableActionDetectorFocusableActionDetector(Optional<Boolean> enabled, Optional<Boolean> autofocus, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Consumer<Boolean>> onShowFocusHighlight, Optional<Consumer<Boolean>> onShowHoverHighlight, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> includeFocusSemantics, Widget child) {
+  public int focusableActionDetectorFocusableActionDetector(Optional<Boolean> enabled, Optional<Boolean> autofocus, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Boolean> skipTraversal, Optional<Consumer<Boolean>> onShowFocusHighlight, Optional<Consumer<Boolean>> onShowHoverHighlight, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> includeFocusSemantics, Widget child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     enabled.ifPresent(v -> p.put("enabled", v));
     autofocus.ifPresent(v -> p.put("autofocus", v));
     descendantsAreFocusable.ifPresent(v -> p.put("descendantsAreFocusable", v));
     descendantsAreTraversable.ifPresent(v -> p.put("descendantsAreTraversable", v));
+    skipTraversal.ifPresent(v -> p.put("skipTraversal", v));
     if (onShowFocusHighlight.isPresent()) { int __cb_onShowFocusHighlight = nextCallbackId++; p.put("onShowFocusHighlight", __cb_onShowFocusHighlight); java.util.function.Consumer<Boolean> __h_onShowFocusHighlight = onShowFocusHighlight.get(); callbacks.put(__cb_onShowFocusHighlight, (java.util.function.Consumer<Object>)(v -> __h_onShowFocusHighlight.accept((Boolean) v))); }
     if (onShowHoverHighlight.isPresent()) { int __cb_onShowHoverHighlight = nextCallbackId++; p.put("onShowHoverHighlight", __cb_onShowHoverHighlight); java.util.function.Consumer<Boolean> __h_onShowHoverHighlight = onShowHoverHighlight.get(); callbacks.put(__cb_onShowHoverHighlight, (java.util.function.Consumer<Object>)(v -> __h_onShowHoverHighlight.accept((Boolean) v))); }
     if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
