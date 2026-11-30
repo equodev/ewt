@@ -32,12 +32,21 @@
   <title>ewt_evolve_app</title>
   <link rel="manifest" href="manifest.json">
   <script>
-    window.equoCommPort = {{EQUO_COMM_PORT}};
-    window.equoCommUrl = "{{EQUO_COMM_URL}}";
+    // Evolve's web server fills the {{…}} placeholders when it serves this page. The lines are the
+    // ones Evolve's own web/index.html carries, and tool/check_page_template.sh fails the build
+    // when a placeholder is missing here. Each value is parsed so that a placeholder the server
+    // does not fill (an older Evolve, or `flutter run`) reads as off instead of a syntax error.
+    window.equoCommPort = parseInt("{{EQUO_COMM_PORT}}", 10) || 0;
+    window.equoCommUrl = "{{EQUO_COMM_URL}}".indexOf("{{") === 0 ? "" : "{{EQUO_COMM_URL}}";
     window.evolve = {};
-    window.evolve.widgetId = {{EQUO_WIDGETID}};
-    window.evolve.widgetName = "{{EQUO_WIDGETNAME}}";
-    window.evolve.browserProxy = {{EQUO_BROWSER_PROXY}};
+    window.evolve.widgetId = parseInt("{{EQUO_WIDGETID}}", 10) || 0;
+    window.evolve.widgetName = "{{EQUO_WIDGETNAME}}".indexOf("{{") === 0 ? "" : "{{EQUO_WIDGETNAME}}";
+    window.evolve.instance = "{{EQUO_INSTANCE}}".indexOf("{{") === 0 ? "" : "{{EQUO_INSTANCE}}";
+    window.evolve.browserProxy = "{{EQUO_BROWSER_PROXY}}" === "true";
+    window.evolve.enableTestSemantics = "{{EQUO_ENABLE_TEST_SEMANTICS}}" === "true";
+    window.evolve.confirmClose = "{{EQUO_CONFIRM_CLOSE}}" === "true";
+    window.evolve.perf = "{{EQUO_PERF}}" === "true";
+    window.evolve.perfDetail = "{{EQUO_PERF_DETAIL}}" === "true";
   </script>
   <script>
     // Evolve's frame counter (its own web/index.html carries the same): counts the frames the engine

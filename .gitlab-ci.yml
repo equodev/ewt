@@ -640,6 +640,9 @@ resolve_evolve_ref:
         git clone --filter=blob:none --no-checkout "$EVOLVE_EE_SOURCE_URL" ../evolve-ee
         git -C ../evolve-ee sparse-checkout set ee-flutter
         git -C ../evolve-ee checkout "$EVOLVE_EE_REF"
+        # The combined bundle serves evolve-app's page in place of Evolve's: it must carry every
+        # runtime flag Evolve's page does.
+        bash evolve-app/tool/check_page_template.sh ../evolve-ee/ee-flutter/web/index.html
         PLUG=../evolve-ee/ee-flutter/tool/plug_into_host.sh
         test -f "$PLUG" || { echo "The enterprise source at $EVOLVE_EE_REF has no host plug-in script"; exit 1; }
         EE_ABS="$(cd ../evolve-ee/ee-flutter && pwd)"
