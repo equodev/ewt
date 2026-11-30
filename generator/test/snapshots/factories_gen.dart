@@ -491,7 +491,7 @@ void _setupText(WidgetFactories f) {
   f.text.text = ffi.Pointer.fromFunction(textText);
   f.text.rich = ffi.Pointer.fromFunction(textRich);
 }
-TextObjSt textText(ffi.Pointer<ffi.Char> data, ffi.Pointer<DartObj> style, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> softWrap, ffi.Pointer<ffi.Int> overflow, ffi.Pointer<ffi.Double> textScaleFactor, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Char> semanticsLabel, ffi.Pointer<ffi.Char> semanticsIdentifier, ffi.Pointer<ffi.Int> textWidthBasis, ffi.Pointer<DartObj> selectionColor) {
+TextObjSt textText(ffi.Pointer<ffi.Char> data, ffi.Pointer<DartObj> style, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> softWrap, ffi.Pointer<ffi.Int> overflow, ffi.Pointer<ffi.Double> textScaleFactor, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Char> semanticsLabel, ffi.Pointer<ffi.Char> semanticsIdentifier, ffi.Pointer<ffi.Int> textWidthBasis, ffi.Pointer<ffi.Int> hyphens, ffi.Pointer<DartObj> selectionColor) {
   final w = Text(data.cast<Utf8>().toDartString(),
       style: style.objOrNul(),
       textAlign: textAlign.enumOrNul(TextAlign.values),
@@ -503,10 +503,11 @@ TextObjSt textText(ffi.Pointer<ffi.Char> data, ffi.Pointer<DartObj> style, ffi.P
       semanticsLabel: semanticsLabel.strOrNul(),
       semanticsIdentifier: semanticsIdentifier.strOrNul(),
       textWidthBasis: textWidthBasis.enumOrNul(TextWidthBasis.values),
+      hyphens: hyphens.enumOrNul(Hyphens.values),
       selectionColor: selectionColor.objOrNul());
   return _createTextObjSt(w);
 }
-TextObjSt textRich(DartDartObj textSpan, ffi.Pointer<DartObj> style, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> softWrap, ffi.Pointer<ffi.Int> overflow, ffi.Pointer<ffi.Double> textScaleFactor, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Char> semanticsLabel, ffi.Pointer<ffi.Char> semanticsIdentifier, ffi.Pointer<ffi.Int> textWidthBasis, ffi.Pointer<DartObj> selectionColor) {
+TextObjSt textRich(DartDartObj textSpan, ffi.Pointer<DartObj> style, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> softWrap, ffi.Pointer<ffi.Int> overflow, ffi.Pointer<ffi.Double> textScaleFactor, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Char> semanticsLabel, ffi.Pointer<ffi.Char> semanticsIdentifier, ffi.Pointer<ffi.Int> textWidthBasis, ffi.Pointer<ffi.Int> hyphens, ffi.Pointer<DartObj> selectionColor) {
   final w = Text.rich(_widgetsMap[textSpan]! as InlineSpan,
       style: style.objOrNul(),
       textAlign: textAlign.enumOrNul(TextAlign.values),
@@ -518,6 +519,7 @@ TextObjSt textRich(DartDartObj textSpan, ffi.Pointer<DartObj> style, ffi.Pointer
       semanticsLabel: semanticsLabel.strOrNul(),
       semanticsIdentifier: semanticsIdentifier.strOrNul(),
       textWidthBasis: textWidthBasis.enumOrNul(TextWidthBasis.values),
+      hyphens: hyphens.enumOrNul(Hyphens.values),
       selectionColor: selectionColor.objOrNul());
   return _createTextObjSt(w);
 }
@@ -537,6 +539,7 @@ TextObjSt _createTextObjSt(Text? w) {
   stObj.semanticsLabel = (w.semanticsLabel != null) ? w.semanticsLabel!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
   stObj.semanticsIdentifier = (w.semanticsIdentifier != null) ? w.semanticsIdentifier!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
   stObj.textWidthBasis = (w.textWidthBasis != null) ? w.textWidthBasis!.index : 0;
+  stObj.hyphens = (w.hyphens != null) ? w.hyphens!.index : 0;
   stObj.selectionColor = _addWidget(w.selectionColor);
   return stObj;
 }
@@ -707,7 +710,7 @@ double pointerEventSize(DartDartObj self) {
 void _setupRichText(WidgetFactories f) {
   f.richText.richText = ffi.Pointer.fromFunction(richTextRichText);
 }
-RichTextObjSt richTextRichText(DartDartObj text, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> softWrap, ffi.Pointer<ffi.Int> overflow, ffi.Pointer<ffi.Double> textScaleFactor, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Int> textWidthBasis, ffi.Pointer<DartObj> selectionColor) {
+RichTextObjSt richTextRichText(DartDartObj text, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> softWrap, ffi.Pointer<ffi.Int> overflow, ffi.Pointer<ffi.Double> textScaleFactor, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Int> textWidthBasis, ffi.Pointer<ffi.Int> hyphens, ffi.Pointer<DartObj> selectionColor) {
   final w = RichText(text: _widgetsMap[text]! as InlineSpan,
       textAlign: textAlign.enumOr(TextAlign.values, TextAlign.start),
       textDirection: textDirection.enumOrNul(TextDirection.values),
@@ -716,6 +719,7 @@ RichTextObjSt richTextRichText(DartDartObj text, ffi.Pointer<ffi.Int> textAlign,
       textScaleFactor: textScaleFactor.doubleOr(1.0),
       maxLines: maxLines.intOrNul(),
       textWidthBasis: textWidthBasis.enumOr(TextWidthBasis.values, TextWidthBasis.parent),
+      hyphens: hyphens.enumOr(Hyphens.values, Hyphens.manual),
       selectionColor: selectionColor.objOrNul());
   return _createRichTextObjSt(w);
 }
@@ -730,6 +734,7 @@ RichTextObjSt _createRichTextObjSt(RichText? w) {
   stObj.overflow = w.overflow.index;
   stObj.maxLines = (w.maxLines != null) ? w.maxLines! : 0;
   stObj.textWidthBasis = w.textWidthBasis.index;
+  stObj.hyphens = w.hyphens.index;
   stObj.selectionColor = _addWidget(w.selectionColor);
   stObj.textScaleFactor = w.textScaleFactor;
   return stObj;
@@ -2909,9 +2914,8 @@ OverflowBoxObjSt _createOverflowBoxObjSt(OverflowBox? w) {
 void _setupAbsorbPointer(WidgetFactories f) {
   f.absorbPointer.absorbPointer = ffi.Pointer.fromFunction(absorbPointerAbsorbPointer);
 }
-AbsorbPointerObjSt absorbPointerAbsorbPointer(ffi.Pointer<ffi.Int> absorbing, ffi.Pointer<ffi.Int> ignoringSemantics, ffi.Pointer<DartObj> child) {
+AbsorbPointerObjSt absorbPointerAbsorbPointer(ffi.Pointer<ffi.Int> absorbing, ffi.Pointer<DartObj> child) {
   final w = AbsorbPointer(absorbing: absorbing.boolOr(true),
-      ignoringSemantics: ignoringSemantics.boolOrNul(),
       child: child.objOrNul());
   return _createAbsorbPointerObjSt(w);
 }
@@ -2920,16 +2924,14 @@ AbsorbPointerObjSt _createAbsorbPointerObjSt(AbsorbPointer? w) {
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
   stObj.absorbing = w.absorbing.toInt();
-  stObj.ignoringSemantics = (w.ignoringSemantics != null) ? w.ignoringSemantics!.toInt() : 0;
   return stObj;
 }
 
 void _setupIgnorePointer(WidgetFactories f) {
   f.ignorePointer.ignorePointer = ffi.Pointer.fromFunction(ignorePointerIgnorePointer);
 }
-IgnorePointerObjSt ignorePointerIgnorePointer(ffi.Pointer<ffi.Int> ignoring, ffi.Pointer<ffi.Int> ignoringSemantics, ffi.Pointer<DartObj> child) {
+IgnorePointerObjSt ignorePointerIgnorePointer(ffi.Pointer<ffi.Int> ignoring, ffi.Pointer<DartObj> child) {
   final w = IgnorePointer(ignoring: ignoring.boolOr(true),
-      ignoringSemantics: ignoringSemantics.boolOrNul(),
       child: child.objOrNul());
   return _createIgnorePointerObjSt(w);
 }
@@ -2938,7 +2940,6 @@ IgnorePointerObjSt _createIgnorePointerObjSt(IgnorePointer? w) {
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
   stObj.ignoring = w.ignoring.toInt();
-  stObj.ignoringSemantics = (w.ignoringSemantics != null) ? w.ignoringSemantics!.toInt() : 0;
   return stObj;
 }
 
@@ -4396,9 +4397,8 @@ SliverOpacityObjSt _createSliverOpacityObjSt(SliverOpacity? w) {
 void _setupSliverIgnorePointer(WidgetFactories f) {
   f.sliverIgnorePointer.sliverIgnorePointer = ffi.Pointer.fromFunction(sliverIgnorePointerSliverIgnorePointer);
 }
-SliverIgnorePointerObjSt sliverIgnorePointerSliverIgnorePointer(ffi.Pointer<ffi.Int> ignoring, ffi.Pointer<ffi.Int> ignoringSemantics, ffi.Pointer<DartObj> sliver) {
+SliverIgnorePointerObjSt sliverIgnorePointerSliverIgnorePointer(ffi.Pointer<ffi.Int> ignoring, ffi.Pointer<DartObj> sliver) {
   final w = SliverIgnorePointer(ignoring: ignoring.boolOr(true),
-      ignoringSemantics: ignoringSemantics.boolOrNul(),
       sliver: sliver.objOrNul());
   return _createSliverIgnorePointerObjSt(w);
 }
@@ -4407,7 +4407,6 @@ SliverIgnorePointerObjSt _createSliverIgnorePointerObjSt(SliverIgnorePointer? w)
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
   stObj.ignoring = w.ignoring.toInt();
-  stObj.ignoringSemantics = (w.ignoringSemantics != null) ? w.ignoringSemantics!.toInt() : 0;
   return stObj;
 }
 
@@ -14271,7 +14270,7 @@ void _setupImage(WidgetFactories f) {
   f.image.network = ffi.Pointer.fromFunction(imageNetwork);
   f.image.asset = ffi.Pointer.fromFunction(imageAsset);
 }
-ImageObjSt imageNetwork(ffi.Pointer<ffi.Char> src, ffi.Pointer<ffi.Double> scale, ffi.Pointer<ImageFrameBuilderFFI> frameBuilder, ffi.Pointer<ffi.Char> semanticLabel, ffi.Pointer<ffi.Int> excludeFromSemantics, ffi.Pointer<ffi.Double> width, ffi.Pointer<ffi.Double> height, ffi.Pointer<DartObj> color, ffi.Pointer<DartObj> opacity, ffi.Pointer<ffi.Int> colorBlendMode, ffi.Pointer<ffi.Int> fit, ffi.Pointer<DartObj> alignment, ffi.Pointer<ffi.Int> repeat, ffi.Pointer<ffi.Int> matchTextDirection, ffi.Pointer<ffi.Int> gaplessPlayback, ffi.Pointer<ffi.Int> filterQuality, ffi.Pointer<ffi.Int> isAntiAlias, ffi.Pointer<ffi.Int> cacheWidth, ffi.Pointer<ffi.Int> cacheHeight, ffi.Pointer<ffi.Int> webHtmlElementStrategy) {
+ImageObjSt imageNetwork(ffi.Pointer<ffi.Char> src, ffi.Pointer<ffi.Double> scale, ffi.Pointer<ImageFrameBuilderFFI> frameBuilder, ffi.Pointer<ffi.Char> semanticLabel, ffi.Pointer<ffi.Int> excludeFromSemantics, ffi.Pointer<ffi.Double> width, ffi.Pointer<ffi.Double> height, ffi.Pointer<DartObj> color, ffi.Pointer<DartObj> opacity, ffi.Pointer<ffi.Int> colorBlendMode, ffi.Pointer<ffi.Int> fit, ffi.Pointer<DartObj> alignment, ffi.Pointer<ffi.Int> repeat, ffi.Pointer<ffi.Int> matchTextDirection, ffi.Pointer<ffi.Int> gaplessPlayback, ffi.Pointer<ffi.Int> filterQuality, ffi.Pointer<ffi.Int> isAntiAlias, ffi.Pointer<ffi.Int> cacheWidth, ffi.Pointer<ffi.Int> cacheHeight, ffi.Pointer<ffi.Int> useLogicalCacheSize, ffi.Pointer<ffi.Int> webHtmlElementStrategy) {
   final w = Image.network(src.cast<Utf8>().toDartString(),
       scale: scale.doubleOr(1.0),
       frameBuilder: frameBuilder.toImageFrameBuilderFn(),
@@ -14291,10 +14290,11 @@ ImageObjSt imageNetwork(ffi.Pointer<ffi.Char> src, ffi.Pointer<ffi.Double> scale
       isAntiAlias: isAntiAlias.boolOr(false),
       cacheWidth: cacheWidth.intOrNul(),
       cacheHeight: cacheHeight.intOrNul(),
+      useLogicalCacheSize: useLogicalCacheSize.boolOr(false),
       webHtmlElementStrategy: webHtmlElementStrategy.enumOr(WebHtmlElementStrategy.values, WebHtmlElementStrategy.never));
   return _createImageObjSt(w);
 }
-ImageObjSt imageAsset(ffi.Pointer<ffi.Char> name, ffi.Pointer<ImageFrameBuilderFFI> frameBuilder, ffi.Pointer<ffi.Char> semanticLabel, ffi.Pointer<ffi.Int> excludeFromSemantics, ffi.Pointer<ffi.Double> scale, ffi.Pointer<ffi.Double> width, ffi.Pointer<ffi.Double> height, ffi.Pointer<DartObj> color, ffi.Pointer<DartObj> opacity, ffi.Pointer<ffi.Int> colorBlendMode, ffi.Pointer<ffi.Int> fit, ffi.Pointer<DartObj> alignment, ffi.Pointer<ffi.Int> repeat, ffi.Pointer<ffi.Int> matchTextDirection, ffi.Pointer<ffi.Int> gaplessPlayback, ffi.Pointer<ffi.Int> isAntiAlias, ffi.Pointer<ffi.Char> package, ffi.Pointer<ffi.Int> filterQuality, ffi.Pointer<ffi.Int> cacheWidth, ffi.Pointer<ffi.Int> cacheHeight) {
+ImageObjSt imageAsset(ffi.Pointer<ffi.Char> name, ffi.Pointer<ImageFrameBuilderFFI> frameBuilder, ffi.Pointer<ffi.Char> semanticLabel, ffi.Pointer<ffi.Int> excludeFromSemantics, ffi.Pointer<ffi.Double> scale, ffi.Pointer<ffi.Double> width, ffi.Pointer<ffi.Double> height, ffi.Pointer<DartObj> color, ffi.Pointer<DartObj> opacity, ffi.Pointer<ffi.Int> colorBlendMode, ffi.Pointer<ffi.Int> fit, ffi.Pointer<DartObj> alignment, ffi.Pointer<ffi.Int> repeat, ffi.Pointer<ffi.Int> matchTextDirection, ffi.Pointer<ffi.Int> gaplessPlayback, ffi.Pointer<ffi.Int> isAntiAlias, ffi.Pointer<ffi.Char> package, ffi.Pointer<ffi.Int> filterQuality, ffi.Pointer<ffi.Int> cacheWidth, ffi.Pointer<ffi.Int> cacheHeight, ffi.Pointer<ffi.Int> useLogicalCacheSize) {
   final w = Image.asset(name.cast<Utf8>().toDartString(),
       frameBuilder: frameBuilder.toImageFrameBuilderFn(),
       semanticLabel: semanticLabel.strOrNul(),
@@ -14314,7 +14314,8 @@ ImageObjSt imageAsset(ffi.Pointer<ffi.Char> name, ffi.Pointer<ImageFrameBuilderF
       package: package.strOrNul(),
       filterQuality: filterQuality.enumOr(FilterQuality.values, FilterQuality.medium),
       cacheWidth: cacheWidth.intOrNul(),
-      cacheHeight: cacheHeight.intOrNul());
+      cacheHeight: cacheHeight.intOrNul(),
+      useLogicalCacheSize: useLogicalCacheSize.boolOr(false));
   return _createImageObjSt(w);
 }
 ImageObjSt _createImageObjSt(Image? w) {
@@ -16261,15 +16262,15 @@ SliverAppBarObjSt _createSliverAppBarObjSt(SliverAppBar? w) {
 void _setupFadeInImage(WidgetFactories f) {
   f.fadeInImage.assetNetwork = ffi.Pointer.fromFunction(fadeInImageAssetNetwork);
 }
-FadeInImageObjSt fadeInImageAssetNetwork(ffi.Pointer<ffi.Char> placeholder, ffi.Pointer<ffi.Char> image, ffi.Pointer<ffi.Double> placeholderScale, ffi.Pointer<ffi.Double> imageScale, ffi.Pointer<ffi.Int> excludeFromSemantics, ffi.Pointer<ffi.Char> imageSemanticLabel, ffi.Pointer<DartObj> fadeOutDuration, ffi.Pointer<DartObj> fadeOutCurve, ffi.Pointer<DartObj> fadeInDuration, ffi.Pointer<DartObj> fadeInCurve, ffi.Pointer<ffi.Double> width, ffi.Pointer<ffi.Double> height, ffi.Pointer<ffi.Int> fit, ffi.Pointer<DartObj> color, ffi.Pointer<ffi.Int> colorBlendMode, ffi.Pointer<DartObj> placeholderColor, ffi.Pointer<ffi.Int> placeholderColorBlendMode, ffi.Pointer<ffi.Int> placeholderFit, ffi.Pointer<ffi.Int> filterQuality, ffi.Pointer<ffi.Int> placeholderFilterQuality, ffi.Pointer<DartObj> alignment, ffi.Pointer<ffi.Int> repeat, ffi.Pointer<ffi.Int> matchTextDirection, ffi.Pointer<ffi.Int> placeholderCacheWidth, ffi.Pointer<ffi.Int> placeholderCacheHeight, ffi.Pointer<ffi.Int> imageCacheWidth, ffi.Pointer<ffi.Int> imageCacheHeight) {
+FadeInImageObjSt fadeInImageAssetNetwork(ffi.Pointer<ffi.Char> placeholder, ffi.Pointer<ffi.Char> image, ffi.Pointer<ffi.Double> placeholderScale, ffi.Pointer<ffi.Double> imageScale, ffi.Pointer<ffi.Int> excludeFromSemantics, ffi.Pointer<ffi.Char> imageSemanticLabel, ffi.Pointer<DartObj> fadeOutDuration, ffi.Pointer<DartObj> fadeOutCurve, ffi.Pointer<DartObj> fadeInDuration, ffi.Pointer<DartObj> fadeInCurve, ffi.Pointer<ffi.Double> width, ffi.Pointer<ffi.Double> height, ffi.Pointer<ffi.Int> fit, ffi.Pointer<DartObj> color, ffi.Pointer<ffi.Int> colorBlendMode, ffi.Pointer<DartObj> placeholderColor, ffi.Pointer<ffi.Int> placeholderColorBlendMode, ffi.Pointer<ffi.Int> placeholderFit, ffi.Pointer<ffi.Int> filterQuality, ffi.Pointer<ffi.Int> placeholderFilterQuality, ffi.Pointer<DartObj> alignment, ffi.Pointer<ffi.Int> repeat, ffi.Pointer<ffi.Int> matchTextDirection, ffi.Pointer<ffi.Int> transition, ffi.Pointer<ffi.Int> placeholderCacheWidth, ffi.Pointer<ffi.Int> placeholderCacheHeight, ffi.Pointer<ffi.Int> imageCacheWidth, ffi.Pointer<ffi.Int> imageCacheHeight, ffi.Pointer<ffi.Int> useLogicalCacheSize) {
   final w = FadeInImage.assetNetwork(placeholder: placeholder.cast<Utf8>().toDartString(),
       image: image.cast<Utf8>().toDartString(),
       placeholderScale: placeholderScale.doubleOrNul(),
       imageScale: imageScale.doubleOr(1.0),
       excludeFromSemantics: excludeFromSemantics.boolOr(false),
       imageSemanticLabel: imageSemanticLabel.strOrNul(),
-      fadeOutDuration: fadeOutDuration.objOr(const Duration(milliseconds: 300)),
-      fadeOutCurve: fadeOutCurve.objOr(Curves.easeOut),
+      fadeOutDuration: fadeOutDuration.objOrNul(),
+      fadeOutCurve: fadeOutCurve.objOrNul(),
       fadeInDuration: fadeInDuration.objOr(const Duration(milliseconds: 700)),
       fadeInCurve: fadeInCurve.objOr(Curves.easeIn),
       width: width.doubleOrNul(),
@@ -16285,10 +16286,12 @@ FadeInImageObjSt fadeInImageAssetNetwork(ffi.Pointer<ffi.Char> placeholder, ffi.
       alignment: alignment.objOr(Alignment.center),
       repeat: repeat.enumOr(ImageRepeat.values, ImageRepeat.noRepeat),
       matchTextDirection: matchTextDirection.boolOr(false),
+      transition: transition.enumOr(FadeInImageTransition.values, FadeInImageTransition.sequential),
       placeholderCacheWidth: placeholderCacheWidth.intOrNul(),
       placeholderCacheHeight: placeholderCacheHeight.intOrNul(),
       imageCacheWidth: imageCacheWidth.intOrNul(),
-      imageCacheHeight: imageCacheHeight.intOrNul());
+      imageCacheHeight: imageCacheHeight.intOrNul(),
+      useLogicalCacheSize: useLogicalCacheSize.boolOr(false));
   return _createFadeInImageObjSt(w);
 }
 FadeInImageObjSt _createFadeInImageObjSt(FadeInImage? w) {
@@ -16314,6 +16317,7 @@ FadeInImageObjSt _createFadeInImageObjSt(FadeInImage? w) {
   stObj.matchTextDirection = w.matchTextDirection.toInt();
   stObj.excludeFromSemantics = w.excludeFromSemantics.toInt();
   stObj.imageSemanticLabel = (w.imageSemanticLabel != null) ? w.imageSemanticLabel!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.transition = w.transition.index;
   return stObj;
 }
 
@@ -16339,7 +16343,7 @@ NavigatorPopHandlerObjSt _createNavigatorPopHandlerObjSt(NavigatorPopHandler? w)
 void _setupRawImage(WidgetFactories f) {
   f.rawImage.rawImage = ffi.Pointer.fromFunction(rawImageRawImage);
 }
-RawImageObjSt rawImageRawImage(ffi.Pointer<ffi.Char> debugImageLabel, ffi.Pointer<ffi.Double> width, ffi.Pointer<ffi.Double> height, ffi.Pointer<ffi.Double> scale, ffi.Pointer<DartObj> color, ffi.Pointer<DartObj> opacity, ffi.Pointer<ffi.Int> colorBlendMode, ffi.Pointer<ffi.Int> fit, ffi.Pointer<DartObj> alignment, ffi.Pointer<ffi.Int> repeat, ffi.Pointer<ffi.Int> matchTextDirection, ffi.Pointer<ffi.Int> invertColors, ffi.Pointer<ffi.Int> filterQuality, ffi.Pointer<ffi.Int> isAntiAlias) {
+RawImageObjSt rawImageRawImage(ffi.Pointer<ffi.Char> debugImageLabel, ffi.Pointer<ffi.Double> width, ffi.Pointer<ffi.Double> height, ffi.Pointer<ffi.Double> scale, ffi.Pointer<DartObj> color, ffi.Pointer<DartObj> opacity, ffi.Pointer<ffi.Int> colorBlendMode, ffi.Pointer<ffi.Int> fit, ffi.Pointer<DartObj> alignment, ffi.Pointer<ffi.Int> repeat, ffi.Pointer<ffi.Int> matchTextDirection, ffi.Pointer<ffi.Int> invertColors, ffi.Pointer<ffi.Int> filterQuality, ffi.Pointer<ffi.Int> isAntiAlias, ffi.Pointer<ffi.Int> blendMode) {
   final w = RawImage(debugImageLabel: debugImageLabel.strOrNul(),
       width: width.doubleOrNul(),
       height: height.doubleOrNul(),
@@ -16353,7 +16357,8 @@ RawImageObjSt rawImageRawImage(ffi.Pointer<ffi.Char> debugImageLabel, ffi.Pointe
       matchTextDirection: matchTextDirection.boolOr(false),
       invertColors: invertColors.boolOr(false),
       filterQuality: filterQuality.enumOr(FilterQuality.values, FilterQuality.medium),
-      isAntiAlias: isAntiAlias.boolOr(false));
+      isAntiAlias: isAntiAlias.boolOr(false),
+      blendMode: blendMode.enumOr(BlendMode.values, BlendMode.srcOver));
   return _createRawImageObjSt(w);
 }
 RawImageObjSt _createRawImageObjSt(RawImage? w) {
@@ -16374,6 +16379,7 @@ RawImageObjSt _createRawImageObjSt(RawImage? w) {
   stObj.matchTextDirection = w.matchTextDirection.toInt();
   stObj.invertColors = w.invertColors.toInt();
   stObj.isAntiAlias = w.isAntiAlias.toInt();
+  stObj.blendMode = w.blendMode.index;
   return stObj;
 }
 
@@ -16694,11 +16700,12 @@ BackButtonListenerObjSt _createBackButtonListenerObjSt(BackButtonListener? w) {
 void _setupFocusableActionDetector(WidgetFactories f) {
   f.focusableActionDetector.focusableActionDetector = ffi.Pointer.fromFunction(focusableActionDetectorFocusableActionDetector);
 }
-FocusableActionDetectorObjSt focusableActionDetectorFocusableActionDetector(ffi.Pointer<ffi.Int> enabled, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> descendantsAreFocusable, ffi.Pointer<ffi.Int> descendantsAreTraversable, ffi.Pointer<ValueChangedForBoolFFI> onShowFocusHighlight, ffi.Pointer<ValueChangedForBoolFFI> onShowHoverHighlight, ffi.Pointer<ValueChangedForBoolFFI> onFocusChange, ffi.Pointer<ffi.Int> includeFocusSemantics, DartDartObj child) {
+FocusableActionDetectorObjSt focusableActionDetectorFocusableActionDetector(ffi.Pointer<ffi.Int> enabled, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> descendantsAreFocusable, ffi.Pointer<ffi.Int> descendantsAreTraversable, ffi.Pointer<ffi.Int> skipTraversal, ffi.Pointer<ValueChangedForBoolFFI> onShowFocusHighlight, ffi.Pointer<ValueChangedForBoolFFI> onShowHoverHighlight, ffi.Pointer<ValueChangedForBoolFFI> onFocusChange, ffi.Pointer<ffi.Int> includeFocusSemantics, DartDartObj child) {
   final w = FocusableActionDetector(enabled: enabled.boolOr(true),
       autofocus: autofocus.boolOr(false),
       descendantsAreFocusable: descendantsAreFocusable.boolOr(true),
       descendantsAreTraversable: descendantsAreTraversable.boolOr(true),
+      skipTraversal: skipTraversal.boolOrNul(),
       onShowFocusHighlight: onShowFocusHighlight.toValueChangedForBoolFn(),
       onShowHoverHighlight: onShowHoverHighlight.toValueChangedForBoolFn(),
       onFocusChange: onFocusChange.toValueChangedForBoolFn(),
@@ -16714,6 +16721,7 @@ FocusableActionDetectorObjSt _createFocusableActionDetectorObjSt(FocusableAction
   stObj.autofocus = w.autofocus.toInt();
   stObj.descendantsAreFocusable = w.descendantsAreFocusable.toInt();
   stObj.descendantsAreTraversable = w.descendantsAreTraversable.toInt();
+  stObj.skipTraversal = (w.skipTraversal != null) ? w.skipTraversal!.toInt() : 0;
   stObj.includeFocusSemantics = w.includeFocusSemantics.toInt();
   stObj.child = _addWidget(w.child);
   return stObj;

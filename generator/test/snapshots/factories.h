@@ -83,8 +83,8 @@ typedef struct {
   } iconData;
 
   struct TextSt {
-    TextObjSt (*text)(char* data, DartObj* style, int* textAlign, int* textDirection, int* softWrap, int* overflow, double* textScaleFactor, int* maxLines, char* semanticsLabel, char* semanticsIdentifier, int* textWidthBasis, DartObj* selectionColor);
-    TextObjSt (*rich)(DartObj textSpan, DartObj* style, int* textAlign, int* textDirection, int* softWrap, int* overflow, double* textScaleFactor, int* maxLines, char* semanticsLabel, char* semanticsIdentifier, int* textWidthBasis, DartObj* selectionColor);
+    TextObjSt (*text)(char* data, DartObj* style, int* textAlign, int* textDirection, int* softWrap, int* overflow, double* textScaleFactor, int* maxLines, char* semanticsLabel, char* semanticsIdentifier, int* textWidthBasis, int* hyphens, DartObj* selectionColor);
+    TextObjSt (*rich)(DartObj textSpan, DartObj* style, int* textAlign, int* textDirection, int* softWrap, int* overflow, double* textScaleFactor, int* maxLines, char* semanticsLabel, char* semanticsIdentifier, int* textWidthBasis, int* hyphens, DartObj* selectionColor);
   } text;
 
   struct TextSpanSt {
@@ -117,7 +117,7 @@ typedef struct {
   } pointerEvent;
 
   struct RichTextSt {
-    RichTextObjSt (*richText)(DartObj text, int* textAlign, int* textDirection, int* softWrap, int* overflow, double* textScaleFactor, int* maxLines, int* textWidthBasis, DartObj* selectionColor);
+    RichTextObjSt (*richText)(DartObj text, int* textAlign, int* textDirection, int* softWrap, int* overflow, double* textScaleFactor, int* maxLines, int* textWidthBasis, int* hyphens, DartObj* selectionColor);
   } richText;
 
   struct CenterSt {
@@ -585,11 +585,11 @@ typedef struct {
   } overflowBox;
 
   struct AbsorbPointerSt {
-    AbsorbPointerObjSt (*absorbPointer)(int* absorbing, int* ignoringSemantics, DartObj* child);
+    AbsorbPointerObjSt (*absorbPointer)(int* absorbing, DartObj* child);
   } absorbPointer;
 
   struct IgnorePointerSt {
-    IgnorePointerObjSt (*ignorePointer)(int* ignoring, int* ignoringSemantics, DartObj* child);
+    IgnorePointerObjSt (*ignorePointer)(int* ignoring, DartObj* child);
   } ignorePointer;
 
   struct RepaintBoundarySt {
@@ -844,7 +844,7 @@ typedef struct {
   } sliverOpacity;
 
   struct SliverIgnorePointerSt {
-    SliverIgnorePointerObjSt (*sliverIgnorePointer)(int* ignoring, int* ignoringSemantics, DartObj* sliver);
+    SliverIgnorePointerObjSt (*sliverIgnorePointer)(int* ignoring, DartObj* sliver);
   } sliverIgnorePointer;
 
   struct SliverOffstageSt {
@@ -1977,8 +1977,8 @@ typedef struct {
   } tableCell;
 
   struct ImageSt {
-    ImageObjSt (*network)(char* src, double* scale, ImageFrameBuilderFFI* frameBuilder, char* semanticLabel, int* excludeFromSemantics, double* width, double* height, DartObj* color, DartObj* opacity, int* colorBlendMode, int* fit, DartObj* alignment, int* repeat, int* matchTextDirection, int* gaplessPlayback, int* filterQuality, int* isAntiAlias, int* cacheWidth, int* cacheHeight, int* webHtmlElementStrategy);
-    ImageObjSt (*asset)(char* name, ImageFrameBuilderFFI* frameBuilder, char* semanticLabel, int* excludeFromSemantics, double* scale, double* width, double* height, DartObj* color, DartObj* opacity, int* colorBlendMode, int* fit, DartObj* alignment, int* repeat, int* matchTextDirection, int* gaplessPlayback, int* isAntiAlias, char* package, int* filterQuality, int* cacheWidth, int* cacheHeight);
+    ImageObjSt (*network)(char* src, double* scale, ImageFrameBuilderFFI* frameBuilder, char* semanticLabel, int* excludeFromSemantics, double* width, double* height, DartObj* color, DartObj* opacity, int* colorBlendMode, int* fit, DartObj* alignment, int* repeat, int* matchTextDirection, int* gaplessPlayback, int* filterQuality, int* isAntiAlias, int* cacheWidth, int* cacheHeight, int* useLogicalCacheSize, int* webHtmlElementStrategy);
+    ImageObjSt (*asset)(char* name, ImageFrameBuilderFFI* frameBuilder, char* semanticLabel, int* excludeFromSemantics, double* scale, double* width, double* height, DartObj* color, DartObj* opacity, int* colorBlendMode, int* fit, DartObj* alignment, int* repeat, int* matchTextDirection, int* gaplessPlayback, int* isAntiAlias, char* package, int* filterQuality, int* cacheWidth, int* cacheHeight, int* useLogicalCacheSize);
   } image;
 
   struct ButtonBarSt {
@@ -2311,7 +2311,7 @@ typedef struct {
   } sliverAppBar;
 
   struct FadeInImageSt {
-    FadeInImageObjSt (*assetNetwork)(char* placeholder, char* image, double* placeholderScale, double* imageScale, int* excludeFromSemantics, char* imageSemanticLabel, DartObj* fadeOutDuration, DartObj* fadeOutCurve, DartObj* fadeInDuration, DartObj* fadeInCurve, double* width, double* height, int* fit, DartObj* color, int* colorBlendMode, DartObj* placeholderColor, int* placeholderColorBlendMode, int* placeholderFit, int* filterQuality, int* placeholderFilterQuality, DartObj* alignment, int* repeat, int* matchTextDirection, int* placeholderCacheWidth, int* placeholderCacheHeight, int* imageCacheWidth, int* imageCacheHeight);
+    FadeInImageObjSt (*assetNetwork)(char* placeholder, char* image, double* placeholderScale, double* imageScale, int* excludeFromSemantics, char* imageSemanticLabel, DartObj* fadeOutDuration, DartObj* fadeOutCurve, DartObj* fadeInDuration, DartObj* fadeInCurve, double* width, double* height, int* fit, DartObj* color, int* colorBlendMode, DartObj* placeholderColor, int* placeholderColorBlendMode, int* placeholderFit, int* filterQuality, int* placeholderFilterQuality, DartObj* alignment, int* repeat, int* matchTextDirection, int* transition, int* placeholderCacheWidth, int* placeholderCacheHeight, int* imageCacheWidth, int* imageCacheHeight, int* useLogicalCacheSize);
   } fadeInImage;
 
   struct NavigatorPopHandlerSt {
@@ -2319,7 +2319,7 @@ typedef struct {
   } navigatorPopHandler;
 
   struct RawImageSt {
-    RawImageObjSt (*rawImage)(char* debugImageLabel, double* width, double* height, double* scale, DartObj* color, DartObj* opacity, int* colorBlendMode, int* fit, DartObj* alignment, int* repeat, int* matchTextDirection, int* invertColors, int* filterQuality, int* isAntiAlias);
+    RawImageObjSt (*rawImage)(char* debugImageLabel, double* width, double* height, double* scale, DartObj* color, DartObj* opacity, int* colorBlendMode, int* fit, DartObj* alignment, int* repeat, int* matchTextDirection, int* invertColors, int* filterQuality, int* isAntiAlias, int* blendMode);
   } rawImage;
 
   struct StepperSt {
@@ -2368,7 +2368,7 @@ typedef struct {
   } backButtonListener;
 
   struct FocusableActionDetectorSt {
-    FocusableActionDetectorObjSt (*focusableActionDetector)(int* enabled, int* autofocus, int* descendantsAreFocusable, int* descendantsAreTraversable, ValueChangedForBoolFFI* onShowFocusHighlight, ValueChangedForBoolFFI* onShowHoverHighlight, ValueChangedForBoolFFI* onFocusChange, int* includeFocusSemantics, DartObj child);
+    FocusableActionDetectorObjSt (*focusableActionDetector)(int* enabled, int* autofocus, int* descendantsAreFocusable, int* descendantsAreTraversable, int* skipTraversal, ValueChangedForBoolFFI* onShowFocusHighlight, ValueChangedForBoolFFI* onShowHoverHighlight, ValueChangedForBoolFFI* onFocusChange, int* includeFocusSemantics, DartObj child);
   } focusableActionDetector;
 
   struct HeroControllerScopeSt {
