@@ -11,7 +11,7 @@ public class FadeInImage extends StatefulWidget implements FadeInImageI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static FadeInImage fadeInImageAssetNetwork(@Builder.Parameter String placeholder, @Builder.Parameter String image, OptionalDouble placeholderScale, OptionalDouble imageScale, Optional<Boolean> excludeFromSemantics, Optional<String> imageSemanticLabel, Optional<DurationI> fadeOutDuration, Optional<CurveI> fadeOutCurve, Optional<DurationI> fadeInDuration, Optional<CurveI> fadeInCurve, OptionalDouble width, OptionalDouble height, Optional<BoxFit> fit, Optional<ColorI> color, Optional<BlendMode> colorBlendMode, Optional<ColorI> placeholderColor, Optional<BlendMode> placeholderColorBlendMode, Optional<BoxFit> placeholderFit, Optional<FilterQuality> filterQuality, Optional<FilterQuality> placeholderFilterQuality, Optional<AlignmentGeometryI> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, OptionalInt placeholderCacheWidth, OptionalInt placeholderCacheHeight, OptionalInt imageCacheWidth, OptionalInt imageCacheHeight) {
+  static FadeInImage fadeInImageAssetNetwork(@Builder.Parameter String placeholder, @Builder.Parameter String image, OptionalDouble placeholderScale, OptionalDouble imageScale, Optional<Boolean> excludeFromSemantics, Optional<String> imageSemanticLabel, Optional<DurationI> fadeOutDuration, Optional<CurveI> fadeOutCurve, Optional<DurationI> fadeInDuration, Optional<CurveI> fadeInCurve, OptionalDouble width, OptionalDouble height, Optional<BoxFit> fit, Optional<ColorI> color, Optional<BlendMode> colorBlendMode, Optional<ColorI> placeholderColor, Optional<BlendMode> placeholderColorBlendMode, Optional<BoxFit> placeholderFit, Optional<FilterQuality> filterQuality, Optional<FilterQuality> placeholderFilterQuality, Optional<AlignmentGeometryI> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<FadeInImageTransition> transition, OptionalInt placeholderCacheWidth, OptionalInt placeholderCacheHeight, OptionalInt imageCacheWidth, OptionalInt imageCacheHeight, Optional<Boolean> useLogicalCacheSize) {
     int id = factories.fadeInImageAssetNetwork(placeholder,
       image,
       placeholderScale,
@@ -35,10 +35,12 @@ public class FadeInImage extends StatefulWidget implements FadeInImageI {
       alignment.map(AlignmentGeometryI::build),
       repeat,
       matchTextDirection,
+      transition,
       placeholderCacheWidth,
       placeholderCacheHeight,
       imageCacheWidth,
-      imageCacheHeight);
+      imageCacheHeight,
+      useLogicalCacheSize);
     if (id <= 0) throw new RuntimeException("Failed to created widget FadeInImage");
     return new FadeInImage(id);
   }
@@ -136,6 +138,16 @@ public class FadeInImage extends StatefulWidget implements FadeInImageI {
   public String imageSemanticLabel() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("fadeInImageImageSemanticLabel not supported on web");
     return factories.FadeInImage_readBack_imageSemanticLabel(nativeStruct);
+  }
+  public FadeInImageTransition transition() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("fadeInImageTransition not supported on web");
+    return factories.FadeInImage_readBack_transition(nativeStruct);
+  }
+  private static Duration _defaultFadeOutDuration() {
+    return Duration.duration().milliseconds(300).build();
+  }
+  private static Curve _defaultFadeOutCurve() {
+    return Curves.easeOut();
   }
   @Override
   public FadeInImage build() {

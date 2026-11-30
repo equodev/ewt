@@ -11,7 +11,7 @@ public class RichText extends MultiChildRenderObjectWidget implements RichTextI 
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static RichText richTextRichText(@Builder.Parameter InlineSpanI text, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<TextWidthBasis> textWidthBasis, Optional<ColorI> selectionColor) {
+  static RichText richTextRichText(@Builder.Parameter InlineSpanI text, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<ColorI> selectionColor) {
     int id = factories.richTextRichText(text.build(),
       textAlign,
       textDirection,
@@ -20,6 +20,7 @@ public class RichText extends MultiChildRenderObjectWidget implements RichTextI 
       textScaleFactor,
       maxLines,
       textWidthBasis,
+      hyphens,
       selectionColor.map(ColorI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget RichText");
     return new RichText(id);
@@ -54,6 +55,10 @@ public class RichText extends MultiChildRenderObjectWidget implements RichTextI 
   public TextWidthBasis textWidthBasis() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("richTextTextWidthBasis not supported on web");
     return factories.RichText_readBack_textWidthBasis(nativeStruct);
+  }
+  public Hyphens hyphens() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("richTextHyphens not supported on web");
+    return factories.RichText_readBack_hyphens(nativeStruct);
   }
   public Color selectionColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {

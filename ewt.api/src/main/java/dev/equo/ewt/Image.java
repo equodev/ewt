@@ -11,7 +11,7 @@ public class Image extends StatefulWidget implements ImageI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static Image imageNetwork(@Builder.Parameter String src, OptionalDouble scale, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble width, OptionalDouble height, Optional<ColorI> color, Optional<AnimationI> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometryI> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<WebHtmlElementStrategy> webHtmlElementStrategy) {
+  static Image imageNetwork(@Builder.Parameter String src, OptionalDouble scale, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble width, OptionalDouble height, Optional<ColorI> color, Optional<AnimationI> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometryI> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<Boolean> useLogicalCacheSize, Optional<WebHtmlElementStrategy> webHtmlElementStrategy) {
     int id = factories.imageNetwork(src,
       scale,
       frameBuilder,
@@ -31,6 +31,7 @@ public class Image extends StatefulWidget implements ImageI {
       isAntiAlias,
       cacheWidth,
       cacheHeight,
+      useLogicalCacheSize,
       webHtmlElementStrategy);
     if (id <= 0) throw new RuntimeException("Failed to created widget Image");
     return new Image(id);
@@ -39,7 +40,7 @@ public class Image extends StatefulWidget implements ImageI {
     return ImageNetworkBuilder.imageNetwork(src);
   }
   @Builder.Factory
-  static Image imageAsset(@Builder.Parameter String name, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble scale, OptionalDouble width, OptionalDouble height, Optional<ColorI> color, Optional<AnimationI> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometryI> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<Boolean> isAntiAlias, Optional<String> _package, Optional<FilterQuality> filterQuality, OptionalInt cacheWidth, OptionalInt cacheHeight) {
+  static Image imageAsset(@Builder.Parameter String name, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble scale, OptionalDouble width, OptionalDouble height, Optional<ColorI> color, Optional<AnimationI> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometryI> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<Boolean> isAntiAlias, Optional<String> _package, Optional<FilterQuality> filterQuality, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<Boolean> useLogicalCacheSize) {
     int id = factories.imageAsset(name,
       frameBuilder,
       semanticLabel,
@@ -59,7 +60,8 @@ public class Image extends StatefulWidget implements ImageI {
       _package,
       filterQuality,
       cacheWidth,
-      cacheHeight);
+      cacheHeight,
+      useLogicalCacheSize);
     if (id <= 0) throw new RuntimeException("Failed to created widget Image");
     return new Image(id);
   }

@@ -11,7 +11,7 @@ public class RawImage extends LeafRenderObjectWidget implements RawImageI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static RawImage rawImageRawImage(Optional<String> debugImageLabel, OptionalDouble width, OptionalDouble height, OptionalDouble scale, Optional<ColorI> color, Optional<AnimationI> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometryI> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> invertColors, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias) {
+  static RawImage rawImageRawImage(Optional<String> debugImageLabel, OptionalDouble width, OptionalDouble height, OptionalDouble scale, Optional<ColorI> color, Optional<AnimationI> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometryI> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> invertColors, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, Optional<BlendMode> blendMode) {
     int id = factories.rawImageRawImage(debugImageLabel,
       width,
       height,
@@ -25,7 +25,8 @@ public class RawImage extends LeafRenderObjectWidget implements RawImageI {
       matchTextDirection,
       invertColors,
       filterQuality,
-      isAntiAlias);
+      isAntiAlias,
+      blendMode);
     if (id <= 0) throw new RuntimeException("Failed to created widget RawImage");
     return new RawImage(id);
   }
@@ -91,6 +92,10 @@ public class RawImage extends LeafRenderObjectWidget implements RawImageI {
   public boolean isAntiAlias() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rawImageIsAntiAlias not supported on web");
     return factories.RawImage_readBack_isAntiAlias(nativeStruct);
+  }
+  public BlendMode blendMode() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rawImageBlendMode not supported on web");
+    return factories.RawImage_readBack_blendMode(nativeStruct);
   }
   @Override
   public RawImage build() {

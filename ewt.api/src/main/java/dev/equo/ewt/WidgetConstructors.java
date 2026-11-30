@@ -286,10 +286,10 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("IconData_readBack_matchTextDirection read-back requires FFM/java22");
   }
 
-  default int textText(String data, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Color> selectionColor) {
+  default int textText(String data, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<Color> selectionColor) {
     throw new UnsupportedOperationException("textText has no default (FFM/comm impl required)");
   }
-  default int textRich(InlineSpan textSpan, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Color> selectionColor) {
+  default int textRich(InlineSpan textSpan, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<Color> selectionColor) {
     throw new UnsupportedOperationException("textRich has no default (FFM/comm impl required)");
   }
   default String Text_readBack_data(Object st) {
@@ -327,6 +327,9 @@ public interface WidgetConstructors {
   }
   default TextWidthBasis Text_readBack_textWidthBasis(Object st) {
     throw new UnsupportedOperationException("Text_readBack_textWidthBasis read-back requires FFM/java22");
+  }
+  default Hyphens Text_readBack_hyphens(Object st) {
+    throw new UnsupportedOperationException("Text_readBack_hyphens read-back requires FFM/java22");
   }
   default Color Text_readBack_selectionColor(Object st) {
     throw new UnsupportedOperationException("Text_readBack_selectionColor read-back requires FFM/java22");
@@ -391,7 +394,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("pointerEventSize has no default (FFM/comm impl required)");
   }
 
-  default int richTextRichText(InlineSpan text, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<TextWidthBasis> textWidthBasis, Optional<Color> selectionColor) {
+  default int richTextRichText(InlineSpan text, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<Color> selectionColor) {
     throw new UnsupportedOperationException("richTextRichText has no default (FFM/comm impl required)");
   }
   default InlineSpan RichText_readBack_text(Object st) {
@@ -414,6 +417,9 @@ public interface WidgetConstructors {
   }
   default TextWidthBasis RichText_readBack_textWidthBasis(Object st) {
     throw new UnsupportedOperationException("RichText_readBack_textWidthBasis read-back requires FFM/java22");
+  }
+  default Hyphens RichText_readBack_hyphens(Object st) {
+    throw new UnsupportedOperationException("RichText_readBack_hyphens read-back requires FFM/java22");
   }
   default Color RichText_readBack_selectionColor(Object st) {
     throw new UnsupportedOperationException("RichText_readBack_selectionColor read-back requires FFM/java22");
@@ -1664,24 +1670,18 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("OverflowBox_readBack_fit read-back requires FFM/java22");
   }
 
-  default int absorbPointerAbsorbPointer(Optional<Boolean> absorbing, Optional<Boolean> ignoringSemantics, Optional<Widget> child) {
+  default int absorbPointerAbsorbPointer(Optional<Boolean> absorbing, Optional<Widget> child) {
     throw new UnsupportedOperationException("absorbPointerAbsorbPointer has no default (FFM/comm impl required)");
   }
   default boolean AbsorbPointer_readBack_absorbing(Object st) {
     throw new UnsupportedOperationException("AbsorbPointer_readBack_absorbing read-back requires FFM/java22");
   }
-  default boolean AbsorbPointer_readBack_ignoringSemantics(Object st) {
-    throw new UnsupportedOperationException("AbsorbPointer_readBack_ignoringSemantics read-back requires FFM/java22");
-  }
 
-  default int ignorePointerIgnorePointer(Optional<Boolean> ignoring, Optional<Boolean> ignoringSemantics, Optional<Widget> child) {
+  default int ignorePointerIgnorePointer(Optional<Boolean> ignoring, Optional<Widget> child) {
     throw new UnsupportedOperationException("ignorePointerIgnorePointer has no default (FFM/comm impl required)");
   }
   default boolean IgnorePointer_readBack_ignoring(Object st) {
     throw new UnsupportedOperationException("IgnorePointer_readBack_ignoring read-back requires FFM/java22");
-  }
-  default boolean IgnorePointer_readBack_ignoringSemantics(Object st) {
-    throw new UnsupportedOperationException("IgnorePointer_readBack_ignoringSemantics read-back requires FFM/java22");
   }
 
   default int repaintBoundaryRepaintBoundary(Optional<Widget> child) {
@@ -2604,14 +2604,11 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("SliverOpacity_readBack_alwaysIncludeSemantics read-back requires FFM/java22");
   }
 
-  default int sliverIgnorePointerSliverIgnorePointer(Optional<Boolean> ignoring, Optional<Boolean> ignoringSemantics, Optional<Widget> sliver) {
+  default int sliverIgnorePointerSliverIgnorePointer(Optional<Boolean> ignoring, Optional<Widget> sliver) {
     throw new UnsupportedOperationException("sliverIgnorePointerSliverIgnorePointer has no default (FFM/comm impl required)");
   }
   default boolean SliverIgnorePointer_readBack_ignoring(Object st) {
     throw new UnsupportedOperationException("SliverIgnorePointer_readBack_ignoring read-back requires FFM/java22");
-  }
-  default boolean SliverIgnorePointer_readBack_ignoringSemantics(Object st) {
-    throw new UnsupportedOperationException("SliverIgnorePointer_readBack_ignoringSemantics read-back requires FFM/java22");
   }
 
   default int sliverOffstageSliverOffstage(Optional<Boolean> offstage, Optional<Widget> sliver) {
@@ -10381,10 +10378,10 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("TableCell_readBack_child read-back requires FFM/java22");
   }
 
-  default int imageNetwork(String src, OptionalDouble scale, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<WebHtmlElementStrategy> webHtmlElementStrategy) {
+  default int imageNetwork(String src, OptionalDouble scale, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<Boolean> useLogicalCacheSize, Optional<WebHtmlElementStrategy> webHtmlElementStrategy) {
     throw new UnsupportedOperationException("imageNetwork has no default (FFM/comm impl required)");
   }
-  default int imageAsset(String name, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble scale, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<Boolean> isAntiAlias, Optional<String> _package, Optional<FilterQuality> filterQuality, OptionalInt cacheWidth, OptionalInt cacheHeight) {
+  default int imageAsset(String name, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble scale, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<Boolean> isAntiAlias, Optional<String> _package, Optional<FilterQuality> filterQuality, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<Boolean> useLogicalCacheSize) {
     throw new UnsupportedOperationException("imageAsset has no default (FFM/comm impl required)");
   }
   default double Image_readBack_width(Object st) {
@@ -11627,7 +11624,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("SliverAppBar_readBack_actionsPadding read-back requires FFM/java22");
   }
 
-  default int fadeInImageAssetNetwork(String placeholder, String image, OptionalDouble placeholderScale, OptionalDouble imageScale, Optional<Boolean> excludeFromSemantics, Optional<String> imageSemanticLabel, Optional<Duration> fadeOutDuration, Optional<Curve> fadeOutCurve, Optional<Duration> fadeInDuration, Optional<Curve> fadeInCurve, OptionalDouble width, OptionalDouble height, Optional<BoxFit> fit, Optional<Color> color, Optional<BlendMode> colorBlendMode, Optional<Color> placeholderColor, Optional<BlendMode> placeholderColorBlendMode, Optional<BoxFit> placeholderFit, Optional<FilterQuality> filterQuality, Optional<FilterQuality> placeholderFilterQuality, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, OptionalInt placeholderCacheWidth, OptionalInt placeholderCacheHeight, OptionalInt imageCacheWidth, OptionalInt imageCacheHeight) {
+  default int fadeInImageAssetNetwork(String placeholder, String image, OptionalDouble placeholderScale, OptionalDouble imageScale, Optional<Boolean> excludeFromSemantics, Optional<String> imageSemanticLabel, Optional<Duration> fadeOutDuration, Optional<Curve> fadeOutCurve, Optional<Duration> fadeInDuration, Optional<Curve> fadeInCurve, OptionalDouble width, OptionalDouble height, Optional<BoxFit> fit, Optional<Color> color, Optional<BlendMode> colorBlendMode, Optional<Color> placeholderColor, Optional<BlendMode> placeholderColorBlendMode, Optional<BoxFit> placeholderFit, Optional<FilterQuality> filterQuality, Optional<FilterQuality> placeholderFilterQuality, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<FadeInImageTransition> transition, OptionalInt placeholderCacheWidth, OptionalInt placeholderCacheHeight, OptionalInt imageCacheWidth, OptionalInt imageCacheHeight, Optional<Boolean> useLogicalCacheSize) {
     throw new UnsupportedOperationException("fadeInImageAssetNetwork has no default (FFM/comm impl required)");
   }
   default Duration FadeInImage_readBack_fadeOutDuration(Object st) {
@@ -11687,6 +11684,9 @@ public interface WidgetConstructors {
   default String FadeInImage_readBack_imageSemanticLabel(Object st) {
     throw new UnsupportedOperationException("FadeInImage_readBack_imageSemanticLabel read-back requires FFM/java22");
   }
+  default FadeInImageTransition FadeInImage_readBack_transition(Object st) {
+    throw new UnsupportedOperationException("FadeInImage_readBack_transition read-back requires FFM/java22");
+  }
 
   default <T> int navigatorPopHandlerNavigatorPopHandler(Optional<Runnable> onPop, Optional<Consumer<NativeObj>> onPopWithResult, Optional<Boolean> enabled, Widget child) {
     throw new UnsupportedOperationException("navigatorPopHandlerNavigatorPopHandler has no default (FFM/comm impl required)");
@@ -11698,7 +11698,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("NavigatorPopHandler_readBack_enabled read-back requires FFM/java22");
   }
 
-  default int rawImageRawImage(Optional<String> debugImageLabel, OptionalDouble width, OptionalDouble height, OptionalDouble scale, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> invertColors, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias) {
+  default int rawImageRawImage(Optional<String> debugImageLabel, OptionalDouble width, OptionalDouble height, OptionalDouble scale, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> invertColors, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, Optional<BlendMode> blendMode) {
     throw new UnsupportedOperationException("rawImageRawImage has no default (FFM/comm impl required)");
   }
   default String RawImage_readBack_debugImageLabel(Object st) {
@@ -11742,6 +11742,9 @@ public interface WidgetConstructors {
   }
   default boolean RawImage_readBack_isAntiAlias(Object st) {
     throw new UnsupportedOperationException("RawImage_readBack_isAntiAlias read-back requires FFM/java22");
+  }
+  default BlendMode RawImage_readBack_blendMode(Object st) {
+    throw new UnsupportedOperationException("RawImage_readBack_blendMode read-back requires FFM/java22");
   }
 
   default int stepperStepper(List<Step> steps, Optional<StepperType> type, OptionalInt currentStep, Optional<Consumer<Integer>> onStepTapped, Optional<Runnable> onStepContinue, Optional<Runnable> onStepCancel, OptionalDouble elevation, Optional<EdgeInsetsGeometry> margin, Optional<Color> connectorColor, OptionalDouble connectorThickness, Optional<BiFunction<Integer, StepState, Widget>> stepIconBuilder, OptionalDouble stepIconHeight, OptionalDouble stepIconWidth, Optional<EdgeInsets> stepIconMargin, Optional<Clip> clipBehavior, Optional<EdgeInsetsGeometry> headerPadding, Optional<EdgeInsetsGeometry> contentPadding) {
@@ -11975,7 +11978,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("BackButtonListener_readBack_child read-back requires FFM/java22");
   }
 
-  default int focusableActionDetectorFocusableActionDetector(Optional<Boolean> enabled, Optional<Boolean> autofocus, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Consumer<Boolean>> onShowFocusHighlight, Optional<Consumer<Boolean>> onShowHoverHighlight, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> includeFocusSemantics, Widget child) {
+  default int focusableActionDetectorFocusableActionDetector(Optional<Boolean> enabled, Optional<Boolean> autofocus, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Boolean> skipTraversal, Optional<Consumer<Boolean>> onShowFocusHighlight, Optional<Consumer<Boolean>> onShowHoverHighlight, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> includeFocusSemantics, Widget child) {
     throw new UnsupportedOperationException("focusableActionDetectorFocusableActionDetector has no default (FFM/comm impl required)");
   }
   default boolean FocusableActionDetector_readBack_enabled(Object st) {
@@ -11989,6 +11992,9 @@ public interface WidgetConstructors {
   }
   default boolean FocusableActionDetector_readBack_descendantsAreTraversable(Object st) {
     throw new UnsupportedOperationException("FocusableActionDetector_readBack_descendantsAreTraversable read-back requires FFM/java22");
+  }
+  default boolean FocusableActionDetector_readBack_skipTraversal(Object st) {
+    throw new UnsupportedOperationException("FocusableActionDetector_readBack_skipTraversal read-back requires FFM/java22");
   }
   default boolean FocusableActionDetector_readBack_includeFocusSemantics(Object st) {
     throw new UnsupportedOperationException("FocusableActionDetector_readBack_includeFocusSemantics read-back requires FFM/java22");

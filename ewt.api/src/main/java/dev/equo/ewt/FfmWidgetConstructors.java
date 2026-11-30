@@ -588,7 +588,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return intToBool(IconDataObjSt.matchTextDirection(st));
   }
 
-  public int textText(String data, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Color> selectionColor) {
+  public int textText(String data, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<Color> selectionColor) {
     var st = WidgetFactories.text(factories);
     var fn = WidgetFactories.TextSt.text(st);
     return retain(WidgetFactories.TextSt.text.invoke(fn, arena, arena.allocateFrom(data),
@@ -602,9 +602,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrStr(semanticsLabel),
       ptrStr(semanticsIdentifier),
       ptrEnum(textWidthBasis),
+      ptrEnum(hyphens),
       ptrObj(selectionColor)), TextObjSt::id);
   }
-  public int textRich(InlineSpan textSpan, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Color> selectionColor) {
+  public int textRich(InlineSpan textSpan, Optional<TextStyle> style, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<String> semanticsLabel, Optional<String> semanticsIdentifier, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<Color> selectionColor) {
     var st = WidgetFactories.text(factories);
     var fn = WidgetFactories.TextSt.rich(st);
     return retain(WidgetFactories.TextSt.rich.invoke(fn, arena, textSpan.build().getId(),
@@ -618,6 +619,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrStr(semanticsLabel),
       ptrStr(semanticsIdentifier),
       ptrEnum(textWidthBasis),
+      ptrEnum(hyphens),
       ptrObj(selectionColor)), TextObjSt::id);
   }
   public String Text_readBack_data(Object __stObj) {
@@ -667,6 +669,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public TextWidthBasis Text_readBack_textWidthBasis(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return TextWidthBasis.values()[TextObjSt.textWidthBasis(st)];
+  }
+  public Hyphens Text_readBack_hyphens(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Hyphens.values()[TextObjSt.hyphens(st)];
   }
   public Color Text_readBack_selectionColor(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -820,7 +826,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return WidgetFactories.PointerEventSt.size.invoke(fn, self.build().getId());
   }
 
-  public int richTextRichText(InlineSpan text, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<TextWidthBasis> textWidthBasis, Optional<Color> selectionColor) {
+  public int richTextRichText(InlineSpan text, Optional<TextAlign> textAlign, Optional<TextDirection> textDirection, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalDouble textScaleFactor, OptionalInt maxLines, Optional<TextWidthBasis> textWidthBasis, Optional<Hyphens> hyphens, Optional<Color> selectionColor) {
     var st = WidgetFactories.richText(factories);
     var fn = WidgetFactories.RichTextSt.richText(st);
     return retain(WidgetFactories.RichTextSt.richText.invoke(fn, arena, text.build().getId(),
@@ -831,6 +837,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptr(textScaleFactor),
       ptr(maxLines),
       ptrEnum(textWidthBasis),
+      ptrEnum(hyphens),
       ptrObj(selectionColor)), RichTextObjSt::id);
   }
   public InlineSpan RichText_readBack_text(Object __stObj) {
@@ -860,6 +867,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public TextWidthBasis RichText_readBack_textWidthBasis(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return TextWidthBasis.values()[RichTextObjSt.textWidthBasis(st)];
+  }
+  public Hyphens RichText_readBack_hyphens(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Hyphens.values()[RichTextObjSt.hyphens(st)];
   }
   public Color RichText_readBack_selectionColor(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -3074,36 +3085,26 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return OverflowBoxFit.values()[OverflowBoxObjSt.fit(st)];
   }
 
-  public int absorbPointerAbsorbPointer(Optional<Boolean> absorbing, Optional<Boolean> ignoringSemantics, Optional<Widget> child) {
+  public int absorbPointerAbsorbPointer(Optional<Boolean> absorbing, Optional<Widget> child) {
     var st = WidgetFactories.absorbPointer(factories);
     var fn = WidgetFactories.AbsorbPointerSt.absorbPointer(st);
     return retain(WidgetFactories.AbsorbPointerSt.absorbPointer.invoke(fn, arena, ptrBool(absorbing),
-      ptrBool(ignoringSemantics),
       ptrObj(child)), AbsorbPointerObjSt::id);
   }
   public boolean AbsorbPointer_readBack_absorbing(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return intToBool(AbsorbPointerObjSt.absorbing(st));
   }
-  public boolean AbsorbPointer_readBack_ignoringSemantics(Object __stObj) {
-    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return intToBool(AbsorbPointerObjSt.ignoringSemantics(st));
-  }
 
-  public int ignorePointerIgnorePointer(Optional<Boolean> ignoring, Optional<Boolean> ignoringSemantics, Optional<Widget> child) {
+  public int ignorePointerIgnorePointer(Optional<Boolean> ignoring, Optional<Widget> child) {
     var st = WidgetFactories.ignorePointer(factories);
     var fn = WidgetFactories.IgnorePointerSt.ignorePointer(st);
     return retain(WidgetFactories.IgnorePointerSt.ignorePointer.invoke(fn, arena, ptrBool(ignoring),
-      ptrBool(ignoringSemantics),
       ptrObj(child)), IgnorePointerObjSt::id);
   }
   public boolean IgnorePointer_readBack_ignoring(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return intToBool(IgnorePointerObjSt.ignoring(st));
-  }
-  public boolean IgnorePointer_readBack_ignoringSemantics(Object __stObj) {
-    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return intToBool(IgnorePointerObjSt.ignoringSemantics(st));
   }
 
   public int repaintBoundaryRepaintBoundary(Optional<Widget> child) {
@@ -4736,20 +4737,15 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return intToBool(SliverOpacityObjSt.alwaysIncludeSemantics(st));
   }
 
-  public int sliverIgnorePointerSliverIgnorePointer(Optional<Boolean> ignoring, Optional<Boolean> ignoringSemantics, Optional<Widget> sliver) {
+  public int sliverIgnorePointerSliverIgnorePointer(Optional<Boolean> ignoring, Optional<Widget> sliver) {
     var st = WidgetFactories.sliverIgnorePointer(factories);
     var fn = WidgetFactories.SliverIgnorePointerSt.sliverIgnorePointer(st);
     return retain(WidgetFactories.SliverIgnorePointerSt.sliverIgnorePointer.invoke(fn, arena, ptrBool(ignoring),
-      ptrBool(ignoringSemantics),
       ptrObj(sliver)), SliverIgnorePointerObjSt::id);
   }
   public boolean SliverIgnorePointer_readBack_ignoring(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return intToBool(SliverIgnorePointerObjSt.ignoring(st));
-  }
-  public boolean SliverIgnorePointer_readBack_ignoringSemantics(Object __stObj) {
-    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return intToBool(SliverIgnorePointerObjSt.ignoringSemantics(st));
   }
 
   public int sliverOffstageSliverOffstage(Optional<Boolean> offstage, Optional<Widget> sliver) {
@@ -19035,7 +19031,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Widget(TableCellObjSt.child(st)) {};
   }
 
-  public int imageNetwork(String src, OptionalDouble scale, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<WebHtmlElementStrategy> webHtmlElementStrategy) {
+  public int imageNetwork(String src, OptionalDouble scale, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<Boolean> useLogicalCacheSize, Optional<WebHtmlElementStrategy> webHtmlElementStrategy) {
     var st = WidgetFactories.image(factories);
     var fn = WidgetFactories.ImageSt.network(st);
     return retain(WidgetFactories.ImageSt.network.invoke(fn, arena, arena.allocateFrom(src),
@@ -19057,9 +19053,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(isAntiAlias),
       ptr(cacheWidth),
       ptr(cacheHeight),
+      ptrBool(useLogicalCacheSize),
       ptrEnum(webHtmlElementStrategy)), ImageObjSt::id);
   }
-  public int imageAsset(String name, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble scale, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<Boolean> isAntiAlias, Optional<String> _package, Optional<FilterQuality> filterQuality, OptionalInt cacheWidth, OptionalInt cacheHeight) {
+  public int imageAsset(String name, Optional<QuadFunction<BuildContext, Widget, Integer, Boolean, Widget>> frameBuilder, Optional<String> semanticLabel, Optional<Boolean> excludeFromSemantics, OptionalDouble scale, OptionalDouble width, OptionalDouble height, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> gaplessPlayback, Optional<Boolean> isAntiAlias, Optional<String> _package, Optional<FilterQuality> filterQuality, OptionalInt cacheWidth, OptionalInt cacheHeight, Optional<Boolean> useLogicalCacheSize) {
     var st = WidgetFactories.image(factories);
     var fn = WidgetFactories.ImageSt.asset(st);
     return retain(WidgetFactories.ImageSt.asset.invoke(fn, arena, arena.allocateFrom(name),
@@ -19081,7 +19078,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrStr(_package),
       ptrEnum(filterQuality),
       ptr(cacheWidth),
-      ptr(cacheHeight)), ImageObjSt::id);
+      ptr(cacheHeight),
+      ptrBool(useLogicalCacheSize)), ImageObjSt::id);
   }
   public double Image_readBack_width(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -21285,7 +21283,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new EdgeInsetsGeometry(SliverAppBarObjSt.actionsPadding(st)) {};
   }
 
-  public int fadeInImageAssetNetwork(String placeholder, String image, OptionalDouble placeholderScale, OptionalDouble imageScale, Optional<Boolean> excludeFromSemantics, Optional<String> imageSemanticLabel, Optional<Duration> fadeOutDuration, Optional<Curve> fadeOutCurve, Optional<Duration> fadeInDuration, Optional<Curve> fadeInCurve, OptionalDouble width, OptionalDouble height, Optional<BoxFit> fit, Optional<Color> color, Optional<BlendMode> colorBlendMode, Optional<Color> placeholderColor, Optional<BlendMode> placeholderColorBlendMode, Optional<BoxFit> placeholderFit, Optional<FilterQuality> filterQuality, Optional<FilterQuality> placeholderFilterQuality, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, OptionalInt placeholderCacheWidth, OptionalInt placeholderCacheHeight, OptionalInt imageCacheWidth, OptionalInt imageCacheHeight) {
+  public int fadeInImageAssetNetwork(String placeholder, String image, OptionalDouble placeholderScale, OptionalDouble imageScale, Optional<Boolean> excludeFromSemantics, Optional<String> imageSemanticLabel, Optional<Duration> fadeOutDuration, Optional<Curve> fadeOutCurve, Optional<Duration> fadeInDuration, Optional<Curve> fadeInCurve, OptionalDouble width, OptionalDouble height, Optional<BoxFit> fit, Optional<Color> color, Optional<BlendMode> colorBlendMode, Optional<Color> placeholderColor, Optional<BlendMode> placeholderColorBlendMode, Optional<BoxFit> placeholderFit, Optional<FilterQuality> filterQuality, Optional<FilterQuality> placeholderFilterQuality, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<FadeInImageTransition> transition, OptionalInt placeholderCacheWidth, OptionalInt placeholderCacheHeight, OptionalInt imageCacheWidth, OptionalInt imageCacheHeight, Optional<Boolean> useLogicalCacheSize) {
     var st = WidgetFactories.fadeInImage(factories);
     var fn = WidgetFactories.FadeInImageSt.assetNetwork(st);
     return retain(WidgetFactories.FadeInImageSt.assetNetwork.invoke(fn, arena, arena.allocateFrom(placeholder),
@@ -21311,10 +21309,12 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(alignment),
       ptrEnum(repeat),
       ptrBool(matchTextDirection),
+      ptrEnum(transition),
       ptr(placeholderCacheWidth),
       ptr(placeholderCacheHeight),
       ptr(imageCacheWidth),
-      ptr(imageCacheHeight)), FadeInImageObjSt::id);
+      ptr(imageCacheHeight),
+      ptrBool(useLogicalCacheSize)), FadeInImageObjSt::id);
   }
   public Duration FadeInImage_readBack_fadeOutDuration(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -21392,6 +21392,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return FadeInImageObjSt.imageSemanticLabel(st).getString(0);
   }
+  public FadeInImageTransition FadeInImage_readBack_transition(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return FadeInImageTransition.values()[FadeInImageObjSt.transition(st)];
+  }
 
   public <T> int navigatorPopHandlerNavigatorPopHandler(Optional<Runnable> onPop, Optional<Consumer<NativeObj>> onPopWithResult, Optional<Boolean> enabled, Widget child) {
     var st = WidgetFactories.navigatorPopHandler(factories);
@@ -21410,7 +21414,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return intToBool(NavigatorPopHandlerObjSt.enabled(st));
   }
 
-  public int rawImageRawImage(Optional<String> debugImageLabel, OptionalDouble width, OptionalDouble height, OptionalDouble scale, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> invertColors, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias) {
+  public int rawImageRawImage(Optional<String> debugImageLabel, OptionalDouble width, OptionalDouble height, OptionalDouble scale, Optional<Color> color, Optional<Animation> opacity, Optional<BlendMode> colorBlendMode, Optional<BoxFit> fit, Optional<AlignmentGeometry> alignment, Optional<ImageRepeat> repeat, Optional<Boolean> matchTextDirection, Optional<Boolean> invertColors, Optional<FilterQuality> filterQuality, Optional<Boolean> isAntiAlias, Optional<BlendMode> blendMode) {
     var st = WidgetFactories.rawImage(factories);
     var fn = WidgetFactories.RawImageSt.rawImage(st);
     return retain(WidgetFactories.RawImageSt.rawImage.invoke(fn, arena, ptrStr(debugImageLabel),
@@ -21426,7 +21430,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(matchTextDirection),
       ptrBool(invertColors),
       ptrEnum(filterQuality),
-      ptrBool(isAntiAlias)), RawImageObjSt::id);
+      ptrBool(isAntiAlias),
+      ptrEnum(blendMode)), RawImageObjSt::id);
   }
   public String RawImage_readBack_debugImageLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -21483,6 +21488,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public boolean RawImage_readBack_isAntiAlias(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return intToBool(RawImageObjSt.isAntiAlias(st));
+  }
+  public BlendMode RawImage_readBack_blendMode(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return BlendMode.values()[RawImageObjSt.blendMode(st)];
   }
 
   public int stepperStepper(List<Step> steps, Optional<StepperType> type, OptionalInt currentStep, Optional<Consumer<Integer>> onStepTapped, Optional<Runnable> onStepContinue, Optional<Runnable> onStepCancel, OptionalDouble elevation, Optional<EdgeInsetsGeometry> margin, Optional<Color> connectorColor, OptionalDouble connectorThickness, Optional<BiFunction<Integer, StepState, Widget>> stepIconBuilder, OptionalDouble stepIconHeight, OptionalDouble stepIconWidth, Optional<EdgeInsets> stepIconMargin, Optional<Clip> clipBehavior, Optional<EdgeInsetsGeometry> headerPadding, Optional<EdgeInsetsGeometry> contentPadding) {
@@ -21898,13 +21907,14 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Widget(BackButtonListenerObjSt.child(st)) {};
   }
 
-  public int focusableActionDetectorFocusableActionDetector(Optional<Boolean> enabled, Optional<Boolean> autofocus, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Consumer<Boolean>> onShowFocusHighlight, Optional<Consumer<Boolean>> onShowHoverHighlight, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> includeFocusSemantics, Widget child) {
+  public int focusableActionDetectorFocusableActionDetector(Optional<Boolean> enabled, Optional<Boolean> autofocus, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Boolean> skipTraversal, Optional<Consumer<Boolean>> onShowFocusHighlight, Optional<Consumer<Boolean>> onShowHoverHighlight, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> includeFocusSemantics, Widget child) {
     var st = WidgetFactories.focusableActionDetector(factories);
     var fn = WidgetFactories.FocusableActionDetectorSt.focusableActionDetector(st);
     return retain(WidgetFactories.FocusableActionDetectorSt.focusableActionDetector.invoke(fn, arena, ptrBool(enabled),
       ptrBool(autofocus),
       ptrBool(descendantsAreFocusable),
       ptrBool(descendantsAreTraversable),
+      ptrBool(skipTraversal),
       onShowFocusHighlight.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onShowFocusHighlight.get())) : MemorySegment.NULL,
       onShowHoverHighlight.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onShowHoverHighlight.get())) : MemorySegment.NULL,
       onFocusChange.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onFocusChange.get())) : MemorySegment.NULL,
@@ -21926,6 +21936,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public boolean FocusableActionDetector_readBack_descendantsAreTraversable(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return intToBool(FocusableActionDetectorObjSt.descendantsAreTraversable(st));
+  }
+  public boolean FocusableActionDetector_readBack_skipTraversal(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(FocusableActionDetectorObjSt.skipTraversal(st));
   }
   public boolean FocusableActionDetector_readBack_includeFocusSemantics(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
