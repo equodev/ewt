@@ -530,12 +530,17 @@ bool isInterface(Element? dartClass) {
             (dartClass.isAbstract &&
                 (dartClass.interfaces.any((i) => i.element is ClassElement) ||
                     (dartClass.methods.every((m) => m.isAbstract) &&
-                        (dartClass.fields.isEmpty || dartClass.fields.every((f) => f.getter!.isAbstract))
+                        dartClass.fields.where((f) => !_isMutableStatic(f)).every((f) => f.getter!.isAbstract)
                         && dartClass.allSupertypes.every((s) => isInterface(s.element))))
                 ));
   }
   return false;
 }
+
+/// A static variable that is neither final nor const is a global hook (e.g.
+/// `Listenable.onError` in package:listen), not part of the type's surface, so
+/// it doesn't stop an otherwise abstract class from being a Java interface.
+bool _isMutableStatic(FieldElement f) => f.isStatic && !f.isFinal && !f.isConst;
 
 /// A callback typedef the generator emits: a Flutter typedef instantiated with
 /// its type arguments, or one synthesized for an inline function type and
