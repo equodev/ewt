@@ -1,21 +1,21 @@
 # EWT — Flutter widget coverage
 
-Flutter 3.47.5
+Flutter 3.50.1
 
 ## Summary
 
 | Library | Supported | Total | % |
 |---|---:|---:|---:|
-| Basic widgets | 184 | 295 | 62% |
+| Basic widgets | 184 | 297 | 61% |
 | Material | 157 | 189 | 83% |
 | Cupertino | 31 | 58 | 53% |
-| **Total** | **372** | **542** | **68%** |
+| **Total** | **372** | **544** | **68%** |
 
 ## Basic widgets
 
 _package:flutter/widgets.dart — raw building blocks, no default styling_
 
-**184 of 295 supported**
+**184 of 297 supported**
 
 - [x] AbsorbPointer
 - [x] Align
@@ -284,6 +284,8 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] Shortcuts
 - [ ] SliverAnimatedGrid
 - [ ] SliverAnimatedList
+- [ ] SliverClipRRect
+- [ ] SliverClipRect
 - [ ] SliverCrossAxisExpanded
 - [ ] SliverLayoutBuilder
 - [ ] SliverOverlapAbsorber
