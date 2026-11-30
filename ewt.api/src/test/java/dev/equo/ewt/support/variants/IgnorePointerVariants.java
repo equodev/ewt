@@ -12,8 +12,8 @@ public final class IgnorePointerVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("ignorePointer_allSet", List.of(PropExpectation.equalTo("ignoring", true), PropExpectation.equalTo("ignoringSemantics", true), PropExpectation.notNull("child"))),
-          Map.entry("ignorePointer_boundary", List.of(PropExpectation.equalTo("ignoring", false), PropExpectation.equalTo("ignoringSemantics", false), PropExpectation.notNull("child")))
+          Map.entry("ignorePointer_allSet", List.of(PropExpectation.equalTo("ignoring", true), PropExpectation.notNull("child"))),
+          Map.entry("ignorePointer_boundary", List.of(PropExpectation.equalTo("ignoring", false), PropExpectation.notNull("child")))
       );
 
   public static Widget ignorePointer_required() {
@@ -21,11 +21,11 @@ public final class IgnorePointerVariants {
   }
 
   public static Widget ignorePointer_allSet() {
-    return IgnorePointer.ignorePointer().ignoring(true).ignoringSemantics(true).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return IgnorePointer.ignorePointer().ignoring(true).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget ignorePointer_boundary() {
-    return IgnorePointer.ignorePointer().ignoring(false).ignoringSemantics(false).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return IgnorePointer.ignorePointer().ignoring(false).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
 }
