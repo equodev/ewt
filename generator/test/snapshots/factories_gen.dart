@@ -9605,7 +9605,36 @@ AlertDialogObjSt alertDialogAlertDialog(ffi.Pointer<DartObj> icon, ffi.Pointer<D
   return _createAlertDialogObjSt(w);
 }
 AlertDialogObjSt alertDialogAdaptive(ffi.Pointer<DartObj> icon, ffi.Pointer<DartObj> iconPadding, ffi.Pointer<DartObj> iconColor, ffi.Pointer<DartObj> title, ffi.Pointer<DartObj> titlePadding, ffi.Pointer<DartObj> titleTextStyle, ffi.Pointer<DartObj> content, ffi.Pointer<DartObj> contentPadding, ffi.Pointer<DartObj> contentTextStyle, ffi.Pointer<ArrayC> actions, ffi.Pointer<DartObj> actionsPadding, ffi.Pointer<ffi.Int> actionsAlignment, ffi.Pointer<ffi.Int> actionsOverflowAlignment, ffi.Pointer<ffi.Int> actionsOverflowDirection, ffi.Pointer<ffi.Double> actionsOverflowButtonSpacing, ffi.Pointer<DartObj> buttonPadding, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<ffi.Double> elevation, ffi.Pointer<DartObj> shadowColor, ffi.Pointer<DartObj> surfaceTintColor, ffi.Pointer<ffi.Char> semanticLabel, ffi.Pointer<DartObj> insetPadding, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<DartObj> shape, ffi.Pointer<DartObj> alignment, ffi.Pointer<DartObj> constraints, ffi.Pointer<ffi.Int> scrollable, ffi.Pointer<DartObj> insetAnimationDuration, ffi.Pointer<DartObj> insetAnimationCurve) {
-  final w = AlertDialog.adaptive(icon: icon.objOrNul(),
+  final w = insetPadding == ffi.nullptr
+      ? AlertDialog.adaptive(icon: icon.objOrNul(),
+      iconPadding: iconPadding.objOrNul(),
+      iconColor: iconColor.objOrNul(),
+      title: title.objOrNul(),
+      titlePadding: titlePadding.objOrNul(),
+      titleTextStyle: titleTextStyle.objOrNul(),
+      content: content.objOrNul(),
+      contentPadding: contentPadding.objOrNul(),
+      contentTextStyle: contentTextStyle.objOrNul(),
+      actions: actions.listOrNul(),
+      actionsPadding: actionsPadding.objOrNul(),
+      actionsAlignment: actionsAlignment.enumOrNul(MainAxisAlignment.values),
+      actionsOverflowAlignment: actionsOverflowAlignment.enumOrNul(OverflowBarAlignment.values),
+      actionsOverflowDirection: actionsOverflowDirection.enumOrNul(VerticalDirection.values),
+      actionsOverflowButtonSpacing: actionsOverflowButtonSpacing.doubleOrNul(),
+      buttonPadding: buttonPadding.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      elevation: elevation.doubleOrNul(),
+      shadowColor: shadowColor.objOrNul(),
+      surfaceTintColor: surfaceTintColor.objOrNul(),
+      semanticLabel: semanticLabel.strOrNul(),
+      clipBehavior: clipBehavior.enumOrNul(Clip.values),
+      shape: shape.objOrNul(),
+      alignment: alignment.objOrNul(),
+      constraints: constraints.objOrNul(),
+      scrollable: scrollable.boolOr(false),
+      insetAnimationDuration: insetAnimationDuration.objOr(const Duration(milliseconds: 100)),
+      insetAnimationCurve: insetAnimationCurve.objOr(Curves.decelerate))
+      : AlertDialog.adaptive(icon: icon.objOrNul(),
       iconPadding: iconPadding.objOrNul(),
       iconColor: iconColor.objOrNul(),
       title: title.objOrNul(),
@@ -9632,8 +9661,8 @@ AlertDialogObjSt alertDialogAdaptive(ffi.Pointer<DartObj> icon, ffi.Pointer<Dart
       alignment: alignment.objOrNul(),
       constraints: constraints.objOrNul(),
       scrollable: scrollable.boolOr(false),
-      insetAnimationDuration: insetAnimationDuration.objOr(null),
-      insetAnimationCurve: insetAnimationCurve.objOr(null));
+      insetAnimationDuration: insetAnimationDuration.objOr(const Duration(milliseconds: 100)),
+      insetAnimationCurve: insetAnimationCurve.objOr(Curves.decelerate));
   return _createAlertDialogObjSt(w);
 }
 AlertDialogObjSt _createAlertDialogObjSt(AlertDialog? w) {

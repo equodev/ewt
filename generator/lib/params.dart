@@ -354,7 +354,54 @@ class Params {
     return '${param.thisOrAncestorOfType<ClassElement>()!.name}.$defaultValue';
   }
 
+  /// The parameter whose declaration states [param]'s default value.
+  ///
+  /// A redirecting factory (`const factory AlertDialog.adaptive({EdgeInsets
+  /// insetPadding, …}) = _AdaptiveAlertDialog;`) and a bare `super.x` declare
+  /// the param without a default; the value lives on the constructor they
+  /// forward to. Follows those hops until one states a default.
+  static FormalParameterElement _defaultSource(FormalParameterElement param) {
+    var current = param;
+    while (current.defaultValueCode == null) {
+      FormalParameterElement? next;
+      if (current is SuperFormalParameterElement) {
+        next = current.superConstructorParameter;
+      } else {
+        final owner = current.enclosingElement;
+        if (owner is ConstructorElement) {
+          next = owner.redirectedConstructor?.formalParameters
+              .where((p) => p.name == current.name)
+              .firstOrNull;
+        }
+      }
+      if (next == null) break;
+      current = next;
+    }
+    return current;
+  }
+
+  /// True for an optional object param the factory can only leave out, never
+  /// fill in: its type is non-nullable and no constructor in its forwarding
+  /// chain states a default for it.
+  ///
+  /// `AlertDialog.adaptive` declares `EdgeInsets insetPadding` this way; the
+  /// private class it redirects to takes `EdgeInsets?` and resolves null
+  /// against the theme. There is no expression to pass that means "unset".
+  static bool hasNoDefaultToPass(Types types, FormalParameterElement param) {
+    final t = param.type;
+    return param.isNamed &&
+        param.isOptional &&
+        t is InterfaceType &&
+        t.nullabilitySuffix == NullabilitySuffix.none &&
+        !isPrimitive(t) &&
+        !t.isDartCoreList &&
+        t.element is! EnumElement &&
+        types.getHandler(t) == null &&
+        defaultObjCode(param) == null;
+  }
+
   static String? defaultObjCode(FormalParameterElement param) {
+    param = _defaultSource(param);
     if (param.defaultValueCode == null) {
       return null;
     }
