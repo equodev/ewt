@@ -330,7 +330,8 @@ coverage:commit:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
   script:
-    - (cd "$CI_PROJECT_DIR/generator" && flutter pub get && dart tool/coverage_audit.dart)
+    # pubspec.lock re-owned by the container UID before `pub get`: see generator_tests.
+    - (cd "$CI_PROJECT_DIR/generator" && cp pubspec.lock pubspec.lock.new && mv pubspec.lock.new pubspec.lock && flutter pub get && dart tool/coverage_audit.dart)
     - |
       # On MRs / non-default branches there's nothing to compare or commit — the
       # auto-refresh only runs on $CI_DEFAULT_BRANCH. Short-circuit here so we
@@ -368,7 +369,8 @@ flutter:test:web:
     - job: release_gate
       optional: true
   script:
-    - cd widgets_web && flutter pub get && flutter test
+    # pubspec.lock re-owned by the container UID before `pub get`: see generator_tests.
+    - cd widgets_web && cp pubspec.lock pubspec.lock.new && mv pubspec.lock.new pubspec.lock && flutter pub get && flutter test
 
 flutter:linux:
   stage: flutter
@@ -385,7 +387,8 @@ flutter:linux:
     # from runtime widget payloads, so icon tree-shaking (enforced since Flutter 3.47 on
     # Linux, already enforced on macOS) will reject the non-const invocations. Keep in sync
     # with the macOS + Windows build commands.
-    - cd widgets/example && flutter pub get && flutter build linux --release --no-tree-shake-icons
+    # pubspec.lock re-owned by the container UID before `pub get`: see generator_tests.
+    - cd widgets/example && cp pubspec.lock pubspec.lock.new && mv pubspec.lock.new pubspec.lock && flutter pub get && flutter build linux --release --no-tree-shake-icons
   # Only what ewt.api's copyNativeLibs / copyFlutterData read, not the cmake intermediates.
   artifacts:
     paths:
