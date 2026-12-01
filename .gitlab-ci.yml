@@ -1129,14 +1129,15 @@ publish_ewt_evolve_p2:
       allow_failure: true
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
 
-# An Evolve release refreshes the POCs right away, before this rebuild publishes, so the POCs with
-# EWT come back blocked (no EWT build for the new Evolve yet). Once the p2 is out, refresh again: the
-# binaries already current are skipped, so only those blocked ones are patched. evolve-pocs runs
-# one refresh at a time (resource_group poc-refresh), so this waits for the first one to finish.
-trigger_poc_refresh:
-  stage: release
-  needs:
-    - publish_ewt_evolve_p2
+# The POC refresh of an Evolve release. swt-flutter triggers this rebuild, not evolve-pocs, so the
+# POCs are patched once the EWT build for the new Evolve is published: patched any earlier, every POC
+# with EWT is left EWT_REBUILD_PENDING on the previous Evolve.
+#
+# It sends POC_REFRESH and POC_RUN_TESTS and nothing else: evolve-pocs' .poc_rules stand down a
+# pipeline-source trigger carrying POC_FORCE, POC_CLI_VERSION, POC_ONLY, POC_ONBOARD, POC_BRAND or
+# POC_REBRAND. inherit:variables:false keeps this pipeline's globals out of it; the job's own
+# variables still reach evolve-pocs. allow_failure: the release is already published.
+.poc_refresh_trigger:
   inherit:
     variables: false
   variables:
@@ -1148,8 +1149,24 @@ trigger_poc_refresh:
     forward:
       pipeline_variables: false
   allow_failure: true
+
+trigger_poc_refresh:
+  extends: .poc_refresh_trigger
+  stage: release
+  needs:
+    - publish_ewt_evolve_p2
   rules:
     - if: '$CI_PIPELINE_SOURCE == "pipeline" && $EVOLVE_RELEASE_VERSION && $PUBLISH_CHANNEL == null'
+
+# A rebuild that fails still refreshes the POCs without EWT; the ones with EWT stay on the previous
+# Evolve. Retrying the failed job and publishing then runs trigger_poc_refresh, which patches only
+# those, since evolve-pocs skips the binaries already current.
+trigger_poc_refresh_without_ewt:
+  extends: .poc_refresh_trigger
+  stage: .post
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "pipeline" && $EVOLVE_RELEASE_VERSION && $PUBLISH_CHANNEL == null'
+      when: on_failure
 
 # =============================================================================
 # RELEASE STAGE (cont.)
