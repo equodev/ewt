@@ -4,6 +4,7 @@ import dev.equo.ewt.Widget;
 import dev.equo.ewt.support.variants.PropExpectation;
 
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.List;
 
 /**
@@ -32,6 +33,10 @@ public final class GetterRoundTrip {
                 // render assertion already validated the widget is on-screen.
                 continue;
             }
+            // A static method named after the param is a factory, not a getter:
+            // `Transform.scale()` returns a builder for the `Transform.scale`
+            // constructor, whose `scale` param has no field to read back.
+            if (Modifier.isStatic(m.getModifiers())) continue;
             Object actual;
             try {
                 actual = m.invoke(widget);

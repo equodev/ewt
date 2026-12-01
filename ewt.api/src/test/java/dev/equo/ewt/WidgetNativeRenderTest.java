@@ -41,6 +41,9 @@ public class WidgetNativeRenderTest extends FlutterRenderTestBase {
         SnapshotNode n = node.get();
         assertTrue(n.hasSize(),
             () -> widgetName + " has no RenderObject size (t=" + n.type() + ")");
+        assertTrue(Double.isFinite(n.width()) && Double.isFinite(n.height()),
+            () -> widgetName + " has a non-finite size " + n.width() + "×" + n.height()
+                + " — it was laid out under unbounded constraints (snapshot: " + snap.summary() + ")");
         assertTrue(n.width() > 0,
             () -> widgetName + " width=" + n.width() + " (snapshot: " + snap.summary() + ")");
         assertTrue(n.height() > 0,

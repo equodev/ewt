@@ -74,22 +74,35 @@ For every row:
 2. `engine.requestRebuild()` posts a job to the GTK main loop; Dart's
    rebuild handler bumps the frame id, arms the snapshot capture, and
    mutates the `ValueNotifier<Widget>` that feeds Flutter's root.
-3. Flutter runs a rebuild + layout + paint cycle. The persistent-frame
-   callback fires, walks the element tree depth-first, and pushes a JSON
+3. Flutter runs a rebuild + layout + paint cycle. Once the frame's own
+   post-frame callbacks have run (so anything the frame can still raise,
+   such as a hover delivered by the mouse tracker, is already recorded), a
+   post-frame callback walks the element tree depth-first and pushes a JSON
    snapshot back to Java via an FFM upcall.
-4. Java asserts:
+4. Java swaps the root back to a sterile `SizedBox()` and waits for that
+   frame too, then asserts:
    - the snapshot contains a `{"t":"Text",…}` node,
-   - that node has `hasSize == true` with `width > 0` and `height > 0`,
-   - the `FlutterErrorCollector` window `(preFrameId, postFrameId]` is
-     empty (no captured `FlutterError.onError`),
+   - that node has `hasSize == true` with a finite `width > 0` and
+     `height > 0`,
+   - the `FlutterErrorCollector` window `(preFrameId, unmountFrameId]` is
+     empty (no captured `FlutterError.onError` while the variant was
+     mounted or being disposed),
    - for `_allSet` and `_boundary`, every param that was set is verified
      against a `PropExpectation` — primitives/enums via `equalTo`,
      complex values via `notNull`. Reflection invokes the getter
      homonymous with the constructor param.
 
-After each variant the harness sets root to a sterile `SizedBox()` and
-waits one frame — a cooldown so Dart tickers and animation controllers
-from the previous variant get a chance to dispose before the next mount.
+The unmount in step 4 happens for every variant, whether it rendered,
+raised or timed out, and the next variant does not start until the unmount
+frame has arrived. That is what keeps one variant's leftovers (a broken
+tree, a slow frame still in flight, tickers and animation controllers)
+from failing the variant that runs after it.
+
+A mount or unmount frame has 20 seconds to arrive. A variant whose mount
+frame is late fails alone. If the unmount frame is late the engine is
+wedged: the remaining variants fail fast naming that cause, and the engine
+shuts down. This supersedes the "5 seconds, three consecutive timeouts"
+policy described in ADR-0009.
 
 ## Coverage today
 
