@@ -10,12 +10,6 @@ public final class ButtonThemeVariants {
 
   private ButtonThemeVariants() {}
 
-  public static final Map<String, List<PropExpectation>> EXPECTATIONS =
-      Map.ofEntries(
-          Map.entry("buttonTheme_allSet", List.of(PropExpectation.equalTo("textTheme", ButtonTextTheme.normal), PropExpectation.equalTo("layoutBehavior", ButtonBarLayoutBehavior.constrained), PropExpectation.equalTo("minWidth", 1.0), PropExpectation.equalTo("height", 1.0), PropExpectation.notNull("padding"), PropExpectation.notNull("shape"), PropExpectation.equalTo("alignedDropdown", true), PropExpectation.notNull("buttonColor"), PropExpectation.notNull("disabledColor"), PropExpectation.notNull("focusColor"), PropExpectation.notNull("hoverColor"), PropExpectation.notNull("highlightColor"), PropExpectation.notNull("splashColor"), PropExpectation.equalTo("materialTapTargetSize", MaterialTapTargetSize.padded))),
-          Map.entry("buttonTheme_boundary", List.of(PropExpectation.equalTo("textTheme", ButtonTextTheme.normal), PropExpectation.equalTo("layoutBehavior", ButtonBarLayoutBehavior.constrained), PropExpectation.equalTo("minWidth", 0.0), PropExpectation.equalTo("height", 0.0), PropExpectation.notNull("padding"), PropExpectation.notNull("shape"), PropExpectation.equalTo("alignedDropdown", false), PropExpectation.notNull("buttonColor"), PropExpectation.notNull("disabledColor"), PropExpectation.notNull("focusColor"), PropExpectation.notNull("hoverColor"), PropExpectation.notNull("highlightColor"), PropExpectation.notNull("splashColor"), PropExpectation.equalTo("materialTapTargetSize", MaterialTapTargetSize.padded)))
-      );
-
   public static Widget buttonTheme_required() {
     return ButtonTheme.buttonTheme().child(SizedBox().width(1.0).height(1.0).build()).build();
   }

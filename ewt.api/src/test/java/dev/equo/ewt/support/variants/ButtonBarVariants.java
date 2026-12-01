@@ -17,15 +17,15 @@ public final class ButtonBarVariants {
       );
 
   public static Widget buttonBar_required() {
-    return ButtonBar.buttonBar().build();
+    return ButtonBar.buttonBar().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget buttonBar_allSet() {
-    return ButtonBar.buttonBar().alignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).buttonTextTheme(ButtonTextTheme.normal).buttonMinWidth(1.0).buttonHeight(1.0).buttonPadding(EdgeInsets_all(8.0).build()).buttonAlignedDropdown(true).layoutBehavior(ButtonBarLayoutBehavior.constrained).overflowDirection(VerticalDirection.up).overflowButtonSpacing(1.0).build();
+    return ButtonBar.buttonBar().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).alignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).buttonTextTheme(ButtonTextTheme.normal).buttonMinWidth(1.0).buttonHeight(1.0).buttonPadding(EdgeInsets_all(8.0).build()).buttonAlignedDropdown(true).layoutBehavior(ButtonBarLayoutBehavior.constrained).overflowDirection(VerticalDirection.up).overflowButtonSpacing(1.0).build();
   }
 
   public static Widget buttonBar_boundary() {
-    return ButtonBar.buttonBar().alignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).buttonTextTheme(ButtonTextTheme.normal).buttonMinWidth(0.0).buttonHeight(0.0).buttonPadding(EdgeInsets_all(8.0).build()).buttonAlignedDropdown(false).layoutBehavior(ButtonBarLayoutBehavior.constrained).overflowDirection(VerticalDirection.up).overflowButtonSpacing(0.0).build();
+    return ButtonBar.buttonBar().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).alignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).buttonTextTheme(ButtonTextTheme.normal).buttonMinWidth(0.0).buttonHeight(0.0).buttonPadding(EdgeInsets_all(8.0).build()).buttonAlignedDropdown(false).layoutBehavior(ButtonBarLayoutBehavior.constrained).overflowDirection(VerticalDirection.up).overflowButtonSpacing(0.0).build();
   }
 
 }

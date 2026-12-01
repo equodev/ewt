@@ -15,11 +15,11 @@ public final class InkVariants {
   }
 
   public static Widget ink_allSet() {
-    return Material.material().child(Ink.ink().padding(EdgeInsets_all(8.0).build()).color(Color(0xff0000ff).build()).decoration(BoxDecoration.boxDecoration().build()).width(1.0).height(1.0).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
+    return Material.material().child(Ink.ink().padding(EdgeInsets_all(8.0).build()).color(Color(0xff0000ff).build()).width(1.0).height(1.0).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
   }
 
   public static Widget ink_boundary() {
-    return Material.material().child(Ink.ink().padding(EdgeInsets_all(8.0).build()).color(Color(0xff0000ff).build()).decoration(BoxDecoration.boxDecoration().build()).width(0.0).height(0.0).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
+    return Material.material().child(Ink.ink().padding(EdgeInsets_all(8.0).build()).color(Color(0xff0000ff).build()).width(0.0).height(0.0).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
   }
 
 }

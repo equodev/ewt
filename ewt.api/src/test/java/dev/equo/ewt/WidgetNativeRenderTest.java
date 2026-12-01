@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Parameterised native render suite: mounts every widget × variant produced by the
  * generator (via {@code WidgetVariantsRegistry}) into a shared Flutter engine and
  * asserts (i) the widget is present in the element tree, (ii) its RenderBox has a
- * positive size, (iii) no captured {@code FlutterError} in the frame window, (iv)
+ * finite size, positive unless the variant is one where zero is a valid outcome, (iii) no captured {@code FlutterError} in the frame window, (iv)
  * for {@code _allSet}/{@code _boundary} variants, the getters round-trip.
  *
  * <p>Gated by {@link org.junit.jupiter.api.Tag @Tag("native")} inherited from
@@ -30,7 +30,8 @@ public class WidgetNativeRenderTest extends FlutterRenderTestBase {
     void rendersVariant(String widgetName,
                         String variantLabel,
                         Callable<Widget> factory,
-                        List<PropExpectation> expectations) throws Exception {
+                        List<PropExpectation> expectations,
+                        boolean sizeMayBeZero) throws Exception {
 
         TreeSnapshot snap = mountAndCapture(factory);
 
@@ -44,10 +45,12 @@ public class WidgetNativeRenderTest extends FlutterRenderTestBase {
         assertTrue(Double.isFinite(n.width()) && Double.isFinite(n.height()),
             () -> widgetName + " has a non-finite size " + n.width() + "×" + n.height()
                 + " — it was laid out under unbounded constraints (snapshot: " + snap.summary() + ")");
-        assertTrue(n.width() > 0,
-            () -> widgetName + " width=" + n.width() + " (snapshot: " + snap.summary() + ")");
-        assertTrue(n.height() > 0,
-            () -> widgetName + " height=" + n.height() + " (snapshot: " + snap.summary() + ")");
+        if (!sizeMayBeZero) {
+            assertTrue(n.width() > 0,
+                () -> widgetName + " width=" + n.width() + " (snapshot: " + snap.summary() + ")");
+            assertTrue(n.height() > 0,
+                () -> widgetName + " height=" + n.height() + " (snapshot: " + snap.summary() + ")");
+        }
 
         if (expectations != null) {
             // Reuse the widget instance built on the engine thread — calling

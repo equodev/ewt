@@ -11,7 +11,7 @@ public final class AutomaticKeepAliveVariants {
   private AutomaticKeepAliveVariants() {}
 
   public static Widget automaticKeepAlive_required() {
-    return AutomaticKeepAlive.automaticKeepAlive(SizedBox().width(1.0).height(1.0).build()).build();
+    return ListView.listView().addAutomaticKeepAlives(false).addRepaintBoundaries(false).addSemanticIndexes(false).children(List.<WidgetI>of(AutomaticKeepAlive.automaticKeepAlive(SizedBox().width(1.0).height(1.0).build()).build())).build();
   }
 
 }

@@ -49,7 +49,18 @@ const _sliverScaffold =
 const _stackScaffold =
     'dev.equo.ewt.Stack.stack().children(List.<WidgetI>of({inner})).build()';
 
-const _rowScaffold = 'Row.row().children(List.<WidgetI>of({inner})).build()';
+// Stretch on the cross axis: Spacer has no extent of its own there (it is an
+// Expanded around a SizedBox.shrink), and a Row that centers its children
+// lays it out zero high.
+const _rowScaffold = 'Row.row().crossAxisAlignment(CrossAxisAlignment.stretch)'
+    '.children(List.<WidgetI>of({inner})).build()';
+
+// A sliver list that puts its child directly under the RenderSliverList, with
+// none of the wrappers ListView adds by default. A widget that applies
+// KeepAliveParentData needs that parent.
+const _bareListScaffold = 'ListView.listView()'
+    '.addAutomaticKeepAlives(false).addRepaintBoundaries(false).addSemanticIndexes(false)'
+    '.children(List.<WidgetI>of({inner})).build()';
 
 const _materialScaffold = 'Material.material().child({inner}).build()';
 
@@ -76,6 +87,9 @@ const Map<String, ScaffoldEntry> _scaffolds = {
   'Flexible': ScaffoldEntry(_rowScaffold),
   'Spacer': ScaffoldEntry(_rowScaffold),
 
+  // Builds a KeepAlive, which writes KeepAliveParentData on its child.
+  'AutomaticKeepAlive': ScaffoldEntry(_bareListScaffold),
+
   // Tab system widgets
   'Tab': ScaffoldEntry(_defaultTabCtrlScaffold),
   'TabBar': ScaffoldEntry(_defaultTabCtrlScaffold),
@@ -100,6 +114,10 @@ const Map<String, ScaffoldEntry> _scaffolds = {
   'PopupMenuItem':
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   'Ink':
+      ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
+  'InkWell':
+      ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
+  'SimpleDialogOption':
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   'ElevatedButton':
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),

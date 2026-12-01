@@ -11,19 +11,19 @@ public final class TooltipVariants {
   private TooltipVariants() {}
 
   public static Widget tooltip_required() {
-    return Material.material().child(Tooltip.tooltip().build()).build();
+    return Material.material().child(Tooltip.tooltip().message("hello").build()).build();
   }
 
   public static Widget tooltip_allSet() {
-    return Material.material().child(Tooltip.tooltip().message("hello").height(1.0).constraints(BoxConstraints.boxConstraints().build()).padding(EdgeInsets_all(8.0).build()).margin(EdgeInsets_all(8.0).build()).verticalOffset(1.0).preferBelow(true).excludeFromSemantics(true).decoration(BoxDecoration.boxDecoration().build()).textStyle(TextStyle.textStyle().build()).textAlign(TextAlign.left).waitDuration(Duration.duration().milliseconds(200).build()).showDuration(Duration.duration().milliseconds(200).build()).exitDuration(Duration.duration().milliseconds(200).build()).enableTapToDismiss(true).triggerMode(TooltipTriggerMode.manual).enableFeedback(true).onTriggered(() -> {}).ignorePointer(true).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
+    return Material.material().child(Tooltip.tooltip().message("hello").height(1.0).padding(EdgeInsets_all(8.0).build()).margin(EdgeInsets_all(8.0).build()).verticalOffset(1.0).preferBelow(true).excludeFromSemantics(true).decoration(BoxDecoration.boxDecoration().build()).textStyle(TextStyle.textStyle().build()).textAlign(TextAlign.left).waitDuration(Duration.duration().milliseconds(200).build()).showDuration(Duration.duration().milliseconds(200).build()).exitDuration(Duration.duration().milliseconds(200).build()).enableTapToDismiss(true).triggerMode(TooltipTriggerMode.manual).enableFeedback(true).onTriggered(() -> {}).ignorePointer(true).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
   }
 
   public static Widget tooltip_boundary() {
-    return Material.material().child(Tooltip.tooltip().message("").height(0.0).constraints(BoxConstraints.boxConstraints().build()).padding(EdgeInsets_all(8.0).build()).margin(EdgeInsets_all(8.0).build()).verticalOffset(0.0).preferBelow(false).excludeFromSemantics(false).decoration(BoxDecoration.boxDecoration().build()).textStyle(TextStyle.textStyle().build()).textAlign(TextAlign.left).waitDuration(Duration.duration().build()).showDuration(Duration.duration().build()).exitDuration(Duration.duration().build()).enableTapToDismiss(false).triggerMode(TooltipTriggerMode.manual).enableFeedback(false).onTriggered(() -> {}).ignorePointer(false).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
+    return Material.material().child(Tooltip.tooltip().message("hello").height(0.0).padding(EdgeInsets_all(8.0).build()).margin(EdgeInsets_all(8.0).build()).verticalOffset(0.0).preferBelow(false).excludeFromSemantics(false).decoration(BoxDecoration.boxDecoration().build()).textStyle(TextStyle.textStyle().build()).textAlign(TextAlign.left).waitDuration(Duration.duration().build()).showDuration(Duration.duration().build()).exitDuration(Duration.duration().build()).enableTapToDismiss(false).triggerMode(TooltipTriggerMode.manual).enableFeedback(false).onTriggered(() -> {}).ignorePointer(false).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
   }
 
   public static Widget tooltip_callbackWired() {
-    return Material.material().child(Tooltip.tooltip().onTriggered(() -> {}).build()).build();
+    return Material.material().child(Tooltip.tooltip().message("hello").onTriggered(() -> {}).build()).build();
   }
 
 }

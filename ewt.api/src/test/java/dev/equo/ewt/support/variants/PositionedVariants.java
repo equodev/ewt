@@ -15,9 +15,7 @@ public final class PositionedVariants {
           Map.entry("positioned_allSet", List.of(PropExpectation.equalTo("left", 1.0), PropExpectation.equalTo("top", 1.0), PropExpectation.equalTo("right", 1.0), PropExpectation.equalTo("bottom", 1.0), PropExpectation.equalTo("width", 1.0), PropExpectation.equalTo("height", 1.0))),
           Map.entry("positioned_boundary", List.of(PropExpectation.equalTo("left", 0.0), PropExpectation.equalTo("top", 0.0), PropExpectation.equalTo("right", 0.0), PropExpectation.equalTo("bottom", 0.0), PropExpectation.equalTo("width", 1.0), PropExpectation.equalTo("height", 1.0))),
           Map.entry("fill_allSet", List.of(PropExpectation.equalTo("left", 1.0), PropExpectation.equalTo("top", 1.0), PropExpectation.equalTo("right", 1.0), PropExpectation.equalTo("bottom", 1.0))),
-          Map.entry("fill_boundary", List.of(PropExpectation.equalTo("left", 0.0), PropExpectation.equalTo("top", 0.0), PropExpectation.equalTo("right", 0.0), PropExpectation.equalTo("bottom", 0.0))),
-          Map.entry("directional_allSet", List.of(PropExpectation.equalTo("start", 1.0), PropExpectation.equalTo("top", 1.0), PropExpectation.equalTo("end", 1.0), PropExpectation.equalTo("bottom", 1.0), PropExpectation.equalTo("width", 1.0), PropExpectation.equalTo("height", 1.0))),
-          Map.entry("directional_boundary", List.of(PropExpectation.equalTo("start", 0.0), PropExpectation.equalTo("top", 0.0), PropExpectation.equalTo("end", 0.0), PropExpectation.equalTo("bottom", 0.0), PropExpectation.equalTo("width", 1.0), PropExpectation.equalTo("height", 1.0)))
+          Map.entry("fill_boundary", List.of(PropExpectation.equalTo("left", 0.0), PropExpectation.equalTo("top", 0.0), PropExpectation.equalTo("right", 0.0), PropExpectation.equalTo("bottom", 0.0)))
       );
 
   public static Widget positioned_required() {

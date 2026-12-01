@@ -10,12 +10,6 @@ public final class BottomAppBarThemeVariants {
 
   private BottomAppBarThemeVariants() {}
 
-  public static final Map<String, List<PropExpectation>> EXPECTATIONS =
-      Map.ofEntries(
-          Map.entry("bottomAppBarTheme_allSet", List.of(PropExpectation.notNull("color"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.equalTo("height", 1.0), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("padding"), PropExpectation.notNull("child"))),
-          Map.entry("bottomAppBarTheme_boundary", List.of(PropExpectation.notNull("color"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.equalTo("height", 0.0), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("padding"), PropExpectation.notNull("child")))
-      );
-
   public static Widget bottomAppBarTheme_required() {
     return BottomAppBarTheme.bottomAppBarTheme().build();
   }

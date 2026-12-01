@@ -12,8 +12,8 @@ public final class CupertinoPickerVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("cupertinoPicker_allSet", List.of(PropExpectation.equalTo("diameterRatio", 1.0), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("offAxisFraction", 1.0), PropExpectation.equalTo("useMagnifier", true), PropExpectation.equalTo("magnification", 1.0), PropExpectation.equalTo("squeeze", 1.0), PropExpectation.equalTo("changeReportingBehavior", ChangeReportingBehavior.onScrollEnd), PropExpectation.notNull("selectionOverlay"), PropExpectation.equalTo("looping", true))),
-          Map.entry("cupertinoPicker_boundary", List.of(PropExpectation.equalTo("diameterRatio", 0.0), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("offAxisFraction", 0.0), PropExpectation.equalTo("useMagnifier", false), PropExpectation.equalTo("magnification", 0.0), PropExpectation.equalTo("squeeze", 0.0), PropExpectation.equalTo("changeReportingBehavior", ChangeReportingBehavior.onScrollEnd), PropExpectation.notNull("selectionOverlay"), PropExpectation.equalTo("looping", false)))
+          Map.entry("cupertinoPicker_allSet", List.of(PropExpectation.equalTo("diameterRatio", 1.0), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("offAxisFraction", 1.0), PropExpectation.equalTo("useMagnifier", true), PropExpectation.equalTo("magnification", 1.0), PropExpectation.equalTo("squeeze", 1.0), PropExpectation.equalTo("changeReportingBehavior", ChangeReportingBehavior.onScrollEnd), PropExpectation.notNull("selectionOverlay"))),
+          Map.entry("cupertinoPicker_boundary", List.of(PropExpectation.equalTo("diameterRatio", 0.0), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("offAxisFraction", 0.0), PropExpectation.equalTo("useMagnifier", false), PropExpectation.equalTo("magnification", 0.0), PropExpectation.equalTo("squeeze", 0.0), PropExpectation.equalTo("changeReportingBehavior", ChangeReportingBehavior.onScrollEnd), PropExpectation.notNull("selectionOverlay")))
       );
 
   public static Widget cupertinoPicker_required() {

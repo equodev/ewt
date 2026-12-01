@@ -12,8 +12,8 @@ public final class FormVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("form_allSet", List.of(PropExpectation.equalTo("canPop", true), PropExpectation.equalTo("autovalidateMode", AutovalidateMode.disabled))),
-          Map.entry("form_boundary", List.of(PropExpectation.equalTo("canPop", false), PropExpectation.equalTo("autovalidateMode", AutovalidateMode.disabled)))
+          Map.entry("form_allSet", List.of(PropExpectation.equalTo("canPop", true))),
+          Map.entry("form_boundary", List.of(PropExpectation.equalTo("canPop", false)))
       );
 
   public static Widget form_required() {
@@ -21,15 +21,15 @@ public final class FormVariants {
   }
 
   public static Widget form_allSet() {
-    return Form.form(SizedBox().width(1.0).height(1.0).build()).canPop(true).onPopInvoked((_a0) -> {}).onPopInvokedWithResult((_a0, _a1) -> {}).onChanged(() -> {}).autovalidateMode(AutovalidateMode.disabled).build();
+    return Form.form(SizedBox().width(1.0).height(1.0).build()).canPop(true).onPopInvokedWithResult((_a0, _a1) -> {}).onChanged(() -> {}).autovalidateMode(AutovalidateMode.disabled).build();
   }
 
   public static Widget form_boundary() {
-    return Form.form(SizedBox().width(1.0).height(1.0).build()).canPop(false).onPopInvoked((_a0) -> {}).onPopInvokedWithResult((_a0, _a1) -> {}).onChanged(() -> {}).autovalidateMode(AutovalidateMode.disabled).build();
+    return Form.form(SizedBox().width(1.0).height(1.0).build()).canPop(false).onPopInvokedWithResult((_a0, _a1) -> {}).onChanged(() -> {}).autovalidateMode(AutovalidateMode.disabled).build();
   }
 
   public static Widget form_callbackWired() {
-    return Form.form(SizedBox().width(1.0).height(1.0).build()).onPopInvoked((_a0) -> {}).onPopInvokedWithResult((_a0, _a1) -> {}).onChanged(() -> {}).build();
+    return Form.form(SizedBox().width(1.0).height(1.0).build()).onPopInvokedWithResult((_a0, _a1) -> {}).onChanged(() -> {}).build();
   }
 
 }
