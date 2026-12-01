@@ -22,6 +22,16 @@ workflow:
     # is a rebuild, not a pending-release marker). The p2 chain runs via release_gate +
     # publish_ewt_evolve_p2.
     - if: '$CI_PIPELINE_SOURCE == "pipeline"'
+    # An MR that rebuilds the CI image runs on its own tag instead of replacing main's for everyone
+    # (ewt#77). These two conditions are build_docker_image's own, so "this pipeline reads the MR
+    # tag" and "the job that publishes it ran" are the same event. Must precede the plain MR rule.
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_IMAGE || $CI_COMMIT_MESSAGE =~ /\[ci image\]/)'
+      variables: &mr_image_ref
+        FLUTTER_IMAGE_REF: mr-$CI_COMMIT_REF_SLUG
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_MESSAGE !~ /\[ci noimage\]/'
+      changes: &image_inputs
+        - .docker/**/*
+      variables: *mr_image_ref
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -31,6 +41,8 @@ workflow:
         MARK_PIPELINE: "true"
 
 include:
+  # FLUTTER_SDK and JEXTRACT_URL: the versions baked into the CI image (see the note there).
+  - '/.docker/versions.yml'
   - '/.ci/shared-templates.yml'
 
 variables:
@@ -43,9 +55,18 @@ variables:
   # wrapper distribution (~gradle-8.10.2-bin.zip, ~6-7 min cold download on
   # services.gradle.org) and the dependency cache across jobs and pipelines.
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
-  FLUTTER_SDK: "3.50.1"
-  FLUTTER_IMAGE_TAG: $CI_REGISTRY_IMAGE/jdk22.flutter:linux
-  JEXTRACT_URL: "https://download.java.net/java/early_access/jextract/25/2/openjdk-25-jextract+2-4_linux-x64_bin.tar.gz"
+  # --- CI image (ewt#77, ewt#80) ---
+  # The image lives in the Artifact Registry repository swt-flutter uses, next to the GKE runners:
+  # their node pools stream images from it, so a job's container starts without a full pull (on
+  # swt-flutter the pull went from a median 33 s to ~1.5 s, swt-flutter!1270). The ewt- prefix
+  # keeps EWT's images apart from swt-flutter's in the shared repository. To go back to the GitLab
+  # registry, set this to $CI_REGISTRY_IMAGE: build_docker_image logs in to either.
+  CI_IMAGES_REGISTRY: us-central1-docker.pkg.dev/equo-2018/ci-images
+  # The name carries the Flutter version (from .docker/versions.yml), so a bump publishes a new
+  # image and leaves the old one to branches that have not rebased. The ref is `linux` on main;
+  # the workflow rules above switch it to mr-<branch> in an MR that rebuilds the image.
+  FLUTTER_IMAGE_REF: linux
+  FLUTTER_IMAGE_TAG: $CI_IMAGES_REGISTRY/ewt-jdk22.flutter.$FLUTTER_SDK:$FLUTTER_IMAGE_REF
   # --- EWT ↔ Evolve integration (ewt-evolve jar) ---
   # The combined bundle merges Evolve's Dart (swtflutter) with EWT's into ONE snapshot, so the
   # ewt-evolve jar is tied to a SPECIFIC swt-evolve version: the consumer must run that same
@@ -74,9 +95,13 @@ variables:
   # ref, EVOLVE_EE_REF, is resolved by resolve_evolve_ref (and can be pinned like EVOLVE_REF).
 
 # Shared Gradle cache for every job that runs `./gradlew`. Keyed on the
-# wrapper properties file so a Gradle version bump auto-invalidates. Jobs
-# that don't run gradle (docker build, alpine curl helpers) inherit this
-# but never touch it — the cache upload is a no-op when the paths are empty.
+# wrapper properties file so a Gradle version bump auto-invalidates.
+#
+# Pull only (ewt#79): every job used to re-upload it (15-36 s each, 7 times a
+# pipeline, to one key). ewt_api_tests:linux is the one job that pushes it, in
+# every pipeline: not only on main, because this project keeps separate caches
+# for protected branches (ci_separated_caches), so a cache main pushes is never
+# read by an MR pipeline.
 .gradle_cache: &gradle_cache
   key:
     files:
@@ -84,8 +109,16 @@ variables:
   paths:
     - .gradle/wrapper/
     - .gradle/caches/
+  policy: pull
+
+.gradle_cache_push: &gradle_cache_push
+  <<: *gradle_cache
   policy: pull-push
 
+# Builds the CI image only when its inputs (.docker/**) change, or when forced with `[ci image]`
+# in the commit message or CI_IMAGE=true on the pipeline; `[ci noimage]` skips it (ewt#77). In an
+# MR it publishes $FLUTTER_IMAGE_TAG under the MR's own ref (workflow rules), so main and every
+# other MR keep pulling main's image until this one merges; the push to main then rebuilds `linux`.
 build_docker_image:
   stage: docker_build
   image: docker:latest
@@ -101,26 +134,37 @@ build_docker_image:
     - if: '$CI_PIPELINE_SOURCE == "pipeline"'
       when: never
     - if: '$CI_IMAGE'
-    # Rebuild the image inside MRs that change the Dockerfile OR the Flutter
-    # version (FLUTTER_SDK lives in this file and is baked into the image at build
-    # time), so the MR validates the image (and bootstraps a new tag) instead of
-    # failing to pull a tag that only main would ever build — or silently running
-    # on a stale Flutter version.
+    - if: '$CI_COMMIT_MESSAGE =~ /\[ci image\]/'
+    - if: '$CI_COMMIT_MESSAGE =~ /\[ci noimage\]/'
+      when: never
+    # The same list as the workflow rule that switches the MR to its own tag. In an MR pipeline
+    # `changes` is the whole MR diff, so a later push to the MR still rebuilds.
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes: *image_inputs
+    # ...and again once the change lands, to refresh main's tag. Only on a push: `changes` is
+    # always true in a schedule, which would rebuild on every release.
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       changes:
-        paths:
-          - .docker/Dockerfile
-          - .gitlab-ci.yml
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-      changes:
-        paths:
-          - .docker/Dockerfile
-          - .gitlab-ci.yml
+        paths: *image_inputs
         compare_to: $CI_COMMIT_SHA^
   before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - |
+      REGISTRY_HOST="${CI_IMAGES_REGISTRY%%/*}"
+      if [ "$REGISTRY_HOST" = "$CI_REGISTRY" ]; then
+        echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+      else
+        # Artifact Registry, with the same GCP service account key .gcs_upload uses.
+        echo "$service_account" | base64 -d | docker login -u _json_key --password-stdin "https://$REGISTRY_HOST"
+      fi
   script:
-    - docker build --provenance=false --sbom=false --pull --build-arg FLUTTER_VERSION=$FLUTTER_SDK --build-arg JEXTRACT_URL=$JEXTRACT_URL -f .docker/Dockerfile -t "$FLUTTER_IMAGE_TAG" .
+    # Layers cached from main's image (BuildKit inline cache, fetched layer by layer as they hit),
+    # so a change near the end of the Dockerfile does not redo the apt/JDK/Flutter layers. A missing
+    # cache image (first build of a new Flutter version) only warns.
+    - MAIN_IMAGE="$CI_IMAGES_REGISTRY/ewt-jdk22.flutter.$FLUTTER_SDK:linux"
+    - docker build --provenance=false --sbom=false --pull
+        --cache-from "$MAIN_IMAGE" --build-arg BUILDKIT_INLINE_CACHE=1
+        --build-arg FLUTTER_VERSION=$FLUTTER_SDK --build-arg JEXTRACT_URL=$JEXTRACT_URL
+        -f .docker/Dockerfile -t "$FLUTTER_IMAGE_TAG" .
     - docker push "$FLUTTER_IMAGE_TAG"
 
 # Runs on every push to main. Records that a release is pending so the next
@@ -160,7 +204,7 @@ release_gate:
       allow_failure: true
 
 # Regenerates all gitignored monolithic artifacts from generation_index.dart.
-# flutter:* and ewt_build download these artifacts via `needs` so they never
+# flutter:* and ewt_build:* download these artifacts via `needs` so they never
 # need the generator toolchain themselves (critical for macOS/Windows VM runners).
 generate:
   stage: flutter
@@ -277,7 +321,11 @@ generate:
 coverage:commit:
   stage: check
   image: $FLUTTER_IMAGE_TAG
-  needs: []
+  # In an MR that rebuilds the image, $FLUTTER_IMAGE_TAG is the MR's own tag, which exists only
+  # once build_docker_image has pushed it.
+  needs:
+    - job: build_docker_image
+      optional: true
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -338,9 +386,10 @@ flutter:linux:
     # Linux, already enforced on macOS) will reject the non-const invocations. Keep in sync
     # with the macOS + Windows build commands.
     - cd widgets/example && flutter pub get && flutter build linux --release --no-tree-shake-icons
+  # Only what ewt.api's copyNativeLibs / copyFlutterData read, not the cmake intermediates.
   artifacts:
     paths:
-      - widgets/example/build/linux/
+      - widgets/example/build/linux/x64/release/bundle/
     expire_in: 1 week
 
 flutter:macos:
@@ -353,6 +402,10 @@ flutter:macos:
   # target); remove this once that lands.
   allow_failure: true
   stage: flutter
+  # The VM legs clone from scratch (get_sources 18-34 s on macOS vs 3 s on pods); the build needs
+  # only the commit itself (ewt#78).
+  variables:
+    GIT_DEPTH: "1"
   needs:
     - generate
     - job: release_gate
@@ -360,14 +413,18 @@ flutter:macos:
   script:
     - rm -rf widgets/example/build/macos
     - cd widgets/example && flutter pub get && flutter build macos --release --no-tree-shake-icons
+  # Only Build/Products/Release (the .app and libStarter.dylib), which is all ewt.api's copy tasks
+  # read. The whole build/macos (Xcode intermediates included) took 39-53 s to upload (ewt#78).
   artifacts:
     paths:
-      - widgets/example/build/macos/
+      - widgets/example/build/macos/Build/Products/Release/
     expire_in: 1 week
 
 flutter:windows:
   extends: .flutter:windows
   stage: flutter
+  variables:
+    GIT_DEPTH: "1"
   needs:
     - generate
     - job: release_gate
@@ -378,7 +435,7 @@ flutter:windows:
     - powershell.exe -C "\$env:PATH='c:\\flutter\\bin;' + \$env:PATH; flutter pub get; flutter build windows --release --no-tree-shake-icons"
   artifacts:
     paths:
-      - widgets/example/build/windows/
+      - widgets/example/build/windows/x64/runner/Release/
     expire_in: 1 week
 
 # =============================================================================
@@ -447,11 +504,13 @@ generator_tests:
 # NativeLibLoaderTest + EvolveBundleExtractorTest. Needs `generate` for the
 # jextract'd FFM sources under ewt.api/src/main/java/dev/equo/ewt/ffm/.
 # NOTE: :ewt.api:test does NOT trigger :generator:generator (no dependsOn wire),
-# so `generate` still runs exactly once per pipeline — shared with ewt_build.
+# so `generate` still runs exactly once per pipeline — shared with ewt_build:*.
 ewt_api_tests:linux:
   stage: test
   image: $FLUTTER_IMAGE_TAG
-  cache: *gradle_cache
+  # The one job that pushes the Gradle cache (see .gradle_cache): it resolves the widest set of
+  # dependencies (main + test classpaths, JaCoCo) and runs in every MR and main pipeline.
+  cache: *gradle_cache_push
   needs:
     - generate
     - job: build_docker_image
@@ -487,7 +546,7 @@ ewt_api_tests:linux:
 #     DefaultTabController, CupertinoApp, Scaffold) — extend
 #     generator/lib/contextual_scaffolds.dart.
 # Once the pass count is stable at 647/647 for ~1-2 weeks, drop allow_failure
-# and re-add this job to ewt_build.needs to make it a hard merge gate.
+# and re-add this job to the ewt_build:* needs to make it a hard merge gate.
 ewt_native_render:
   stage: test
   image: $FLUTTER_IMAGE_TAG
@@ -534,18 +593,76 @@ ewt_native_render:
 # BUILD STAGE
 # =============================================================================
 
-# ewt.api is JVM bytecode — cross-platform by nature. We compile once on Linux,
-# bundling the flutter artifacts from all three platforms into their respective JARs.
-ewt_build:
+# ewt.api is JVM bytecode — cross-platform by nature. We compile on Linux, bundling each
+# platform's flutter artifacts into its own classifier jar.
+#
+# One job per classifier (ewt#78): a single job packaging all three had to wait for the slowest
+# leg, flutter:macos (a fresh VM, 7-11 min), although the Linux jar was ready ~5 min earlier.
+# Nothing in an MR consumes the macOS/Windows jars (only the release jobs below publish them),
+# so in an MR their packaging is a manual button and ewt_build:linux is the merge gate.
+#
+# -x test: the same tests already ran in ewt_api_tests:linux, which every ewt_build:* needs.
+.ewt_build:
   stage: build
   image: $FLUTTER_IMAGE_TAG
   cache: *gradle_cache
-  # gate: generator_tests + ewt_api_tests:linux must pass before we build for deploy.
-  # ewt_native_render intentionally NOT in this list — see its soft-gate note above.
+# needs, per job below: generate + that OS's flutter:* + the gate (generator_tests and
+# ewt_api_tests:linux must pass before we build for deploy). ewt_native_render intentionally NOT
+# in the gate — see its soft-gate note above.
+
+ewt_build:linux:
+  extends: .ewt_build
   needs:
     - generate
     - flutter:linux
+    - generator_tests
+    - ewt_api_tests:linux
+    - job: build_docker_image
+      optional: true
+    - job: release_gate
+      optional: true
+  # generateVersionEnv in the same Gradle run: one JVM start and configuration instead of two
+  # (ewt#79). Its dotenv (RELEASE_NEXT) reaches the release jobs through this job.
+  script:
+    - ./gradlew :ewt.api:build generateVersionEnv -Pclassifier=linux -x test -DskipFlutterBuild -DskipNativeTests --no-daemon
+  artifacts:
+    paths:
+      - ewt.api/build/libs/ewt.api-*-linux.jar
+      - build/published/version.env
+    reports:
+      dotenv: build/published/version.env
+    expire_in: 1 week
+
+.ewt_build_other_os:
+  extends: .ewt_build
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+      allow_failure: true
+    - when: on_success
+
+ewt_build:macos:
+  extends: .ewt_build_other_os
+  needs:
+    - generate
     - flutter:macos
+    - generator_tests
+    - ewt_api_tests:linux
+    - job: build_docker_image
+      optional: true
+    - job: release_gate
+      optional: true
+  script:
+    - ./gradlew :ewt.api:build -Pclassifier=macos -x test -DskipFlutterBuild -DskipNativeTests --no-daemon
+  artifacts:
+    paths:
+      - ewt.api/build/libs/ewt.api-*-macos.jar
+    expire_in: 1 week
+
+ewt_build:windows:
+  extends: .ewt_build_other_os
+  needs:
+    - generate
     - flutter:windows
     - generator_tests
     - ewt_api_tests:linux
@@ -554,18 +671,10 @@ ewt_build:
     - job: release_gate
       optional: true
   script:
-    - ./gradlew :ewt.api:build -Pclassifier=linux -DskipFlutterBuild -DskipNativeTests --no-daemon
-    - ./gradlew :ewt.api:build -Pclassifier=macos -DskipFlutterBuild -DskipNativeTests --no-daemon
-    - ./gradlew :ewt.api:build -Pclassifier=windows -DskipFlutterBuild -DskipNativeTests --no-daemon
-    - ./gradlew generateVersionEnv --no-daemon
+    - ./gradlew :ewt.api:build -Pclassifier=windows -x test -DskipFlutterBuild -DskipNativeTests --no-daemon
   artifacts:
     paths:
-      - ewt.api/build/libs/ewt.api-*-linux.jar
-      - ewt.api/build/libs/ewt.api-*-macos.jar
       - ewt.api/build/libs/ewt.api-*-windows.jar
-      - build/published/version.env
-    reports:
-      dotenv: build/published/version.env
     expire_in: 1 week
 
 # Resolves the swt-evolve ref ONCE per pipeline and exports it as EVOLVE_REF via dotenv, so every
@@ -679,7 +788,7 @@ ewt_evolve_build:
       optional: true
   # On MRs this is an opt-in manual button (non-blocking) — the integration is heavy and rarely
   # what an MR touches. On main it follows the release_gate button (manual after merge, like
-  # ewt_build); on the scheduled release pipeline (NEED_RELEASE) it runs automatically.
+  # ewt_build:*); on the scheduled release pipeline (NEED_RELEASE) it runs automatically.
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: manual
@@ -906,7 +1015,9 @@ publish_to_mvn:
   stage: deploy
   image: $FLUTTER_IMAGE_TAG
   needs:
-    - ewt_build
+    - ewt_build:linux
+    - ewt_build:macos
+    - ewt_build:windows
   script:
     - ./gradlew :ewt.api:publishAllPlatforms --no-daemon
   rules:
@@ -959,7 +1070,9 @@ upload_to_gcs:
   extends: .gcs_upload
   stage: deploy
   needs:
-    - ewt_build
+    - ewt_build:linux   # RELEASE_NEXT (dotenv) + the linux jar
+    - ewt_build:macos
+    - ewt_build:windows
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: manual
@@ -1184,7 +1297,9 @@ github_release:
     - publish_to_mvn
     - job: upload_to_gcs
       artifacts: false
-    - ewt_build
+    - ewt_build:linux
+    - ewt_build:macos
+    - ewt_build:windows
   before_script:
     - apk add --no-cache curl
   script:
