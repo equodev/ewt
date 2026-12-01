@@ -55,4 +55,30 @@ class ImmutableGen extends ObjStGen {
   MemberEmitter get memberEmitter => const ImmutableMemberEmitter();
 
   Iterable<FieldElement> callableFields() => getCallableFields(dartClass);
+
+  /// The members of this class's C struct after `id`: the Java superclass's
+  /// struct members first, then the fields this class declares.
+  ///
+  /// The Java class inherits its superclass's getters, and each of those
+  /// reads `nativeStruct` at the superclass struct's offsets. `nativeStruct`
+  /// is this class's own struct, so it has to begin with the superclass's
+  /// layout or the inherited getter reads out of bounds (or, worse, in
+  /// bounds on unrelated members).
+  List<FieldElement> structFields() {
+    final inherited = _javaSuperclassGen?.structFields() ?? const <FieldElement>[];
+    final inheritedNames = {for (final f in inherited) f.name};
+    return [
+      ...inherited,
+      ...callableFields().where((f) => !inheritedNames.contains(f.name)),
+    ];
+  }
+
+  /// The generator of the class the emitted Java class extends, when that
+  /// class lays its struct out the way this one does.
+  ImmutableGen? get _javaSuperclassGen {
+    final superclass = javaSuperclass;
+    if (superclass == null) return null;
+    final gen = types.getGen(superclass.element);
+    return gen is ImmutableGen && gen.memberEmitter is ImmutableMemberEmitter ? gen : null;
+  }
 }

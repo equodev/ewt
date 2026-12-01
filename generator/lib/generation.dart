@@ -838,7 +838,7 @@ final Set<String> unsupportedFactories = {};
     } else if (ret.isDartCoreString) {
       // Allocate a C string owned by the caller. C typedef says `char*`
       // (Dart FFI's `Pointer<Char>`), so cast from the utf8 variant.
-      // Java receives a MemorySegment and reads via .getString(0).
+      // Java receives a MemorySegment and reads via memToStr.
       dartRetType = 'ffi.Pointer<ffi.Char>';
       dartRetBody = ret.nullabilitySuffix == NullabilitySuffix.question
           ? '  return w == null ? ffi.nullptr : w.toNativeUtf8().cast<ffi.Char>();'
@@ -904,7 +904,7 @@ final Set<String> unsupportedFactories = {};
       retExpr = 'retain($invoke, ${gen.objType()}::id)';
     } else if (node.returnType.isDartCoreString) {
       surface = 'String';
-      retExpr = '$invoke.getString(0)';
+      retExpr = 'memToStr($invoke)';
     } else {
       surface = types.type4FFMRet(node.returnType);
       retExpr = invoke;
