@@ -52,7 +52,7 @@ public class ButtonTheme extends InheritedTheme implements ButtonThemeI {
   public ButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("buttonThemeData", getId());
+      int __nid = __s.recordAccessor("buttonThemeData", this);
       return new ButtonThemeData(__nid);
     }
     return factories.ButtonTheme_readBack_data(nativeStruct);

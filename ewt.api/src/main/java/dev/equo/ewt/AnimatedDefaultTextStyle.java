@@ -35,7 +35,7 @@ public class AnimatedDefaultTextStyle extends ImplicitlyAnimatedWidget implement
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedDefaultTextStyleStyle", getId());
+      int __nid = __s.recordAccessor("animatedDefaultTextStyleStyle", this);
       return new TextStyle(__nid);
     }
     return factories.AnimatedDefaultTextStyle_readBack_style(nativeStruct);

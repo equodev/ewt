@@ -47,7 +47,7 @@ public class Dialog extends StatelessWidget implements DialogI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogBackgroundColor", getId());
+      int __nid = __s.recordAccessor("dialogBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.Dialog_readBack_backgroundColor(nativeStruct);
@@ -59,7 +59,7 @@ public class Dialog extends StatelessWidget implements DialogI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogShadowColor", getId());
+      int __nid = __s.recordAccessor("dialogShadowColor", this);
       return new Color(__nid);
     }
     return factories.Dialog_readBack_shadowColor(nativeStruct);
@@ -67,7 +67,7 @@ public class Dialog extends StatelessWidget implements DialogI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("dialogSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.Dialog_readBack_surfaceTintColor(nativeStruct);
@@ -75,7 +75,7 @@ public class Dialog extends StatelessWidget implements DialogI {
   public Duration insetAnimationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogInsetAnimationDuration", getId());
+      int __nid = __s.recordAccessor("dialogInsetAnimationDuration", this);
       return new Duration(__nid);
     }
     return factories.Dialog_readBack_insetAnimationDuration(nativeStruct);
@@ -87,7 +87,7 @@ public class Dialog extends StatelessWidget implements DialogI {
   public EdgeInsets insetPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogInsetPadding", getId());
+      int __nid = __s.recordAccessor("dialogInsetPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.Dialog_readBack_insetPadding(nativeStruct);
@@ -115,7 +115,7 @@ public class Dialog extends StatelessWidget implements DialogI {
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogConstraints", getId());
+      int __nid = __s.recordAccessor("dialogConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.Dialog_readBack_constraints(nativeStruct);

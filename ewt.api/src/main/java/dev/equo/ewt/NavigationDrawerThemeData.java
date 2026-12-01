@@ -41,7 +41,7 @@ public class NavigationDrawerThemeData extends NativeObj.Base implements Navigat
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("navigationDrawerThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.NavigationDrawerThemeData_readBack_backgroundColor(nativeStruct);
@@ -53,7 +53,7 @@ public class NavigationDrawerThemeData extends NativeObj.Base implements Navigat
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerThemeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("navigationDrawerThemeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.NavigationDrawerThemeData_readBack_shadowColor(nativeStruct);
@@ -61,7 +61,7 @@ public class NavigationDrawerThemeData extends NativeObj.Base implements Navigat
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("navigationDrawerThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.NavigationDrawerThemeData_readBack_surfaceTintColor(nativeStruct);
@@ -69,7 +69,7 @@ public class NavigationDrawerThemeData extends NativeObj.Base implements Navigat
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerThemeDataIndicatorColor", getId());
+      int __nid = __s.recordAccessor("navigationDrawerThemeDataIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.NavigationDrawerThemeData_readBack_indicatorColor(nativeStruct);

@@ -53,7 +53,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle displayLarge() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeDisplayLarge", getId());
+      int __nid = __s.recordAccessor("textThemeDisplayLarge", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_displayLarge(nativeStruct);
@@ -61,7 +61,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle displayMedium() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeDisplayMedium", getId());
+      int __nid = __s.recordAccessor("textThemeDisplayMedium", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_displayMedium(nativeStruct);
@@ -69,7 +69,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle displaySmall() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeDisplaySmall", getId());
+      int __nid = __s.recordAccessor("textThemeDisplaySmall", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_displaySmall(nativeStruct);
@@ -77,7 +77,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle headlineLarge() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeHeadlineLarge", getId());
+      int __nid = __s.recordAccessor("textThemeHeadlineLarge", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_headlineLarge(nativeStruct);
@@ -85,7 +85,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle headlineMedium() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeHeadlineMedium", getId());
+      int __nid = __s.recordAccessor("textThemeHeadlineMedium", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_headlineMedium(nativeStruct);
@@ -93,7 +93,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle headlineSmall() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeHeadlineSmall", getId());
+      int __nid = __s.recordAccessor("textThemeHeadlineSmall", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_headlineSmall(nativeStruct);
@@ -101,7 +101,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle titleLarge() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeTitleLarge", getId());
+      int __nid = __s.recordAccessor("textThemeTitleLarge", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_titleLarge(nativeStruct);
@@ -109,7 +109,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle titleMedium() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeTitleMedium", getId());
+      int __nid = __s.recordAccessor("textThemeTitleMedium", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_titleMedium(nativeStruct);
@@ -117,7 +117,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle titleSmall() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeTitleSmall", getId());
+      int __nid = __s.recordAccessor("textThemeTitleSmall", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_titleSmall(nativeStruct);
@@ -125,7 +125,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle bodyLarge() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeBodyLarge", getId());
+      int __nid = __s.recordAccessor("textThemeBodyLarge", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_bodyLarge(nativeStruct);
@@ -133,7 +133,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle bodyMedium() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeBodyMedium", getId());
+      int __nid = __s.recordAccessor("textThemeBodyMedium", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_bodyMedium(nativeStruct);
@@ -141,7 +141,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle bodySmall() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeBodySmall", getId());
+      int __nid = __s.recordAccessor("textThemeBodySmall", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_bodySmall(nativeStruct);
@@ -149,7 +149,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle labelLarge() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeLabelLarge", getId());
+      int __nid = __s.recordAccessor("textThemeLabelLarge", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_labelLarge(nativeStruct);
@@ -157,7 +157,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle labelMedium() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeLabelMedium", getId());
+      int __nid = __s.recordAccessor("textThemeLabelMedium", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_labelMedium(nativeStruct);
@@ -165,7 +165,7 @@ public class TextTheme extends NativeObj.Base implements TextThemeI {
   public TextStyle labelSmall() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textThemeLabelSmall", getId());
+      int __nid = __s.recordAccessor("textThemeLabelSmall", this);
       return new TextStyle(__nid);
     }
     return factories.TextTheme_readBack_labelSmall(nativeStruct);

@@ -28,7 +28,7 @@ public class SearchBarTheme extends InheritedWidget implements SearchBarThemeI {
   public SearchBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchBarThemeData", getId());
+      int __nid = __s.recordAccessor("searchBarThemeData", this);
       return new SearchBarThemeData(__nid);
     }
     return factories.SearchBarTheme_readBack_data(nativeStruct);

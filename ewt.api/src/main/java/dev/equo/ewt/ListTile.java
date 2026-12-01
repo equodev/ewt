@@ -79,7 +79,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileVisualDensity", getId());
+      int __nid = __s.recordAccessor("listTileVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.ListTile_readBack_visualDensity(nativeStruct);
@@ -91,7 +91,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public Color selectedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileSelectedColor", getId());
+      int __nid = __s.recordAccessor("listTileSelectedColor", this);
       return new Color(__nid);
     }
     return factories.ListTile_readBack_selectedColor(nativeStruct);
@@ -99,7 +99,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public Color iconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileIconColor", getId());
+      int __nid = __s.recordAccessor("listTileIconColor", this);
       return new Color(__nid);
     }
     return factories.ListTile_readBack_iconColor(nativeStruct);
@@ -107,7 +107,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public Color textColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileTextColor", getId());
+      int __nid = __s.recordAccessor("listTileTextColor", this);
       return new Color(__nid);
     }
     return factories.ListTile_readBack_textColor(nativeStruct);
@@ -115,7 +115,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public TextStyle titleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileTitleTextStyle", getId());
+      int __nid = __s.recordAccessor("listTileTitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.ListTile_readBack_titleTextStyle(nativeStruct);
@@ -123,7 +123,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public TextStyle subtitleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileSubtitleTextStyle", getId());
+      int __nid = __s.recordAccessor("listTileSubtitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.ListTile_readBack_subtitleTextStyle(nativeStruct);
@@ -131,7 +131,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public TextStyle leadingAndTrailingTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileLeadingAndTrailingTextStyle", getId());
+      int __nid = __s.recordAccessor("listTileLeadingAndTrailingTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.ListTile_readBack_leadingAndTrailingTextStyle(nativeStruct);
@@ -155,7 +155,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileFocusColor", getId());
+      int __nid = __s.recordAccessor("listTileFocusColor", this);
       return new Color(__nid);
     }
     return factories.ListTile_readBack_focusColor(nativeStruct);
@@ -163,7 +163,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileHoverColor", getId());
+      int __nid = __s.recordAccessor("listTileHoverColor", this);
       return new Color(__nid);
     }
     return factories.ListTile_readBack_hoverColor(nativeStruct);
@@ -171,7 +171,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileSplashColor", getId());
+      int __nid = __s.recordAccessor("listTileSplashColor", this);
       return new Color(__nid);
     }
     return factories.ListTile_readBack_splashColor(nativeStruct);
@@ -183,7 +183,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public Color tileColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileTileColor", getId());
+      int __nid = __s.recordAccessor("listTileTileColor", this);
       return new Color(__nid);
     }
     return factories.ListTile_readBack_tileColor(nativeStruct);
@@ -191,7 +191,7 @@ public class ListTile extends StatelessWidget implements ListTileI {
   public Color selectedTileColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("listTileSelectedTileColor", getId());
+      int __nid = __s.recordAccessor("listTileSelectedTileColor", this);
       return new Color(__nid);
     }
     return factories.ListTile_readBack_selectedTileColor(nativeStruct);

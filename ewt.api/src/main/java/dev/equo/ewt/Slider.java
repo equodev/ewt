@@ -92,7 +92,7 @@ public class Slider extends StatefulWidget implements SliderI {
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderActiveColor", getId());
+      int __nid = __s.recordAccessor("sliderActiveColor", this);
       return new Color(__nid);
     }
     return factories.Slider_readBack_activeColor(nativeStruct);
@@ -100,7 +100,7 @@ public class Slider extends StatefulWidget implements SliderI {
   public Color inactiveColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderInactiveColor", getId());
+      int __nid = __s.recordAccessor("sliderInactiveColor", this);
       return new Color(__nid);
     }
     return factories.Slider_readBack_inactiveColor(nativeStruct);
@@ -108,7 +108,7 @@ public class Slider extends StatefulWidget implements SliderI {
   public Color secondaryActiveColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderSecondaryActiveColor", getId());
+      int __nid = __s.recordAccessor("sliderSecondaryActiveColor", this);
       return new Color(__nid);
     }
     return factories.Slider_readBack_secondaryActiveColor(nativeStruct);
@@ -116,7 +116,7 @@ public class Slider extends StatefulWidget implements SliderI {
   public Color thumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThumbColor", getId());
+      int __nid = __s.recordAccessor("sliderThumbColor", this);
       return new Color(__nid);
     }
     return factories.Slider_readBack_thumbColor(nativeStruct);

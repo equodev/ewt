@@ -27,7 +27,7 @@ public class ModalBarrier extends StatelessWidget implements ModalBarrierI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("modalBarrierColor", getId());
+      int __nid = __s.recordAccessor("modalBarrierColor", this);
       return new Color(__nid);
     }
     return factories.ModalBarrier_readBack_color(nativeStruct);

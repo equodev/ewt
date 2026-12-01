@@ -43,7 +43,7 @@ public class SnackBarThemeData extends NativeObj.Base implements SnackBarThemeDa
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("snackBarThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarThemeData_readBack_backgroundColor(nativeStruct);
@@ -51,7 +51,7 @@ public class SnackBarThemeData extends NativeObj.Base implements SnackBarThemeDa
   public Color actionTextColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarThemeDataActionTextColor", getId());
+      int __nid = __s.recordAccessor("snackBarThemeDataActionTextColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarThemeData_readBack_actionTextColor(nativeStruct);
@@ -59,7 +59,7 @@ public class SnackBarThemeData extends NativeObj.Base implements SnackBarThemeDa
   public Color disabledActionTextColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarThemeDataDisabledActionTextColor", getId());
+      int __nid = __s.recordAccessor("snackBarThemeDataDisabledActionTextColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarThemeData_readBack_disabledActionTextColor(nativeStruct);
@@ -67,7 +67,7 @@ public class SnackBarThemeData extends NativeObj.Base implements SnackBarThemeDa
   public TextStyle contentTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarThemeDataContentTextStyle", getId());
+      int __nid = __s.recordAccessor("snackBarThemeDataContentTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SnackBarThemeData_readBack_contentTextStyle(nativeStruct);
@@ -91,7 +91,7 @@ public class SnackBarThemeData extends NativeObj.Base implements SnackBarThemeDa
   public EdgeInsets insetPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarThemeDataInsetPadding", getId());
+      int __nid = __s.recordAccessor("snackBarThemeDataInsetPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.SnackBarThemeData_readBack_insetPadding(nativeStruct);
@@ -103,7 +103,7 @@ public class SnackBarThemeData extends NativeObj.Base implements SnackBarThemeDa
   public Color closeIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarThemeDataCloseIconColor", getId());
+      int __nid = __s.recordAccessor("snackBarThemeDataCloseIconColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarThemeData_readBack_closeIconColor(nativeStruct);
@@ -115,7 +115,7 @@ public class SnackBarThemeData extends NativeObj.Base implements SnackBarThemeDa
   public Color actionBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarThemeDataActionBackgroundColor", getId());
+      int __nid = __s.recordAccessor("snackBarThemeDataActionBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarThemeData_readBack_actionBackgroundColor(nativeStruct);
@@ -123,7 +123,7 @@ public class SnackBarThemeData extends NativeObj.Base implements SnackBarThemeDa
   public Color disabledActionBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarThemeDataDisabledActionBackgroundColor", getId());
+      int __nid = __s.recordAccessor("snackBarThemeDataDisabledActionBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarThemeData_readBack_disabledActionBackgroundColor(nativeStruct);

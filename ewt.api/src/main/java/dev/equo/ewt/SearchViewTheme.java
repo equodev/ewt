@@ -28,7 +28,7 @@ public class SearchViewTheme extends InheritedTheme implements SearchViewThemeI 
   public SearchViewThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchViewThemeData", getId());
+      int __nid = __s.recordAccessor("searchViewThemeData", this);
       return new SearchViewThemeData(__nid);
     }
     return factories.SearchViewTheme_readBack_data(nativeStruct);

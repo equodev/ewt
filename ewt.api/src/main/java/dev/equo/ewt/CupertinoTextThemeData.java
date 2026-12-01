@@ -31,7 +31,7 @@ public class CupertinoTextThemeData extends NativeObj.Base implements CupertinoT
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextThemeDataTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextThemeDataTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextThemeData_readBack_textStyle(nativeStruct);
@@ -39,7 +39,7 @@ public class CupertinoTextThemeData extends NativeObj.Base implements CupertinoT
   public TextStyle actionTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextThemeDataActionTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextThemeDataActionTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextThemeData_readBack_actionTextStyle(nativeStruct);
@@ -47,7 +47,7 @@ public class CupertinoTextThemeData extends NativeObj.Base implements CupertinoT
   public TextStyle actionSmallTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextThemeDataActionSmallTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextThemeDataActionSmallTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextThemeData_readBack_actionSmallTextStyle(nativeStruct);
@@ -55,7 +55,7 @@ public class CupertinoTextThemeData extends NativeObj.Base implements CupertinoT
   public TextStyle tabLabelTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextThemeDataTabLabelTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextThemeDataTabLabelTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextThemeData_readBack_tabLabelTextStyle(nativeStruct);
@@ -63,7 +63,7 @@ public class CupertinoTextThemeData extends NativeObj.Base implements CupertinoT
   public TextStyle navTitleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextThemeDataNavTitleTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextThemeDataNavTitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextThemeData_readBack_navTitleTextStyle(nativeStruct);
@@ -71,7 +71,7 @@ public class CupertinoTextThemeData extends NativeObj.Base implements CupertinoT
   public TextStyle navLargeTitleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextThemeDataNavLargeTitleTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextThemeDataNavLargeTitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextThemeData_readBack_navLargeTitleTextStyle(nativeStruct);
@@ -79,7 +79,7 @@ public class CupertinoTextThemeData extends NativeObj.Base implements CupertinoT
   public TextStyle navActionTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextThemeDataNavActionTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextThemeDataNavActionTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextThemeData_readBack_navActionTextStyle(nativeStruct);
@@ -87,7 +87,7 @@ public class CupertinoTextThemeData extends NativeObj.Base implements CupertinoT
   public TextStyle pickerTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextThemeDataPickerTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextThemeDataPickerTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextThemeData_readBack_pickerTextStyle(nativeStruct);
@@ -95,7 +95,7 @@ public class CupertinoTextThemeData extends NativeObj.Base implements CupertinoT
   public TextStyle dateTimePickerTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextThemeDataDateTimePickerTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextThemeDataDateTimePickerTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextThemeData_readBack_dateTimePickerTextStyle(nativeStruct);

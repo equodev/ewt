@@ -67,7 +67,7 @@ public class InkResponse extends StatelessWidget implements InkResponseI {
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inkResponseBorderRadius", getId());
+      int __nid = __s.recordAccessor("inkResponseBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.InkResponse_readBack_borderRadius(nativeStruct);
@@ -79,7 +79,7 @@ public class InkResponse extends StatelessWidget implements InkResponseI {
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inkResponseFocusColor", getId());
+      int __nid = __s.recordAccessor("inkResponseFocusColor", this);
       return new Color(__nid);
     }
     return factories.InkResponse_readBack_focusColor(nativeStruct);
@@ -87,7 +87,7 @@ public class InkResponse extends StatelessWidget implements InkResponseI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inkResponseHoverColor", getId());
+      int __nid = __s.recordAccessor("inkResponseHoverColor", this);
       return new Color(__nid);
     }
     return factories.InkResponse_readBack_hoverColor(nativeStruct);
@@ -95,7 +95,7 @@ public class InkResponse extends StatelessWidget implements InkResponseI {
   public Color highlightColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inkResponseHighlightColor", getId());
+      int __nid = __s.recordAccessor("inkResponseHighlightColor", this);
       return new Color(__nid);
     }
     return factories.InkResponse_readBack_highlightColor(nativeStruct);
@@ -103,7 +103,7 @@ public class InkResponse extends StatelessWidget implements InkResponseI {
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inkResponseSplashColor", getId());
+      int __nid = __s.recordAccessor("inkResponseSplashColor", this);
       return new Color(__nid);
     }
     return factories.InkResponse_readBack_splashColor(nativeStruct);
@@ -127,7 +127,7 @@ public class InkResponse extends StatelessWidget implements InkResponseI {
   public Duration hoverDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inkResponseHoverDuration", getId());
+      int __nid = __s.recordAccessor("inkResponseHoverDuration", this);
       return new Duration(__nid);
     }
     return factories.InkResponse_readBack_hoverDuration(nativeStruct);

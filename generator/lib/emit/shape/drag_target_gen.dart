@@ -26,7 +26,7 @@ class DragTargetGen extends ImmutableGen {
       ..writeln('    int id = nextId++;')
       ..writeln('    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();')
       ..writeln('    Widget __child = builder.apply(EwtWebCapture.stubContext(), java.util.List.of(), java.util.List.of());')
-      ..writeln('    p.put("child", byId.get(__child.getId()));');
+      ..writeln('    p.put("child", node(__child));');
     for (final param in relaxFactoryParams(node.formalParameters).where((p) => types.supportedType(p.type) && !hasPrivateDefault(p))) {
       if (param.callName == 'builder') continue;
       final stmt = Params.paramValueSerialize(types, param);

@@ -107,7 +107,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public Color iconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationIconColor", getId());
+      int __nid = __s.recordAccessor("inputDecorationIconColor", this);
       return new Color(__nid);
     }
     return factories.InputDecoration_readBack_iconColor(nativeStruct);
@@ -123,7 +123,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationLabelStyle", getId());
+      int __nid = __s.recordAccessor("inputDecorationLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputDecoration_readBack_labelStyle(nativeStruct);
@@ -131,7 +131,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public TextStyle floatingLabelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationFloatingLabelStyle", getId());
+      int __nid = __s.recordAccessor("inputDecorationFloatingLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputDecoration_readBack_floatingLabelStyle(nativeStruct);
@@ -147,7 +147,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public TextStyle helperStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationHelperStyle", getId());
+      int __nid = __s.recordAccessor("inputDecorationHelperStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputDecoration_readBack_helperStyle(nativeStruct);
@@ -167,7 +167,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public TextStyle hintStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationHintStyle", getId());
+      int __nid = __s.recordAccessor("inputDecorationHintStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputDecoration_readBack_hintStyle(nativeStruct);
@@ -183,7 +183,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public Duration hintFadeDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationHintFadeDuration", getId());
+      int __nid = __s.recordAccessor("inputDecorationHintFadeDuration", this);
       return new Duration(__nid);
     }
     return factories.InputDecoration_readBack_hintFadeDuration(nativeStruct);
@@ -211,7 +211,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public TextStyle errorStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationErrorStyle", getId());
+      int __nid = __s.recordAccessor("inputDecorationErrorStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputDecoration_readBack_errorStyle(nativeStruct);
@@ -243,7 +243,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public BoxConstraints prefixIconConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationPrefixIconConstraints", getId());
+      int __nid = __s.recordAccessor("inputDecorationPrefixIconConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.InputDecoration_readBack_prefixIconConstraints(nativeStruct);
@@ -259,7 +259,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public TextStyle prefixStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationPrefixStyle", getId());
+      int __nid = __s.recordAccessor("inputDecorationPrefixStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputDecoration_readBack_prefixStyle(nativeStruct);
@@ -267,7 +267,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public Color prefixIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationPrefixIconColor", getId());
+      int __nid = __s.recordAccessor("inputDecorationPrefixIconColor", this);
       return new Color(__nid);
     }
     return factories.InputDecoration_readBack_prefixIconColor(nativeStruct);
@@ -287,7 +287,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public TextStyle suffixStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationSuffixStyle", getId());
+      int __nid = __s.recordAccessor("inputDecorationSuffixStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputDecoration_readBack_suffixStyle(nativeStruct);
@@ -295,7 +295,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public Color suffixIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationSuffixIconColor", getId());
+      int __nid = __s.recordAccessor("inputDecorationSuffixIconColor", this);
       return new Color(__nid);
     }
     return factories.InputDecoration_readBack_suffixIconColor(nativeStruct);
@@ -303,7 +303,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public BoxConstraints suffixIconConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationSuffixIconConstraints", getId());
+      int __nid = __s.recordAccessor("inputDecorationSuffixIconConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.InputDecoration_readBack_suffixIconConstraints(nativeStruct);
@@ -319,7 +319,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public TextStyle counterStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationCounterStyle", getId());
+      int __nid = __s.recordAccessor("inputDecorationCounterStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputDecoration_readBack_counterStyle(nativeStruct);
@@ -331,7 +331,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public Color fillColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationFillColor", getId());
+      int __nid = __s.recordAccessor("inputDecorationFillColor", this);
       return new Color(__nid);
     }
     return factories.InputDecoration_readBack_fillColor(nativeStruct);
@@ -339,7 +339,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationFocusColor", getId());
+      int __nid = __s.recordAccessor("inputDecorationFocusColor", this);
       return new Color(__nid);
     }
     return factories.InputDecoration_readBack_focusColor(nativeStruct);
@@ -347,7 +347,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationHoverColor", getId());
+      int __nid = __s.recordAccessor("inputDecorationHoverColor", this);
       return new Color(__nid);
     }
     return factories.InputDecoration_readBack_hoverColor(nativeStruct);
@@ -391,7 +391,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationConstraints", getId());
+      int __nid = __s.recordAccessor("inputDecorationConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.InputDecoration_readBack_constraints(nativeStruct);
@@ -399,7 +399,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecorationVisualDensity", getId());
+      int __nid = __s.recordAccessor("inputDecorationVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.InputDecoration_readBack_visualDensity(nativeStruct);

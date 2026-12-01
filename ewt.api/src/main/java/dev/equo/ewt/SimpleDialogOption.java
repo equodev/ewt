@@ -28,7 +28,7 @@ public class SimpleDialogOption extends StatelessWidget implements SimpleDialogO
   public EdgeInsets padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("simpleDialogOptionPadding", getId());
+      int __nid = __s.recordAccessor("simpleDialogOptionPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.SimpleDialogOption_readBack_padding(nativeStruct);

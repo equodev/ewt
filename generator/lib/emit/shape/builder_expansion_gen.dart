@@ -43,7 +43,7 @@ class BuilderExpansionGen extends ImmutableGen {
       ..writeln('      for (int __i = 0; __i < itemCount.getAsInt(); __i++) {')
       ..writeln('        Widget __w = itemBuilder.apply(__ctx, __i);')
       ..writeln('        if (__w == null) break;')
-      ..writeln('        __children.add(byId.get(__w.getId()));')
+      ..writeln('        __children.add(node(__w));')
       ..writeln('      }')
       ..writeln('      p.put("children", __children);')
       ..writeln('    }');

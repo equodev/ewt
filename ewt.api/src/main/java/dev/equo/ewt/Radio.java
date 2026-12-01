@@ -68,7 +68,7 @@ public class Radio<T> extends StatefulWidget implements RadioI {
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioActiveColor", getId());
+      int __nid = __s.recordAccessor("radioActiveColor", this);
       return new Color(__nid);
     }
     return factories.Radio_readBack_activeColor(nativeStruct);
@@ -80,7 +80,7 @@ public class Radio<T> extends StatefulWidget implements RadioI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioVisualDensity", getId());
+      int __nid = __s.recordAccessor("radioVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.Radio_readBack_visualDensity(nativeStruct);
@@ -88,7 +88,7 @@ public class Radio<T> extends StatefulWidget implements RadioI {
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioFocusColor", getId());
+      int __nid = __s.recordAccessor("radioFocusColor", this);
       return new Color(__nid);
     }
     return factories.Radio_readBack_focusColor(nativeStruct);
@@ -96,7 +96,7 @@ public class Radio<T> extends StatefulWidget implements RadioI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioHoverColor", getId());
+      int __nid = __s.recordAccessor("radioHoverColor", this);
       return new Color(__nid);
     }
     return factories.Radio_readBack_hoverColor(nativeStruct);
@@ -120,7 +120,7 @@ public class Radio<T> extends StatefulWidget implements RadioI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioSide", getId());
+      int __nid = __s.recordAccessor("radioSide", this);
       return new BorderSide(__nid);
     }
     return factories.Radio_readBack_side(nativeStruct);

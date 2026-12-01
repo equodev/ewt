@@ -21,7 +21,7 @@ public class RawMagnifier extends StatelessWidget implements RawMagnifierI {
   public Offset focalPointOffset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawMagnifierFocalPointOffset", getId());
+      int __nid = __s.recordAccessor("rawMagnifierFocalPointOffset", this);
       return new Offset(__nid);
     }
     return factories.RawMagnifier_readBack_focalPointOffset(nativeStruct);

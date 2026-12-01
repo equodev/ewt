@@ -44,7 +44,7 @@ public class RadioThemeData extends NativeObj.Base implements RadioThemeDataI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioThemeDataVisualDensity", getId());
+      int __nid = __s.recordAccessor("radioThemeDataVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.RadioThemeData_readBack_visualDensity(nativeStruct);
@@ -52,7 +52,7 @@ public class RadioThemeData extends NativeObj.Base implements RadioThemeDataI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioThemeDataSide", getId());
+      int __nid = __s.recordAccessor("radioThemeDataSide", this);
       return new BorderSide(__nid);
     }
     return factories.RadioThemeData_readBack_side(nativeStruct);

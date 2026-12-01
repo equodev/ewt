@@ -174,7 +174,7 @@ class Params {
     } else if (vt == null || isPrimitive(vt) || (vt is InterfaceType && vt.isDartCoreString)) {
       valExpr = 'en.getValue()';
     } else {
-      valExpr = 'byId.get(en.getValue().getId())';
+      valExpr = 'node(en.getValue())';
     }
     return '$varName.entrySet().stream().collect(java.util.stream.Collectors.toMap(en -> String.valueOf(en.getKey()), en -> $valExpr))';
   }
@@ -183,7 +183,7 @@ class Params {
     final elem = listType.typeArguments.isNotEmpty ? listType.typeArguments.first : null;
     if (elem is InterfaceType && elem.element is EnumElement) return 'e.ordinal()';
     if (elem == null || isPrimitive(elem) || (elem is InterfaceType && elem.isDartCoreString)) return 'e';
-    return 'byId.get(e.getId())';
+    return 'node(e)';
   }
 
   static String paramValueSerialize(Types types, FormalParameterElement param) {
@@ -193,7 +193,7 @@ class Params {
     final h = types.getHandler(t);
     // Value handlers that mirror an inner type (WidgetStatePropertyHandler)
     // must serialize using the inner type — otherwise `WSP<double?>?` falls
-    // through to the object branch (`byId.get(v.getId())`) rather than the
+    // through to the object branch (`node(v)`) rather than the
     // OptionalDouble branch below. FunctionType handlers still enter the
     // callback path.
     if (h != null && t is! FunctionType) {
@@ -250,7 +250,7 @@ class Params {
           return '$name.ifPresent(v -> p.put("$key", v.ordinal()));';
         } else {
           // Optional<Widget/object>
-          return '$name.ifPresent(v -> p.put("$key", byId.get(v.getId())));';
+          return '$name.ifPresent(v -> p.put("$key", node(v)));';
         }
       } else {
         // Required params
@@ -264,7 +264,7 @@ class Params {
           return 'p.put("$key", $name.ordinal());';
         } else {
           // Required object/Widget
-          return 'p.put("$key", byId.get($name.getId()));';
+          return 'p.put("$key", node($name));';
         }
       }
     }

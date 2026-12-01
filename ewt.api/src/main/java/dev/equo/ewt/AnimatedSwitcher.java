@@ -44,7 +44,7 @@ public class AnimatedSwitcher extends StatefulWidget implements AnimatedSwitcher
   public Duration duration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedSwitcherDuration", getId());
+      int __nid = __s.recordAccessor("animatedSwitcherDuration", this);
       return new Duration(__nid);
     }
     return factories.AnimatedSwitcher_readBack_duration(nativeStruct);
@@ -52,7 +52,7 @@ public class AnimatedSwitcher extends StatefulWidget implements AnimatedSwitcher
   public Duration reverseDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedSwitcherReverseDuration", getId());
+      int __nid = __s.recordAccessor("animatedSwitcherReverseDuration", this);
       return new Duration(__nid);
     }
     return factories.AnimatedSwitcher_readBack_reverseDuration(nativeStruct);

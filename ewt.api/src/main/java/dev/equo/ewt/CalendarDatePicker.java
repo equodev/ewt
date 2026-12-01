@@ -29,7 +29,7 @@ public class CalendarDatePicker extends StatefulWidget implements CalendarDatePi
   public DateTime initialDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("calendarDatePickerInitialDate", getId());
+      int __nid = __s.recordAccessor("calendarDatePickerInitialDate", this);
       return new DateTime(__nid);
     }
     return factories.CalendarDatePicker_readBack_initialDate(nativeStruct);
@@ -37,7 +37,7 @@ public class CalendarDatePicker extends StatefulWidget implements CalendarDatePi
   public DateTime firstDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("calendarDatePickerFirstDate", getId());
+      int __nid = __s.recordAccessor("calendarDatePickerFirstDate", this);
       return new DateTime(__nid);
     }
     return factories.CalendarDatePicker_readBack_firstDate(nativeStruct);
@@ -45,7 +45,7 @@ public class CalendarDatePicker extends StatefulWidget implements CalendarDatePi
   public DateTime lastDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("calendarDatePickerLastDate", getId());
+      int __nid = __s.recordAccessor("calendarDatePickerLastDate", this);
       return new DateTime(__nid);
     }
     return factories.CalendarDatePicker_readBack_lastDate(nativeStruct);
@@ -53,7 +53,7 @@ public class CalendarDatePicker extends StatefulWidget implements CalendarDatePi
   public DateTime currentDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("calendarDatePickerCurrentDate", getId());
+      int __nid = __s.recordAccessor("calendarDatePickerCurrentDate", this);
       return new DateTime(__nid);
     }
     return factories.CalendarDatePicker_readBack_currentDate(nativeStruct);

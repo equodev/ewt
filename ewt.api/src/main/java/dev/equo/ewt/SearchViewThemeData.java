@@ -41,7 +41,7 @@ public class SearchViewThemeData extends NativeObj.Base implements SearchViewThe
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchViewThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("searchViewThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.SearchViewThemeData_readBack_backgroundColor(nativeStruct);
@@ -53,7 +53,7 @@ public class SearchViewThemeData extends NativeObj.Base implements SearchViewThe
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchViewThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("searchViewThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.SearchViewThemeData_readBack_surfaceTintColor(nativeStruct);
@@ -61,7 +61,7 @@ public class SearchViewThemeData extends NativeObj.Base implements SearchViewThe
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchViewThemeDataSide", getId());
+      int __nid = __s.recordAccessor("searchViewThemeDataSide", this);
       return new BorderSide(__nid);
     }
     return factories.SearchViewThemeData_readBack_side(nativeStruct);
@@ -77,7 +77,7 @@ public class SearchViewThemeData extends NativeObj.Base implements SearchViewThe
   public TextStyle headerTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchViewThemeDataHeaderTextStyle", getId());
+      int __nid = __s.recordAccessor("searchViewThemeDataHeaderTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SearchViewThemeData_readBack_headerTextStyle(nativeStruct);
@@ -85,7 +85,7 @@ public class SearchViewThemeData extends NativeObj.Base implements SearchViewThe
   public TextStyle headerHintStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchViewThemeDataHeaderHintStyle", getId());
+      int __nid = __s.recordAccessor("searchViewThemeDataHeaderHintStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SearchViewThemeData_readBack_headerHintStyle(nativeStruct);
@@ -93,7 +93,7 @@ public class SearchViewThemeData extends NativeObj.Base implements SearchViewThe
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchViewThemeDataConstraints", getId());
+      int __nid = __s.recordAccessor("searchViewThemeDataConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.SearchViewThemeData_readBack_constraints(nativeStruct);
@@ -113,7 +113,7 @@ public class SearchViewThemeData extends NativeObj.Base implements SearchViewThe
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchViewThemeDataDividerColor", getId());
+      int __nid = __s.recordAccessor("searchViewThemeDataDividerColor", this);
       return new Color(__nid);
     }
     return factories.SearchViewThemeData_readBack_dividerColor(nativeStruct);

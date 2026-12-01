@@ -17,7 +17,7 @@ public class CompositedTransformFollower extends SingleChildRenderObjectWidget i
   public Alignment targetAnchor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("compositedTransformFollowerTargetAnchor", getId());
+      int __nid = __s.recordAccessor("compositedTransformFollowerTargetAnchor", this);
       return new Alignment(__nid);
     }
     return factories.CompositedTransformFollower_readBack_targetAnchor(nativeStruct);
@@ -25,7 +25,7 @@ public class CompositedTransformFollower extends SingleChildRenderObjectWidget i
   public Alignment followerAnchor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("compositedTransformFollowerFollowerAnchor", getId());
+      int __nid = __s.recordAccessor("compositedTransformFollowerFollowerAnchor", this);
       return new Alignment(__nid);
     }
     return factories.CompositedTransformFollower_readBack_followerAnchor(nativeStruct);
@@ -33,7 +33,7 @@ public class CompositedTransformFollower extends SingleChildRenderObjectWidget i
   public Offset offset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("compositedTransformFollowerOffset", getId());
+      int __nid = __s.recordAccessor("compositedTransformFollowerOffset", this);
       return new Offset(__nid);
     }
     return factories.CompositedTransformFollower_readBack_offset(nativeStruct);

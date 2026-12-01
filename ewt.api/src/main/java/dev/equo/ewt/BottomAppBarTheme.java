@@ -41,7 +41,7 @@ public class BottomAppBarTheme extends InheritedTheme implements BottomAppBarThe
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarThemeColor", getId());
+      int __nid = __s.recordAccessor("bottomAppBarThemeColor", this);
       return new Color(__nid);
     }
     return factories.BottomAppBarTheme_readBack_color(nativeStruct);
@@ -57,7 +57,7 @@ public class BottomAppBarTheme extends InheritedTheme implements BottomAppBarThe
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarThemeSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("bottomAppBarThemeSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.BottomAppBarTheme_readBack_surfaceTintColor(nativeStruct);
@@ -65,7 +65,7 @@ public class BottomAppBarTheme extends InheritedTheme implements BottomAppBarThe
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarThemeShadowColor", getId());
+      int __nid = __s.recordAccessor("bottomAppBarThemeShadowColor", this);
       return new Color(__nid);
     }
     return factories.BottomAppBarTheme_readBack_shadowColor(nativeStruct);
@@ -77,7 +77,7 @@ public class BottomAppBarTheme extends InheritedTheme implements BottomAppBarThe
   public BottomAppBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarThemeData", getId());
+      int __nid = __s.recordAccessor("bottomAppBarThemeData", this);
       return new BottomAppBarThemeData(__nid);
     }
     return factories.BottomAppBarTheme_readBack_data(nativeStruct);

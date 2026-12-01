@@ -28,7 +28,7 @@ public class DrawerTheme extends InheritedTheme implements DrawerThemeI {
   public DrawerThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerThemeData", getId());
+      int __nid = __s.recordAccessor("drawerThemeData", this);
       return new DrawerThemeData(__nid);
     }
     return factories.DrawerTheme_readBack_data(nativeStruct);

@@ -394,7 +394,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color primary() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemePrimary", getId());
+      int __nid = __s.recordAccessor("colorSchemePrimary", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_primary(nativeStruct);
@@ -402,7 +402,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onPrimary() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnPrimary", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnPrimary", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onPrimary(nativeStruct);
@@ -410,7 +410,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color secondary() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSecondary", getId());
+      int __nid = __s.recordAccessor("colorSchemeSecondary", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_secondary(nativeStruct);
@@ -418,7 +418,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onSecondary() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnSecondary", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnSecondary", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onSecondary(nativeStruct);
@@ -426,7 +426,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color error() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeError", getId());
+      int __nid = __s.recordAccessor("colorSchemeError", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_error(nativeStruct);
@@ -434,7 +434,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onError() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnError", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnError", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onError(nativeStruct);
@@ -442,7 +442,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surface() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurface", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurface", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surface(nativeStruct);
@@ -450,7 +450,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onSurface() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnSurface", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnSurface", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onSurface(nativeStruct);
@@ -458,7 +458,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color primaryContainer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemePrimaryContainer", getId());
+      int __nid = __s.recordAccessor("colorSchemePrimaryContainer", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_primaryContainer(nativeStruct);
@@ -466,7 +466,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onPrimaryContainer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnPrimaryContainer", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnPrimaryContainer", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onPrimaryContainer(nativeStruct);
@@ -474,7 +474,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color primaryFixed() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemePrimaryFixed", getId());
+      int __nid = __s.recordAccessor("colorSchemePrimaryFixed", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_primaryFixed(nativeStruct);
@@ -482,7 +482,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color primaryFixedDim() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemePrimaryFixedDim", getId());
+      int __nid = __s.recordAccessor("colorSchemePrimaryFixedDim", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_primaryFixedDim(nativeStruct);
@@ -490,7 +490,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onPrimaryFixed() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnPrimaryFixed", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnPrimaryFixed", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onPrimaryFixed(nativeStruct);
@@ -498,7 +498,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onPrimaryFixedVariant() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnPrimaryFixedVariant", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnPrimaryFixedVariant", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onPrimaryFixedVariant(nativeStruct);
@@ -506,7 +506,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color secondaryContainer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSecondaryContainer", getId());
+      int __nid = __s.recordAccessor("colorSchemeSecondaryContainer", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_secondaryContainer(nativeStruct);
@@ -514,7 +514,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onSecondaryContainer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnSecondaryContainer", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnSecondaryContainer", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onSecondaryContainer(nativeStruct);
@@ -522,7 +522,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color secondaryFixed() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSecondaryFixed", getId());
+      int __nid = __s.recordAccessor("colorSchemeSecondaryFixed", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_secondaryFixed(nativeStruct);
@@ -530,7 +530,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color secondaryFixedDim() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSecondaryFixedDim", getId());
+      int __nid = __s.recordAccessor("colorSchemeSecondaryFixedDim", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_secondaryFixedDim(nativeStruct);
@@ -538,7 +538,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onSecondaryFixed() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnSecondaryFixed", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnSecondaryFixed", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onSecondaryFixed(nativeStruct);
@@ -546,7 +546,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onSecondaryFixedVariant() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnSecondaryFixedVariant", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnSecondaryFixedVariant", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onSecondaryFixedVariant(nativeStruct);
@@ -554,7 +554,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color tertiary() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeTertiary", getId());
+      int __nid = __s.recordAccessor("colorSchemeTertiary", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_tertiary(nativeStruct);
@@ -562,7 +562,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onTertiary() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnTertiary", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnTertiary", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onTertiary(nativeStruct);
@@ -570,7 +570,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color tertiaryContainer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeTertiaryContainer", getId());
+      int __nid = __s.recordAccessor("colorSchemeTertiaryContainer", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_tertiaryContainer(nativeStruct);
@@ -578,7 +578,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onTertiaryContainer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnTertiaryContainer", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnTertiaryContainer", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onTertiaryContainer(nativeStruct);
@@ -586,7 +586,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color tertiaryFixed() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeTertiaryFixed", getId());
+      int __nid = __s.recordAccessor("colorSchemeTertiaryFixed", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_tertiaryFixed(nativeStruct);
@@ -594,7 +594,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color tertiaryFixedDim() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeTertiaryFixedDim", getId());
+      int __nid = __s.recordAccessor("colorSchemeTertiaryFixedDim", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_tertiaryFixedDim(nativeStruct);
@@ -602,7 +602,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onTertiaryFixed() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnTertiaryFixed", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnTertiaryFixed", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onTertiaryFixed(nativeStruct);
@@ -610,7 +610,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onTertiaryFixedVariant() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnTertiaryFixedVariant", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnTertiaryFixedVariant", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onTertiaryFixedVariant(nativeStruct);
@@ -618,7 +618,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color errorContainer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeErrorContainer", getId());
+      int __nid = __s.recordAccessor("colorSchemeErrorContainer", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_errorContainer(nativeStruct);
@@ -626,7 +626,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onErrorContainer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnErrorContainer", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnErrorContainer", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onErrorContainer(nativeStruct);
@@ -634,7 +634,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surfaceVariant() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurfaceVariant", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurfaceVariant", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surfaceVariant(nativeStruct);
@@ -642,7 +642,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surfaceDim() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurfaceDim", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurfaceDim", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surfaceDim(nativeStruct);
@@ -650,7 +650,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surfaceBright() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurfaceBright", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurfaceBright", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surfaceBright(nativeStruct);
@@ -658,7 +658,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surfaceContainerLowest() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurfaceContainerLowest", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurfaceContainerLowest", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surfaceContainerLowest(nativeStruct);
@@ -666,7 +666,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surfaceContainerLow() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurfaceContainerLow", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurfaceContainerLow", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surfaceContainerLow(nativeStruct);
@@ -674,7 +674,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surfaceContainer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurfaceContainer", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurfaceContainer", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surfaceContainer(nativeStruct);
@@ -682,7 +682,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surfaceContainerHigh() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurfaceContainerHigh", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurfaceContainerHigh", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surfaceContainerHigh(nativeStruct);
@@ -690,7 +690,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surfaceContainerHighest() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurfaceContainerHighest", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurfaceContainerHighest", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surfaceContainerHighest(nativeStruct);
@@ -698,7 +698,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onSurfaceVariant() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnSurfaceVariant", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnSurfaceVariant", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onSurfaceVariant(nativeStruct);
@@ -706,7 +706,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color outline() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOutline", getId());
+      int __nid = __s.recordAccessor("colorSchemeOutline", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_outline(nativeStruct);
@@ -714,7 +714,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color outlineVariant() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOutlineVariant", getId());
+      int __nid = __s.recordAccessor("colorSchemeOutlineVariant", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_outlineVariant(nativeStruct);
@@ -722,7 +722,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color shadow() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeShadow", getId());
+      int __nid = __s.recordAccessor("colorSchemeShadow", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_shadow(nativeStruct);
@@ -730,7 +730,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color scrim() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeScrim", getId());
+      int __nid = __s.recordAccessor("colorSchemeScrim", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_scrim(nativeStruct);
@@ -738,7 +738,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color inverseSurface() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeInverseSurface", getId());
+      int __nid = __s.recordAccessor("colorSchemeInverseSurface", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_inverseSurface(nativeStruct);
@@ -746,7 +746,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onInverseSurface() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnInverseSurface", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnInverseSurface", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onInverseSurface(nativeStruct);
@@ -754,7 +754,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color inversePrimary() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeInversePrimary", getId());
+      int __nid = __s.recordAccessor("colorSchemeInversePrimary", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_inversePrimary(nativeStruct);
@@ -762,7 +762,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color surfaceTint() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeSurfaceTint", getId());
+      int __nid = __s.recordAccessor("colorSchemeSurfaceTint", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_surfaceTint(nativeStruct);
@@ -770,7 +770,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color background() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeBackground", getId());
+      int __nid = __s.recordAccessor("colorSchemeBackground", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_background(nativeStruct);
@@ -778,7 +778,7 @@ public class ColorScheme extends NativeObj.Base implements ColorSchemeI {
   public Color onBackground() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorSchemeOnBackground", getId());
+      int __nid = __s.recordAccessor("colorSchemeOnBackground", this);
       return new Color(__nid);
     }
     return factories.ColorScheme_readBack_onBackground(nativeStruct);

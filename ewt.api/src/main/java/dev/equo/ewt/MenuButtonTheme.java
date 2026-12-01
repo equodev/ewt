@@ -28,7 +28,7 @@ public class MenuButtonTheme extends InheritedTheme implements MenuButtonThemeI 
   public MenuButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("menuButtonThemeData", getId());
+      int __nid = __s.recordAccessor("menuButtonThemeData", this);
       return new MenuButtonThemeData(__nid);
     }
     return factories.MenuButtonTheme_readBack_data(nativeStruct);

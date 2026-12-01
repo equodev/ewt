@@ -34,7 +34,7 @@ public class CupertinoTabBar extends StatelessWidget implements PreferredSizeWid
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTabBarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoTabBarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoTabBar_readBack_backgroundColor(nativeStruct);
@@ -42,7 +42,7 @@ public class CupertinoTabBar extends StatelessWidget implements PreferredSizeWid
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTabBarActiveColor", getId());
+      int __nid = __s.recordAccessor("cupertinoTabBarActiveColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoTabBar_readBack_activeColor(nativeStruct);
@@ -50,7 +50,7 @@ public class CupertinoTabBar extends StatelessWidget implements PreferredSizeWid
   public Color inactiveColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTabBarInactiveColor", getId());
+      int __nid = __s.recordAccessor("cupertinoTabBarInactiveColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoTabBar_readBack_inactiveColor(nativeStruct);
@@ -66,7 +66,7 @@ public class CupertinoTabBar extends StatelessWidget implements PreferredSizeWid
   public Border border() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTabBarBorder", getId());
+      int __nid = __s.recordAccessor("cupertinoTabBarBorder", this);
       return new Border(__nid);
     }
     return factories.CupertinoTabBar_readBack_border(nativeStruct);

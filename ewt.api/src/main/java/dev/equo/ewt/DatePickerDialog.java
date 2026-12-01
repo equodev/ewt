@@ -40,7 +40,7 @@ public class DatePickerDialog extends StatefulWidget implements DatePickerDialog
   public DateTime initialDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerDialogInitialDate", getId());
+      int __nid = __s.recordAccessor("datePickerDialogInitialDate", this);
       return new DateTime(__nid);
     }
     return factories.DatePickerDialog_readBack_initialDate(nativeStruct);
@@ -48,7 +48,7 @@ public class DatePickerDialog extends StatefulWidget implements DatePickerDialog
   public DateTime firstDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerDialogFirstDate", getId());
+      int __nid = __s.recordAccessor("datePickerDialogFirstDate", this);
       return new DateTime(__nid);
     }
     return factories.DatePickerDialog_readBack_firstDate(nativeStruct);
@@ -56,7 +56,7 @@ public class DatePickerDialog extends StatefulWidget implements DatePickerDialog
   public DateTime lastDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerDialogLastDate", getId());
+      int __nid = __s.recordAccessor("datePickerDialogLastDate", this);
       return new DateTime(__nid);
     }
     return factories.DatePickerDialog_readBack_lastDate(nativeStruct);
@@ -64,7 +64,7 @@ public class DatePickerDialog extends StatefulWidget implements DatePickerDialog
   public DateTime currentDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerDialogCurrentDate", getId());
+      int __nid = __s.recordAccessor("datePickerDialogCurrentDate", this);
       return new DateTime(__nid);
     }
     return factories.DatePickerDialog_readBack_currentDate(nativeStruct);
@@ -112,7 +112,7 @@ public class DatePickerDialog extends StatefulWidget implements DatePickerDialog
   public Icon switchToInputEntryModeIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerDialogSwitchToInputEntryModeIcon", getId());
+      int __nid = __s.recordAccessor("datePickerDialogSwitchToInputEntryModeIcon", this);
       return new Icon(__nid);
     }
     return factories.DatePickerDialog_readBack_switchToInputEntryModeIcon(nativeStruct);
@@ -120,7 +120,7 @@ public class DatePickerDialog extends StatefulWidget implements DatePickerDialog
   public Icon switchToCalendarEntryModeIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerDialogSwitchToCalendarEntryModeIcon", getId());
+      int __nid = __s.recordAccessor("datePickerDialogSwitchToCalendarEntryModeIcon", this);
       return new Icon(__nid);
     }
     return factories.DatePickerDialog_readBack_switchToCalendarEntryModeIcon(nativeStruct);
@@ -128,7 +128,7 @@ public class DatePickerDialog extends StatefulWidget implements DatePickerDialog
   public EdgeInsets insetPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerDialogInsetPadding", getId());
+      int __nid = __s.recordAccessor("datePickerDialogInsetPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.DatePickerDialog_readBack_insetPadding(nativeStruct);

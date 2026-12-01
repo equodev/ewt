@@ -78,7 +78,7 @@ public class RefreshIndicator extends StatefulWidget implements RefreshIndicator
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("refreshIndicatorColor", getId());
+      int __nid = __s.recordAccessor("refreshIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.RefreshIndicator_readBack_color(nativeStruct);
@@ -86,7 +86,7 @@ public class RefreshIndicator extends StatefulWidget implements RefreshIndicator
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("refreshIndicatorBackgroundColor", getId());
+      int __nid = __s.recordAccessor("refreshIndicatorBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.RefreshIndicator_readBack_backgroundColor(nativeStruct);

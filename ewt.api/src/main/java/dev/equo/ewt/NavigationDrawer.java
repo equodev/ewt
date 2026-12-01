@@ -33,7 +33,7 @@ public class NavigationDrawer extends StatelessWidget implements NavigationDrawe
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerBackgroundColor", getId());
+      int __nid = __s.recordAccessor("navigationDrawerBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.NavigationDrawer_readBack_backgroundColor(nativeStruct);
@@ -41,7 +41,7 @@ public class NavigationDrawer extends StatelessWidget implements NavigationDrawe
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerShadowColor", getId());
+      int __nid = __s.recordAccessor("navigationDrawerShadowColor", this);
       return new Color(__nid);
     }
     return factories.NavigationDrawer_readBack_shadowColor(nativeStruct);
@@ -49,7 +49,7 @@ public class NavigationDrawer extends StatelessWidget implements NavigationDrawe
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("navigationDrawerSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.NavigationDrawer_readBack_surfaceTintColor(nativeStruct);
@@ -61,7 +61,7 @@ public class NavigationDrawer extends StatelessWidget implements NavigationDrawe
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerIndicatorColor", getId());
+      int __nid = __s.recordAccessor("navigationDrawerIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.NavigationDrawer_readBack_indicatorColor(nativeStruct);

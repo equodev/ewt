@@ -76,7 +76,7 @@ public class Switch extends StatelessWidget implements SwitchI {
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switch_ActiveColor", getId());
+      int __nid = __s.recordAccessor("switch_ActiveColor", this);
       return new Color(__nid);
     }
     return factories.Switch_readBack_activeColor(nativeStruct);
@@ -84,7 +84,7 @@ public class Switch extends StatelessWidget implements SwitchI {
   public Color activeThumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switch_ActiveThumbColor", getId());
+      int __nid = __s.recordAccessor("switch_ActiveThumbColor", this);
       return new Color(__nid);
     }
     return factories.Switch_readBack_activeThumbColor(nativeStruct);
@@ -92,7 +92,7 @@ public class Switch extends StatelessWidget implements SwitchI {
   public Color activeTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switch_ActiveTrackColor", getId());
+      int __nid = __s.recordAccessor("switch_ActiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.Switch_readBack_activeTrackColor(nativeStruct);
@@ -100,7 +100,7 @@ public class Switch extends StatelessWidget implements SwitchI {
   public Color inactiveThumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switch_InactiveThumbColor", getId());
+      int __nid = __s.recordAccessor("switch_InactiveThumbColor", this);
       return new Color(__nid);
     }
     return factories.Switch_readBack_inactiveThumbColor(nativeStruct);
@@ -108,7 +108,7 @@ public class Switch extends StatelessWidget implements SwitchI {
   public Color inactiveTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switch_InactiveTrackColor", getId());
+      int __nid = __s.recordAccessor("switch_InactiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.Switch_readBack_inactiveTrackColor(nativeStruct);
@@ -128,7 +128,7 @@ public class Switch extends StatelessWidget implements SwitchI {
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switch_FocusColor", getId());
+      int __nid = __s.recordAccessor("switch_FocusColor", this);
       return new Color(__nid);
     }
     return factories.Switch_readBack_focusColor(nativeStruct);
@@ -136,7 +136,7 @@ public class Switch extends StatelessWidget implements SwitchI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switch_HoverColor", getId());
+      int __nid = __s.recordAccessor("switch_HoverColor", this);
       return new Color(__nid);
     }
     return factories.Switch_readBack_hoverColor(nativeStruct);

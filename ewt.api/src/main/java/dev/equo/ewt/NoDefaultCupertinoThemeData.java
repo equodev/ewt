@@ -33,7 +33,7 @@ public class NoDefaultCupertinoThemeData extends NativeObj.Base implements NoDef
   public Color primaryColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataPrimaryColor", getId());
+      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataPrimaryColor", this);
       return new Color(__nid);
     }
     return factories.NoDefaultCupertinoThemeData_readBack_primaryColor(nativeStruct);
@@ -41,7 +41,7 @@ public class NoDefaultCupertinoThemeData extends NativeObj.Base implements NoDef
   public Color primaryContrastingColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataPrimaryContrastingColor", getId());
+      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataPrimaryContrastingColor", this);
       return new Color(__nid);
     }
     return factories.NoDefaultCupertinoThemeData_readBack_primaryContrastingColor(nativeStruct);
@@ -49,7 +49,7 @@ public class NoDefaultCupertinoThemeData extends NativeObj.Base implements NoDef
   public CupertinoTextThemeData textTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataTextTheme", getId());
+      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataTextTheme", this);
       return new CupertinoTextThemeData(__nid);
     }
     return factories.NoDefaultCupertinoThemeData_readBack_textTheme(nativeStruct);
@@ -57,7 +57,7 @@ public class NoDefaultCupertinoThemeData extends NativeObj.Base implements NoDef
   public Color barBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataBarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataBarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.NoDefaultCupertinoThemeData_readBack_barBackgroundColor(nativeStruct);
@@ -65,7 +65,7 @@ public class NoDefaultCupertinoThemeData extends NativeObj.Base implements NoDef
   public Color scaffoldBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataScaffoldBackgroundColor", getId());
+      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataScaffoldBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.NoDefaultCupertinoThemeData_readBack_scaffoldBackgroundColor(nativeStruct);
@@ -73,7 +73,7 @@ public class NoDefaultCupertinoThemeData extends NativeObj.Base implements NoDef
   public Color selectionHandleColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataSelectionHandleColor", getId());
+      int __nid = __s.recordAccessor("noDefaultCupertinoThemeDataSelectionHandleColor", this);
       return new Color(__nid);
     }
     return factories.NoDefaultCupertinoThemeData_readBack_selectionHandleColor(nativeStruct);

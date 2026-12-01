@@ -60,7 +60,7 @@ public class DropdownButton<T> extends StatefulWidget implements DropdownButtonI
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dropdownButtonStyle", getId());
+      int __nid = __s.recordAccessor("dropdownButtonStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DropdownButton_readBack_style(nativeStruct);
@@ -76,7 +76,7 @@ public class DropdownButton<T> extends StatefulWidget implements DropdownButtonI
   public Color iconDisabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dropdownButtonIconDisabledColor", getId());
+      int __nid = __s.recordAccessor("dropdownButtonIconDisabledColor", this);
       return new Color(__nid);
     }
     return factories.DropdownButton_readBack_iconDisabledColor(nativeStruct);
@@ -84,7 +84,7 @@ public class DropdownButton<T> extends StatefulWidget implements DropdownButtonI
   public Color iconEnabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dropdownButtonIconEnabledColor", getId());
+      int __nid = __s.recordAccessor("dropdownButtonIconEnabledColor", this);
       return new Color(__nid);
     }
     return factories.DropdownButton_readBack_iconEnabledColor(nativeStruct);
@@ -112,7 +112,7 @@ public class DropdownButton<T> extends StatefulWidget implements DropdownButtonI
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dropdownButtonFocusColor", getId());
+      int __nid = __s.recordAccessor("dropdownButtonFocusColor", this);
       return new Color(__nid);
     }
     return factories.DropdownButton_readBack_focusColor(nativeStruct);
@@ -124,7 +124,7 @@ public class DropdownButton<T> extends StatefulWidget implements DropdownButtonI
   public Color dropdownColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dropdownButtonDropdownColor", getId());
+      int __nid = __s.recordAccessor("dropdownButtonDropdownColor", this);
       return new Color(__nid);
     }
     return factories.DropdownButton_readBack_dropdownColor(nativeStruct);
@@ -148,7 +148,7 @@ public class DropdownButton<T> extends StatefulWidget implements DropdownButtonI
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dropdownButtonBorderRadius", getId());
+      int __nid = __s.recordAccessor("dropdownButtonBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.DropdownButton_readBack_borderRadius(nativeStruct);

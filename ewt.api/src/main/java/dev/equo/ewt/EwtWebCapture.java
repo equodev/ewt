@@ -38,7 +38,7 @@ public final class EwtWebCapture {
           state.initStateFn();
           Widget built = state.buildFn(stubContext());
           serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-          return new EwtCapture(serializing.rootNode(built.getId()), serializing.callbacks(), state, nestedStates);
+          return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), state, nestedStates);
         }
         if (stateObj instanceof SubAnimatedState<?>) {
           SubAnimatedState<?> animState = (SubAnimatedState<?>) stateObj;
@@ -47,7 +47,7 @@ public final class EwtWebCapture {
           animState.initStateFn();
           Widget built = animState.buildFn(stubContext());
           serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-          return new EwtCapture(serializing.rootNode(built.getId()), serializing.callbacks(), animState, nestedStates);
+          return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), animState, nestedStates);
         }
       }
       if (rootWidget instanceof SubStatelessWidget) {
@@ -56,10 +56,10 @@ public final class EwtWebCapture {
         serializing.deferredStateless.remove(slw.getId());
         Widget built = slw.buildFn(stubContext());
         serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-        return new EwtCapture(serializing.rootNode(built.getId()), serializing.callbacks(), null, nestedStates);
+        return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), null, nestedStates);
       }
       serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-      return new EwtCapture(serializing.rootNode(rootWidget.getId()), serializing.callbacks(), null, nestedStates);
+      return new EwtCapture(serializing.rootNode(rootWidget), serializing.callbacks(), null, nestedStates);
     } finally {
       NativeObj.Base.factories = previous;
       serializing.close();
@@ -78,7 +78,7 @@ public final class EwtWebCapture {
       // No buffering sink on rebuild: the region re-registers the real sink on the fresh nested
       // states afterward (EwtWidget.rebuildNow), so their later imperative commands still route.
       serializing.resolveDeferred(stubContext(), nestedStates);
-      return new EwtCapture(serializing.rootNode(built.getId()), serializing.callbacks(), state, nestedStates);
+      return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), state, nestedStates);
     } finally {
       NativeObj.Base.factories = previous;
       serializing.close();
@@ -98,7 +98,7 @@ public final class EwtWebCapture {
       state.preregisterControllers(serializing);
       Widget built = state.buildFn(stubContext());
       serializing.resolveDeferred(stubContext(), nestedStates);
-      return new EwtCapture(serializing.rootNode(built.getId()), serializing.callbacks(), state, nestedStates);
+      return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), state, nestedStates);
     } finally {
       NativeObj.Base.factories = previous;
       serializing.close();
@@ -117,7 +117,7 @@ public final class EwtWebCapture {
       NativeObj.Base.factories = ser;
       try {
         Duration built = d.build();
-        EwtNode node = ser.nodes().get(built.getId());
+        EwtNode node = ser.node(built);
         if (node == null) return -1;
         Map<String, Object> p = node.params();
         long ms = 0;

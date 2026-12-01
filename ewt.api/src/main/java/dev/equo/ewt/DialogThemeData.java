@@ -42,7 +42,7 @@ public class DialogThemeData extends NativeObj.Base implements DialogThemeDataI 
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("dialogThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.DialogThemeData_readBack_backgroundColor(nativeStruct);
@@ -54,7 +54,7 @@ public class DialogThemeData extends NativeObj.Base implements DialogThemeDataI 
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogThemeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("dialogThemeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.DialogThemeData_readBack_shadowColor(nativeStruct);
@@ -62,7 +62,7 @@ public class DialogThemeData extends NativeObj.Base implements DialogThemeDataI 
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("dialogThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.DialogThemeData_readBack_surfaceTintColor(nativeStruct);
@@ -78,7 +78,7 @@ public class DialogThemeData extends NativeObj.Base implements DialogThemeDataI 
   public TextStyle titleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogThemeDataTitleTextStyle", getId());
+      int __nid = __s.recordAccessor("dialogThemeDataTitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DialogThemeData_readBack_titleTextStyle(nativeStruct);
@@ -86,7 +86,7 @@ public class DialogThemeData extends NativeObj.Base implements DialogThemeDataI 
   public TextStyle contentTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogThemeDataContentTextStyle", getId());
+      int __nid = __s.recordAccessor("dialogThemeDataContentTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DialogThemeData_readBack_contentTextStyle(nativeStruct);
@@ -98,7 +98,7 @@ public class DialogThemeData extends NativeObj.Base implements DialogThemeDataI 
   public Color iconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogThemeDataIconColor", getId());
+      int __nid = __s.recordAccessor("dialogThemeDataIconColor", this);
       return new Color(__nid);
     }
     return factories.DialogThemeData_readBack_iconColor(nativeStruct);
@@ -106,7 +106,7 @@ public class DialogThemeData extends NativeObj.Base implements DialogThemeDataI 
   public Color barrierColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogThemeDataBarrierColor", getId());
+      int __nid = __s.recordAccessor("dialogThemeDataBarrierColor", this);
       return new Color(__nid);
     }
     return factories.DialogThemeData_readBack_barrierColor(nativeStruct);
@@ -114,7 +114,7 @@ public class DialogThemeData extends NativeObj.Base implements DialogThemeDataI 
   public EdgeInsets insetPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogThemeDataInsetPadding", getId());
+      int __nid = __s.recordAccessor("dialogThemeDataInsetPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.DialogThemeData_readBack_insetPadding(nativeStruct);
@@ -126,7 +126,7 @@ public class DialogThemeData extends NativeObj.Base implements DialogThemeDataI 
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dialogThemeDataConstraints", getId());
+      int __nid = __s.recordAccessor("dialogThemeDataConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.DialogThemeData_readBack_constraints(nativeStruct);

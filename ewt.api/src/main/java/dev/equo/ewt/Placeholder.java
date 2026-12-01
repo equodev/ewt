@@ -26,7 +26,7 @@ public class Placeholder extends StatelessWidget implements PlaceholderI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("placeholderColor", getId());
+      int __nid = __s.recordAccessor("placeholderColor", this);
       return new Color(__nid);
     }
     return factories.Placeholder_readBack_color(nativeStruct);

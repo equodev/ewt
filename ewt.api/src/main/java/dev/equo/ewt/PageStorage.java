@@ -37,7 +37,7 @@ public class PageStorage extends StatelessWidget implements PageStorageI {
   public PageStorageBucket bucket() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("pageStorageBucket", getId());
+      int __nid = __s.recordAccessor("pageStorageBucket", this);
       return new PageStorageBucket(__nid);
     }
     return factories.PageStorage_readBack_bucket(nativeStruct);

@@ -28,7 +28,7 @@ public class RadioTheme extends InheritedWidget implements RadioThemeI {
   public RadioThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioThemeData", getId());
+      int __nid = __s.recordAccessor("radioThemeData", this);
       return new RadioThemeData(__nid);
     }
     return factories.RadioTheme_readBack_data(nativeStruct);

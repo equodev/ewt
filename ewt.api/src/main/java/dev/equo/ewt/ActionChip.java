@@ -81,7 +81,7 @@ public class ActionChip extends StatelessWidget implements ActionChipI {
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionChipLabelStyle", getId());
+      int __nid = __s.recordAccessor("actionChipLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.ActionChip_readBack_labelStyle(nativeStruct);
@@ -101,7 +101,7 @@ public class ActionChip extends StatelessWidget implements ActionChipI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionChipSide", getId());
+      int __nid = __s.recordAccessor("actionChipSide", this);
       return new BorderSide(__nid);
     }
     return factories.ActionChip_readBack_side(nativeStruct);
@@ -121,7 +121,7 @@ public class ActionChip extends StatelessWidget implements ActionChipI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionChipBackgroundColor", getId());
+      int __nid = __s.recordAccessor("actionChipBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ActionChip_readBack_backgroundColor(nativeStruct);
@@ -129,7 +129,7 @@ public class ActionChip extends StatelessWidget implements ActionChipI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionChipDisabledColor", getId());
+      int __nid = __s.recordAccessor("actionChipDisabledColor", this);
       return new Color(__nid);
     }
     return factories.ActionChip_readBack_disabledColor(nativeStruct);
@@ -141,7 +141,7 @@ public class ActionChip extends StatelessWidget implements ActionChipI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionChipVisualDensity", getId());
+      int __nid = __s.recordAccessor("actionChipVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.ActionChip_readBack_visualDensity(nativeStruct);
@@ -157,7 +157,7 @@ public class ActionChip extends StatelessWidget implements ActionChipI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionChipShadowColor", getId());
+      int __nid = __s.recordAccessor("actionChipShadowColor", this);
       return new Color(__nid);
     }
     return factories.ActionChip_readBack_shadowColor(nativeStruct);
@@ -165,7 +165,7 @@ public class ActionChip extends StatelessWidget implements ActionChipI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionChipSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("actionChipSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.ActionChip_readBack_surfaceTintColor(nativeStruct);
@@ -173,7 +173,7 @@ public class ActionChip extends StatelessWidget implements ActionChipI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionChipIconTheme", getId());
+      int __nid = __s.recordAccessor("actionChipIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.ActionChip_readBack_iconTheme(nativeStruct);
@@ -181,7 +181,7 @@ public class ActionChip extends StatelessWidget implements ActionChipI {
   public BoxConstraints avatarBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionChipAvatarBoxConstraints", getId());
+      int __nid = __s.recordAccessor("actionChipAvatarBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.ActionChip_readBack_avatarBoxConstraints(nativeStruct);

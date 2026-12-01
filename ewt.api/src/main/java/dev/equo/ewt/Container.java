@@ -46,7 +46,7 @@ public class Container extends StatelessWidget implements ContainerI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("containerColor", getId());
+      int __nid = __s.recordAccessor("containerColor", this);
       return new Color(__nid);
     }
     return factories.Container_readBack_color(nativeStruct);
@@ -66,7 +66,7 @@ public class Container extends StatelessWidget implements ContainerI {
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("containerConstraints", getId());
+      int __nid = __s.recordAccessor("containerConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.Container_readBack_constraints(nativeStruct);

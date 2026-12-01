@@ -33,7 +33,7 @@ public class CupertinoPageScaffold extends StatefulWidget implements CupertinoPa
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoPageScaffoldBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoPageScaffoldBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoPageScaffold_readBack_backgroundColor(nativeStruct);

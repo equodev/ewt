@@ -28,7 +28,7 @@ public class NavigationRailTheme extends InheritedTheme implements NavigationRai
   public NavigationRailThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailThemeData", getId());
+      int __nid = __s.recordAccessor("navigationRailThemeData", this);
       return new NavigationRailThemeData(__nid);
     }
     return factories.NavigationRailTheme_readBack_data(nativeStruct);

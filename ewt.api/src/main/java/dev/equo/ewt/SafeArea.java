@@ -44,7 +44,7 @@ public class SafeArea extends StatelessWidget implements SafeAreaI {
   public EdgeInsets minimum() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("safeAreaMinimum", getId());
+      int __nid = __s.recordAccessor("safeAreaMinimum", this);
       return new EdgeInsets(__nid);
     }
     return factories.SafeArea_readBack_minimum(nativeStruct);

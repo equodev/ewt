@@ -107,7 +107,7 @@ public class CheckboxListTile extends StatelessWidget implements CheckboxListTil
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxListTileActiveColor", getId());
+      int __nid = __s.recordAccessor("checkboxListTileActiveColor", this);
       return new Color(__nid);
     }
     return factories.CheckboxListTile_readBack_activeColor(nativeStruct);
@@ -115,7 +115,7 @@ public class CheckboxListTile extends StatelessWidget implements CheckboxListTil
   public Color checkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxListTileCheckColor", getId());
+      int __nid = __s.recordAccessor("checkboxListTileCheckColor", this);
       return new Color(__nid);
     }
     return factories.CheckboxListTile_readBack_checkColor(nativeStruct);
@@ -123,7 +123,7 @@ public class CheckboxListTile extends StatelessWidget implements CheckboxListTil
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxListTileHoverColor", getId());
+      int __nid = __s.recordAccessor("checkboxListTileHoverColor", this);
       return new Color(__nid);
     }
     return factories.CheckboxListTile_readBack_hoverColor(nativeStruct);
@@ -139,7 +139,7 @@ public class CheckboxListTile extends StatelessWidget implements CheckboxListTil
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxListTileVisualDensity", getId());
+      int __nid = __s.recordAccessor("checkboxListTileVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.CheckboxListTile_readBack_visualDensity(nativeStruct);
@@ -155,7 +155,7 @@ public class CheckboxListTile extends StatelessWidget implements CheckboxListTil
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxListTileSide", getId());
+      int __nid = __s.recordAccessor("checkboxListTileSide", this);
       return new BorderSide(__nid);
     }
     return factories.CheckboxListTile_readBack_side(nativeStruct);
@@ -167,7 +167,7 @@ public class CheckboxListTile extends StatelessWidget implements CheckboxListTil
   public Color tileColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxListTileTileColor", getId());
+      int __nid = __s.recordAccessor("checkboxListTileTileColor", this);
       return new Color(__nid);
     }
     return factories.CheckboxListTile_readBack_tileColor(nativeStruct);
@@ -215,7 +215,7 @@ public class CheckboxListTile extends StatelessWidget implements CheckboxListTil
   public Color selectedTileColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxListTileSelectedTileColor", getId());
+      int __nid = __s.recordAccessor("checkboxListTileSelectedTileColor", this);
       return new Color(__nid);
     }
     return factories.CheckboxListTile_readBack_selectedTileColor(nativeStruct);

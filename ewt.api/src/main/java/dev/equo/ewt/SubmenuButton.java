@@ -36,7 +36,7 @@ public class SubmenuButton extends StatefulWidget implements SubmenuButtonI {
   public Offset alignmentOffset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("submenuButtonAlignmentOffset", getId());
+      int __nid = __s.recordAccessor("submenuButtonAlignmentOffset", this);
       return new Offset(__nid);
     }
     return factories.SubmenuButton_readBack_alignmentOffset(nativeStruct);
@@ -60,7 +60,7 @@ public class SubmenuButton extends StatefulWidget implements SubmenuButtonI {
   public Duration hoverOpenDelay() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("submenuButtonHoverOpenDelay", getId());
+      int __nid = __s.recordAccessor("submenuButtonHoverOpenDelay", this);
       return new Duration(__nid);
     }
     return factories.SubmenuButton_readBack_hoverOpenDelay(nativeStruct);

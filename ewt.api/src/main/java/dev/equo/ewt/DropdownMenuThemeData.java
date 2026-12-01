@@ -31,7 +31,7 @@ public class DropdownMenuThemeData extends NativeObj.Base implements DropdownMen
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dropdownMenuThemeDataTextStyle", getId());
+      int __nid = __s.recordAccessor("dropdownMenuThemeDataTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DropdownMenuThemeData_readBack_textStyle(nativeStruct);
@@ -39,7 +39,7 @@ public class DropdownMenuThemeData extends NativeObj.Base implements DropdownMen
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dropdownMenuThemeDataDisabledColor", getId());
+      int __nid = __s.recordAccessor("dropdownMenuThemeDataDisabledColor", this);
       return new Color(__nid);
     }
     return factories.DropdownMenuThemeData_readBack_disabledColor(nativeStruct);

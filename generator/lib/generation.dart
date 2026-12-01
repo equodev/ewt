@@ -470,11 +470,87 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   final Map<Integer, Supplier<State>> deferredStateful = new java.util.LinkedHashMap<>();
   public EwtNode rootNode(int rootWidgetId) { EwtNode n = byId.get(rootWidgetId);
     if (n == null) throw new IllegalStateException("No recorded node for id " + rootWidgetId); return n; }
-  private void record(int id, String type, Map<String,Object> p) { byId.put(id, new EwtNode(id, type, p, java.util.List.of())); }
+  /** The root node of a built widget, wherever its id was minted (see {@link #node}). */
+  public EwtNode rootNode(NativeObj rootWidget) { EwtNode n = node(rootWidget);
+    if (n == null) throw new IllegalStateException("No recorded node for id " + rootWidget.getId()); return n; }
+  // The callback counter as of the last recorded node: callbacks a factory registers before it
+  // records its node are that node's own, which marks it in nodesWithCallbacks.
+  private int callbackIdAtLastRecord = 1;
+  private final Set<EwtNode> nodesWithCallbacks = Collections.newSetFromMap(new IdentityHashMap<>());
+  private void record(int id, String type, Map<String,Object> p) {
+    EwtNode n = new EwtNode(id, type, p, java.util.List.of());
+    byId.put(id, n);
+    if (nextCallbackId != callbackIdAtLastRecord) { nodesWithCallbacks.add(n); callbackIdAtLastRecord = nextCallbackId; }
+  }
+  /**
+   * The node of {@code v}, looked up in the factory that minted its id. Ids are numbered per
+   * factory, so an object built outside this capture — a static constant initialised before any
+   * region existed, a value kept in a state field across rebuilds — carries an id from another
+   * numbering, and reading it against {@link #byId} would serialize whatever node of this capture
+   * happens to share it. Such a node is taken from its own serializer as is; one minted by a
+   * non-serializing (native) factory has no node anywhere and is left out, with a warning.
+   */
+  EwtNode node(NativeObj v) {
+    if (v == null) return null;
+    if (v instanceof NativeObj.Base) {
+      WidgetConstructors origin = ((NativeObj.Base) v).mintedBy;
+      if (origin != this && origin != null) return foreignNode(origin, v);
+    }
+    return byId.get(v.getId());
+  }
+  private EwtNode foreignNode(WidgetConstructors origin, NativeObj v) {
+    String what = v.getClass().getSimpleName();
+    if (origin instanceof SerializingWidgetConstructors) {
+      SerializingWidgetConstructors other = (SerializingWidgetConstructors) origin;
+      EwtNode n = other.byId.get(v.getId());
+      if (n != null && other.carriesCallbacks(n)) {
+        warnOnce("callbacks:" + what, "EWT: a " + what + " with callbacks was built outside the region's"
+            + " build; it renders, but its callbacks are numbered by another capture and will not fire."
+            + " Build it inside the builder or build().");
+      }
+      return n;
+    }
+    warnOnce("native:" + what, "EWT: a " + what + " built by the native factory reached a serialized"
+        + " region and is left out. Build it inside the region's builder or build(), not in a static"
+        + " initializer or a callback.");
+    return null;
+  }
+  /** Whether {@code n} or any node under it registered callbacks in this serializer. */
+  boolean carriesCallbacks(EwtNode n) {
+    java.util.ArrayDeque<Object> todo = new java.util.ArrayDeque<>();
+    Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+    todo.push(n);
+    while (!todo.isEmpty()) {
+      Object o = todo.pop();
+      if (!seen.add(o)) continue;
+      if (o instanceof EwtNode) {
+        EwtNode e = (EwtNode) o;
+        if (nodesWithCallbacks.contains(e)) return true;
+        todo.addAll(e.params().values().stream().filter(Objects::nonNull).collect(java.util.stream.Collectors.toList()));
+        todo.addAll(e.children());
+      } else if (o instanceof List<?>) {
+        for (Object x : (List<?>) o) if (x != null) todo.push(x);
+      }
+    }
+    return false;
+  }
+  private static final Set<String> WARNED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+  private static void warnOnce(String key, String message) {
+    if (WARNED.add(key)) System.err.println(message);
+  }
   public int recordAccessor(String type, int receiverId) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     EwtNode recv = byId.get(receiverId);
+    if (recv != null) p.put("receiver", recv);
+    record(id, type, p);
+    return id;
+  }
+  /** An accessor on {@code receiver}, whose node is found wherever its id was minted (see {@link #node}). */
+  public int recordAccessor(String type, NativeObj receiver) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    EwtNode recv = node(receiver);
     if (recv != null) p.put("receiver", recv);
     record(id, type, p);
     return id;
@@ -497,8 +573,8 @@ $overrides
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("ctrlId", id);
-    p.put("self", byId.get(self.getId()));
-    p.put("duration", byId.get(duration.getId()));
+    p.put("self", node(self));
+    p.put("duration", node(duration));
     record(id, "subAnimatedStateAnimationController", p);
     return id;
   }
@@ -520,7 +596,7 @@ $overrides
       for (var e : ssSnap.entrySet()) {
         int pid = e.getKey();
         Widget built = ((Function<BuildContext, Widget>) e.getValue()).apply(ctx);
-        EwtNode resolved = byId.get(built.getId());
+        EwtNode resolved = node(built);
         byId.put(pid, resolved);
         replaceInAll(pid, resolved);
       }
@@ -535,7 +611,7 @@ $overrides
           ss.setWebWidget(ownerWidget);
           ss.initStateFn();
           Widget built = ss.buildFn(ctx);
-          resolved = byId.get(built.getId());
+          resolved = node(built);
           nestedStatesOut.add(ss);
         } else if (stateObj instanceof SubAnimatedState<?>) {
           SubAnimatedState<?> as = (SubAnimatedState<?>) stateObj;
@@ -543,7 +619,7 @@ $overrides
           if (animSink != null) as.setWebAnimCommandSink(animSink);
           as.initStateFn();
           Widget built = as.buildFn(ctx);
-          resolved = byId.get(built.getId());
+          resolved = node(built);
           nestedStatesOut.add(as);
         } else { continue; }
         byId.put(pid, resolved);
@@ -576,9 +652,9 @@ $overrides
   public int offsetTween(Offset begin, Offset end, Animation parent) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("begin", byId.get(begin.getId()));
-    p.put("end", byId.get(end.getId()));
-    p.put("parent", byId.get(parent.getId()));
+    p.put("begin", node(begin));
+    p.put("end", node(end));
+    p.put("parent", node(parent));
     record(id, "offsetTween", p);
     return id;
   }

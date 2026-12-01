@@ -44,7 +44,7 @@ public class Scrollbar extends StatelessWidget implements ScrollbarI {
   public Radius radius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("scrollbarRadius", getId());
+      int __nid = __s.recordAccessor("scrollbarRadius", this);
       return new Radius(__nid);
     }
     return factories.Scrollbar_readBack_radius(nativeStruct);

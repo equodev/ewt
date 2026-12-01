@@ -106,7 +106,7 @@ public class SwitchListTile extends StatelessWidget implements SwitchListTileI {
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchListTileActiveColor", getId());
+      int __nid = __s.recordAccessor("switchListTileActiveColor", this);
       return new Color(__nid);
     }
     return factories.SwitchListTile_readBack_activeColor(nativeStruct);
@@ -114,7 +114,7 @@ public class SwitchListTile extends StatelessWidget implements SwitchListTileI {
   public Color activeThumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchListTileActiveThumbColor", getId());
+      int __nid = __s.recordAccessor("switchListTileActiveThumbColor", this);
       return new Color(__nid);
     }
     return factories.SwitchListTile_readBack_activeThumbColor(nativeStruct);
@@ -122,7 +122,7 @@ public class SwitchListTile extends StatelessWidget implements SwitchListTileI {
   public Color activeTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchListTileActiveTrackColor", getId());
+      int __nid = __s.recordAccessor("switchListTileActiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.SwitchListTile_readBack_activeTrackColor(nativeStruct);
@@ -130,7 +130,7 @@ public class SwitchListTile extends StatelessWidget implements SwitchListTileI {
   public Color inactiveThumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchListTileInactiveThumbColor", getId());
+      int __nid = __s.recordAccessor("switchListTileInactiveThumbColor", this);
       return new Color(__nid);
     }
     return factories.SwitchListTile_readBack_inactiveThumbColor(nativeStruct);
@@ -138,7 +138,7 @@ public class SwitchListTile extends StatelessWidget implements SwitchListTileI {
   public Color inactiveTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchListTileInactiveTrackColor", getId());
+      int __nid = __s.recordAccessor("switchListTileInactiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.SwitchListTile_readBack_inactiveTrackColor(nativeStruct);
@@ -162,7 +162,7 @@ public class SwitchListTile extends StatelessWidget implements SwitchListTileI {
   public Color tileColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchListTileTileColor", getId());
+      int __nid = __s.recordAccessor("switchListTileTileColor", this);
       return new Color(__nid);
     }
     return factories.SwitchListTile_readBack_tileColor(nativeStruct);
@@ -206,7 +206,7 @@ public class SwitchListTile extends StatelessWidget implements SwitchListTileI {
   public Color selectedTileColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchListTileSelectedTileColor", getId());
+      int __nid = __s.recordAccessor("switchListTileSelectedTileColor", this);
       return new Color(__nid);
     }
     return factories.SwitchListTile_readBack_selectedTileColor(nativeStruct);
@@ -214,7 +214,7 @@ public class SwitchListTile extends StatelessWidget implements SwitchListTileI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchListTileVisualDensity", getId());
+      int __nid = __s.recordAccessor("switchListTileVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.SwitchListTile_readBack_visualDensity(nativeStruct);
@@ -242,7 +242,7 @@ public class SwitchListTile extends StatelessWidget implements SwitchListTileI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchListTileHoverColor", getId());
+      int __nid = __s.recordAccessor("switchListTileHoverColor", this);
       return new Color(__nid);
     }
     return factories.SwitchListTile_readBack_hoverColor(nativeStruct);

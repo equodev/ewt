@@ -162,7 +162,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public NoDefaultCupertinoThemeData cupertinoOverrideTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataCupertinoOverrideTheme", getId());
+      int __nid = __s.recordAccessor("themeDataCupertinoOverrideTheme", this);
       return new NoDefaultCupertinoThemeData(__nid);
     }
     return factories.ThemeData_readBack_cupertinoOverrideTheme(nativeStruct);
@@ -182,7 +182,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataVisualDensity", getId());
+      int __nid = __s.recordAccessor("themeDataVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.ThemeData_readBack_visualDensity(nativeStruct);
@@ -190,7 +190,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color canvasColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataCanvasColor", getId());
+      int __nid = __s.recordAccessor("themeDataCanvasColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_canvasColor(nativeStruct);
@@ -198,7 +198,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color cardColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataCardColor", getId());
+      int __nid = __s.recordAccessor("themeDataCardColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_cardColor(nativeStruct);
@@ -206,7 +206,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public ColorScheme colorScheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataColorScheme", getId());
+      int __nid = __s.recordAccessor("themeDataColorScheme", this);
       return new ColorScheme(__nid);
     }
     return factories.ThemeData_readBack_colorScheme(nativeStruct);
@@ -214,7 +214,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataDisabledColor", getId());
+      int __nid = __s.recordAccessor("themeDataDisabledColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_disabledColor(nativeStruct);
@@ -222,7 +222,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataDividerColor", getId());
+      int __nid = __s.recordAccessor("themeDataDividerColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_dividerColor(nativeStruct);
@@ -230,7 +230,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataFocusColor", getId());
+      int __nid = __s.recordAccessor("themeDataFocusColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_focusColor(nativeStruct);
@@ -238,7 +238,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color highlightColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataHighlightColor", getId());
+      int __nid = __s.recordAccessor("themeDataHighlightColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_highlightColor(nativeStruct);
@@ -246,7 +246,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color hintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataHintColor", getId());
+      int __nid = __s.recordAccessor("themeDataHintColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_hintColor(nativeStruct);
@@ -254,7 +254,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataHoverColor", getId());
+      int __nid = __s.recordAccessor("themeDataHoverColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_hoverColor(nativeStruct);
@@ -262,7 +262,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color primaryColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataPrimaryColor", getId());
+      int __nid = __s.recordAccessor("themeDataPrimaryColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_primaryColor(nativeStruct);
@@ -270,7 +270,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color primaryColorDark() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataPrimaryColorDark", getId());
+      int __nid = __s.recordAccessor("themeDataPrimaryColorDark", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_primaryColorDark(nativeStruct);
@@ -278,7 +278,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color primaryColorLight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataPrimaryColorLight", getId());
+      int __nid = __s.recordAccessor("themeDataPrimaryColorLight", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_primaryColorLight(nativeStruct);
@@ -286,7 +286,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color scaffoldBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataScaffoldBackgroundColor", getId());
+      int __nid = __s.recordAccessor("themeDataScaffoldBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_scaffoldBackgroundColor(nativeStruct);
@@ -294,7 +294,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color secondaryHeaderColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataSecondaryHeaderColor", getId());
+      int __nid = __s.recordAccessor("themeDataSecondaryHeaderColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_secondaryHeaderColor(nativeStruct);
@@ -302,7 +302,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("themeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_shadowColor(nativeStruct);
@@ -310,7 +310,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataSplashColor", getId());
+      int __nid = __s.recordAccessor("themeDataSplashColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_splashColor(nativeStruct);
@@ -318,7 +318,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color unselectedWidgetColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataUnselectedWidgetColor", getId());
+      int __nid = __s.recordAccessor("themeDataUnselectedWidgetColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_unselectedWidgetColor(nativeStruct);
@@ -326,7 +326,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataIconTheme", getId());
+      int __nid = __s.recordAccessor("themeDataIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.ThemeData_readBack_iconTheme(nativeStruct);
@@ -334,7 +334,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public IconThemeData primaryIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataPrimaryIconTheme", getId());
+      int __nid = __s.recordAccessor("themeDataPrimaryIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.ThemeData_readBack_primaryIconTheme(nativeStruct);
@@ -342,7 +342,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public TextTheme primaryTextTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataPrimaryTextTheme", getId());
+      int __nid = __s.recordAccessor("themeDataPrimaryTextTheme", this);
       return new TextTheme(__nid);
     }
     return factories.ThemeData_readBack_primaryTextTheme(nativeStruct);
@@ -350,7 +350,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public TextTheme textTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataTextTheme", getId());
+      int __nid = __s.recordAccessor("themeDataTextTheme", this);
       return new TextTheme(__nid);
     }
     return factories.ThemeData_readBack_textTheme(nativeStruct);
@@ -358,7 +358,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public ActionIconThemeData actionIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataActionIconTheme", getId());
+      int __nid = __s.recordAccessor("themeDataActionIconTheme", this);
       return new ActionIconThemeData(__nid);
     }
     return factories.ThemeData_readBack_actionIconTheme(nativeStruct);
@@ -366,7 +366,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public AppBarThemeData appBarTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataAppBarTheme", getId());
+      int __nid = __s.recordAccessor("themeDataAppBarTheme", this);
       return new AppBarThemeData(__nid);
     }
     return factories.ThemeData_readBack_appBarTheme(nativeStruct);
@@ -374,7 +374,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public BadgeThemeData badgeTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataBadgeTheme", getId());
+      int __nid = __s.recordAccessor("themeDataBadgeTheme", this);
       return new BadgeThemeData(__nid);
     }
     return factories.ThemeData_readBack_badgeTheme(nativeStruct);
@@ -382,7 +382,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public BottomAppBarThemeData bottomAppBarTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataBottomAppBarTheme", getId());
+      int __nid = __s.recordAccessor("themeDataBottomAppBarTheme", this);
       return new BottomAppBarThemeData(__nid);
     }
     return factories.ThemeData_readBack_bottomAppBarTheme(nativeStruct);
@@ -390,7 +390,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public BottomNavigationBarThemeData bottomNavigationBarTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataBottomNavigationBarTheme", getId());
+      int __nid = __s.recordAccessor("themeDataBottomNavigationBarTheme", this);
       return new BottomNavigationBarThemeData(__nid);
     }
     return factories.ThemeData_readBack_bottomNavigationBarTheme(nativeStruct);
@@ -398,7 +398,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public BottomSheetThemeData bottomSheetTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataBottomSheetTheme", getId());
+      int __nid = __s.recordAccessor("themeDataBottomSheetTheme", this);
       return new BottomSheetThemeData(__nid);
     }
     return factories.ThemeData_readBack_bottomSheetTheme(nativeStruct);
@@ -406,7 +406,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public ButtonThemeData buttonTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataButtonTheme", getId());
+      int __nid = __s.recordAccessor("themeDataButtonTheme", this);
       return new ButtonThemeData(__nid);
     }
     return factories.ThemeData_readBack_buttonTheme(nativeStruct);
@@ -414,7 +414,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public CardThemeData cardTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataCardTheme", getId());
+      int __nid = __s.recordAccessor("themeDataCardTheme", this);
       return new CardThemeData(__nid);
     }
     return factories.ThemeData_readBack_cardTheme(nativeStruct);
@@ -422,7 +422,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public CarouselViewThemeData carouselViewTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataCarouselViewTheme", getId());
+      int __nid = __s.recordAccessor("themeDataCarouselViewTheme", this);
       return new CarouselViewThemeData(__nid);
     }
     return factories.ThemeData_readBack_carouselViewTheme(nativeStruct);
@@ -430,7 +430,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public CheckboxThemeData checkboxTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataCheckboxTheme", getId());
+      int __nid = __s.recordAccessor("themeDataCheckboxTheme", this);
       return new CheckboxThemeData(__nid);
     }
     return factories.ThemeData_readBack_checkboxTheme(nativeStruct);
@@ -438,7 +438,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public ChipThemeData chipTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataChipTheme", getId());
+      int __nid = __s.recordAccessor("themeDataChipTheme", this);
       return new ChipThemeData(__nid);
     }
     return factories.ThemeData_readBack_chipTheme(nativeStruct);
@@ -446,7 +446,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public DataTableThemeData dataTableTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataDataTableTheme", getId());
+      int __nid = __s.recordAccessor("themeDataDataTableTheme", this);
       return new DataTableThemeData(__nid);
     }
     return factories.ThemeData_readBack_dataTableTheme(nativeStruct);
@@ -454,7 +454,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public DatePickerThemeData datePickerTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataDatePickerTheme", getId());
+      int __nid = __s.recordAccessor("themeDataDatePickerTheme", this);
       return new DatePickerThemeData(__nid);
     }
     return factories.ThemeData_readBack_datePickerTheme(nativeStruct);
@@ -462,7 +462,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public DialogThemeData dialogTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataDialogTheme", getId());
+      int __nid = __s.recordAccessor("themeDataDialogTheme", this);
       return new DialogThemeData(__nid);
     }
     return factories.ThemeData_readBack_dialogTheme(nativeStruct);
@@ -470,7 +470,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public DividerThemeData dividerTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataDividerTheme", getId());
+      int __nid = __s.recordAccessor("themeDataDividerTheme", this);
       return new DividerThemeData(__nid);
     }
     return factories.ThemeData_readBack_dividerTheme(nativeStruct);
@@ -478,7 +478,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public DrawerThemeData drawerTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataDrawerTheme", getId());
+      int __nid = __s.recordAccessor("themeDataDrawerTheme", this);
       return new DrawerThemeData(__nid);
     }
     return factories.ThemeData_readBack_drawerTheme(nativeStruct);
@@ -486,7 +486,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public DropdownMenuThemeData dropdownMenuTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataDropdownMenuTheme", getId());
+      int __nid = __s.recordAccessor("themeDataDropdownMenuTheme", this);
       return new DropdownMenuThemeData(__nid);
     }
     return factories.ThemeData_readBack_dropdownMenuTheme(nativeStruct);
@@ -494,7 +494,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public ElevatedButtonThemeData elevatedButtonTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataElevatedButtonTheme", getId());
+      int __nid = __s.recordAccessor("themeDataElevatedButtonTheme", this);
       return new ElevatedButtonThemeData(__nid);
     }
     return factories.ThemeData_readBack_elevatedButtonTheme(nativeStruct);
@@ -502,7 +502,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public ExpansionTileThemeData expansionTileTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataExpansionTileTheme", getId());
+      int __nid = __s.recordAccessor("themeDataExpansionTileTheme", this);
       return new ExpansionTileThemeData(__nid);
     }
     return factories.ThemeData_readBack_expansionTileTheme(nativeStruct);
@@ -510,7 +510,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public FilledButtonThemeData filledButtonTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataFilledButtonTheme", getId());
+      int __nid = __s.recordAccessor("themeDataFilledButtonTheme", this);
       return new FilledButtonThemeData(__nid);
     }
     return factories.ThemeData_readBack_filledButtonTheme(nativeStruct);
@@ -518,7 +518,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public FloatingActionButtonThemeData floatingActionButtonTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataFloatingActionButtonTheme", getId());
+      int __nid = __s.recordAccessor("themeDataFloatingActionButtonTheme", this);
       return new FloatingActionButtonThemeData(__nid);
     }
     return factories.ThemeData_readBack_floatingActionButtonTheme(nativeStruct);
@@ -526,7 +526,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public IconButtonThemeData iconButtonTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataIconButtonTheme", getId());
+      int __nid = __s.recordAccessor("themeDataIconButtonTheme", this);
       return new IconButtonThemeData(__nid);
     }
     return factories.ThemeData_readBack_iconButtonTheme(nativeStruct);
@@ -534,7 +534,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public MenuBarThemeData menuBarTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataMenuBarTheme", getId());
+      int __nid = __s.recordAccessor("themeDataMenuBarTheme", this);
       return new MenuBarThemeData(__nid);
     }
     return factories.ThemeData_readBack_menuBarTheme(nativeStruct);
@@ -542,7 +542,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public MenuButtonThemeData menuButtonTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataMenuButtonTheme", getId());
+      int __nid = __s.recordAccessor("themeDataMenuButtonTheme", this);
       return new MenuButtonThemeData(__nid);
     }
     return factories.ThemeData_readBack_menuButtonTheme(nativeStruct);
@@ -550,7 +550,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public MenuThemeData menuTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataMenuTheme", getId());
+      int __nid = __s.recordAccessor("themeDataMenuTheme", this);
       return new MenuThemeData(__nid);
     }
     return factories.ThemeData_readBack_menuTheme(nativeStruct);
@@ -558,7 +558,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public NavigationBarThemeData navigationBarTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataNavigationBarTheme", getId());
+      int __nid = __s.recordAccessor("themeDataNavigationBarTheme", this);
       return new NavigationBarThemeData(__nid);
     }
     return factories.ThemeData_readBack_navigationBarTheme(nativeStruct);
@@ -566,7 +566,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public NavigationDrawerThemeData navigationDrawerTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataNavigationDrawerTheme", getId());
+      int __nid = __s.recordAccessor("themeDataNavigationDrawerTheme", this);
       return new NavigationDrawerThemeData(__nid);
     }
     return factories.ThemeData_readBack_navigationDrawerTheme(nativeStruct);
@@ -574,7 +574,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public NavigationRailThemeData navigationRailTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataNavigationRailTheme", getId());
+      int __nid = __s.recordAccessor("themeDataNavigationRailTheme", this);
       return new NavigationRailThemeData(__nid);
     }
     return factories.ThemeData_readBack_navigationRailTheme(nativeStruct);
@@ -582,7 +582,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public OutlinedButtonThemeData outlinedButtonTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataOutlinedButtonTheme", getId());
+      int __nid = __s.recordAccessor("themeDataOutlinedButtonTheme", this);
       return new OutlinedButtonThemeData(__nid);
     }
     return factories.ThemeData_readBack_outlinedButtonTheme(nativeStruct);
@@ -590,7 +590,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public PopupMenuThemeData popupMenuTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataPopupMenuTheme", getId());
+      int __nid = __s.recordAccessor("themeDataPopupMenuTheme", this);
       return new PopupMenuThemeData(__nid);
     }
     return factories.ThemeData_readBack_popupMenuTheme(nativeStruct);
@@ -598,7 +598,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public ProgressIndicatorThemeData progressIndicatorTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataProgressIndicatorTheme", getId());
+      int __nid = __s.recordAccessor("themeDataProgressIndicatorTheme", this);
       return new ProgressIndicatorThemeData(__nid);
     }
     return factories.ThemeData_readBack_progressIndicatorTheme(nativeStruct);
@@ -606,7 +606,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public RadioThemeData radioTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataRadioTheme", getId());
+      int __nid = __s.recordAccessor("themeDataRadioTheme", this);
       return new RadioThemeData(__nid);
     }
     return factories.ThemeData_readBack_radioTheme(nativeStruct);
@@ -614,7 +614,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public SearchBarThemeData searchBarTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataSearchBarTheme", getId());
+      int __nid = __s.recordAccessor("themeDataSearchBarTheme", this);
       return new SearchBarThemeData(__nid);
     }
     return factories.ThemeData_readBack_searchBarTheme(nativeStruct);
@@ -622,7 +622,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public SearchViewThemeData searchViewTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataSearchViewTheme", getId());
+      int __nid = __s.recordAccessor("themeDataSearchViewTheme", this);
       return new SearchViewThemeData(__nid);
     }
     return factories.ThemeData_readBack_searchViewTheme(nativeStruct);
@@ -630,7 +630,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public SegmentedButtonThemeData segmentedButtonTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataSegmentedButtonTheme", getId());
+      int __nid = __s.recordAccessor("themeDataSegmentedButtonTheme", this);
       return new SegmentedButtonThemeData(__nid);
     }
     return factories.ThemeData_readBack_segmentedButtonTheme(nativeStruct);
@@ -638,7 +638,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public SliderThemeData sliderTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataSliderTheme", getId());
+      int __nid = __s.recordAccessor("themeDataSliderTheme", this);
       return new SliderThemeData(__nid);
     }
     return factories.ThemeData_readBack_sliderTheme(nativeStruct);
@@ -646,7 +646,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public SnackBarThemeData snackBarTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataSnackBarTheme", getId());
+      int __nid = __s.recordAccessor("themeDataSnackBarTheme", this);
       return new SnackBarThemeData(__nid);
     }
     return factories.ThemeData_readBack_snackBarTheme(nativeStruct);
@@ -654,7 +654,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public SwitchThemeData switchTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataSwitchTheme", getId());
+      int __nid = __s.recordAccessor("themeDataSwitchTheme", this);
       return new SwitchThemeData(__nid);
     }
     return factories.ThemeData_readBack_switchTheme(nativeStruct);
@@ -662,7 +662,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public TabBarThemeData tabBarTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataTabBarTheme", getId());
+      int __nid = __s.recordAccessor("themeDataTabBarTheme", this);
       return new TabBarThemeData(__nid);
     }
     return factories.ThemeData_readBack_tabBarTheme(nativeStruct);
@@ -670,7 +670,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public TextButtonThemeData textButtonTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataTextButtonTheme", getId());
+      int __nid = __s.recordAccessor("themeDataTextButtonTheme", this);
       return new TextButtonThemeData(__nid);
     }
     return factories.ThemeData_readBack_textButtonTheme(nativeStruct);
@@ -678,7 +678,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public TextSelectionThemeData textSelectionTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataTextSelectionTheme", getId());
+      int __nid = __s.recordAccessor("themeDataTextSelectionTheme", this);
       return new TextSelectionThemeData(__nid);
     }
     return factories.ThemeData_readBack_textSelectionTheme(nativeStruct);
@@ -686,7 +686,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public TimePickerThemeData timePickerTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataTimePickerTheme", getId());
+      int __nid = __s.recordAccessor("themeDataTimePickerTheme", this);
       return new TimePickerThemeData(__nid);
     }
     return factories.ThemeData_readBack_timePickerTheme(nativeStruct);
@@ -694,7 +694,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public ToggleButtonsThemeData toggleButtonsTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataToggleButtonsTheme", getId());
+      int __nid = __s.recordAccessor("themeDataToggleButtonsTheme", this);
       return new ToggleButtonsThemeData(__nid);
     }
     return factories.ThemeData_readBack_toggleButtonsTheme(nativeStruct);
@@ -702,7 +702,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public TooltipThemeData tooltipTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataTooltipTheme", getId());
+      int __nid = __s.recordAccessor("themeDataTooltipTheme", this);
       return new TooltipThemeData(__nid);
     }
     return factories.ThemeData_readBack_tooltipTheme(nativeStruct);
@@ -710,7 +710,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color dialogBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataDialogBackgroundColor", getId());
+      int __nid = __s.recordAccessor("themeDataDialogBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_dialogBackgroundColor(nativeStruct);
@@ -718,7 +718,7 @@ public class ThemeData extends NativeObj.Base implements ThemeDataI {
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeDataIndicatorColor", getId());
+      int __nid = __s.recordAccessor("themeDataIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.ThemeData_readBack_indicatorColor(nativeStruct);

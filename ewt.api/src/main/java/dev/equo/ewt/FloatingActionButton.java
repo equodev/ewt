@@ -136,7 +136,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
   public Color foregroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonForegroundColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonForegroundColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButton_readBack_foregroundColor(nativeStruct);
@@ -144,7 +144,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonBackgroundColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButton_readBack_backgroundColor(nativeStruct);
@@ -152,7 +152,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonFocusColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonFocusColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButton_readBack_focusColor(nativeStruct);
@@ -160,7 +160,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonHoverColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonHoverColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButton_readBack_hoverColor(nativeStruct);
@@ -168,7 +168,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonSplashColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonSplashColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButton_readBack_splashColor(nativeStruct);
@@ -232,7 +232,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
   public TextStyle extendedTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonExtendedTextStyle", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonExtendedTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.FloatingActionButton_readBack_extendedTextStyle(nativeStruct);

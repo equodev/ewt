@@ -178,7 +178,7 @@ public class SliverAppBar extends StatefulWidget implements SliverAppBarI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliverAppBarShadowColor", getId());
+      int __nid = __s.recordAccessor("sliverAppBarShadowColor", this);
       return new Color(__nid);
     }
     return factories.SliverAppBar_readBack_shadowColor(nativeStruct);
@@ -186,7 +186,7 @@ public class SliverAppBar extends StatefulWidget implements SliverAppBarI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliverAppBarSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("sliverAppBarSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.SliverAppBar_readBack_surfaceTintColor(nativeStruct);
@@ -198,7 +198,7 @@ public class SliverAppBar extends StatefulWidget implements SliverAppBarI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliverAppBarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("sliverAppBarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.SliverAppBar_readBack_backgroundColor(nativeStruct);
@@ -206,7 +206,7 @@ public class SliverAppBar extends StatefulWidget implements SliverAppBarI {
   public Color foregroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliverAppBarForegroundColor", getId());
+      int __nid = __s.recordAccessor("sliverAppBarForegroundColor", this);
       return new Color(__nid);
     }
     return factories.SliverAppBar_readBack_foregroundColor(nativeStruct);
@@ -214,7 +214,7 @@ public class SliverAppBar extends StatefulWidget implements SliverAppBarI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliverAppBarIconTheme", getId());
+      int __nid = __s.recordAccessor("sliverAppBarIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.SliverAppBar_readBack_iconTheme(nativeStruct);
@@ -222,7 +222,7 @@ public class SliverAppBar extends StatefulWidget implements SliverAppBarI {
   public IconThemeData actionsIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliverAppBarActionsIconTheme", getId());
+      int __nid = __s.recordAccessor("sliverAppBarActionsIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.SliverAppBar_readBack_actionsIconTheme(nativeStruct);
@@ -286,7 +286,7 @@ public class SliverAppBar extends StatefulWidget implements SliverAppBarI {
   public TextStyle toolbarTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliverAppBarToolbarTextStyle", getId());
+      int __nid = __s.recordAccessor("sliverAppBarToolbarTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SliverAppBar_readBack_toolbarTextStyle(nativeStruct);
@@ -294,7 +294,7 @@ public class SliverAppBar extends StatefulWidget implements SliverAppBarI {
   public TextStyle titleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliverAppBarTitleTextStyle", getId());
+      int __nid = __s.recordAccessor("sliverAppBarTitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SliverAppBar_readBack_titleTextStyle(nativeStruct);

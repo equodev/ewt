@@ -24,7 +24,7 @@ public class FractionalTranslation extends SingleChildRenderObjectWidget impleme
   public Offset translation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("fractionalTranslationTranslation", getId());
+      int __nid = __s.recordAccessor("fractionalTranslationTranslation", this);
       return new Offset(__nid);
     }
     return factories.FractionalTranslation_readBack_translation(nativeStruct);

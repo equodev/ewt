@@ -28,7 +28,7 @@ public class BottomNavigationBarTheme extends InheritedWidget implements BottomN
   public BottomNavigationBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomNavigationBarThemeData", getId());
+      int __nid = __s.recordAccessor("bottomNavigationBarThemeData", this);
       return new BottomNavigationBarThemeData(__nid);
     }
     return factories.BottomNavigationBarTheme_readBack_data(nativeStruct);

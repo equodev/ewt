@@ -30,7 +30,7 @@ public class Drawer extends StatelessWidget implements DrawerI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerBackgroundColor", getId());
+      int __nid = __s.recordAccessor("drawerBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.Drawer_readBack_backgroundColor(nativeStruct);
@@ -42,7 +42,7 @@ public class Drawer extends StatelessWidget implements DrawerI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerShadowColor", getId());
+      int __nid = __s.recordAccessor("drawerShadowColor", this);
       return new Color(__nid);
     }
     return factories.Drawer_readBack_shadowColor(nativeStruct);
@@ -50,7 +50,7 @@ public class Drawer extends StatelessWidget implements DrawerI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("drawerSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.Drawer_readBack_surfaceTintColor(nativeStruct);

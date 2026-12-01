@@ -40,7 +40,7 @@ public class AnimatedSize extends StatefulWidget implements AnimatedSizeI {
   public Duration duration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedSizeDuration", getId());
+      int __nid = __s.recordAccessor("animatedSizeDuration", this);
       return new Duration(__nid);
     }
     return factories.AnimatedSize_readBack_duration(nativeStruct);
@@ -48,7 +48,7 @@ public class AnimatedSize extends StatefulWidget implements AnimatedSizeI {
   public Duration reverseDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedSizeReverseDuration", getId());
+      int __nid = __s.recordAccessor("animatedSizeReverseDuration", this);
       return new Duration(__nid);
     }
     return factories.AnimatedSize_readBack_reverseDuration(nativeStruct);

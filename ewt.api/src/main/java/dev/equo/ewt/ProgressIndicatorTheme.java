@@ -28,7 +28,7 @@ public class ProgressIndicatorTheme extends InheritedTheme implements ProgressIn
   public ProgressIndicatorThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("progressIndicatorThemeData", getId());
+      int __nid = __s.recordAccessor("progressIndicatorThemeData", this);
       return new ProgressIndicatorThemeData(__nid);
     }
     return factories.ProgressIndicatorTheme_readBack_data(nativeStruct);

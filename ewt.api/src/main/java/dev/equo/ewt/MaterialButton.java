@@ -54,7 +54,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public Color textColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonTextColor", getId());
+      int __nid = __s.recordAccessor("materialButtonTextColor", this);
       return new Color(__nid);
     }
     return factories.MaterialButton_readBack_textColor(nativeStruct);
@@ -62,7 +62,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public Color disabledTextColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonDisabledTextColor", getId());
+      int __nid = __s.recordAccessor("materialButtonDisabledTextColor", this);
       return new Color(__nid);
     }
     return factories.MaterialButton_readBack_disabledTextColor(nativeStruct);
@@ -70,7 +70,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonColor", getId());
+      int __nid = __s.recordAccessor("materialButtonColor", this);
       return new Color(__nid);
     }
     return factories.MaterialButton_readBack_color(nativeStruct);
@@ -78,7 +78,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonDisabledColor", getId());
+      int __nid = __s.recordAccessor("materialButtonDisabledColor", this);
       return new Color(__nid);
     }
     return factories.MaterialButton_readBack_disabledColor(nativeStruct);
@@ -86,7 +86,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonSplashColor", getId());
+      int __nid = __s.recordAccessor("materialButtonSplashColor", this);
       return new Color(__nid);
     }
     return factories.MaterialButton_readBack_splashColor(nativeStruct);
@@ -94,7 +94,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonFocusColor", getId());
+      int __nid = __s.recordAccessor("materialButtonFocusColor", this);
       return new Color(__nid);
     }
     return factories.MaterialButton_readBack_focusColor(nativeStruct);
@@ -102,7 +102,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonHoverColor", getId());
+      int __nid = __s.recordAccessor("materialButtonHoverColor", this);
       return new Color(__nid);
     }
     return factories.MaterialButton_readBack_hoverColor(nativeStruct);
@@ -110,7 +110,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public Color highlightColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonHighlightColor", getId());
+      int __nid = __s.recordAccessor("materialButtonHighlightColor", this);
       return new Color(__nid);
     }
     return factories.MaterialButton_readBack_highlightColor(nativeStruct);
@@ -150,7 +150,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonVisualDensity", getId());
+      int __nid = __s.recordAccessor("materialButtonVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.MaterialButton_readBack_visualDensity(nativeStruct);
@@ -170,7 +170,7 @@ public class MaterialButton extends StatelessWidget implements MaterialButtonI {
   public Duration animationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialButtonAnimationDuration", getId());
+      int __nid = __s.recordAccessor("materialButtonAnimationDuration", this);
       return new Duration(__nid);
     }
     return factories.MaterialButton_readBack_animationDuration(nativeStruct);

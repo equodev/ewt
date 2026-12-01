@@ -17,7 +17,7 @@ public class ImageIcon extends StatelessWidget implements ImageIconI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("imageIconColor", getId());
+      int __nid = __s.recordAccessor("imageIconColor", this);
       return new Color(__nid);
     }
     return factories.ImageIcon_readBack_color(nativeStruct);

@@ -44,7 +44,7 @@ public class NavigationBarThemeData extends NativeObj.Base implements Navigation
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("navigationBarThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.NavigationBarThemeData_readBack_backgroundColor(nativeStruct);
@@ -56,7 +56,7 @@ public class NavigationBarThemeData extends NativeObj.Base implements Navigation
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarThemeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("navigationBarThemeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.NavigationBarThemeData_readBack_shadowColor(nativeStruct);
@@ -64,7 +64,7 @@ public class NavigationBarThemeData extends NativeObj.Base implements Navigation
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("navigationBarThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.NavigationBarThemeData_readBack_surfaceTintColor(nativeStruct);
@@ -72,7 +72,7 @@ public class NavigationBarThemeData extends NativeObj.Base implements Navigation
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarThemeDataIndicatorColor", getId());
+      int __nid = __s.recordAccessor("navigationBarThemeDataIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.NavigationBarThemeData_readBack_indicatorColor(nativeStruct);

@@ -27,7 +27,7 @@ public class SemanticsDebugger extends StatefulWidget implements SemanticsDebugg
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("semanticsDebuggerLabelStyle", getId());
+      int __nid = __s.recordAccessor("semanticsDebuggerLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SemanticsDebugger_readBack_labelStyle(nativeStruct);

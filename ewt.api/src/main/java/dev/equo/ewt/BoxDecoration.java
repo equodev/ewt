@@ -34,7 +34,7 @@ public class BoxDecoration extends Decoration implements BoxDecorationI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("boxDecorationColor", getId());
+      int __nid = __s.recordAccessor("boxDecorationColor", this);
       return new Color(__nid);
     }
     return factories.BoxDecoration_readBack_color(nativeStruct);

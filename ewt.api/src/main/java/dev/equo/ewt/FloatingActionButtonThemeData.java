@@ -48,7 +48,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public Color foregroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataForegroundColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataForegroundColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_foregroundColor(nativeStruct);
@@ -56,7 +56,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_backgroundColor(nativeStruct);
@@ -64,7 +64,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataFocusColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataFocusColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_focusColor(nativeStruct);
@@ -72,7 +72,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataHoverColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataHoverColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_hoverColor(nativeStruct);
@@ -80,7 +80,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataSplashColor", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataSplashColor", this);
       return new Color(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_splashColor(nativeStruct);
@@ -120,7 +120,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public BoxConstraints sizeConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataSizeConstraints", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataSizeConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_sizeConstraints(nativeStruct);
@@ -128,7 +128,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public BoxConstraints smallSizeConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataSmallSizeConstraints", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataSmallSizeConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_smallSizeConstraints(nativeStruct);
@@ -136,7 +136,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public BoxConstraints largeSizeConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataLargeSizeConstraints", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataLargeSizeConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_largeSizeConstraints(nativeStruct);
@@ -144,7 +144,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public BoxConstraints extendedSizeConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataExtendedSizeConstraints", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataExtendedSizeConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_extendedSizeConstraints(nativeStruct);
@@ -160,7 +160,7 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
   public TextStyle extendedTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeDataExtendedTextStyle", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeDataExtendedTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.FloatingActionButtonThemeData_readBack_extendedTextStyle(nativeStruct);

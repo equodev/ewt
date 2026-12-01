@@ -34,7 +34,7 @@ public class BottomAppBarThemeData extends NativeObj.Base implements BottomAppBa
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarThemeDataColor", getId());
+      int __nid = __s.recordAccessor("bottomAppBarThemeDataColor", this);
       return new Color(__nid);
     }
     return factories.BottomAppBarThemeData_readBack_color(nativeStruct);
@@ -50,7 +50,7 @@ public class BottomAppBarThemeData extends NativeObj.Base implements BottomAppBa
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("bottomAppBarThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.BottomAppBarThemeData_readBack_surfaceTintColor(nativeStruct);
@@ -58,7 +58,7 @@ public class BottomAppBarThemeData extends NativeObj.Base implements BottomAppBa
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarThemeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("bottomAppBarThemeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.BottomAppBarThemeData_readBack_shadowColor(nativeStruct);

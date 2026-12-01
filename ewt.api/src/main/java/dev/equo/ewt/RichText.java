@@ -63,7 +63,7 @@ public class RichText extends MultiChildRenderObjectWidget implements RichTextI 
   public Color selectionColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("richTextSelectionColor", getId());
+      int __nid = __s.recordAccessor("richTextSelectionColor", this);
       return new Color(__nid);
     }
     return factories.RichText_readBack_selectionColor(nativeStruct);

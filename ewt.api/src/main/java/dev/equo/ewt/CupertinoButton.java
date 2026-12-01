@@ -94,7 +94,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoButtonColor", getId());
+      int __nid = __s.recordAccessor("cupertinoButtonColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoButton_readBack_color(nativeStruct);
@@ -102,7 +102,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoButtonDisabledColor", getId());
+      int __nid = __s.recordAccessor("cupertinoButtonDisabledColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoButton_readBack_disabledColor(nativeStruct);
@@ -110,7 +110,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
   public Color foregroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoButtonForegroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoButtonForegroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoButton_readBack_foregroundColor(nativeStruct);
@@ -126,7 +126,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoButtonBorderRadius", getId());
+      int __nid = __s.recordAccessor("cupertinoButtonBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.CupertinoButton_readBack_borderRadius(nativeStruct);
@@ -142,7 +142,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoButtonFocusColor", getId());
+      int __nid = __s.recordAccessor("cupertinoButtonFocusColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoButton_readBack_focusColor(nativeStruct);

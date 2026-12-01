@@ -28,7 +28,7 @@ public class FilledButtonTheme extends InheritedTheme implements FilledButtonThe
   public FilledButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filledButtonThemeData", getId());
+      int __nid = __s.recordAccessor("filledButtonThemeData", this);
       return new FilledButtonThemeData(__nid);
     }
     return factories.FilledButtonTheme_readBack_data(nativeStruct);

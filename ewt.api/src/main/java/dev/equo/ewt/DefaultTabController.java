@@ -33,7 +33,7 @@ public class DefaultTabController extends StatefulWidget implements DefaultTabCo
   public Duration animationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("defaultTabControllerAnimationDuration", getId());
+      int __nid = __s.recordAccessor("defaultTabControllerAnimationDuration", this);
       return new Duration(__nid);
     }
     return factories.DefaultTabController_readBack_animationDuration(nativeStruct);

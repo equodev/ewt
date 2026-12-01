@@ -35,7 +35,7 @@ public class CupertinoTimerPicker extends StatefulWidget implements CupertinoTim
   public Duration initialTimerDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTimerPickerInitialTimerDuration", getId());
+      int __nid = __s.recordAccessor("cupertinoTimerPickerInitialTimerDuration", this);
       return new Duration(__nid);
     }
     return factories.CupertinoTimerPicker_readBack_initialTimerDuration(nativeStruct);
@@ -55,7 +55,7 @@ public class CupertinoTimerPicker extends StatefulWidget implements CupertinoTim
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTimerPickerBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoTimerPickerBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoTimerPicker_readBack_backgroundColor(nativeStruct);

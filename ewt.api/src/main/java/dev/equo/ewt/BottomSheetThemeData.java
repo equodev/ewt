@@ -40,7 +40,7 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("bottomSheetThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.BottomSheetThemeData_readBack_backgroundColor(nativeStruct);
@@ -48,7 +48,7 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("bottomSheetThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.BottomSheetThemeData_readBack_surfaceTintColor(nativeStruct);
@@ -60,7 +60,7 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
   public Color modalBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetThemeDataModalBackgroundColor", getId());
+      int __nid = __s.recordAccessor("bottomSheetThemeDataModalBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.BottomSheetThemeData_readBack_modalBackgroundColor(nativeStruct);
@@ -68,7 +68,7 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
   public Color modalBarrierColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetThemeDataModalBarrierColor", getId());
+      int __nid = __s.recordAccessor("bottomSheetThemeDataModalBarrierColor", this);
       return new Color(__nid);
     }
     return factories.BottomSheetThemeData_readBack_modalBarrierColor(nativeStruct);
@@ -76,7 +76,7 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetThemeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("bottomSheetThemeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.BottomSheetThemeData_readBack_shadowColor(nativeStruct);
@@ -96,7 +96,7 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
   public Color dragHandleColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetThemeDataDragHandleColor", getId());
+      int __nid = __s.recordAccessor("bottomSheetThemeDataDragHandleColor", this);
       return new Color(__nid);
     }
     return factories.BottomSheetThemeData_readBack_dragHandleColor(nativeStruct);
@@ -108,7 +108,7 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetThemeDataConstraints", getId());
+      int __nid = __s.recordAccessor("bottomSheetThemeDataConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.BottomSheetThemeData_readBack_constraints(nativeStruct);

@@ -71,7 +71,7 @@ public class CupertinoListTile extends StatefulWidget implements CupertinoListTi
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoListTileBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoListTileBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoListTile_readBack_backgroundColor(nativeStruct);
@@ -79,7 +79,7 @@ public class CupertinoListTile extends StatefulWidget implements CupertinoListTi
   public Color backgroundColorActivated() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoListTileBackgroundColorActivated", getId());
+      int __nid = __s.recordAccessor("cupertinoListTileBackgroundColorActivated", this);
       return new Color(__nid);
     }
     return factories.CupertinoListTile_readBack_backgroundColorActivated(nativeStruct);

@@ -40,7 +40,7 @@ public class DateRangePickerDialog extends StatefulWidget implements DateRangePi
   public DateTime firstDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dateRangePickerDialogFirstDate", getId());
+      int __nid = __s.recordAccessor("dateRangePickerDialogFirstDate", this);
       return new DateTime(__nid);
     }
     return factories.DateRangePickerDialog_readBack_firstDate(nativeStruct);
@@ -48,7 +48,7 @@ public class DateRangePickerDialog extends StatefulWidget implements DateRangePi
   public DateTime lastDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dateRangePickerDialogLastDate", getId());
+      int __nid = __s.recordAccessor("dateRangePickerDialogLastDate", this);
       return new DateTime(__nid);
     }
     return factories.DateRangePickerDialog_readBack_lastDate(nativeStruct);
@@ -108,7 +108,7 @@ public class DateRangePickerDialog extends StatefulWidget implements DateRangePi
   public Icon switchToInputEntryModeIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dateRangePickerDialogSwitchToInputEntryModeIcon", getId());
+      int __nid = __s.recordAccessor("dateRangePickerDialogSwitchToInputEntryModeIcon", this);
       return new Icon(__nid);
     }
     return factories.DateRangePickerDialog_readBack_switchToInputEntryModeIcon(nativeStruct);
@@ -116,7 +116,7 @@ public class DateRangePickerDialog extends StatefulWidget implements DateRangePi
   public Icon switchToCalendarEntryModeIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dateRangePickerDialogSwitchToCalendarEntryModeIcon", getId());
+      int __nid = __s.recordAccessor("dateRangePickerDialogSwitchToCalendarEntryModeIcon", this);
       return new Icon(__nid);
     }
     return factories.DateRangePickerDialog_readBack_switchToCalendarEntryModeIcon(nativeStruct);
@@ -124,7 +124,7 @@ public class DateRangePickerDialog extends StatefulWidget implements DateRangePi
   public DateTime currentDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dateRangePickerDialogCurrentDate", getId());
+      int __nid = __s.recordAccessor("dateRangePickerDialogCurrentDate", this);
       return new DateTime(__nid);
     }
     return factories.DateRangePickerDialog_readBack_currentDate(nativeStruct);

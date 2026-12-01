@@ -37,7 +37,7 @@ public class InteractiveViewer extends StatefulWidget implements InteractiveView
   public Alignment alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("interactiveViewerAlignment", getId());
+      int __nid = __s.recordAccessor("interactiveViewerAlignment", this);
       return new Alignment(__nid);
     }
     return factories.InteractiveViewer_readBack_alignment(nativeStruct);
@@ -53,7 +53,7 @@ public class InteractiveViewer extends StatefulWidget implements InteractiveView
   public EdgeInsets boundaryMargin() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("interactiveViewerBoundaryMargin", getId());
+      int __nid = __s.recordAccessor("interactiveViewerBoundaryMargin", this);
       return new EdgeInsets(__nid);
     }
     return factories.InteractiveViewer_readBack_boundaryMargin(nativeStruct);

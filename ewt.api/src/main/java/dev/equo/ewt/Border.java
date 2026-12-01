@@ -69,7 +69,7 @@ public class Border extends BoxBorder implements BorderI {
   public BorderSide top() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("borderTop", getId());
+      int __nid = __s.recordAccessor("borderTop", this);
       return new BorderSide(__nid);
     }
     return factories.Border_readBack_top(nativeStruct);
@@ -77,7 +77,7 @@ public class Border extends BoxBorder implements BorderI {
   public BorderSide right() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("borderRight", getId());
+      int __nid = __s.recordAccessor("borderRight", this);
       return new BorderSide(__nid);
     }
     return factories.Border_readBack_right(nativeStruct);
@@ -85,7 +85,7 @@ public class Border extends BoxBorder implements BorderI {
   public BorderSide bottom() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("borderBottom", getId());
+      int __nid = __s.recordAccessor("borderBottom", this);
       return new BorderSide(__nid);
     }
     return factories.Border_readBack_bottom(nativeStruct);
@@ -93,7 +93,7 @@ public class Border extends BoxBorder implements BorderI {
   public BorderSide left() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("borderLeft", getId());
+      int __nid = __s.recordAccessor("borderLeft", this);
       return new BorderSide(__nid);
     }
     return factories.Border_readBack_left(nativeStruct);

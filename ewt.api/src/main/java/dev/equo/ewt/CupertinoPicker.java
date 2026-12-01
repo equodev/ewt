@@ -57,7 +57,7 @@ public class CupertinoPicker extends StatefulWidget implements CupertinoPickerI 
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoPickerBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoPickerBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoPicker_readBack_backgroundColor(nativeStruct);

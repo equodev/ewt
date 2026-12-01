@@ -47,7 +47,7 @@ public class TooltipThemeData extends NativeObj.Base implements TooltipThemeData
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipThemeDataConstraints", getId());
+      int __nid = __s.recordAccessor("tooltipThemeDataConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.TooltipThemeData_readBack_constraints(nativeStruct);
@@ -79,7 +79,7 @@ public class TooltipThemeData extends NativeObj.Base implements TooltipThemeData
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipThemeDataTextStyle", getId());
+      int __nid = __s.recordAccessor("tooltipThemeDataTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TooltipThemeData_readBack_textStyle(nativeStruct);
@@ -91,7 +91,7 @@ public class TooltipThemeData extends NativeObj.Base implements TooltipThemeData
   public Duration waitDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipThemeDataWaitDuration", getId());
+      int __nid = __s.recordAccessor("tooltipThemeDataWaitDuration", this);
       return new Duration(__nid);
     }
     return factories.TooltipThemeData_readBack_waitDuration(nativeStruct);
@@ -99,7 +99,7 @@ public class TooltipThemeData extends NativeObj.Base implements TooltipThemeData
   public Duration showDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipThemeDataShowDuration", getId());
+      int __nid = __s.recordAccessor("tooltipThemeDataShowDuration", this);
       return new Duration(__nid);
     }
     return factories.TooltipThemeData_readBack_showDuration(nativeStruct);
@@ -107,7 +107,7 @@ public class TooltipThemeData extends NativeObj.Base implements TooltipThemeData
   public Duration exitDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipThemeDataExitDuration", getId());
+      int __nid = __s.recordAccessor("tooltipThemeDataExitDuration", this);
       return new Duration(__nid);
     }
     return factories.TooltipThemeData_readBack_exitDuration(nativeStruct);

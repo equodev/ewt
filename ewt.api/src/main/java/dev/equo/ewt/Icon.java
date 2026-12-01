@@ -34,7 +34,7 @@ public class Icon extends StatelessWidget implements IconI {
   public IconData icon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconIcon", getId());
+      int __nid = __s.recordAccessor("iconIcon", this);
       return new IconData(__nid);
     }
     return factories.Icon_readBack_icon(nativeStruct);
@@ -62,7 +62,7 @@ public class Icon extends StatelessWidget implements IconI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconColor", getId());
+      int __nid = __s.recordAccessor("iconColor", this);
       return new Color(__nid);
     }
     return factories.Icon_readBack_color(nativeStruct);
@@ -86,7 +86,7 @@ public class Icon extends StatelessWidget implements IconI {
   public FontWeight fontWeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconFontWeight", getId());
+      int __nid = __s.recordAccessor("iconFontWeight", this);
       return new FontWeight(__nid);
     }
     return factories.Icon_readBack_fontWeight(nativeStruct);

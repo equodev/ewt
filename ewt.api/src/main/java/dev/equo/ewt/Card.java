@@ -67,7 +67,7 @@ public class Card extends StatelessWidget implements CardI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cardColor", getId());
+      int __nid = __s.recordAccessor("cardColor", this);
       return new Color(__nid);
     }
     return factories.Card_readBack_color(nativeStruct);
@@ -75,7 +75,7 @@ public class Card extends StatelessWidget implements CardI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cardShadowColor", getId());
+      int __nid = __s.recordAccessor("cardShadowColor", this);
       return new Color(__nid);
     }
     return factories.Card_readBack_shadowColor(nativeStruct);
@@ -83,7 +83,7 @@ public class Card extends StatelessWidget implements CardI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cardSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("cardSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.Card_readBack_surfaceTintColor(nativeStruct);

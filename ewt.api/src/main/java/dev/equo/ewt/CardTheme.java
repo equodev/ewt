@@ -46,7 +46,7 @@ public class CardTheme extends InheritedWidget implements CardThemeI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cardThemeColor", getId());
+      int __nid = __s.recordAccessor("cardThemeColor", this);
       return new Color(__nid);
     }
     return factories.CardTheme_readBack_color(nativeStruct);
@@ -54,7 +54,7 @@ public class CardTheme extends InheritedWidget implements CardThemeI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cardThemeSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("cardThemeSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.CardTheme_readBack_surfaceTintColor(nativeStruct);
@@ -62,7 +62,7 @@ public class CardTheme extends InheritedWidget implements CardThemeI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cardThemeShadowColor", getId());
+      int __nid = __s.recordAccessor("cardThemeShadowColor", this);
       return new Color(__nid);
     }
     return factories.CardTheme_readBack_shadowColor(nativeStruct);
@@ -82,7 +82,7 @@ public class CardTheme extends InheritedWidget implements CardThemeI {
   public CardThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cardThemeData", getId());
+      int __nid = __s.recordAccessor("cardThemeData", this);
       return new CardThemeData(__nid);
     }
     return factories.CardTheme_readBack_data(nativeStruct);

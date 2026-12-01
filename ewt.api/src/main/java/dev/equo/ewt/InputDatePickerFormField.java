@@ -33,7 +33,7 @@ public class InputDatePickerFormField extends StatefulWidget implements InputDat
   public DateTime initialDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDatePickerFormFieldInitialDate", getId());
+      int __nid = __s.recordAccessor("inputDatePickerFormFieldInitialDate", this);
       return new DateTime(__nid);
     }
     return factories.InputDatePickerFormField_readBack_initialDate(nativeStruct);
@@ -41,7 +41,7 @@ public class InputDatePickerFormField extends StatefulWidget implements InputDat
   public DateTime firstDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDatePickerFormFieldFirstDate", getId());
+      int __nid = __s.recordAccessor("inputDatePickerFormFieldFirstDate", this);
       return new DateTime(__nid);
     }
     return factories.InputDatePickerFormField_readBack_firstDate(nativeStruct);
@@ -49,7 +49,7 @@ public class InputDatePickerFormField extends StatefulWidget implements InputDat
   public DateTime lastDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDatePickerFormFieldLastDate", getId());
+      int __nid = __s.recordAccessor("inputDatePickerFormFieldLastDate", this);
       return new DateTime(__nid);
     }
     return factories.InputDatePickerFormField_readBack_lastDate(nativeStruct);

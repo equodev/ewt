@@ -41,7 +41,7 @@ public class NavigationRailThemeData extends NativeObj.Base implements Navigatio
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("navigationRailThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.NavigationRailThemeData_readBack_backgroundColor(nativeStruct);
@@ -53,7 +53,7 @@ public class NavigationRailThemeData extends NativeObj.Base implements Navigatio
   public TextStyle unselectedLabelTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailThemeDataUnselectedLabelTextStyle", getId());
+      int __nid = __s.recordAccessor("navigationRailThemeDataUnselectedLabelTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.NavigationRailThemeData_readBack_unselectedLabelTextStyle(nativeStruct);
@@ -61,7 +61,7 @@ public class NavigationRailThemeData extends NativeObj.Base implements Navigatio
   public TextStyle selectedLabelTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailThemeDataSelectedLabelTextStyle", getId());
+      int __nid = __s.recordAccessor("navigationRailThemeDataSelectedLabelTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.NavigationRailThemeData_readBack_selectedLabelTextStyle(nativeStruct);
@@ -69,7 +69,7 @@ public class NavigationRailThemeData extends NativeObj.Base implements Navigatio
   public IconThemeData unselectedIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailThemeDataUnselectedIconTheme", getId());
+      int __nid = __s.recordAccessor("navigationRailThemeDataUnselectedIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.NavigationRailThemeData_readBack_unselectedIconTheme(nativeStruct);
@@ -77,7 +77,7 @@ public class NavigationRailThemeData extends NativeObj.Base implements Navigatio
   public IconThemeData selectedIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailThemeDataSelectedIconTheme", getId());
+      int __nid = __s.recordAccessor("navigationRailThemeDataSelectedIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.NavigationRailThemeData_readBack_selectedIconTheme(nativeStruct);
@@ -97,7 +97,7 @@ public class NavigationRailThemeData extends NativeObj.Base implements Navigatio
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailThemeDataIndicatorColor", getId());
+      int __nid = __s.recordAccessor("navigationRailThemeDataIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.NavigationRailThemeData_readBack_indicatorColor(nativeStruct);

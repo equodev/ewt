@@ -28,7 +28,7 @@ public class TextSelectionTheme extends InheritedTheme implements TextSelectionT
   public TextSelectionThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textSelectionThemeData", getId());
+      int __nid = __s.recordAccessor("textSelectionThemeData", this);
       return new TextSelectionThemeData(__nid);
     }
     return factories.TextSelectionTheme_readBack_data(nativeStruct);

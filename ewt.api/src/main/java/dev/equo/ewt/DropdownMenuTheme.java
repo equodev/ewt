@@ -33,7 +33,7 @@ public class DropdownMenuTheme extends InheritedTheme implements DropdownMenuThe
   public DropdownMenuThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dropdownMenuThemeData", getId());
+      int __nid = __s.recordAccessor("dropdownMenuThemeData", this);
       return new DropdownMenuThemeData(__nid);
     }
     return factories.DropdownMenuTheme_readBack_data(nativeStruct);

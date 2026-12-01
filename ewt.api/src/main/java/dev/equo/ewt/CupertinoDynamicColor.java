@@ -66,7 +66,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoDynamicColorColor", getId());
+      int __nid = __s.recordAccessor("cupertinoDynamicColorColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoDynamicColor_readBack_color(nativeStruct);
@@ -74,7 +74,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   public Color darkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoDynamicColorDarkColor", getId());
+      int __nid = __s.recordAccessor("cupertinoDynamicColorDarkColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoDynamicColor_readBack_darkColor(nativeStruct);
@@ -82,7 +82,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   public Color highContrastColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoDynamicColorHighContrastColor", getId());
+      int __nid = __s.recordAccessor("cupertinoDynamicColorHighContrastColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoDynamicColor_readBack_highContrastColor(nativeStruct);
@@ -90,7 +90,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   public Color darkHighContrastColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoDynamicColorDarkHighContrastColor", getId());
+      int __nid = __s.recordAccessor("cupertinoDynamicColorDarkHighContrastColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoDynamicColor_readBack_darkHighContrastColor(nativeStruct);
@@ -98,7 +98,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   public Color elevatedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoDynamicColorElevatedColor", getId());
+      int __nid = __s.recordAccessor("cupertinoDynamicColorElevatedColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoDynamicColor_readBack_elevatedColor(nativeStruct);
@@ -106,7 +106,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   public Color darkElevatedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoDynamicColorDarkElevatedColor", getId());
+      int __nid = __s.recordAccessor("cupertinoDynamicColorDarkElevatedColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoDynamicColor_readBack_darkElevatedColor(nativeStruct);
@@ -114,7 +114,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   public Color highContrastElevatedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoDynamicColorHighContrastElevatedColor", getId());
+      int __nid = __s.recordAccessor("cupertinoDynamicColorHighContrastElevatedColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoDynamicColor_readBack_highContrastElevatedColor(nativeStruct);
@@ -122,7 +122,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   public Color darkHighContrastElevatedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoDynamicColorDarkHighContrastElevatedColor", getId());
+      int __nid = __s.recordAccessor("cupertinoDynamicColorDarkHighContrastElevatedColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoDynamicColor_readBack_darkHighContrastElevatedColor(nativeStruct);

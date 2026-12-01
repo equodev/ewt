@@ -23,7 +23,7 @@ public class MaterialAccentColor extends ColorSwatch<Integer> implements Materia
   public Color shade100() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAccentColorShade100", getId());
+      int __nid = __s.recordAccessor("materialAccentColorShade100", this);
       return new Color(__nid);
     }
     return factories.MaterialAccentColor_readBack_shade100(nativeStruct);
@@ -31,7 +31,7 @@ public class MaterialAccentColor extends ColorSwatch<Integer> implements Materia
   public Color shade200() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAccentColorShade200", getId());
+      int __nid = __s.recordAccessor("materialAccentColorShade200", this);
       return new Color(__nid);
     }
     return factories.MaterialAccentColor_readBack_shade200(nativeStruct);
@@ -39,7 +39,7 @@ public class MaterialAccentColor extends ColorSwatch<Integer> implements Materia
   public Color shade400() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAccentColorShade400", getId());
+      int __nid = __s.recordAccessor("materialAccentColorShade400", this);
       return new Color(__nid);
     }
     return factories.MaterialAccentColor_readBack_shade400(nativeStruct);
@@ -47,7 +47,7 @@ public class MaterialAccentColor extends ColorSwatch<Integer> implements Materia
   public Color shade700() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAccentColorShade700", getId());
+      int __nid = __s.recordAccessor("materialAccentColorShade700", this);
       return new Color(__nid);
     }
     return factories.MaterialAccentColor_readBack_shade700(nativeStruct);

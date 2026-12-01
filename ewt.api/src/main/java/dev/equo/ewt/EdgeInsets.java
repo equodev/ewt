@@ -79,7 +79,7 @@ public class EdgeInsets extends EdgeInsetsGeometry implements EdgeInsetsI {
   public Offset topLeft() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("edgeInsetsTopLeft", getId());
+      int __nid = __s.recordAccessor("edgeInsetsTopLeft", this);
       return new Offset(__nid);
     }
     return factories.EdgeInsets_readBack_topLeft(nativeStruct);
@@ -87,7 +87,7 @@ public class EdgeInsets extends EdgeInsetsGeometry implements EdgeInsetsI {
   public Offset topRight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("edgeInsetsTopRight", getId());
+      int __nid = __s.recordAccessor("edgeInsetsTopRight", this);
       return new Offset(__nid);
     }
     return factories.EdgeInsets_readBack_topRight(nativeStruct);
@@ -95,7 +95,7 @@ public class EdgeInsets extends EdgeInsetsGeometry implements EdgeInsetsI {
   public Offset bottomLeft() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("edgeInsetsBottomLeft", getId());
+      int __nid = __s.recordAccessor("edgeInsetsBottomLeft", this);
       return new Offset(__nid);
     }
     return factories.EdgeInsets_readBack_bottomLeft(nativeStruct);
@@ -103,7 +103,7 @@ public class EdgeInsets extends EdgeInsetsGeometry implements EdgeInsetsI {
   public Offset bottomRight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("edgeInsetsBottomRight", getId());
+      int __nid = __s.recordAccessor("edgeInsetsBottomRight", this);
       return new Offset(__nid);
     }
     return factories.EdgeInsets_readBack_bottomRight(nativeStruct);

@@ -43,7 +43,7 @@ public class CupertinoSwitch extends StatefulWidget implements CupertinoSwitchI 
   public Color activeTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSwitchActiveTrackColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSwitchActiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSwitch_readBack_activeTrackColor(nativeStruct);
@@ -51,7 +51,7 @@ public class CupertinoSwitch extends StatefulWidget implements CupertinoSwitchI 
   public Color inactiveTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSwitchInactiveTrackColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSwitchInactiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSwitch_readBack_inactiveTrackColor(nativeStruct);
@@ -59,7 +59,7 @@ public class CupertinoSwitch extends StatefulWidget implements CupertinoSwitchI 
   public Color thumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSwitchThumbColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSwitchThumbColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSwitch_readBack_thumbColor(nativeStruct);
@@ -67,7 +67,7 @@ public class CupertinoSwitch extends StatefulWidget implements CupertinoSwitchI 
   public Color inactiveThumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSwitchInactiveThumbColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSwitchInactiveThumbColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSwitch_readBack_inactiveThumbColor(nativeStruct);
@@ -75,7 +75,7 @@ public class CupertinoSwitch extends StatefulWidget implements CupertinoSwitchI 
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSwitchFocusColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSwitchFocusColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSwitch_readBack_focusColor(nativeStruct);
@@ -83,7 +83,7 @@ public class CupertinoSwitch extends StatefulWidget implements CupertinoSwitchI 
   public Color onLabelColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSwitchOnLabelColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSwitchOnLabelColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSwitch_readBack_onLabelColor(nativeStruct);
@@ -91,7 +91,7 @@ public class CupertinoSwitch extends StatefulWidget implements CupertinoSwitchI 
   public Color offLabelColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSwitchOffLabelColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSwitchOffLabelColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSwitch_readBack_offLabelColor(nativeStruct);
@@ -111,7 +111,7 @@ public class CupertinoSwitch extends StatefulWidget implements CupertinoSwitchI 
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSwitchActiveColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSwitchActiveColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSwitch_readBack_activeColor(nativeStruct);
@@ -119,7 +119,7 @@ public class CupertinoSwitch extends StatefulWidget implements CupertinoSwitchI 
   public Color trackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSwitchTrackColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSwitchTrackColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSwitch_readBack_trackColor(nativeStruct);

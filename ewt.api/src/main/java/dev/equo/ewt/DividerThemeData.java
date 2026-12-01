@@ -34,7 +34,7 @@ public class DividerThemeData extends NativeObj.Base implements DividerThemeData
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dividerThemeDataColor", getId());
+      int __nid = __s.recordAccessor("dividerThemeDataColor", this);
       return new Color(__nid);
     }
     return factories.DividerThemeData_readBack_color(nativeStruct);

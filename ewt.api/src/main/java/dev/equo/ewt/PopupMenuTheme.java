@@ -28,7 +28,7 @@ public class PopupMenuTheme extends InheritedTheme implements PopupMenuThemeI {
   public PopupMenuThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuThemeData", getId());
+      int __nid = __s.recordAccessor("popupMenuThemeData", this);
       return new PopupMenuThemeData(__nid);
     }
     return factories.PopupMenuTheme_readBack_data(nativeStruct);

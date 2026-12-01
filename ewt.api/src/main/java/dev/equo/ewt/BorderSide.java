@@ -44,7 +44,7 @@ public class BorderSide extends NativeObj.Base implements BorderSideI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("borderSideColor", getId());
+      int __nid = __s.recordAccessor("borderSideColor", this);
       return new Color(__nid);
     }
     return factories.BorderSide_readBack_color(nativeStruct);

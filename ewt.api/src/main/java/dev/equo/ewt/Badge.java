@@ -52,7 +52,7 @@ public class Badge extends StatelessWidget implements BadgeI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("badgeBackgroundColor", getId());
+      int __nid = __s.recordAccessor("badgeBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.Badge_readBack_backgroundColor(nativeStruct);
@@ -60,7 +60,7 @@ public class Badge extends StatelessWidget implements BadgeI {
   public Color textColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("badgeTextColor", getId());
+      int __nid = __s.recordAccessor("badgeTextColor", this);
       return new Color(__nid);
     }
     return factories.Badge_readBack_textColor(nativeStruct);
@@ -76,7 +76,7 @@ public class Badge extends StatelessWidget implements BadgeI {
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("badgeTextStyle", getId());
+      int __nid = __s.recordAccessor("badgeTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.Badge_readBack_textStyle(nativeStruct);
@@ -92,7 +92,7 @@ public class Badge extends StatelessWidget implements BadgeI {
   public Offset offset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("badgeOffset", getId());
+      int __nid = __s.recordAccessor("badgeOffset", this);
       return new Offset(__nid);
     }
     return factories.Badge_readBack_offset(nativeStruct);

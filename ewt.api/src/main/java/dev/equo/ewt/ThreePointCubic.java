@@ -26,7 +26,7 @@ public class ThreePointCubic extends Curve implements ThreePointCubicI {
   public Offset a1() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("threePointCubicA1", getId());
+      int __nid = __s.recordAccessor("threePointCubicA1", this);
       return new Offset(__nid);
     }
     return factories.ThreePointCubic_readBack_a1(nativeStruct);
@@ -34,7 +34,7 @@ public class ThreePointCubic extends Curve implements ThreePointCubicI {
   public Offset b1() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("threePointCubicB1", getId());
+      int __nid = __s.recordAccessor("threePointCubicB1", this);
       return new Offset(__nid);
     }
     return factories.ThreePointCubic_readBack_b1(nativeStruct);
@@ -42,7 +42,7 @@ public class ThreePointCubic extends Curve implements ThreePointCubicI {
   public Offset midpoint() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("threePointCubicMidpoint", getId());
+      int __nid = __s.recordAccessor("threePointCubicMidpoint", this);
       return new Offset(__nid);
     }
     return factories.ThreePointCubic_readBack_midpoint(nativeStruct);
@@ -50,7 +50,7 @@ public class ThreePointCubic extends Curve implements ThreePointCubicI {
   public Offset a2() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("threePointCubicA2", getId());
+      int __nid = __s.recordAccessor("threePointCubicA2", this);
       return new Offset(__nid);
     }
     return factories.ThreePointCubic_readBack_a2(nativeStruct);
@@ -58,7 +58,7 @@ public class ThreePointCubic extends Curve implements ThreePointCubicI {
   public Offset b2() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("threePointCubicB2", getId());
+      int __nid = __s.recordAccessor("threePointCubicB2", this);
       return new Offset(__nid);
     }
     return factories.ThreePointCubic_readBack_b2(nativeStruct);

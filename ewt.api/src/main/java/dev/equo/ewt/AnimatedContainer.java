@@ -56,7 +56,7 @@ public class AnimatedContainer extends ImplicitlyAnimatedWidget implements Anima
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedContainerConstraints", getId());
+      int __nid = __s.recordAccessor("animatedContainerConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.AnimatedContainer_readBack_constraints(nativeStruct);

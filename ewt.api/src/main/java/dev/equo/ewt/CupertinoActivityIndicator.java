@@ -35,7 +35,7 @@ public class CupertinoActivityIndicator extends StatefulWidget implements Cupert
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoActivityIndicatorColor", getId());
+      int __nid = __s.recordAccessor("cupertinoActivityIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoActivityIndicator_readBack_color(nativeStruct);

@@ -28,7 +28,7 @@ public class TooltipTheme extends InheritedTheme implements TooltipThemeI {
   public TooltipThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipThemeData", getId());
+      int __nid = __s.recordAccessor("tooltipThemeData", this);
       return new TooltipThemeData(__nid);
     }
     return factories.TooltipTheme_readBack_data(nativeStruct);

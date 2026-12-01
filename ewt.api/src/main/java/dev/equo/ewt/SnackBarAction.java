@@ -27,7 +27,7 @@ public class SnackBarAction extends StatefulWidget implements SnackBarActionI {
   public Color textColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarActionTextColor", getId());
+      int __nid = __s.recordAccessor("snackBarActionTextColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarAction_readBack_textColor(nativeStruct);
@@ -35,7 +35,7 @@ public class SnackBarAction extends StatefulWidget implements SnackBarActionI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarActionBackgroundColor", getId());
+      int __nid = __s.recordAccessor("snackBarActionBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarAction_readBack_backgroundColor(nativeStruct);
@@ -43,7 +43,7 @@ public class SnackBarAction extends StatefulWidget implements SnackBarActionI {
   public Color disabledTextColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarActionDisabledTextColor", getId());
+      int __nid = __s.recordAccessor("snackBarActionDisabledTextColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarAction_readBack_disabledTextColor(nativeStruct);
@@ -51,7 +51,7 @@ public class SnackBarAction extends StatefulWidget implements SnackBarActionI {
   public Color disabledBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarActionDisabledBackgroundColor", getId());
+      int __nid = __s.recordAccessor("snackBarActionDisabledBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.SnackBarAction_readBack_disabledBackgroundColor(nativeStruct);

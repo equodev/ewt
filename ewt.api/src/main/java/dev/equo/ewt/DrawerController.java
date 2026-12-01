@@ -56,7 +56,7 @@ public class DrawerController extends StatefulWidget implements DrawerController
   public Color scrimColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerControllerScrimColor", getId());
+      int __nid = __s.recordAccessor("drawerControllerScrimColor", this);
       return new Color(__nid);
     }
     return factories.DrawerController_readBack_scrimColor(nativeStruct);

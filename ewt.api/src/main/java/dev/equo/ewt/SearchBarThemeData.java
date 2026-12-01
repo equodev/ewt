@@ -40,7 +40,7 @@ public class SearchBarThemeData extends NativeObj.Base implements SearchBarTheme
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchBarThemeDataConstraints", getId());
+      int __nid = __s.recordAccessor("searchBarThemeDataConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.SearchBarThemeData_readBack_constraints(nativeStruct);

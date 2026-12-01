@@ -66,7 +66,7 @@ public class Stepper extends StatefulWidget implements StepperI {
   public EdgeInsets stepIconMargin() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("stepperStepIconMargin", getId());
+      int __nid = __s.recordAccessor("stepperStepIconMargin", this);
       return new EdgeInsets(__nid);
     }
     return factories.Stepper_readBack_stepIconMargin(nativeStruct);

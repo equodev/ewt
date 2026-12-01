@@ -66,7 +66,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_backgroundColor(nativeStruct);
@@ -78,7 +78,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_shadowColor(nativeStruct);
@@ -86,7 +86,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_surfaceTintColor(nativeStruct);
@@ -98,7 +98,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color headerBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataHeaderBackgroundColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataHeaderBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_headerBackgroundColor(nativeStruct);
@@ -106,7 +106,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color headerForegroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataHeaderForegroundColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataHeaderForegroundColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_headerForegroundColor(nativeStruct);
@@ -114,7 +114,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public TextStyle headerHeadlineStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataHeaderHeadlineStyle", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataHeaderHeadlineStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DatePickerThemeData_readBack_headerHeadlineStyle(nativeStruct);
@@ -122,7 +122,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public TextStyle headerHelpStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataHeaderHelpStyle", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataHeaderHelpStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DatePickerThemeData_readBack_headerHelpStyle(nativeStruct);
@@ -130,7 +130,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public TextStyle weekdayStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataWeekdayStyle", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataWeekdayStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DatePickerThemeData_readBack_weekdayStyle(nativeStruct);
@@ -138,7 +138,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public TextStyle dayStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataDayStyle", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataDayStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DatePickerThemeData_readBack_dayStyle(nativeStruct);
@@ -146,7 +146,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public BorderSide todayBorder() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataTodayBorder", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataTodayBorder", this);
       return new BorderSide(__nid);
     }
     return factories.DatePickerThemeData_readBack_todayBorder(nativeStruct);
@@ -154,7 +154,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public TextStyle yearStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataYearStyle", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataYearStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DatePickerThemeData_readBack_yearStyle(nativeStruct);
@@ -162,7 +162,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color rangePickerBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerBackgroundColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_rangePickerBackgroundColor(nativeStruct);
@@ -174,7 +174,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color rangePickerShadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerShadowColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerShadowColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_rangePickerShadowColor(nativeStruct);
@@ -182,7 +182,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color rangePickerSurfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_rangePickerSurfaceTintColor(nativeStruct);
@@ -194,7 +194,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color rangePickerHeaderBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerHeaderBackgroundColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerHeaderBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_rangePickerHeaderBackgroundColor(nativeStruct);
@@ -202,7 +202,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color rangePickerHeaderForegroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerHeaderForegroundColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerHeaderForegroundColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_rangePickerHeaderForegroundColor(nativeStruct);
@@ -210,7 +210,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public TextStyle rangePickerHeaderHeadlineStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerHeaderHeadlineStyle", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerHeaderHeadlineStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DatePickerThemeData_readBack_rangePickerHeaderHeadlineStyle(nativeStruct);
@@ -218,7 +218,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public TextStyle rangePickerHeaderHelpStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerHeaderHelpStyle", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataRangePickerHeaderHelpStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DatePickerThemeData_readBack_rangePickerHeaderHelpStyle(nativeStruct);
@@ -226,7 +226,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color rangeSelectionBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataRangeSelectionBackgroundColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataRangeSelectionBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_rangeSelectionBackgroundColor(nativeStruct);
@@ -234,7 +234,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataDividerColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataDividerColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_dividerColor(nativeStruct);
@@ -242,7 +242,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public TextStyle toggleButtonTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataToggleButtonTextStyle", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataToggleButtonTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DatePickerThemeData_readBack_toggleButtonTextStyle(nativeStruct);
@@ -250,7 +250,7 @@ public class DatePickerThemeData extends NativeObj.Base implements DatePickerThe
   public Color subHeaderForegroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeDataSubHeaderForegroundColor", getId());
+      int __nid = __s.recordAccessor("datePickerThemeDataSubHeaderForegroundColor", this);
       return new Color(__nid);
     }
     return factories.DatePickerThemeData_readBack_subHeaderForegroundColor(nativeStruct);

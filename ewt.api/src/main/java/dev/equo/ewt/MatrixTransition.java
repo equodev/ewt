@@ -13,7 +13,7 @@ public class MatrixTransition extends AnimatedWidget implements MatrixTransition
   public Alignment alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("matrixTransitionAlignment", getId());
+      int __nid = __s.recordAccessor("matrixTransitionAlignment", this);
       return new Alignment(__nid);
     }
     return factories.MatrixTransition_readBack_alignment(nativeStruct);

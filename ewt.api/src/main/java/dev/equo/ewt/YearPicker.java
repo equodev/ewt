@@ -28,7 +28,7 @@ public class YearPicker extends StatefulWidget implements YearPickerI {
   public DateTime currentDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("yearPickerCurrentDate", getId());
+      int __nid = __s.recordAccessor("yearPickerCurrentDate", this);
       return new DateTime(__nid);
     }
     return factories.YearPicker_readBack_currentDate(nativeStruct);
@@ -36,7 +36,7 @@ public class YearPicker extends StatefulWidget implements YearPickerI {
   public DateTime firstDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("yearPickerFirstDate", getId());
+      int __nid = __s.recordAccessor("yearPickerFirstDate", this);
       return new DateTime(__nid);
     }
     return factories.YearPicker_readBack_firstDate(nativeStruct);
@@ -44,7 +44,7 @@ public class YearPicker extends StatefulWidget implements YearPickerI {
   public DateTime lastDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("yearPickerLastDate", getId());
+      int __nid = __s.recordAccessor("yearPickerLastDate", this);
       return new DateTime(__nid);
     }
     return factories.YearPicker_readBack_lastDate(nativeStruct);
@@ -52,7 +52,7 @@ public class YearPicker extends StatefulWidget implements YearPickerI {
   public DateTime selectedDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("yearPickerSelectedDate", getId());
+      int __nid = __s.recordAccessor("yearPickerSelectedDate", this);
       return new DateTime(__nid);
     }
     return factories.YearPicker_readBack_selectedDate(nativeStruct);

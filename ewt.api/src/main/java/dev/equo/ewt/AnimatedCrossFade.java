@@ -45,7 +45,7 @@ public class AnimatedCrossFade extends StatefulWidget implements AnimatedCrossFa
   public Duration duration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedCrossFadeDuration", getId());
+      int __nid = __s.recordAccessor("animatedCrossFadeDuration", this);
       return new Duration(__nid);
     }
     return factories.AnimatedCrossFade_readBack_duration(nativeStruct);
@@ -53,7 +53,7 @@ public class AnimatedCrossFade extends StatefulWidget implements AnimatedCrossFa
   public Duration reverseDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedCrossFadeReverseDuration", getId());
+      int __nid = __s.recordAccessor("animatedCrossFadeReverseDuration", this);
       return new Duration(__nid);
     }
     return factories.AnimatedCrossFade_readBack_reverseDuration(nativeStruct);

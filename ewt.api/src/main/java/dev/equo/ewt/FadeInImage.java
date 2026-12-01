@@ -50,7 +50,7 @@ public class FadeInImage extends StatefulWidget implements FadeInImageI {
   public Duration fadeOutDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("fadeInImageFadeOutDuration", getId());
+      int __nid = __s.recordAccessor("fadeInImageFadeOutDuration", this);
       return new Duration(__nid);
     }
     return factories.FadeInImage_readBack_fadeOutDuration(nativeStruct);
@@ -62,7 +62,7 @@ public class FadeInImage extends StatefulWidget implements FadeInImageI {
   public Duration fadeInDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("fadeInImageFadeInDuration", getId());
+      int __nid = __s.recordAccessor("fadeInImageFadeInDuration", this);
       return new Duration(__nid);
     }
     return factories.FadeInImage_readBack_fadeInDuration(nativeStruct);
@@ -78,7 +78,7 @@ public class FadeInImage extends StatefulWidget implements FadeInImageI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("fadeInImageColor", getId());
+      int __nid = __s.recordAccessor("fadeInImageColor", this);
       return new Color(__nid);
     }
     return factories.FadeInImage_readBack_color(nativeStruct);
@@ -90,7 +90,7 @@ public class FadeInImage extends StatefulWidget implements FadeInImageI {
   public Color placeholderColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("fadeInImagePlaceholderColor", getId());
+      int __nid = __s.recordAccessor("fadeInImagePlaceholderColor", this);
       return new Color(__nid);
     }
     return factories.FadeInImage_readBack_placeholderColor(nativeStruct);

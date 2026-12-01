@@ -35,7 +35,7 @@ public class TimePickerDialog extends StatefulWidget implements TimePickerDialog
   public TimeOfDay initialTime() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerDialogInitialTime", getId());
+      int __nid = __s.recordAccessor("timePickerDialogInitialTime", this);
       return new TimeOfDay(__nid);
     }
     return factories.TimePickerDialog_readBack_initialTime(nativeStruct);
@@ -79,7 +79,7 @@ public class TimePickerDialog extends StatefulWidget implements TimePickerDialog
   public Icon switchToInputEntryModeIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerDialogSwitchToInputEntryModeIcon", getId());
+      int __nid = __s.recordAccessor("timePickerDialogSwitchToInputEntryModeIcon", this);
       return new Icon(__nid);
     }
     return factories.TimePickerDialog_readBack_switchToInputEntryModeIcon(nativeStruct);
@@ -87,7 +87,7 @@ public class TimePickerDialog extends StatefulWidget implements TimePickerDialog
   public Icon switchToTimerEntryModeIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerDialogSwitchToTimerEntryModeIcon", getId());
+      int __nid = __s.recordAccessor("timePickerDialogSwitchToTimerEntryModeIcon", this);
       return new Icon(__nid);
     }
     return factories.TimePickerDialog_readBack_switchToTimerEntryModeIcon(nativeStruct);

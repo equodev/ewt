@@ -79,7 +79,7 @@ public class Image extends StatefulWidget implements ImageI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("imageColor", getId());
+      int __nid = __s.recordAccessor("imageColor", this);
       return new Color(__nid);
     }
     return factories.Image_readBack_color(nativeStruct);

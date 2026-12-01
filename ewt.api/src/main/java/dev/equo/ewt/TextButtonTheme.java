@@ -28,7 +28,7 @@ public class TextButtonTheme extends InheritedTheme implements TextButtonThemeI 
   public TextButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textButtonThemeData", getId());
+      int __nid = __s.recordAccessor("textButtonThemeData", this);
       return new TextButtonThemeData(__nid);
     }
     return factories.TextButtonTheme_readBack_data(nativeStruct);

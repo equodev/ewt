@@ -38,7 +38,7 @@ public class BottomAppBar extends StatefulWidget implements BottomAppBarI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarColor", getId());
+      int __nid = __s.recordAccessor("bottomAppBarColor", this);
       return new Color(__nid);
     }
     return factories.BottomAppBar_readBack_color(nativeStruct);
@@ -58,7 +58,7 @@ public class BottomAppBar extends StatefulWidget implements BottomAppBarI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("bottomAppBarSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.BottomAppBar_readBack_surfaceTintColor(nativeStruct);
@@ -66,7 +66,7 @@ public class BottomAppBar extends StatefulWidget implements BottomAppBarI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomAppBarShadowColor", getId());
+      int __nid = __s.recordAccessor("bottomAppBarShadowColor", this);
       return new Color(__nid);
     }
     return factories.BottomAppBar_readBack_shadowColor(nativeStruct);

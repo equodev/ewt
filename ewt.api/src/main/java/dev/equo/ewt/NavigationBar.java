@@ -37,7 +37,7 @@ public class NavigationBar extends StatelessWidget implements NavigationBarI {
   public Duration animationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarAnimationDuration", getId());
+      int __nid = __s.recordAccessor("navigationBarAnimationDuration", this);
       return new Duration(__nid);
     }
     return factories.NavigationBar_readBack_animationDuration(nativeStruct);
@@ -49,7 +49,7 @@ public class NavigationBar extends StatelessWidget implements NavigationBarI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("navigationBarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.NavigationBar_readBack_backgroundColor(nativeStruct);
@@ -61,7 +61,7 @@ public class NavigationBar extends StatelessWidget implements NavigationBarI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarShadowColor", getId());
+      int __nid = __s.recordAccessor("navigationBarShadowColor", this);
       return new Color(__nid);
     }
     return factories.NavigationBar_readBack_shadowColor(nativeStruct);
@@ -69,7 +69,7 @@ public class NavigationBar extends StatelessWidget implements NavigationBarI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("navigationBarSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.NavigationBar_readBack_surfaceTintColor(nativeStruct);
@@ -77,7 +77,7 @@ public class NavigationBar extends StatelessWidget implements NavigationBarI {
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarIndicatorColor", getId());
+      int __nid = __s.recordAccessor("navigationBarIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.NavigationBar_readBack_indicatorColor(nativeStruct);
