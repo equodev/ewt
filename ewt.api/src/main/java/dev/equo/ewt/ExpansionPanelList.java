@@ -44,7 +44,7 @@ public class ExpansionPanelList extends StatefulWidget implements ExpansionPanel
   public Duration animationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionPanelListAnimationDuration", getId());
+      int __nid = __s.recordAccessor("expansionPanelListAnimationDuration", this);
       return new Duration(__nid);
     }
     return factories.ExpansionPanelList_readBack_animationDuration(nativeStruct);
@@ -52,7 +52,7 @@ public class ExpansionPanelList extends StatefulWidget implements ExpansionPanel
   public EdgeInsets expandedHeaderPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionPanelListExpandedHeaderPadding", getId());
+      int __nid = __s.recordAccessor("expansionPanelListExpandedHeaderPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.ExpansionPanelList_readBack_expandedHeaderPadding(nativeStruct);
@@ -60,7 +60,7 @@ public class ExpansionPanelList extends StatefulWidget implements ExpansionPanel
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionPanelListDividerColor", getId());
+      int __nid = __s.recordAccessor("expansionPanelListDividerColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionPanelList_readBack_dividerColor(nativeStruct);
@@ -72,7 +72,7 @@ public class ExpansionPanelList extends StatefulWidget implements ExpansionPanel
   public Color expandIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionPanelListExpandIconColor", getId());
+      int __nid = __s.recordAccessor("expansionPanelListExpandIconColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionPanelList_readBack_expandIconColor(nativeStruct);

@@ -24,7 +24,7 @@ public class CupertinoNavigationBarBackButton extends StatelessWidget implements
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoNavigationBarBackButtonColor", getId());
+      int __nid = __s.recordAccessor("cupertinoNavigationBarBackButtonColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoNavigationBarBackButton_readBack_color(nativeStruct);

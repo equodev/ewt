@@ -50,7 +50,7 @@ public class Material extends StatefulWidget implements MaterialI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColor", getId());
+      int __nid = __s.recordAccessor("materialColor", this);
       return new Color(__nid);
     }
     return factories.Material_readBack_color(nativeStruct);
@@ -58,7 +58,7 @@ public class Material extends StatefulWidget implements MaterialI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialShadowColor", getId());
+      int __nid = __s.recordAccessor("materialShadowColor", this);
       return new Color(__nid);
     }
     return factories.Material_readBack_shadowColor(nativeStruct);
@@ -66,7 +66,7 @@ public class Material extends StatefulWidget implements MaterialI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("materialSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.Material_readBack_surfaceTintColor(nativeStruct);
@@ -74,7 +74,7 @@ public class Material extends StatefulWidget implements MaterialI {
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialTextStyle", getId());
+      int __nid = __s.recordAccessor("materialTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.Material_readBack_textStyle(nativeStruct);
@@ -94,7 +94,7 @@ public class Material extends StatefulWidget implements MaterialI {
   public Duration animationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAnimationDuration", getId());
+      int __nid = __s.recordAccessor("materialAnimationDuration", this);
       return new Duration(__nid);
     }
     return factories.Material_readBack_animationDuration(nativeStruct);

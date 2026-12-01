@@ -28,7 +28,7 @@ public class OutlineInputBorder extends InputBorder implements OutlineInputBorde
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("outlineInputBorderBorderRadius", getId());
+      int __nid = __s.recordAccessor("outlineInputBorderBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.OutlineInputBorder_readBack_borderRadius(nativeStruct);

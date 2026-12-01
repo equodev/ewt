@@ -34,7 +34,7 @@ public class IconTheme extends InheritedTheme implements IconThemeI {
   public IconThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconThemeData", getId());
+      int __nid = __s.recordAccessor("iconThemeData", this);
       return new IconThemeData(__nid);
     }
     return factories.IconTheme_readBack_data(nativeStruct);

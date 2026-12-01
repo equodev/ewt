@@ -31,7 +31,7 @@ public class CircleAvatar extends StatelessWidget implements CircleAvatarI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("circleAvatarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("circleAvatarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CircleAvatar_readBack_backgroundColor(nativeStruct);
@@ -39,7 +39,7 @@ public class CircleAvatar extends StatelessWidget implements CircleAvatarI {
   public Color foregroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("circleAvatarForegroundColor", getId());
+      int __nid = __s.recordAccessor("circleAvatarForegroundColor", this);
       return new Color(__nid);
     }
     return factories.CircleAvatar_readBack_foregroundColor(nativeStruct);

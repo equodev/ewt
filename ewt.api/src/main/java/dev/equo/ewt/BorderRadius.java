@@ -70,7 +70,7 @@ public class BorderRadius extends BorderRadiusGeometry implements BorderRadiusI 
   public Radius topLeft() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("borderRadiusTopLeft", getId());
+      int __nid = __s.recordAccessor("borderRadiusTopLeft", this);
       return new Radius(__nid);
     }
     return factories.BorderRadius_readBack_topLeft(nativeStruct);
@@ -78,7 +78,7 @@ public class BorderRadius extends BorderRadiusGeometry implements BorderRadiusI 
   public Radius topRight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("borderRadiusTopRight", getId());
+      int __nid = __s.recordAccessor("borderRadiusTopRight", this);
       return new Radius(__nid);
     }
     return factories.BorderRadius_readBack_topRight(nativeStruct);
@@ -86,7 +86,7 @@ public class BorderRadius extends BorderRadiusGeometry implements BorderRadiusI 
   public Radius bottomLeft() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("borderRadiusBottomLeft", getId());
+      int __nid = __s.recordAccessor("borderRadiusBottomLeft", this);
       return new Radius(__nid);
     }
     return factories.BorderRadius_readBack_bottomLeft(nativeStruct);
@@ -94,7 +94,7 @@ public class BorderRadius extends BorderRadiusGeometry implements BorderRadiusI 
   public Radius bottomRight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("borderRadiusBottomRight", getId());
+      int __nid = __s.recordAccessor("borderRadiusBottomRight", this);
       return new Radius(__nid);
     }
     return factories.BorderRadius_readBack_bottomRight(nativeStruct);

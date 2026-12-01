@@ -28,7 +28,7 @@ public class CarouselViewTheme extends InheritedTheme implements CarouselViewThe
   public CarouselViewThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("carouselViewThemeData", getId());
+      int __nid = __s.recordAccessor("carouselViewThemeData", this);
       return new CarouselViewThemeData(__nid);
     }
     return factories.CarouselViewTheme_readBack_data(nativeStruct);

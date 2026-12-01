@@ -69,7 +69,7 @@ public class Transform extends SingleChildRenderObjectWidget implements Transfor
   public Offset origin() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("transformOrigin", getId());
+      int __nid = __s.recordAccessor("transformOrigin", this);
       return new Offset(__nid);
     }
     return factories.Transform_readBack_origin(nativeStruct);

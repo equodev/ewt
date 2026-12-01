@@ -43,7 +43,7 @@ public class VisualDensity extends NativeObj.Base implements VisualDensityI {
   public Offset baseSizeAdjustment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("visualDensityBaseSizeAdjustment", getId());
+      int __nid = __s.recordAccessor("visualDensityBaseSizeAdjustment", this);
       return new Offset(__nid);
     }
     return factories.VisualDensity_readBack_baseSizeAdjustment(nativeStruct);

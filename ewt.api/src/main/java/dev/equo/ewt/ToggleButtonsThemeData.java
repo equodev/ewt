@@ -43,7 +43,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataTextStyle", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_textStyle(nativeStruct);
@@ -51,7 +51,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataConstraints", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_constraints(nativeStruct);
@@ -59,7 +59,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_color(nativeStruct);
@@ -67,7 +67,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color selectedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataSelectedColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataSelectedColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_selectedColor(nativeStruct);
@@ -75,7 +75,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataDisabledColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataDisabledColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_disabledColor(nativeStruct);
@@ -83,7 +83,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color fillColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataFillColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataFillColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_fillColor(nativeStruct);
@@ -91,7 +91,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataFocusColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataFocusColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_focusColor(nativeStruct);
@@ -99,7 +99,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color highlightColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataHighlightColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataHighlightColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_highlightColor(nativeStruct);
@@ -107,7 +107,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataSplashColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataSplashColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_splashColor(nativeStruct);
@@ -115,7 +115,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataHoverColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataHoverColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_hoverColor(nativeStruct);
@@ -123,7 +123,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color borderColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataBorderColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataBorderColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_borderColor(nativeStruct);
@@ -131,7 +131,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color selectedBorderColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataSelectedBorderColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataSelectedBorderColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_selectedBorderColor(nativeStruct);
@@ -139,7 +139,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public Color disabledBorderColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataDisabledBorderColor", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataDisabledBorderColor", this);
       return new Color(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_disabledBorderColor(nativeStruct);
@@ -151,7 +151,7 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeDataBorderRadius", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeDataBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.ToggleButtonsThemeData_readBack_borderRadius(nativeStruct);

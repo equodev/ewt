@@ -84,7 +84,7 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarShadowColor", getId());
+      int __nid = __s.recordAccessor("appBarShadowColor", this);
       return new Color(__nid);
     }
     return factories.AppBar_readBack_shadowColor(nativeStruct);
@@ -92,7 +92,7 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("appBarSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.AppBar_readBack_surfaceTintColor(nativeStruct);
@@ -104,7 +104,7 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("appBarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.AppBar_readBack_backgroundColor(nativeStruct);
@@ -112,7 +112,7 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public Color foregroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarForegroundColor", getId());
+      int __nid = __s.recordAccessor("appBarForegroundColor", this);
       return new Color(__nid);
     }
     return factories.AppBar_readBack_foregroundColor(nativeStruct);
@@ -120,7 +120,7 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarIconTheme", getId());
+      int __nid = __s.recordAccessor("appBarIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.AppBar_readBack_iconTheme(nativeStruct);
@@ -128,7 +128,7 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public IconThemeData actionsIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarActionsIconTheme", getId());
+      int __nid = __s.recordAccessor("appBarActionsIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.AppBar_readBack_actionsIconTheme(nativeStruct);
@@ -168,7 +168,7 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public TextStyle toolbarTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarToolbarTextStyle", getId());
+      int __nid = __s.recordAccessor("appBarToolbarTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.AppBar_readBack_toolbarTextStyle(nativeStruct);
@@ -176,7 +176,7 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public TextStyle titleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarTitleTextStyle", getId());
+      int __nid = __s.recordAccessor("appBarTitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.AppBar_readBack_titleTextStyle(nativeStruct);

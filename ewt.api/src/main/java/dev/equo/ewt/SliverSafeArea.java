@@ -43,7 +43,7 @@ public class SliverSafeArea extends StatelessWidget implements SliverSafeAreaI {
   public EdgeInsets minimum() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliverSafeAreaMinimum", getId());
+      int __nid = __s.recordAccessor("sliverSafeAreaMinimum", this);
       return new EdgeInsets(__nid);
     }
     return factories.SliverSafeArea_readBack_minimum(nativeStruct);

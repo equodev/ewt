@@ -34,7 +34,7 @@ public class CupertinoAlertDialog extends StatefulWidget implements CupertinoAle
   public Duration insetAnimationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoAlertDialogInsetAnimationDuration", getId());
+      int __nid = __s.recordAccessor("cupertinoAlertDialogInsetAnimationDuration", this);
       return new Duration(__nid);
     }
     return factories.CupertinoAlertDialog_readBack_insetAnimationDuration(nativeStruct);

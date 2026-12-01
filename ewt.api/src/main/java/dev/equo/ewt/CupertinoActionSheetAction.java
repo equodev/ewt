@@ -34,7 +34,7 @@ public class CupertinoActionSheetAction extends StatefulWidget implements Cupert
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoActionSheetActionFocusColor", getId());
+      int __nid = __s.recordAccessor("cupertinoActionSheetActionFocusColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoActionSheetAction_readBack_focusColor(nativeStruct);

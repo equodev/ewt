@@ -28,7 +28,7 @@ public class ActionIconTheme extends InheritedTheme implements ActionIconThemeI 
   public ActionIconThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("actionIconThemeData", getId());
+      int __nid = __s.recordAccessor("actionIconThemeData", this);
       return new ActionIconThemeData(__nid);
     }
     return factories.ActionIconTheme_readBack_data(nativeStruct);

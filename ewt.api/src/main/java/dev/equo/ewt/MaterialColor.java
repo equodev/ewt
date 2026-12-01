@@ -23,7 +23,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade50() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade50", getId());
+      int __nid = __s.recordAccessor("materialColorShade50", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade50(nativeStruct);
@@ -31,7 +31,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade100() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade100", getId());
+      int __nid = __s.recordAccessor("materialColorShade100", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade100(nativeStruct);
@@ -39,7 +39,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade200() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade200", getId());
+      int __nid = __s.recordAccessor("materialColorShade200", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade200(nativeStruct);
@@ -47,7 +47,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade300() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade300", getId());
+      int __nid = __s.recordAccessor("materialColorShade300", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade300(nativeStruct);
@@ -55,7 +55,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade400() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade400", getId());
+      int __nid = __s.recordAccessor("materialColorShade400", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade400(nativeStruct);
@@ -63,7 +63,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade500() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade500", getId());
+      int __nid = __s.recordAccessor("materialColorShade500", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade500(nativeStruct);
@@ -71,7 +71,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade600() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade600", getId());
+      int __nid = __s.recordAccessor("materialColorShade600", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade600(nativeStruct);
@@ -79,7 +79,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade700() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade700", getId());
+      int __nid = __s.recordAccessor("materialColorShade700", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade700(nativeStruct);
@@ -87,7 +87,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade800() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade800", getId());
+      int __nid = __s.recordAccessor("materialColorShade800", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade800(nativeStruct);
@@ -95,7 +95,7 @@ public class MaterialColor extends ColorSwatch<Integer> implements MaterialColor
   public Color shade900() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialColorShade900", getId());
+      int __nid = __s.recordAccessor("materialColorShade900", this);
       return new Color(__nid);
     }
     return factories.MaterialColor_readBack_shade900(nativeStruct);

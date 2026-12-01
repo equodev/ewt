@@ -28,7 +28,7 @@ public class ElevatedButtonTheme extends InheritedTheme implements ElevatedButto
   public ElevatedButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("elevatedButtonThemeData", getId());
+      int __nid = __s.recordAccessor("elevatedButtonThemeData", this);
       return new ElevatedButtonThemeData(__nid);
     }
     return factories.ElevatedButtonTheme_readBack_data(nativeStruct);

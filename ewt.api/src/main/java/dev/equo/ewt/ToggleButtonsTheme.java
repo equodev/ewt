@@ -28,7 +28,7 @@ public class ToggleButtonsTheme extends InheritedTheme implements ToggleButtonsT
   public ToggleButtonsThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("toggleButtonsThemeData", getId());
+      int __nid = __s.recordAccessor("toggleButtonsThemeData", this);
       return new ToggleButtonsThemeData(__nid);
     }
     return factories.ToggleButtonsTheme_readBack_data(nativeStruct);

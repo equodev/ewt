@@ -28,7 +28,7 @@ public class TimePickerTheme extends InheritedTheme implements TimePickerThemeI 
   public TimePickerThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeData", getId());
+      int __nid = __s.recordAccessor("timePickerThemeData", this);
       return new TimePickerThemeData(__nid);
     }
     return factories.TimePickerTheme_readBack_data(nativeStruct);

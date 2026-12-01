@@ -93,7 +93,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipLabelStyle", getId());
+      int __nid = __s.recordAccessor("choiceChipLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.ChoiceChip_readBack_labelStyle(nativeStruct);
@@ -113,7 +113,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipDisabledColor", getId());
+      int __nid = __s.recordAccessor("choiceChipDisabledColor", this);
       return new Color(__nid);
     }
     return factories.ChoiceChip_readBack_disabledColor(nativeStruct);
@@ -121,7 +121,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public Color selectedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipSelectedColor", getId());
+      int __nid = __s.recordAccessor("choiceChipSelectedColor", this);
       return new Color(__nid);
     }
     return factories.ChoiceChip_readBack_selectedColor(nativeStruct);
@@ -133,7 +133,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipSide", getId());
+      int __nid = __s.recordAccessor("choiceChipSide", this);
       return new BorderSide(__nid);
     }
     return factories.ChoiceChip_readBack_side(nativeStruct);
@@ -153,7 +153,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipBackgroundColor", getId());
+      int __nid = __s.recordAccessor("choiceChipBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ChoiceChip_readBack_backgroundColor(nativeStruct);
@@ -165,7 +165,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipVisualDensity", getId());
+      int __nid = __s.recordAccessor("choiceChipVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.ChoiceChip_readBack_visualDensity(nativeStruct);
@@ -181,7 +181,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipShadowColor", getId());
+      int __nid = __s.recordAccessor("choiceChipShadowColor", this);
       return new Color(__nid);
     }
     return factories.ChoiceChip_readBack_shadowColor(nativeStruct);
@@ -189,7 +189,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("choiceChipSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.ChoiceChip_readBack_surfaceTintColor(nativeStruct);
@@ -197,7 +197,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public Color selectedShadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipSelectedShadowColor", getId());
+      int __nid = __s.recordAccessor("choiceChipSelectedShadowColor", this);
       return new Color(__nid);
     }
     return factories.ChoiceChip_readBack_selectedShadowColor(nativeStruct);
@@ -209,7 +209,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public Color checkmarkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipCheckmarkColor", getId());
+      int __nid = __s.recordAccessor("choiceChipCheckmarkColor", this);
       return new Color(__nid);
     }
     return factories.ChoiceChip_readBack_checkmarkColor(nativeStruct);
@@ -221,7 +221,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipIconTheme", getId());
+      int __nid = __s.recordAccessor("choiceChipIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.ChoiceChip_readBack_iconTheme(nativeStruct);
@@ -229,7 +229,7 @@ public class ChoiceChip extends StatelessWidget implements ChoiceChipI {
   public BoxConstraints avatarBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("choiceChipAvatarBoxConstraints", getId());
+      int __nid = __s.recordAccessor("choiceChipAvatarBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.ChoiceChip_readBack_avatarBoxConstraints(nativeStruct);

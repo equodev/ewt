@@ -60,7 +60,7 @@ abstract class ObjStGen extends WidgetGen {
       ctx.javaFile
         ..writeln('    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {')
         ..writeln('      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;')
-        ..writeln('      int __nid = __s.recordAccessor("$factoryName", getId());');
+        ..writeln('      int __nid = __s.recordAccessor("$factoryName", this);');
       // java-11 split: build the value-object from its foreign-free int id (no ObjSt struct).
       ctx.javaFile.writeln('      return new $retJ(__nid);');
       ctx.javaFile.writeln('    }');

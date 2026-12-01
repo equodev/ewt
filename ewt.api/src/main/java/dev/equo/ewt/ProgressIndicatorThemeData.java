@@ -44,7 +44,7 @@ public class ProgressIndicatorThemeData extends NativeObj.Base implements Progre
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("progressIndicatorThemeDataColor", getId());
+      int __nid = __s.recordAccessor("progressIndicatorThemeDataColor", this);
       return new Color(__nid);
     }
     return factories.ProgressIndicatorThemeData_readBack_color(nativeStruct);
@@ -52,7 +52,7 @@ public class ProgressIndicatorThemeData extends NativeObj.Base implements Progre
   public Color linearTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("progressIndicatorThemeDataLinearTrackColor", getId());
+      int __nid = __s.recordAccessor("progressIndicatorThemeDataLinearTrackColor", this);
       return new Color(__nid);
     }
     return factories.ProgressIndicatorThemeData_readBack_linearTrackColor(nativeStruct);
@@ -64,7 +64,7 @@ public class ProgressIndicatorThemeData extends NativeObj.Base implements Progre
   public Color circularTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("progressIndicatorThemeDataCircularTrackColor", getId());
+      int __nid = __s.recordAccessor("progressIndicatorThemeDataCircularTrackColor", this);
       return new Color(__nid);
     }
     return factories.ProgressIndicatorThemeData_readBack_circularTrackColor(nativeStruct);
@@ -72,7 +72,7 @@ public class ProgressIndicatorThemeData extends NativeObj.Base implements Progre
   public Color refreshBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("progressIndicatorThemeDataRefreshBackgroundColor", getId());
+      int __nid = __s.recordAccessor("progressIndicatorThemeDataRefreshBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ProgressIndicatorThemeData_readBack_refreshBackgroundColor(nativeStruct);
@@ -84,7 +84,7 @@ public class ProgressIndicatorThemeData extends NativeObj.Base implements Progre
   public Color stopIndicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("progressIndicatorThemeDataStopIndicatorColor", getId());
+      int __nid = __s.recordAccessor("progressIndicatorThemeDataStopIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.ProgressIndicatorThemeData_readBack_stopIndicatorColor(nativeStruct);
@@ -108,7 +108,7 @@ public class ProgressIndicatorThemeData extends NativeObj.Base implements Progre
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("progressIndicatorThemeDataConstraints", getId());
+      int __nid = __s.recordAccessor("progressIndicatorThemeDataConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.ProgressIndicatorThemeData_readBack_constraints(nativeStruct);
@@ -128,7 +128,7 @@ public class ProgressIndicatorThemeData extends NativeObj.Base implements Progre
   public AnimationController controller() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("progressIndicatorThemeDataController", getId());
+      int __nid = __s.recordAccessor("progressIndicatorThemeDataController", this);
       return new AnimationController(__nid);
     }
     return factories.ProgressIndicatorThemeData_readBack_controller(nativeStruct);

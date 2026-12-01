@@ -28,7 +28,7 @@ public class SliderTheme extends InheritedTheme implements SliderThemeI {
   public SliderThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeData", getId());
+      int __nid = __s.recordAccessor("sliderThemeData", this);
       return new SliderThemeData(__nid);
     }
     return factories.SliderTheme_readBack_data(nativeStruct);

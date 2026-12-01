@@ -44,7 +44,7 @@ public class CheckboxThemeData extends NativeObj.Base implements CheckboxThemeDa
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxThemeDataVisualDensity", getId());
+      int __nid = __s.recordAccessor("checkboxThemeDataVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.CheckboxThemeData_readBack_visualDensity(nativeStruct);
@@ -56,7 +56,7 @@ public class CheckboxThemeData extends NativeObj.Base implements CheckboxThemeDa
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxThemeDataSide", getId());
+      int __nid = __s.recordAccessor("checkboxThemeDataSide", this);
       return new BorderSide(__nid);
     }
     return factories.CheckboxThemeData_readBack_side(nativeStruct);

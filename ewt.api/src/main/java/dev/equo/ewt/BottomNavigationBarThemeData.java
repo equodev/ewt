@@ -41,7 +41,7 @@ public class BottomNavigationBarThemeData extends NativeObj.Base implements Bott
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.BottomNavigationBarThemeData_readBack_backgroundColor(nativeStruct);
@@ -53,7 +53,7 @@ public class BottomNavigationBarThemeData extends NativeObj.Base implements Bott
   public IconThemeData selectedIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataSelectedIconTheme", getId());
+      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataSelectedIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.BottomNavigationBarThemeData_readBack_selectedIconTheme(nativeStruct);
@@ -61,7 +61,7 @@ public class BottomNavigationBarThemeData extends NativeObj.Base implements Bott
   public IconThemeData unselectedIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataUnselectedIconTheme", getId());
+      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataUnselectedIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.BottomNavigationBarThemeData_readBack_unselectedIconTheme(nativeStruct);
@@ -69,7 +69,7 @@ public class BottomNavigationBarThemeData extends NativeObj.Base implements Bott
   public Color selectedItemColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataSelectedItemColor", getId());
+      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataSelectedItemColor", this);
       return new Color(__nid);
     }
     return factories.BottomNavigationBarThemeData_readBack_selectedItemColor(nativeStruct);
@@ -77,7 +77,7 @@ public class BottomNavigationBarThemeData extends NativeObj.Base implements Bott
   public Color unselectedItemColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataUnselectedItemColor", getId());
+      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataUnselectedItemColor", this);
       return new Color(__nid);
     }
     return factories.BottomNavigationBarThemeData_readBack_unselectedItemColor(nativeStruct);
@@ -85,7 +85,7 @@ public class BottomNavigationBarThemeData extends NativeObj.Base implements Bott
   public TextStyle selectedLabelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataSelectedLabelStyle", getId());
+      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataSelectedLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.BottomNavigationBarThemeData_readBack_selectedLabelStyle(nativeStruct);
@@ -93,7 +93,7 @@ public class BottomNavigationBarThemeData extends NativeObj.Base implements Bott
   public TextStyle unselectedLabelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataUnselectedLabelStyle", getId());
+      int __nid = __s.recordAccessor("bottomNavigationBarThemeDataUnselectedLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.BottomNavigationBarThemeData_readBack_unselectedLabelStyle(nativeStruct);

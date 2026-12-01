@@ -53,7 +53,7 @@ public class TextStyle extends NativeObj.Base implements TextStyleI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textStyleColor", getId());
+      int __nid = __s.recordAccessor("textStyleColor", this);
       return new Color(__nid);
     }
     return factories.TextStyle_readBack_color(nativeStruct);
@@ -61,7 +61,7 @@ public class TextStyle extends NativeObj.Base implements TextStyleI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textStyleBackgroundColor", getId());
+      int __nid = __s.recordAccessor("textStyleBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.TextStyle_readBack_backgroundColor(nativeStruct);
@@ -77,7 +77,7 @@ public class TextStyle extends NativeObj.Base implements TextStyleI {
   public FontWeight fontWeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textStyleFontWeight", getId());
+      int __nid = __s.recordAccessor("textStyleFontWeight", this);
       return new FontWeight(__nid);
     }
     return factories.TextStyle_readBack_fontWeight(nativeStruct);
@@ -109,7 +109,7 @@ public class TextStyle extends NativeObj.Base implements TextStyleI {
   public TextDecoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textStyleDecoration", getId());
+      int __nid = __s.recordAccessor("textStyleDecoration", this);
       return new TextDecoration(__nid);
     }
     return factories.TextStyle_readBack_decoration(nativeStruct);
@@ -117,7 +117,7 @@ public class TextStyle extends NativeObj.Base implements TextStyleI {
   public Color decorationColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textStyleDecorationColor", getId());
+      int __nid = __s.recordAccessor("textStyleDecorationColor", this);
       return new Color(__nid);
     }
     return factories.TextStyle_readBack_decorationColor(nativeStruct);

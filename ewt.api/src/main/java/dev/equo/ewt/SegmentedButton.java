@@ -25,7 +25,7 @@ public class SegmentedButton<T> extends StatefulWidget implements SegmentedButto
   public EdgeInsets expandedInsets() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("segmentedButtonExpandedInsets", getId());
+      int __nid = __s.recordAccessor("segmentedButtonExpandedInsets", this);
       return new EdgeInsets(__nid);
     }
     return factories.SegmentedButton_readBack_expandedInsets(nativeStruct);

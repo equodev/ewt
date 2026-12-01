@@ -24,7 +24,7 @@ public class ColoredBox extends SingleChildRenderObjectWidget implements Colored
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("coloredBoxColor", getId());
+      int __nid = __s.recordAccessor("coloredBoxColor", this);
       return new Color(__nid);
     }
     return factories.ColoredBox_readBack_color(nativeStruct);

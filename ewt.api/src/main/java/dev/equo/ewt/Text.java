@@ -63,7 +63,7 @@ public class Text extends StatelessWidget implements TextI {
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textStyle", getId());
+      int __nid = __s.recordAccessor("textStyle", this);
       return new TextStyle(__nid);
     }
     return factories.Text_readBack_style(nativeStruct);
@@ -111,7 +111,7 @@ public class Text extends StatelessWidget implements TextI {
   public Color selectionColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textSelectionColor", getId());
+      int __nid = __s.recordAccessor("textSelectionColor", this);
       return new Color(__nid);
     }
     return factories.Text_readBack_selectionColor(nativeStruct);

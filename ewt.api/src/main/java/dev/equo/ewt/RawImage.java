@@ -52,7 +52,7 @@ public class RawImage extends LeafRenderObjectWidget implements RawImageI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawImageColor", getId());
+      int __nid = __s.recordAccessor("rawImageColor", this);
       return new Color(__nid);
     }
     return factories.RawImage_readBack_color(nativeStruct);

@@ -67,7 +67,7 @@ public class Checkbox extends StatefulWidget implements CheckboxI {
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxActiveColor", getId());
+      int __nid = __s.recordAccessor("checkboxActiveColor", this);
       return new Color(__nid);
     }
     return factories.Checkbox_readBack_activeColor(nativeStruct);
@@ -75,7 +75,7 @@ public class Checkbox extends StatefulWidget implements CheckboxI {
   public Color checkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxCheckColor", getId());
+      int __nid = __s.recordAccessor("checkboxCheckColor", this);
       return new Color(__nid);
     }
     return factories.Checkbox_readBack_checkColor(nativeStruct);
@@ -91,7 +91,7 @@ public class Checkbox extends StatefulWidget implements CheckboxI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxVisualDensity", getId());
+      int __nid = __s.recordAccessor("checkboxVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.Checkbox_readBack_visualDensity(nativeStruct);
@@ -99,7 +99,7 @@ public class Checkbox extends StatefulWidget implements CheckboxI {
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxFocusColor", getId());
+      int __nid = __s.recordAccessor("checkboxFocusColor", this);
       return new Color(__nid);
     }
     return factories.Checkbox_readBack_focusColor(nativeStruct);
@@ -107,7 +107,7 @@ public class Checkbox extends StatefulWidget implements CheckboxI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxHoverColor", getId());
+      int __nid = __s.recordAccessor("checkboxHoverColor", this);
       return new Color(__nid);
     }
     return factories.Checkbox_readBack_hoverColor(nativeStruct);
@@ -127,7 +127,7 @@ public class Checkbox extends StatefulWidget implements CheckboxI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxSide", getId());
+      int __nid = __s.recordAccessor("checkboxSide", this);
       return new BorderSide(__nid);
     }
     return factories.Checkbox_readBack_side(nativeStruct);

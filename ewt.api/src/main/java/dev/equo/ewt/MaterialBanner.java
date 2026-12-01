@@ -47,7 +47,7 @@ public class MaterialBanner extends StatefulWidget implements MaterialBannerI {
   public TextStyle contentTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialBannerContentTextStyle", getId());
+      int __nid = __s.recordAccessor("materialBannerContentTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.MaterialBanner_readBack_contentTextStyle(nativeStruct);
@@ -67,7 +67,7 @@ public class MaterialBanner extends StatefulWidget implements MaterialBannerI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialBannerBackgroundColor", getId());
+      int __nid = __s.recordAccessor("materialBannerBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.MaterialBanner_readBack_backgroundColor(nativeStruct);
@@ -75,7 +75,7 @@ public class MaterialBanner extends StatefulWidget implements MaterialBannerI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialBannerSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("materialBannerSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.MaterialBanner_readBack_surfaceTintColor(nativeStruct);
@@ -83,7 +83,7 @@ public class MaterialBanner extends StatefulWidget implements MaterialBannerI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialBannerShadowColor", getId());
+      int __nid = __s.recordAccessor("materialBannerShadowColor", this);
       return new Color(__nid);
     }
     return factories.MaterialBanner_readBack_shadowColor(nativeStruct);
@@ -91,7 +91,7 @@ public class MaterialBanner extends StatefulWidget implements MaterialBannerI {
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialBannerDividerColor", getId());
+      int __nid = __s.recordAccessor("materialBannerDividerColor", this);
       return new Color(__nid);
     }
     return factories.MaterialBanner_readBack_dividerColor(nativeStruct);

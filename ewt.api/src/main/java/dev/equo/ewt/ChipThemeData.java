@@ -63,7 +63,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("chipThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ChipThemeData_readBack_backgroundColor(nativeStruct);
@@ -71,7 +71,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public Color deleteIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataDeleteIconColor", getId());
+      int __nid = __s.recordAccessor("chipThemeDataDeleteIconColor", this);
       return new Color(__nid);
     }
     return factories.ChipThemeData_readBack_deleteIconColor(nativeStruct);
@@ -79,7 +79,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataDisabledColor", getId());
+      int __nid = __s.recordAccessor("chipThemeDataDisabledColor", this);
       return new Color(__nid);
     }
     return factories.ChipThemeData_readBack_disabledColor(nativeStruct);
@@ -87,7 +87,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public Color selectedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataSelectedColor", getId());
+      int __nid = __s.recordAccessor("chipThemeDataSelectedColor", this);
       return new Color(__nid);
     }
     return factories.ChipThemeData_readBack_selectedColor(nativeStruct);
@@ -95,7 +95,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public Color secondarySelectedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataSecondarySelectedColor", getId());
+      int __nid = __s.recordAccessor("chipThemeDataSecondarySelectedColor", this);
       return new Color(__nid);
     }
     return factories.ChipThemeData_readBack_secondarySelectedColor(nativeStruct);
@@ -103,7 +103,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("chipThemeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.ChipThemeData_readBack_shadowColor(nativeStruct);
@@ -111,7 +111,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("chipThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.ChipThemeData_readBack_surfaceTintColor(nativeStruct);
@@ -119,7 +119,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public Color selectedShadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataSelectedShadowColor", getId());
+      int __nid = __s.recordAccessor("chipThemeDataSelectedShadowColor", this);
       return new Color(__nid);
     }
     return factories.ChipThemeData_readBack_selectedShadowColor(nativeStruct);
@@ -131,7 +131,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public Color checkmarkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataCheckmarkColor", getId());
+      int __nid = __s.recordAccessor("chipThemeDataCheckmarkColor", this);
       return new Color(__nid);
     }
     return factories.ChipThemeData_readBack_checkmarkColor(nativeStruct);
@@ -147,7 +147,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataSide", getId());
+      int __nid = __s.recordAccessor("chipThemeDataSide", this);
       return new BorderSide(__nid);
     }
     return factories.ChipThemeData_readBack_side(nativeStruct);
@@ -159,7 +159,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataLabelStyle", getId());
+      int __nid = __s.recordAccessor("chipThemeDataLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.ChipThemeData_readBack_labelStyle(nativeStruct);
@@ -167,7 +167,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public TextStyle secondaryLabelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataSecondaryLabelStyle", getId());
+      int __nid = __s.recordAccessor("chipThemeDataSecondaryLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.ChipThemeData_readBack_secondaryLabelStyle(nativeStruct);
@@ -187,7 +187,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataIconTheme", getId());
+      int __nid = __s.recordAccessor("chipThemeDataIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.ChipThemeData_readBack_iconTheme(nativeStruct);
@@ -195,7 +195,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public BoxConstraints avatarBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataAvatarBoxConstraints", getId());
+      int __nid = __s.recordAccessor("chipThemeDataAvatarBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.ChipThemeData_readBack_avatarBoxConstraints(nativeStruct);
@@ -203,7 +203,7 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
   public BoxConstraints deleteIconBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeDataDeleteIconBoxConstraints", getId());
+      int __nid = __s.recordAccessor("chipThemeDataDeleteIconBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.ChipThemeData_readBack_deleteIconBoxConstraints(nativeStruct);

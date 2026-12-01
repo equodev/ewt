@@ -28,7 +28,7 @@ public class DividerTheme extends InheritedTheme implements DividerThemeI {
   public DividerThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dividerThemeData", getId());
+      int __nid = __s.recordAccessor("dividerThemeData", this);
       return new DividerThemeData(__nid);
     }
     return factories.DividerTheme_readBack_data(nativeStruct);

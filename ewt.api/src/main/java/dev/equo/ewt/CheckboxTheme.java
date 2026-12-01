@@ -28,7 +28,7 @@ public class CheckboxTheme extends InheritedWidget implements CheckboxThemeI {
   public CheckboxThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("checkboxThemeData", getId());
+      int __nid = __s.recordAccessor("checkboxThemeData", this);
       return new CheckboxThemeData(__nid);
     }
     return factories.CheckboxTheme_readBack_data(nativeStruct);

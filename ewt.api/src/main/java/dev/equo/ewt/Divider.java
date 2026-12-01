@@ -54,7 +54,7 @@ public class Divider extends StatelessWidget implements DividerI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dividerColor", getId());
+      int __nid = __s.recordAccessor("dividerColor", this);
       return new Color(__nid);
     }
     return factories.Divider_readBack_color(nativeStruct);

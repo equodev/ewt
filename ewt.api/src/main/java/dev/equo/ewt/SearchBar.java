@@ -55,7 +55,7 @@ public class SearchBar extends StatefulWidget implements SearchBarI {
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchBarConstraints", getId());
+      int __nid = __s.recordAccessor("searchBarConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.SearchBar_readBack_constraints(nativeStruct);
@@ -79,7 +79,7 @@ public class SearchBar extends StatefulWidget implements SearchBarI {
   public EdgeInsets scrollPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("searchBarScrollPadding", getId());
+      int __nid = __s.recordAccessor("searchBarScrollPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.SearchBar_readBack_scrollPadding(nativeStruct);

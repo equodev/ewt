@@ -59,7 +59,7 @@ public class CupertinoApp extends StatefulWidget implements CupertinoAppI {
   public CupertinoThemeData theme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoAppTheme", getId());
+      int __nid = __s.recordAccessor("cupertinoAppTheme", this);
       return new CupertinoThemeData(__nid);
     }
     return factories.CupertinoApp_readBack_theme(nativeStruct);
@@ -75,7 +75,7 @@ public class CupertinoApp extends StatefulWidget implements CupertinoAppI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoAppColor", getId());
+      int __nid = __s.recordAccessor("cupertinoAppColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoApp_readBack_color(nativeStruct);

@@ -69,7 +69,7 @@ public class CupertinoListSection extends StatelessWidget implements CupertinoLi
   public BoxDecoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoListSectionDecoration", getId());
+      int __nid = __s.recordAccessor("cupertinoListSectionDecoration", this);
       return new BoxDecoration(__nid);
     }
     return factories.CupertinoListSection_readBack_decoration(nativeStruct);
@@ -77,7 +77,7 @@ public class CupertinoListSection extends StatelessWidget implements CupertinoLi
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoListSectionBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoListSectionBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoListSection_readBack_backgroundColor(nativeStruct);
@@ -101,7 +101,7 @@ public class CupertinoListSection extends StatelessWidget implements CupertinoLi
   public Color separatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoListSectionSeparatorColor", getId());
+      int __nid = __s.recordAccessor("cupertinoListSectionSeparatorColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoListSection_readBack_separatorColor(nativeStruct);

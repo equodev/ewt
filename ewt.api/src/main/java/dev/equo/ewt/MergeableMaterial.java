@@ -38,7 +38,7 @@ public class MergeableMaterial extends StatefulWidget implements MergeableMateri
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("mergeableMaterialDividerColor", getId());
+      int __nid = __s.recordAccessor("mergeableMaterialDividerColor", this);
       return new Color(__nid);
     }
     return factories.MergeableMaterial_readBack_dividerColor(nativeStruct);

@@ -34,7 +34,7 @@ public class InputDecorator extends StatefulWidget implements InputDecoratorI {
   public InputDecoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecoratorDecoration", getId());
+      int __nid = __s.recordAccessor("inputDecoratorDecoration", this);
       return new InputDecoration(__nid);
     }
     return factories.InputDecorator_readBack_decoration(nativeStruct);
@@ -42,7 +42,7 @@ public class InputDecorator extends StatefulWidget implements InputDecoratorI {
   public TextStyle baseStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputDecoratorBaseStyle", getId());
+      int __nid = __s.recordAccessor("inputDecoratorBaseStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputDecorator_readBack_baseStyle(nativeStruct);

@@ -40,7 +40,7 @@ public class BottomSheet extends StatefulWidget implements BottomSheetI {
   public AnimationController animationController() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetAnimationController", getId());
+      int __nid = __s.recordAccessor("bottomSheetAnimationController", this);
       return new AnimationController(__nid);
     }
     return factories.BottomSheet_readBack_animationController(nativeStruct);
@@ -56,7 +56,7 @@ public class BottomSheet extends StatefulWidget implements BottomSheetI {
   public Color dragHandleColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetDragHandleColor", getId());
+      int __nid = __s.recordAccessor("bottomSheetDragHandleColor", this);
       return new Color(__nid);
     }
     return factories.BottomSheet_readBack_dragHandleColor(nativeStruct);
@@ -64,7 +64,7 @@ public class BottomSheet extends StatefulWidget implements BottomSheetI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetBackgroundColor", getId());
+      int __nid = __s.recordAccessor("bottomSheetBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.BottomSheet_readBack_backgroundColor(nativeStruct);
@@ -72,7 +72,7 @@ public class BottomSheet extends StatefulWidget implements BottomSheetI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetShadowColor", getId());
+      int __nid = __s.recordAccessor("bottomSheetShadowColor", this);
       return new Color(__nid);
     }
     return factories.BottomSheet_readBack_shadowColor(nativeStruct);
@@ -92,7 +92,7 @@ public class BottomSheet extends StatefulWidget implements BottomSheetI {
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bottomSheetConstraints", getId());
+      int __nid = __s.recordAccessor("bottomSheetConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.BottomSheet_readBack_constraints(nativeStruct);

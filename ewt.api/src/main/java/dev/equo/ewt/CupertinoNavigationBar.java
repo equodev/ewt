@@ -83,7 +83,7 @@ public class CupertinoNavigationBar extends StatefulWidget implements Obstructin
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoNavigationBarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoNavigationBarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoNavigationBar_readBack_backgroundColor(nativeStruct);
@@ -99,7 +99,7 @@ public class CupertinoNavigationBar extends StatefulWidget implements Obstructin
   public Border border() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoNavigationBarBorder", getId());
+      int __nid = __s.recordAccessor("cupertinoNavigationBarBorder", this);
       return new Border(__nid);
     }
     return factories.CupertinoNavigationBar_readBack_border(nativeStruct);

@@ -37,7 +37,7 @@ public class PopupMenuItem<T> extends PopupMenuEntry<T> implements PopupMenuItem
   public EdgeInsets padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuItemPadding", getId());
+      int __nid = __s.recordAccessor("popupMenuItemPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.PopupMenuItem_readBack_padding(nativeStruct);
@@ -45,7 +45,7 @@ public class PopupMenuItem<T> extends PopupMenuEntry<T> implements PopupMenuItem
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuItemTextStyle", getId());
+      int __nid = __s.recordAccessor("popupMenuItemTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.PopupMenuItem_readBack_textStyle(nativeStruct);

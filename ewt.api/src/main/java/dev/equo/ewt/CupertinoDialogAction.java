@@ -34,7 +34,7 @@ public class CupertinoDialogAction extends StatefulWidget implements CupertinoDi
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoDialogActionTextStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoDialogActionTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoDialogAction_readBack_textStyle(nativeStruct);

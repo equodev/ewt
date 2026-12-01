@@ -133,7 +133,7 @@ public class IconButton extends StatelessWidget implements IconButtonI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconButtonVisualDensity", getId());
+      int __nid = __s.recordAccessor("iconButtonVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.IconButton_readBack_visualDensity(nativeStruct);
@@ -157,7 +157,7 @@ public class IconButton extends StatelessWidget implements IconButtonI {
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconButtonFocusColor", getId());
+      int __nid = __s.recordAccessor("iconButtonFocusColor", this);
       return new Color(__nid);
     }
     return factories.IconButton_readBack_focusColor(nativeStruct);
@@ -165,7 +165,7 @@ public class IconButton extends StatelessWidget implements IconButtonI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconButtonHoverColor", getId());
+      int __nid = __s.recordAccessor("iconButtonHoverColor", this);
       return new Color(__nid);
     }
     return factories.IconButton_readBack_hoverColor(nativeStruct);
@@ -173,7 +173,7 @@ public class IconButton extends StatelessWidget implements IconButtonI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconButtonColor", getId());
+      int __nid = __s.recordAccessor("iconButtonColor", this);
       return new Color(__nid);
     }
     return factories.IconButton_readBack_color(nativeStruct);
@@ -181,7 +181,7 @@ public class IconButton extends StatelessWidget implements IconButtonI {
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconButtonSplashColor", getId());
+      int __nid = __s.recordAccessor("iconButtonSplashColor", this);
       return new Color(__nid);
     }
     return factories.IconButton_readBack_splashColor(nativeStruct);
@@ -189,7 +189,7 @@ public class IconButton extends StatelessWidget implements IconButtonI {
   public Color highlightColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconButtonHighlightColor", getId());
+      int __nid = __s.recordAccessor("iconButtonHighlightColor", this);
       return new Color(__nid);
     }
     return factories.IconButton_readBack_highlightColor(nativeStruct);
@@ -197,7 +197,7 @@ public class IconButton extends StatelessWidget implements IconButtonI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconButtonDisabledColor", getId());
+      int __nid = __s.recordAccessor("iconButtonDisabledColor", this);
       return new Color(__nid);
     }
     return factories.IconButton_readBack_disabledColor(nativeStruct);
@@ -217,7 +217,7 @@ public class IconButton extends StatelessWidget implements IconButtonI {
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconButtonConstraints", getId());
+      int __nid = __s.recordAccessor("iconButtonConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.IconButton_readBack_constraints(nativeStruct);

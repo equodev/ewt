@@ -29,7 +29,7 @@ public class TabPageSelector extends StatefulWidget implements TabPageSelectorI 
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabPageSelectorColor", getId());
+      int __nid = __s.recordAccessor("tabPageSelectorColor", this);
       return new Color(__nid);
     }
     return factories.TabPageSelector_readBack_color(nativeStruct);
@@ -37,7 +37,7 @@ public class TabPageSelector extends StatefulWidget implements TabPageSelectorI 
   public Color selectedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabPageSelectorSelectedColor", getId());
+      int __nid = __s.recordAccessor("tabPageSelectorSelectedColor", this);
       return new Color(__nid);
     }
     return factories.TabPageSelector_readBack_selectedColor(nativeStruct);

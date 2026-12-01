@@ -23,7 +23,7 @@ public class ConstrainedBox extends SingleChildRenderObjectWidget implements Con
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("constrainedBoxConstraints", getId());
+      int __nid = __s.recordAccessor("constrainedBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.ConstrainedBox_readBack_constraints(nativeStruct);

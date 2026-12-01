@@ -51,7 +51,7 @@ public class SnackBar extends StatefulWidget implements SnackBarI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("snackBarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.SnackBar_readBack_backgroundColor(nativeStruct);
@@ -87,7 +87,7 @@ public class SnackBar extends StatefulWidget implements SnackBarI {
   public SnackBarAction action() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarAction", getId());
+      int __nid = __s.recordAccessor("snackBarAction", this);
       return new SnackBarAction(__nid);
     }
     return factories.SnackBar_readBack_action(nativeStruct);
@@ -103,7 +103,7 @@ public class SnackBar extends StatefulWidget implements SnackBarI {
   public Color closeIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarCloseIconColor", getId());
+      int __nid = __s.recordAccessor("snackBarCloseIconColor", this);
       return new Color(__nid);
     }
     return factories.SnackBar_readBack_closeIconColor(nativeStruct);
@@ -111,7 +111,7 @@ public class SnackBar extends StatefulWidget implements SnackBarI {
   public Duration duration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarDuration", getId());
+      int __nid = __s.recordAccessor("snackBarDuration", this);
       return new Duration(__nid);
     }
     return factories.SnackBar_readBack_duration(nativeStruct);

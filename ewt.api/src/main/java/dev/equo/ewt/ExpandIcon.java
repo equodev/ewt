@@ -42,7 +42,7 @@ public class ExpandIcon extends StatefulWidget implements ExpandIconI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expandIconColor", getId());
+      int __nid = __s.recordAccessor("expandIconColor", this);
       return new Color(__nid);
     }
     return factories.ExpandIcon_readBack_color(nativeStruct);
@@ -50,7 +50,7 @@ public class ExpandIcon extends StatefulWidget implements ExpandIconI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expandIconDisabledColor", getId());
+      int __nid = __s.recordAccessor("expandIconDisabledColor", this);
       return new Color(__nid);
     }
     return factories.ExpandIcon_readBack_disabledColor(nativeStruct);
@@ -58,7 +58,7 @@ public class ExpandIcon extends StatefulWidget implements ExpandIconI {
   public Color expandedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expandIconExpandedColor", getId());
+      int __nid = __s.recordAccessor("expandIconExpandedColor", this);
       return new Color(__nid);
     }
     return factories.ExpandIcon_readBack_expandedColor(nativeStruct);
@@ -66,7 +66,7 @@ public class ExpandIcon extends StatefulWidget implements ExpandIconI {
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expandIconSplashColor", getId());
+      int __nid = __s.recordAccessor("expandIconSplashColor", this);
       return new Color(__nid);
     }
     return factories.ExpandIcon_readBack_splashColor(nativeStruct);
@@ -74,7 +74,7 @@ public class ExpandIcon extends StatefulWidget implements ExpandIconI {
   public Color highlightColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expandIconHighlightColor", getId());
+      int __nid = __s.recordAccessor("expandIconHighlightColor", this);
       return new Color(__nid);
     }
     return factories.ExpandIcon_readBack_highlightColor(nativeStruct);

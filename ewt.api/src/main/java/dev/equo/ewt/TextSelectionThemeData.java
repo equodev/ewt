@@ -31,7 +31,7 @@ public class TextSelectionThemeData extends NativeObj.Base implements TextSelect
   public Color cursorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textSelectionThemeDataCursorColor", getId());
+      int __nid = __s.recordAccessor("textSelectionThemeDataCursorColor", this);
       return new Color(__nid);
     }
     return factories.TextSelectionThemeData_readBack_cursorColor(nativeStruct);
@@ -39,7 +39,7 @@ public class TextSelectionThemeData extends NativeObj.Base implements TextSelect
   public Color selectionColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textSelectionThemeDataSelectionColor", getId());
+      int __nid = __s.recordAccessor("textSelectionThemeDataSelectionColor", this);
       return new Color(__nid);
     }
     return factories.TextSelectionThemeData_readBack_selectionColor(nativeStruct);
@@ -47,7 +47,7 @@ public class TextSelectionThemeData extends NativeObj.Base implements TextSelect
   public Color selectionHandleColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textSelectionThemeDataSelectionHandleColor", getId());
+      int __nid = __s.recordAccessor("textSelectionThemeDataSelectionHandleColor", this);
       return new Color(__nid);
     }
     return factories.TextSelectionThemeData_readBack_selectionHandleColor(nativeStruct);

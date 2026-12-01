@@ -87,7 +87,7 @@ public class TabBar extends StatefulWidget implements PreferredSizeWidget, TabBa
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarIndicatorColor", getId());
+      int __nid = __s.recordAccessor("tabBarIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.TabBar_readBack_indicatorColor(nativeStruct);
@@ -115,7 +115,7 @@ public class TabBar extends StatefulWidget implements PreferredSizeWidget, TabBa
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarDividerColor", getId());
+      int __nid = __s.recordAccessor("tabBarDividerColor", this);
       return new Color(__nid);
     }
     return factories.TabBar_readBack_dividerColor(nativeStruct);
@@ -127,7 +127,7 @@ public class TabBar extends StatefulWidget implements PreferredSizeWidget, TabBa
   public Color labelColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarLabelColor", getId());
+      int __nid = __s.recordAccessor("tabBarLabelColor", this);
       return new Color(__nid);
     }
     return factories.TabBar_readBack_labelColor(nativeStruct);
@@ -135,7 +135,7 @@ public class TabBar extends StatefulWidget implements PreferredSizeWidget, TabBa
   public Color unselectedLabelColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarUnselectedLabelColor", getId());
+      int __nid = __s.recordAccessor("tabBarUnselectedLabelColor", this);
       return new Color(__nid);
     }
     return factories.TabBar_readBack_unselectedLabelColor(nativeStruct);
@@ -143,7 +143,7 @@ public class TabBar extends StatefulWidget implements PreferredSizeWidget, TabBa
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarLabelStyle", getId());
+      int __nid = __s.recordAccessor("tabBarLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TabBar_readBack_labelStyle(nativeStruct);
@@ -151,7 +151,7 @@ public class TabBar extends StatefulWidget implements PreferredSizeWidget, TabBa
   public TextStyle unselectedLabelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarUnselectedLabelStyle", getId());
+      int __nid = __s.recordAccessor("tabBarUnselectedLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TabBar_readBack_unselectedLabelStyle(nativeStruct);
@@ -171,7 +171,7 @@ public class TabBar extends StatefulWidget implements PreferredSizeWidget, TabBa
   public BorderRadius splashBorderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarSplashBorderRadius", getId());
+      int __nid = __s.recordAccessor("tabBarSplashBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.TabBar_readBack_splashBorderRadius(nativeStruct);

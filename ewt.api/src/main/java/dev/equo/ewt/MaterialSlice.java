@@ -17,7 +17,7 @@ public class MaterialSlice extends MergeableMaterialItem implements MaterialSlic
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialSliceColor", getId());
+      int __nid = __s.recordAccessor("materialSliceColor", this);
       return new Color(__nid);
     }
     return factories.MaterialSlice_readBack_color(nativeStruct);

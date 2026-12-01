@@ -34,7 +34,7 @@ public class CarouselViewThemeData extends NativeObj.Base implements CarouselVie
   public EdgeInsets padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("carouselViewThemeDataPadding", getId());
+      int __nid = __s.recordAccessor("carouselViewThemeDataPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.CarouselViewThemeData_readBack_padding(nativeStruct);
@@ -42,7 +42,7 @@ public class CarouselViewThemeData extends NativeObj.Base implements CarouselVie
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("carouselViewThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("carouselViewThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CarouselViewThemeData_readBack_backgroundColor(nativeStruct);

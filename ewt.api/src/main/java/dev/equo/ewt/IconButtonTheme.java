@@ -28,7 +28,7 @@ public class IconButtonTheme extends InheritedTheme implements IconButtonThemeI 
   public IconButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconButtonThemeData", getId());
+      int __nid = __s.recordAccessor("iconButtonThemeData", this);
       return new IconButtonThemeData(__nid);
     }
     return factories.IconButtonTheme_readBack_data(nativeStruct);

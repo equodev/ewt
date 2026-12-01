@@ -36,7 +36,7 @@ public class AnimatedScale extends ImplicitlyAnimatedWidget implements AnimatedS
   public Alignment alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedScaleAlignment", getId());
+      int __nid = __s.recordAccessor("animatedScaleAlignment", this);
       return new Alignment(__nid);
     }
     return factories.AnimatedScale_readBack_alignment(nativeStruct);

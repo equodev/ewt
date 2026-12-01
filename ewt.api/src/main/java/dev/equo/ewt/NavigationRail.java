@@ -49,7 +49,7 @@ public class NavigationRail extends StatefulWidget implements NavigationRailI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailBackgroundColor", getId());
+      int __nid = __s.recordAccessor("navigationRailBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.NavigationRail_readBack_backgroundColor(nativeStruct);
@@ -85,7 +85,7 @@ public class NavigationRail extends StatefulWidget implements NavigationRailI {
   public TextStyle unselectedLabelTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailUnselectedLabelTextStyle", getId());
+      int __nid = __s.recordAccessor("navigationRailUnselectedLabelTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.NavigationRail_readBack_unselectedLabelTextStyle(nativeStruct);
@@ -93,7 +93,7 @@ public class NavigationRail extends StatefulWidget implements NavigationRailI {
   public TextStyle selectedLabelTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailSelectedLabelTextStyle", getId());
+      int __nid = __s.recordAccessor("navigationRailSelectedLabelTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.NavigationRail_readBack_selectedLabelTextStyle(nativeStruct);
@@ -101,7 +101,7 @@ public class NavigationRail extends StatefulWidget implements NavigationRailI {
   public IconThemeData unselectedIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailUnselectedIconTheme", getId());
+      int __nid = __s.recordAccessor("navigationRailUnselectedIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.NavigationRail_readBack_unselectedIconTheme(nativeStruct);
@@ -109,7 +109,7 @@ public class NavigationRail extends StatefulWidget implements NavigationRailI {
   public IconThemeData selectedIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailSelectedIconTheme", getId());
+      int __nid = __s.recordAccessor("navigationRailSelectedIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.NavigationRail_readBack_selectedIconTheme(nativeStruct);
@@ -129,7 +129,7 @@ public class NavigationRail extends StatefulWidget implements NavigationRailI {
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationRailIndicatorColor", getId());
+      int __nid = __s.recordAccessor("navigationRailIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.NavigationRail_readBack_indicatorColor(nativeStruct);

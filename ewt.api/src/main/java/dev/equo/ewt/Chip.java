@@ -52,7 +52,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipLabelStyle", getId());
+      int __nid = __s.recordAccessor("chipLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.Chip_readBack_labelStyle(nativeStruct);
@@ -64,7 +64,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipSide", getId());
+      int __nid = __s.recordAccessor("chipSide", this);
       return new BorderSide(__nid);
     }
     return factories.Chip_readBack_side(nativeStruct);
@@ -84,7 +84,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipBackgroundColor", getId());
+      int __nid = __s.recordAccessor("chipBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.Chip_readBack_backgroundColor(nativeStruct);
@@ -96,7 +96,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipVisualDensity", getId());
+      int __nid = __s.recordAccessor("chipVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.Chip_readBack_visualDensity(nativeStruct);
@@ -108,7 +108,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public Color deleteIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipDeleteIconColor", getId());
+      int __nid = __s.recordAccessor("chipDeleteIconColor", this);
       return new Color(__nid);
     }
     return factories.Chip_readBack_deleteIconColor(nativeStruct);
@@ -128,7 +128,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipShadowColor", getId());
+      int __nid = __s.recordAccessor("chipShadowColor", this);
       return new Color(__nid);
     }
     return factories.Chip_readBack_shadowColor(nativeStruct);
@@ -136,7 +136,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("chipSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.Chip_readBack_surfaceTintColor(nativeStruct);
@@ -144,7 +144,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipIconTheme", getId());
+      int __nid = __s.recordAccessor("chipIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.Chip_readBack_iconTheme(nativeStruct);
@@ -152,7 +152,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public BoxConstraints avatarBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipAvatarBoxConstraints", getId());
+      int __nid = __s.recordAccessor("chipAvatarBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.Chip_readBack_avatarBoxConstraints(nativeStruct);
@@ -160,7 +160,7 @@ public class Chip extends StatelessWidget implements ChipI {
   public BoxConstraints deleteIconBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipDeleteIconBoxConstraints", getId());
+      int __nid = __s.recordAccessor("chipDeleteIconBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.Chip_readBack_deleteIconBoxConstraints(nativeStruct);

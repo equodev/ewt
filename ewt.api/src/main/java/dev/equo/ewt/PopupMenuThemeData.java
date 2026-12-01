@@ -40,7 +40,7 @@ public class PopupMenuThemeData extends NativeObj.Base implements PopupMenuTheme
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuThemeDataColor", getId());
+      int __nid = __s.recordAccessor("popupMenuThemeDataColor", this);
       return new Color(__nid);
     }
     return factories.PopupMenuThemeData_readBack_color(nativeStruct);
@@ -60,7 +60,7 @@ public class PopupMenuThemeData extends NativeObj.Base implements PopupMenuTheme
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuThemeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("popupMenuThemeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.PopupMenuThemeData_readBack_shadowColor(nativeStruct);
@@ -68,7 +68,7 @@ public class PopupMenuThemeData extends NativeObj.Base implements PopupMenuTheme
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("popupMenuThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.PopupMenuThemeData_readBack_surfaceTintColor(nativeStruct);
@@ -76,7 +76,7 @@ public class PopupMenuThemeData extends NativeObj.Base implements PopupMenuTheme
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuThemeDataTextStyle", getId());
+      int __nid = __s.recordAccessor("popupMenuThemeDataTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.PopupMenuThemeData_readBack_textStyle(nativeStruct);
@@ -92,7 +92,7 @@ public class PopupMenuThemeData extends NativeObj.Base implements PopupMenuTheme
   public Color iconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuThemeDataIconColor", getId());
+      int __nid = __s.recordAccessor("popupMenuThemeDataIconColor", this);
       return new Color(__nid);
     }
     return factories.PopupMenuThemeData_readBack_iconColor(nativeStruct);

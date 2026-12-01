@@ -45,7 +45,7 @@ public class SimpleDialog extends StatelessWidget implements SimpleDialogI {
   public TextStyle titleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("simpleDialogTitleTextStyle", getId());
+      int __nid = __s.recordAccessor("simpleDialogTitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SimpleDialog_readBack_titleTextStyle(nativeStruct);
@@ -57,7 +57,7 @@ public class SimpleDialog extends StatelessWidget implements SimpleDialogI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("simpleDialogBackgroundColor", getId());
+      int __nid = __s.recordAccessor("simpleDialogBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.SimpleDialog_readBack_backgroundColor(nativeStruct);
@@ -69,7 +69,7 @@ public class SimpleDialog extends StatelessWidget implements SimpleDialogI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("simpleDialogShadowColor", getId());
+      int __nid = __s.recordAccessor("simpleDialogShadowColor", this);
       return new Color(__nid);
     }
     return factories.SimpleDialog_readBack_shadowColor(nativeStruct);
@@ -77,7 +77,7 @@ public class SimpleDialog extends StatelessWidget implements SimpleDialogI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("simpleDialogSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("simpleDialogSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.SimpleDialog_readBack_surfaceTintColor(nativeStruct);
@@ -85,7 +85,7 @@ public class SimpleDialog extends StatelessWidget implements SimpleDialogI {
   public TextStyle contentTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("simpleDialogContentTextStyle", getId());
+      int __nid = __s.recordAccessor("simpleDialogContentTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SimpleDialog_readBack_contentTextStyle(nativeStruct);
@@ -97,7 +97,7 @@ public class SimpleDialog extends StatelessWidget implements SimpleDialogI {
   public EdgeInsets insetPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("simpleDialogInsetPadding", getId());
+      int __nid = __s.recordAccessor("simpleDialogInsetPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.SimpleDialog_readBack_insetPadding(nativeStruct);
@@ -117,7 +117,7 @@ public class SimpleDialog extends StatelessWidget implements SimpleDialogI {
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("simpleDialogConstraints", getId());
+      int __nid = __s.recordAccessor("simpleDialogConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.SimpleDialog_readBack_constraints(nativeStruct);

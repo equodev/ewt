@@ -40,7 +40,7 @@ public class CupertinoRadio<T> extends StatefulWidget implements CupertinoRadioI
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoRadioActiveColor", getId());
+      int __nid = __s.recordAccessor("cupertinoRadioActiveColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoRadio_readBack_activeColor(nativeStruct);
@@ -48,7 +48,7 @@ public class CupertinoRadio<T> extends StatefulWidget implements CupertinoRadioI
   public Color inactiveColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoRadioInactiveColor", getId());
+      int __nid = __s.recordAccessor("cupertinoRadioInactiveColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoRadio_readBack_inactiveColor(nativeStruct);
@@ -56,7 +56,7 @@ public class CupertinoRadio<T> extends StatefulWidget implements CupertinoRadioI
   public Color fillColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoRadioFillColor", getId());
+      int __nid = __s.recordAccessor("cupertinoRadioFillColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoRadio_readBack_fillColor(nativeStruct);
@@ -64,7 +64,7 @@ public class CupertinoRadio<T> extends StatefulWidget implements CupertinoRadioI
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoRadioFocusColor", getId());
+      int __nid = __s.recordAccessor("cupertinoRadioFocusColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoRadio_readBack_focusColor(nativeStruct);

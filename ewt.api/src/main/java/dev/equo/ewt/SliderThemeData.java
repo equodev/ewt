@@ -71,7 +71,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color activeTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataActiveTrackColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataActiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_activeTrackColor(nativeStruct);
@@ -79,7 +79,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color inactiveTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataInactiveTrackColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataInactiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_inactiveTrackColor(nativeStruct);
@@ -87,7 +87,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color secondaryActiveTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataSecondaryActiveTrackColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataSecondaryActiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_secondaryActiveTrackColor(nativeStruct);
@@ -95,7 +95,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color disabledActiveTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataDisabledActiveTrackColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataDisabledActiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_disabledActiveTrackColor(nativeStruct);
@@ -103,7 +103,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color disabledSecondaryActiveTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataDisabledSecondaryActiveTrackColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataDisabledSecondaryActiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_disabledSecondaryActiveTrackColor(nativeStruct);
@@ -111,7 +111,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color disabledInactiveTrackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataDisabledInactiveTrackColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataDisabledInactiveTrackColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_disabledInactiveTrackColor(nativeStruct);
@@ -119,7 +119,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color activeTickMarkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataActiveTickMarkColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataActiveTickMarkColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_activeTickMarkColor(nativeStruct);
@@ -127,7 +127,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color inactiveTickMarkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataInactiveTickMarkColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataInactiveTickMarkColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_inactiveTickMarkColor(nativeStruct);
@@ -135,7 +135,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color disabledActiveTickMarkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataDisabledActiveTickMarkColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataDisabledActiveTickMarkColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_disabledActiveTickMarkColor(nativeStruct);
@@ -143,7 +143,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color disabledInactiveTickMarkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataDisabledInactiveTickMarkColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataDisabledInactiveTickMarkColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_disabledInactiveTickMarkColor(nativeStruct);
@@ -151,7 +151,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color thumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataThumbColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataThumbColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_thumbColor(nativeStruct);
@@ -159,7 +159,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color overlappingShapeStrokeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataOverlappingShapeStrokeColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataOverlappingShapeStrokeColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_overlappingShapeStrokeColor(nativeStruct);
@@ -167,7 +167,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color disabledThumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataDisabledThumbColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataDisabledThumbColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_disabledThumbColor(nativeStruct);
@@ -175,7 +175,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color overlayColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataOverlayColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataOverlayColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_overlayColor(nativeStruct);
@@ -183,7 +183,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color valueIndicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataValueIndicatorColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataValueIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_valueIndicatorColor(nativeStruct);
@@ -191,7 +191,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public Color valueIndicatorStrokeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataValueIndicatorStrokeColor", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataValueIndicatorStrokeColor", this);
       return new Color(__nid);
     }
     return factories.SliderThemeData_readBack_valueIndicatorStrokeColor(nativeStruct);
@@ -215,7 +215,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
   public TextStyle valueIndicatorTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("sliderThemeDataValueIndicatorTextStyle", getId());
+      int __nid = __s.recordAccessor("sliderThemeDataValueIndicatorTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SliderThemeData_readBack_valueIndicatorTextStyle(nativeStruct);

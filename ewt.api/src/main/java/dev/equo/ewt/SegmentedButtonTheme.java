@@ -33,7 +33,7 @@ public class SegmentedButtonTheme extends InheritedTheme implements SegmentedBut
   public SegmentedButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("segmentedButtonThemeData", getId());
+      int __nid = __s.recordAccessor("segmentedButtonThemeData", this);
       return new SegmentedButtonThemeData(__nid);
     }
     return factories.SegmentedButtonTheme_readBack_data(nativeStruct);

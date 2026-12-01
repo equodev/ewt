@@ -81,7 +81,7 @@ public class Scaffold extends StatefulWidget implements ScaffoldI {
   public AlignmentDirectional persistentFooterAlignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("scaffoldPersistentFooterAlignment", getId());
+      int __nid = __s.recordAccessor("scaffoldPersistentFooterAlignment", this);
       return new AlignmentDirectional(__nid);
     }
     return factories.Scaffold_readBack_persistentFooterAlignment(nativeStruct);
@@ -89,7 +89,7 @@ public class Scaffold extends StatefulWidget implements ScaffoldI {
   public BoxDecoration persistentFooterDecoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("scaffoldPersistentFooterDecoration", getId());
+      int __nid = __s.recordAccessor("scaffoldPersistentFooterDecoration", this);
       return new BoxDecoration(__nid);
     }
     return factories.Scaffold_readBack_persistentFooterDecoration(nativeStruct);
@@ -105,7 +105,7 @@ public class Scaffold extends StatefulWidget implements ScaffoldI {
   public Color drawerScrimColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("scaffoldDrawerScrimColor", getId());
+      int __nid = __s.recordAccessor("scaffoldDrawerScrimColor", this);
       return new Color(__nid);
     }
     return factories.Scaffold_readBack_drawerScrimColor(nativeStruct);
@@ -113,7 +113,7 @@ public class Scaffold extends StatefulWidget implements ScaffoldI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("scaffoldBackgroundColor", getId());
+      int __nid = __s.recordAccessor("scaffoldBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.Scaffold_readBack_backgroundColor(nativeStruct);

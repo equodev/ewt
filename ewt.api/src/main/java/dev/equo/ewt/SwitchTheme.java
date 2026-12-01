@@ -28,7 +28,7 @@ public class SwitchTheme extends InheritedWidget implements SwitchThemeI {
   public SwitchThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("switchThemeData", getId());
+      int __nid = __s.recordAccessor("switchThemeData", this);
       return new SwitchThemeData(__nid);
     }
     return factories.SwitchTheme_readBack_data(nativeStruct);

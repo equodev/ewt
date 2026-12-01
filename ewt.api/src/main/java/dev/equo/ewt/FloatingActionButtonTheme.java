@@ -28,7 +28,7 @@ public class FloatingActionButtonTheme extends InheritedTheme implements Floatin
   public FloatingActionButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("floatingActionButtonThemeData", getId());
+      int __nid = __s.recordAccessor("floatingActionButtonThemeData", this);
       return new FloatingActionButtonThemeData(__nid);
     }
     return factories.FloatingActionButtonTheme_readBack_data(nativeStruct);

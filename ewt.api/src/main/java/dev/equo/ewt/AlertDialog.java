@@ -89,7 +89,7 @@ public class AlertDialog extends StatelessWidget implements AlertDialogI {
   public Color iconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("alertDialogIconColor", getId());
+      int __nid = __s.recordAccessor("alertDialogIconColor", this);
       return new Color(__nid);
     }
     return factories.AlertDialog_readBack_iconColor(nativeStruct);
@@ -109,7 +109,7 @@ public class AlertDialog extends StatelessWidget implements AlertDialogI {
   public TextStyle titleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("alertDialogTitleTextStyle", getId());
+      int __nid = __s.recordAccessor("alertDialogTitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.AlertDialog_readBack_titleTextStyle(nativeStruct);
@@ -125,7 +125,7 @@ public class AlertDialog extends StatelessWidget implements AlertDialogI {
   public TextStyle contentTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("alertDialogContentTextStyle", getId());
+      int __nid = __s.recordAccessor("alertDialogContentTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.AlertDialog_readBack_contentTextStyle(nativeStruct);
@@ -157,7 +157,7 @@ public class AlertDialog extends StatelessWidget implements AlertDialogI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("alertDialogBackgroundColor", getId());
+      int __nid = __s.recordAccessor("alertDialogBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.AlertDialog_readBack_backgroundColor(nativeStruct);
@@ -169,7 +169,7 @@ public class AlertDialog extends StatelessWidget implements AlertDialogI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("alertDialogShadowColor", getId());
+      int __nid = __s.recordAccessor("alertDialogShadowColor", this);
       return new Color(__nid);
     }
     return factories.AlertDialog_readBack_shadowColor(nativeStruct);
@@ -177,7 +177,7 @@ public class AlertDialog extends StatelessWidget implements AlertDialogI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("alertDialogSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("alertDialogSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.AlertDialog_readBack_surfaceTintColor(nativeStruct);
@@ -189,7 +189,7 @@ public class AlertDialog extends StatelessWidget implements AlertDialogI {
   public EdgeInsets insetPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("alertDialogInsetPadding", getId());
+      int __nid = __s.recordAccessor("alertDialogInsetPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.AlertDialog_readBack_insetPadding(nativeStruct);
@@ -209,7 +209,7 @@ public class AlertDialog extends StatelessWidget implements AlertDialogI {
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("alertDialogConstraints", getId());
+      int __nid = __s.recordAccessor("alertDialogConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.AlertDialog_readBack_constraints(nativeStruct);

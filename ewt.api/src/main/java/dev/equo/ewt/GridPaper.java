@@ -26,7 +26,7 @@ public class GridPaper extends StatelessWidget implements GridPaperI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("gridPaperColor", getId());
+      int __nid = __s.recordAccessor("gridPaperColor", this);
       return new Color(__nid);
     }
     return factories.GridPaper_readBack_color(nativeStruct);

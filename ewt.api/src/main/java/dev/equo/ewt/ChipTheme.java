@@ -28,7 +28,7 @@ public class ChipTheme extends InheritedTheme implements ChipThemeI {
   public ChipThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("chipThemeData", getId());
+      int __nid = __s.recordAccessor("chipThemeData", this);
       return new ChipThemeData(__nid);
     }
     return factories.ChipTheme_readBack_data(nativeStruct);

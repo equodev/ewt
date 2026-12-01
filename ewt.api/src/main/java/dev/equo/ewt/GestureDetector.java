@@ -105,7 +105,7 @@ public class GestureDetector extends StatelessWidget implements GestureDetectorI
   public Offset trackpadScrollToScaleFactor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("gestureDetectorTrackpadScrollToScaleFactor", getId());
+      int __nid = __s.recordAccessor("gestureDetectorTrackpadScrollToScaleFactor", this);
       return new Offset(__nid);
     }
     return factories.GestureDetector_readBack_trackpadScrollToScaleFactor(nativeStruct);

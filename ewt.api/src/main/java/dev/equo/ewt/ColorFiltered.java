@@ -23,7 +23,7 @@ public class ColorFiltered extends SingleChildRenderObjectWidget implements Colo
   public ColorFilter colorFilter() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("colorFilteredColorFilter", getId());
+      int __nid = __s.recordAccessor("colorFilteredColorFilter", this);
       return new ColorFilter(__nid);
     }
     return factories.ColorFiltered_readBack_colorFilter(nativeStruct);

@@ -103,7 +103,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipLabelStyle", getId());
+      int __nid = __s.recordAccessor("filterChipLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.FilterChip_readBack_labelStyle(nativeStruct);
@@ -123,7 +123,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public Color deleteIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipDeleteIconColor", getId());
+      int __nid = __s.recordAccessor("filterChipDeleteIconColor", this);
       return new Color(__nid);
     }
     return factories.FilterChip_readBack_deleteIconColor(nativeStruct);
@@ -139,7 +139,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipDisabledColor", getId());
+      int __nid = __s.recordAccessor("filterChipDisabledColor", this);
       return new Color(__nid);
     }
     return factories.FilterChip_readBack_disabledColor(nativeStruct);
@@ -147,7 +147,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public Color selectedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipSelectedColor", getId());
+      int __nid = __s.recordAccessor("filterChipSelectedColor", this);
       return new Color(__nid);
     }
     return factories.FilterChip_readBack_selectedColor(nativeStruct);
@@ -159,7 +159,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipSide", getId());
+      int __nid = __s.recordAccessor("filterChipSide", this);
       return new BorderSide(__nid);
     }
     return factories.FilterChip_readBack_side(nativeStruct);
@@ -179,7 +179,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipBackgroundColor", getId());
+      int __nid = __s.recordAccessor("filterChipBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.FilterChip_readBack_backgroundColor(nativeStruct);
@@ -191,7 +191,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipVisualDensity", getId());
+      int __nid = __s.recordAccessor("filterChipVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.FilterChip_readBack_visualDensity(nativeStruct);
@@ -207,7 +207,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipShadowColor", getId());
+      int __nid = __s.recordAccessor("filterChipShadowColor", this);
       return new Color(__nid);
     }
     return factories.FilterChip_readBack_shadowColor(nativeStruct);
@@ -215,7 +215,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("filterChipSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.FilterChip_readBack_surfaceTintColor(nativeStruct);
@@ -223,7 +223,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public Color selectedShadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipSelectedShadowColor", getId());
+      int __nid = __s.recordAccessor("filterChipSelectedShadowColor", this);
       return new Color(__nid);
     }
     return factories.FilterChip_readBack_selectedShadowColor(nativeStruct);
@@ -235,7 +235,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public Color checkmarkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipCheckmarkColor", getId());
+      int __nid = __s.recordAccessor("filterChipCheckmarkColor", this);
       return new Color(__nid);
     }
     return factories.FilterChip_readBack_checkmarkColor(nativeStruct);
@@ -247,7 +247,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipIconTheme", getId());
+      int __nid = __s.recordAccessor("filterChipIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.FilterChip_readBack_iconTheme(nativeStruct);
@@ -255,7 +255,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public BoxConstraints avatarBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipAvatarBoxConstraints", getId());
+      int __nid = __s.recordAccessor("filterChipAvatarBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.FilterChip_readBack_avatarBoxConstraints(nativeStruct);
@@ -263,7 +263,7 @@ public class FilterChip extends StatelessWidget implements FilterChipI {
   public BoxConstraints deleteIconBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("filterChipDeleteIconBoxConstraints", getId());
+      int __nid = __s.recordAccessor("filterChipDeleteIconBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.FilterChip_readBack_deleteIconBoxConstraints(nativeStruct);

@@ -48,7 +48,7 @@ public class Banner extends StatefulWidget implements BannerI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bannerColor", getId());
+      int __nid = __s.recordAccessor("bannerColor", this);
       return new Color(__nid);
     }
     return factories.Banner_readBack_color(nativeStruct);
@@ -56,7 +56,7 @@ public class Banner extends StatefulWidget implements BannerI {
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bannerTextStyle", getId());
+      int __nid = __s.recordAccessor("bannerTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.Banner_readBack_textStyle(nativeStruct);
@@ -64,7 +64,7 @@ public class Banner extends StatefulWidget implements BannerI {
   public BoxShadow shadow() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("bannerShadow", getId());
+      int __nid = __s.recordAccessor("bannerShadow", this);
       return new BoxShadow(__nid);
     }
     return factories.Banner_readBack_shadow(nativeStruct);

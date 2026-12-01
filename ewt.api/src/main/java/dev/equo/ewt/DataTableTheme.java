@@ -28,7 +28,7 @@ public class DataTableTheme extends InheritedWidget implements DataTableThemeI {
   public DataTableThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dataTableThemeData", getId());
+      int __nid = __s.recordAccessor("dataTableThemeData", this);
       return new DataTableThemeData(__nid);
     }
     return factories.DataTableTheme_readBack_data(nativeStruct);

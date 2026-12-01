@@ -54,7 +54,7 @@ public class DataTableThemeData extends NativeObj.Base implements DataTableTheme
   public TextStyle dataTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dataTableThemeDataDataTextStyle", getId());
+      int __nid = __s.recordAccessor("dataTableThemeDataDataTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DataTableThemeData_readBack_dataTextStyle(nativeStruct);
@@ -66,7 +66,7 @@ public class DataTableThemeData extends NativeObj.Base implements DataTableTheme
   public TextStyle headingTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dataTableThemeDataHeadingTextStyle", getId());
+      int __nid = __s.recordAccessor("dataTableThemeDataHeadingTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DataTableThemeData_readBack_headingTextStyle(nativeStruct);

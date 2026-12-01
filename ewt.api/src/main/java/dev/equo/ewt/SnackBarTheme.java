@@ -28,7 +28,7 @@ public class SnackBarTheme extends InheritedTheme implements SnackBarThemeI {
   public SnackBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("snackBarThemeData", getId());
+      int __nid = __s.recordAccessor("snackBarThemeData", this);
       return new SnackBarThemeData(__nid);
     }
     return factories.SnackBarTheme_readBack_data(nativeStruct);

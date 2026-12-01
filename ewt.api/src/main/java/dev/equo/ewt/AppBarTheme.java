@@ -52,7 +52,7 @@ public class AppBarTheme extends InheritedTheme implements AppBarThemeI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarThemeBackgroundColor", getId());
+      int __nid = __s.recordAccessor("appBarThemeBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.AppBarTheme_readBack_backgroundColor(nativeStruct);
@@ -60,7 +60,7 @@ public class AppBarTheme extends InheritedTheme implements AppBarThemeI {
   public Color foregroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarThemeForegroundColor", getId());
+      int __nid = __s.recordAccessor("appBarThemeForegroundColor", this);
       return new Color(__nid);
     }
     return factories.AppBarTheme_readBack_foregroundColor(nativeStruct);
@@ -76,7 +76,7 @@ public class AppBarTheme extends InheritedTheme implements AppBarThemeI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarThemeShadowColor", getId());
+      int __nid = __s.recordAccessor("appBarThemeShadowColor", this);
       return new Color(__nid);
     }
     return factories.AppBarTheme_readBack_shadowColor(nativeStruct);
@@ -84,7 +84,7 @@ public class AppBarTheme extends InheritedTheme implements AppBarThemeI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarThemeSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("appBarThemeSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.AppBarTheme_readBack_surfaceTintColor(nativeStruct);
@@ -96,7 +96,7 @@ public class AppBarTheme extends InheritedTheme implements AppBarThemeI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarThemeIconTheme", getId());
+      int __nid = __s.recordAccessor("appBarThemeIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.AppBarTheme_readBack_iconTheme(nativeStruct);
@@ -104,7 +104,7 @@ public class AppBarTheme extends InheritedTheme implements AppBarThemeI {
   public IconThemeData actionsIconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarThemeActionsIconTheme", getId());
+      int __nid = __s.recordAccessor("appBarThemeActionsIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.AppBarTheme_readBack_actionsIconTheme(nativeStruct);
@@ -128,7 +128,7 @@ public class AppBarTheme extends InheritedTheme implements AppBarThemeI {
   public TextStyle toolbarTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarThemeToolbarTextStyle", getId());
+      int __nid = __s.recordAccessor("appBarThemeToolbarTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.AppBarTheme_readBack_toolbarTextStyle(nativeStruct);
@@ -136,7 +136,7 @@ public class AppBarTheme extends InheritedTheme implements AppBarThemeI {
   public TextStyle titleTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarThemeTitleTextStyle", getId());
+      int __nid = __s.recordAccessor("appBarThemeTitleTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.AppBarTheme_readBack_titleTextStyle(nativeStruct);
@@ -148,7 +148,7 @@ public class AppBarTheme extends InheritedTheme implements AppBarThemeI {
   public AppBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("appBarThemeData", getId());
+      int __nid = __s.recordAccessor("appBarThemeData", this);
       return new AppBarThemeData(__nid);
     }
     return factories.AppBarTheme_readBack_data(nativeStruct);

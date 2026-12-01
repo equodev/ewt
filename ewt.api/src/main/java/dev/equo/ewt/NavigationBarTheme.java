@@ -28,7 +28,7 @@ public class NavigationBarTheme extends InheritedTheme implements NavigationBarT
   public NavigationBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationBarThemeData", getId());
+      int __nid = __s.recordAccessor("navigationBarThemeData", this);
       return new NavigationBarThemeData(__nid);
     }
     return factories.NavigationBarTheme_readBack_data(nativeStruct);

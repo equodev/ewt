@@ -75,7 +75,7 @@ public class SelectableText extends StatefulWidget implements SelectableTextI {
   public TextSpan textSpan() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("selectableTextTextSpan", getId());
+      int __nid = __s.recordAccessor("selectableTextTextSpan", this);
       return new TextSpan(__nid);
     }
     return factories.SelectableText_readBack_textSpan(nativeStruct);
@@ -83,7 +83,7 @@ public class SelectableText extends StatefulWidget implements SelectableTextI {
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("selectableTextStyle", getId());
+      int __nid = __s.recordAccessor("selectableTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.SelectableText_readBack_style(nativeStruct);
@@ -127,7 +127,7 @@ public class SelectableText extends StatefulWidget implements SelectableTextI {
   public Radius cursorRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("selectableTextCursorRadius", getId());
+      int __nid = __s.recordAccessor("selectableTextCursorRadius", this);
       return new Radius(__nid);
     }
     return factories.SelectableText_readBack_cursorRadius(nativeStruct);
@@ -135,7 +135,7 @@ public class SelectableText extends StatefulWidget implements SelectableTextI {
   public Color cursorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("selectableTextCursorColor", getId());
+      int __nid = __s.recordAccessor("selectableTextCursorColor", this);
       return new Color(__nid);
     }
     return factories.SelectableText_readBack_cursorColor(nativeStruct);
@@ -143,7 +143,7 @@ public class SelectableText extends StatefulWidget implements SelectableTextI {
   public Color selectionColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("selectableTextSelectionColor", getId());
+      int __nid = __s.recordAccessor("selectableTextSelectionColor", this);
       return new Color(__nid);
     }
     return factories.SelectableText_readBack_selectionColor(nativeStruct);

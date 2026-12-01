@@ -26,7 +26,7 @@ public class GridTileBar extends StatelessWidget implements GridTileBarI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("gridTileBarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("gridTileBarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.GridTileBar_readBack_backgroundColor(nativeStruct);

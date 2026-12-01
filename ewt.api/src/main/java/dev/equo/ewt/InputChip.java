@@ -64,7 +64,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipLabelStyle", getId());
+      int __nid = __s.recordAccessor("inputChipLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.InputChip_readBack_labelStyle(nativeStruct);
@@ -88,7 +88,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public Color deleteIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipDeleteIconColor", getId());
+      int __nid = __s.recordAccessor("inputChipDeleteIconColor", this);
       return new Color(__nid);
     }
     return factories.InputChip_readBack_deleteIconColor(nativeStruct);
@@ -104,7 +104,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipDisabledColor", getId());
+      int __nid = __s.recordAccessor("inputChipDisabledColor", this);
       return new Color(__nid);
     }
     return factories.InputChip_readBack_disabledColor(nativeStruct);
@@ -112,7 +112,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public Color selectedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipSelectedColor", getId());
+      int __nid = __s.recordAccessor("inputChipSelectedColor", this);
       return new Color(__nid);
     }
     return factories.InputChip_readBack_selectedColor(nativeStruct);
@@ -124,7 +124,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipSide", getId());
+      int __nid = __s.recordAccessor("inputChipSide", this);
       return new BorderSide(__nid);
     }
     return factories.InputChip_readBack_side(nativeStruct);
@@ -144,7 +144,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipBackgroundColor", getId());
+      int __nid = __s.recordAccessor("inputChipBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.InputChip_readBack_backgroundColor(nativeStruct);
@@ -156,7 +156,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipVisualDensity", getId());
+      int __nid = __s.recordAccessor("inputChipVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.InputChip_readBack_visualDensity(nativeStruct);
@@ -172,7 +172,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipShadowColor", getId());
+      int __nid = __s.recordAccessor("inputChipShadowColor", this);
       return new Color(__nid);
     }
     return factories.InputChip_readBack_shadowColor(nativeStruct);
@@ -180,7 +180,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("inputChipSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.InputChip_readBack_surfaceTintColor(nativeStruct);
@@ -188,7 +188,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public Color selectedShadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipSelectedShadowColor", getId());
+      int __nid = __s.recordAccessor("inputChipSelectedShadowColor", this);
       return new Color(__nid);
     }
     return factories.InputChip_readBack_selectedShadowColor(nativeStruct);
@@ -200,7 +200,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public Color checkmarkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipCheckmarkColor", getId());
+      int __nid = __s.recordAccessor("inputChipCheckmarkColor", this);
       return new Color(__nid);
     }
     return factories.InputChip_readBack_checkmarkColor(nativeStruct);
@@ -212,7 +212,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipIconTheme", getId());
+      int __nid = __s.recordAccessor("inputChipIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.InputChip_readBack_iconTheme(nativeStruct);
@@ -220,7 +220,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public BoxConstraints avatarBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipAvatarBoxConstraints", getId());
+      int __nid = __s.recordAccessor("inputChipAvatarBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.InputChip_readBack_avatarBoxConstraints(nativeStruct);
@@ -228,7 +228,7 @@ public class InputChip extends StatelessWidget implements InputChipI {
   public BoxConstraints deleteIconBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("inputChipDeleteIconBoxConstraints", getId());
+      int __nid = __s.recordAccessor("inputChipDeleteIconBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.InputChip_readBack_deleteIconBoxConstraints(nativeStruct);

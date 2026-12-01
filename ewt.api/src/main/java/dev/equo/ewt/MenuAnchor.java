@@ -34,7 +34,7 @@ public class MenuAnchor extends StatefulWidget implements MenuAnchorI {
   public Offset alignmentOffset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("menuAnchorAlignmentOffset", getId());
+      int __nid = __s.recordAccessor("menuAnchorAlignmentOffset", this);
       return new Offset(__nid);
     }
     return factories.MenuAnchor_readBack_alignmentOffset(nativeStruct);

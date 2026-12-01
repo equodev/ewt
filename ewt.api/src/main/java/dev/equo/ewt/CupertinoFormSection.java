@@ -55,7 +55,7 @@ public class CupertinoFormSection extends StatelessWidget implements CupertinoFo
   public BoxDecoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoFormSectionDecoration", getId());
+      int __nid = __s.recordAccessor("cupertinoFormSectionDecoration", this);
       return new BoxDecoration(__nid);
     }
     return factories.CupertinoFormSection_readBack_decoration(nativeStruct);
@@ -63,7 +63,7 @@ public class CupertinoFormSection extends StatelessWidget implements CupertinoFo
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoFormSectionBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoFormSectionBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoFormSection_readBack_backgroundColor(nativeStruct);

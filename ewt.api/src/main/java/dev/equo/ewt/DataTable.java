@@ -62,7 +62,7 @@ public class DataTable extends StatelessWidget implements DataTableI {
   public TextStyle dataTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dataTableDataTextStyle", getId());
+      int __nid = __s.recordAccessor("dataTableDataTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DataTable_readBack_dataTextStyle(nativeStruct);
@@ -74,7 +74,7 @@ public class DataTable extends StatelessWidget implements DataTableI {
   public TextStyle headingTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("dataTableHeadingTextStyle", getId());
+      int __nid = __s.recordAccessor("dataTableHeadingTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DataTable_readBack_headingTextStyle(nativeStruct);

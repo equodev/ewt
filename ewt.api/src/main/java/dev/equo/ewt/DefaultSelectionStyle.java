@@ -45,7 +45,7 @@ public class DefaultSelectionStyle extends InheritedTheme implements DefaultSele
   public Color cursorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("defaultSelectionStyleCursorColor", getId());
+      int __nid = __s.recordAccessor("defaultSelectionStyleCursorColor", this);
       return new Color(__nid);
     }
     return factories.DefaultSelectionStyle_readBack_cursorColor(nativeStruct);
@@ -53,7 +53,7 @@ public class DefaultSelectionStyle extends InheritedTheme implements DefaultSele
   public Color selectionColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("defaultSelectionStyleSelectionColor", getId());
+      int __nid = __s.recordAccessor("defaultSelectionStyleSelectionColor", this);
       return new Color(__nid);
     }
     return factories.DefaultSelectionStyle_readBack_selectionColor(nativeStruct);

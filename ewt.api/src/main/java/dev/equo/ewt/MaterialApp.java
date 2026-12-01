@@ -81,7 +81,7 @@ public class MaterialApp extends StatefulWidget implements MaterialAppI {
   public ThemeData theme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAppTheme", getId());
+      int __nid = __s.recordAccessor("materialAppTheme", this);
       return new ThemeData(__nid);
     }
     return factories.MaterialApp_readBack_theme(nativeStruct);
@@ -89,7 +89,7 @@ public class MaterialApp extends StatefulWidget implements MaterialAppI {
   public ThemeData darkTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAppDarkTheme", getId());
+      int __nid = __s.recordAccessor("materialAppDarkTheme", this);
       return new ThemeData(__nid);
     }
     return factories.MaterialApp_readBack_darkTheme(nativeStruct);
@@ -97,7 +97,7 @@ public class MaterialApp extends StatefulWidget implements MaterialAppI {
   public ThemeData highContrastTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAppHighContrastTheme", getId());
+      int __nid = __s.recordAccessor("materialAppHighContrastTheme", this);
       return new ThemeData(__nid);
     }
     return factories.MaterialApp_readBack_highContrastTheme(nativeStruct);
@@ -105,7 +105,7 @@ public class MaterialApp extends StatefulWidget implements MaterialAppI {
   public ThemeData highContrastDarkTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAppHighContrastDarkTheme", getId());
+      int __nid = __s.recordAccessor("materialAppHighContrastDarkTheme", this);
       return new ThemeData(__nid);
     }
     return factories.MaterialApp_readBack_highContrastDarkTheme(nativeStruct);
@@ -117,7 +117,7 @@ public class MaterialApp extends StatefulWidget implements MaterialAppI {
   public Duration themeAnimationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAppThemeAnimationDuration", getId());
+      int __nid = __s.recordAccessor("materialAppThemeAnimationDuration", this);
       return new Duration(__nid);
     }
     return factories.MaterialApp_readBack_themeAnimationDuration(nativeStruct);
@@ -129,7 +129,7 @@ public class MaterialApp extends StatefulWidget implements MaterialAppI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("materialAppColor", getId());
+      int __nid = __s.recordAccessor("materialAppColor", this);
       return new Color(__nid);
     }
     return factories.MaterialApp_readBack_color(nativeStruct);

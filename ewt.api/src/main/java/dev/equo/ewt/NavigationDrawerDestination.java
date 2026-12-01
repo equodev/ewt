@@ -26,7 +26,7 @@ public class NavigationDrawerDestination extends StatelessWidget implements Navi
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerDestinationBackgroundColor", getId());
+      int __nid = __s.recordAccessor("navigationDrawerDestinationBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.NavigationDrawerDestination_readBack_backgroundColor(nativeStruct);

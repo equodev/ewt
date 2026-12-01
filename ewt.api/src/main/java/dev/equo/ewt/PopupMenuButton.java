@@ -56,7 +56,7 @@ public class PopupMenuButton<T> extends StatefulWidget implements PopupMenuButto
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuButtonShadowColor", getId());
+      int __nid = __s.recordAccessor("popupMenuButtonShadowColor", this);
       return new Color(__nid);
     }
     return factories.PopupMenuButton_readBack_shadowColor(nativeStruct);
@@ -64,7 +64,7 @@ public class PopupMenuButton<T> extends StatefulWidget implements PopupMenuButto
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuButtonSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("popupMenuButtonSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.PopupMenuButton_readBack_surfaceTintColor(nativeStruct);
@@ -88,7 +88,7 @@ public class PopupMenuButton<T> extends StatefulWidget implements PopupMenuButto
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuButtonBorderRadius", getId());
+      int __nid = __s.recordAccessor("popupMenuButtonBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.PopupMenuButton_readBack_borderRadius(nativeStruct);
@@ -100,7 +100,7 @@ public class PopupMenuButton<T> extends StatefulWidget implements PopupMenuButto
   public Offset offset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuButtonOffset", getId());
+      int __nid = __s.recordAccessor("popupMenuButtonOffset", this);
       return new Offset(__nid);
     }
     return factories.PopupMenuButton_readBack_offset(nativeStruct);
@@ -116,7 +116,7 @@ public class PopupMenuButton<T> extends StatefulWidget implements PopupMenuButto
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuButtonColor", getId());
+      int __nid = __s.recordAccessor("popupMenuButtonColor", this);
       return new Color(__nid);
     }
     return factories.PopupMenuButton_readBack_color(nativeStruct);
@@ -124,7 +124,7 @@ public class PopupMenuButton<T> extends StatefulWidget implements PopupMenuButto
   public Color iconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuButtonIconColor", getId());
+      int __nid = __s.recordAccessor("popupMenuButtonIconColor", this);
       return new Color(__nid);
     }
     return factories.PopupMenuButton_readBack_iconColor(nativeStruct);
@@ -140,7 +140,7 @@ public class PopupMenuButton<T> extends StatefulWidget implements PopupMenuButto
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuButtonConstraints", getId());
+      int __nid = __s.recordAccessor("popupMenuButtonConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.PopupMenuButton_readBack_constraints(nativeStruct);

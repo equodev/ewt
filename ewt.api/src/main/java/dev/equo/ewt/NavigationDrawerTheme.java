@@ -28,7 +28,7 @@ public class NavigationDrawerTheme extends InheritedTheme implements NavigationD
   public NavigationDrawerThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("navigationDrawerThemeData", getId());
+      int __nid = __s.recordAccessor("navigationDrawerThemeData", this);
       return new NavigationDrawerThemeData(__nid);
     }
     return factories.NavigationDrawerTheme_readBack_data(nativeStruct);

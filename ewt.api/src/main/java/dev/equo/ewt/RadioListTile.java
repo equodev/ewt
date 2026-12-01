@@ -106,7 +106,7 @@ public class RadioListTile<T> extends StatefulWidget implements RadioListTileI {
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioListTileActiveColor", getId());
+      int __nid = __s.recordAccessor("radioListTileActiveColor", this);
       return new Color(__nid);
     }
     return factories.RadioListTile_readBack_activeColor(nativeStruct);
@@ -118,7 +118,7 @@ public class RadioListTile<T> extends StatefulWidget implements RadioListTileI {
   public Color hoverColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioListTileHoverColor", getId());
+      int __nid = __s.recordAccessor("radioListTileHoverColor", this);
       return new Color(__nid);
     }
     return factories.RadioListTile_readBack_hoverColor(nativeStruct);
@@ -170,7 +170,7 @@ public class RadioListTile<T> extends StatefulWidget implements RadioListTileI {
   public Color tileColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioListTileTileColor", getId());
+      int __nid = __s.recordAccessor("radioListTileTileColor", this);
       return new Color(__nid);
     }
     return factories.RadioListTile_readBack_tileColor(nativeStruct);
@@ -178,7 +178,7 @@ public class RadioListTile<T> extends StatefulWidget implements RadioListTileI {
   public Color selectedTileColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioListTileSelectedTileColor", getId());
+      int __nid = __s.recordAccessor("radioListTileSelectedTileColor", this);
       return new Color(__nid);
     }
     return factories.RadioListTile_readBack_selectedTileColor(nativeStruct);
@@ -186,7 +186,7 @@ public class RadioListTile<T> extends StatefulWidget implements RadioListTileI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioListTileVisualDensity", getId());
+      int __nid = __s.recordAccessor("radioListTileVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.RadioListTile_readBack_visualDensity(nativeStruct);
@@ -234,7 +234,7 @@ public class RadioListTile<T> extends StatefulWidget implements RadioListTileI {
   public BorderSide radioSide() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("radioListTileRadioSide", getId());
+      int __nid = __s.recordAccessor("radioListTileRadioSide", this);
       return new BorderSide(__nid);
     }
     return factories.RadioListTile_readBack_radioSide(nativeStruct);

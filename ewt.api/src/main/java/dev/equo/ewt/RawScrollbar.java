@@ -53,7 +53,7 @@ public class RawScrollbar extends StatefulWidget implements RawScrollbarI {
   public Radius radius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawScrollbarRadius", getId());
+      int __nid = __s.recordAccessor("rawScrollbarRadius", this);
       return new Radius(__nid);
     }
     return factories.RawScrollbar_readBack_radius(nativeStruct);
@@ -65,7 +65,7 @@ public class RawScrollbar extends StatefulWidget implements RawScrollbarI {
   public Color thumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawScrollbarThumbColor", getId());
+      int __nid = __s.recordAccessor("rawScrollbarThumbColor", this);
       return new Color(__nid);
     }
     return factories.RawScrollbar_readBack_thumbColor(nativeStruct);
@@ -85,7 +85,7 @@ public class RawScrollbar extends StatefulWidget implements RawScrollbarI {
   public Radius trackRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawScrollbarTrackRadius", getId());
+      int __nid = __s.recordAccessor("rawScrollbarTrackRadius", this);
       return new Radius(__nid);
     }
     return factories.RawScrollbar_readBack_trackRadius(nativeStruct);
@@ -93,7 +93,7 @@ public class RawScrollbar extends StatefulWidget implements RawScrollbarI {
   public Color trackColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawScrollbarTrackColor", getId());
+      int __nid = __s.recordAccessor("rawScrollbarTrackColor", this);
       return new Color(__nid);
     }
     return factories.RawScrollbar_readBack_trackColor(nativeStruct);
@@ -101,7 +101,7 @@ public class RawScrollbar extends StatefulWidget implements RawScrollbarI {
   public Color trackBorderColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawScrollbarTrackBorderColor", getId());
+      int __nid = __s.recordAccessor("rawScrollbarTrackBorderColor", this);
       return new Color(__nid);
     }
     return factories.RawScrollbar_readBack_trackBorderColor(nativeStruct);
@@ -109,7 +109,7 @@ public class RawScrollbar extends StatefulWidget implements RawScrollbarI {
   public Duration fadeDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawScrollbarFadeDuration", getId());
+      int __nid = __s.recordAccessor("rawScrollbarFadeDuration", this);
       return new Duration(__nid);
     }
     return factories.RawScrollbar_readBack_fadeDuration(nativeStruct);
@@ -117,7 +117,7 @@ public class RawScrollbar extends StatefulWidget implements RawScrollbarI {
   public Duration timeToFade() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawScrollbarTimeToFade", getId());
+      int __nid = __s.recordAccessor("rawScrollbarTimeToFade", this);
       return new Duration(__nid);
     }
     return factories.RawScrollbar_readBack_timeToFade(nativeStruct);
@@ -125,7 +125,7 @@ public class RawScrollbar extends StatefulWidget implements RawScrollbarI {
   public Duration pressDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawScrollbarPressDuration", getId());
+      int __nid = __s.recordAccessor("rawScrollbarPressDuration", this);
       return new Duration(__nid);
     }
     return factories.RawScrollbar_readBack_pressDuration(nativeStruct);

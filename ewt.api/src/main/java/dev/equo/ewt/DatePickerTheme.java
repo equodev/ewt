@@ -38,7 +38,7 @@ public class DatePickerTheme extends InheritedTheme implements DatePickerThemeI 
   public DatePickerThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("datePickerThemeData", getId());
+      int __nid = __s.recordAccessor("datePickerThemeData", this);
       return new DatePickerThemeData(__nid);
     }
     return factories.DatePickerTheme_readBack_data(nativeStruct);

@@ -40,7 +40,7 @@ public class ExpansionTileThemeData extends NativeObj.Base implements ExpansionT
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("expansionTileThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTileThemeData_readBack_backgroundColor(nativeStruct);
@@ -48,7 +48,7 @@ public class ExpansionTileThemeData extends NativeObj.Base implements ExpansionT
   public Color collapsedBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileThemeDataCollapsedBackgroundColor", getId());
+      int __nid = __s.recordAccessor("expansionTileThemeDataCollapsedBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTileThemeData_readBack_collapsedBackgroundColor(nativeStruct);
@@ -68,7 +68,7 @@ public class ExpansionTileThemeData extends NativeObj.Base implements ExpansionT
   public Color iconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileThemeDataIconColor", getId());
+      int __nid = __s.recordAccessor("expansionTileThemeDataIconColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTileThemeData_readBack_iconColor(nativeStruct);
@@ -76,7 +76,7 @@ public class ExpansionTileThemeData extends NativeObj.Base implements ExpansionT
   public Color collapsedIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileThemeDataCollapsedIconColor", getId());
+      int __nid = __s.recordAccessor("expansionTileThemeDataCollapsedIconColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTileThemeData_readBack_collapsedIconColor(nativeStruct);
@@ -84,7 +84,7 @@ public class ExpansionTileThemeData extends NativeObj.Base implements ExpansionT
   public Color textColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileThemeDataTextColor", getId());
+      int __nid = __s.recordAccessor("expansionTileThemeDataTextColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTileThemeData_readBack_textColor(nativeStruct);
@@ -92,7 +92,7 @@ public class ExpansionTileThemeData extends NativeObj.Base implements ExpansionT
   public Color collapsedTextColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileThemeDataCollapsedTextColor", getId());
+      int __nid = __s.recordAccessor("expansionTileThemeDataCollapsedTextColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTileThemeData_readBack_collapsedTextColor(nativeStruct);

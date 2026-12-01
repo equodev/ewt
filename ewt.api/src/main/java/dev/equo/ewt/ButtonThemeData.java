@@ -56,7 +56,7 @@ public class ButtonThemeData extends NativeObj.Base implements ButtonThemeDataI 
   public ColorScheme colorScheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("buttonThemeDataColorScheme", getId());
+      int __nid = __s.recordAccessor("buttonThemeDataColorScheme", this);
       return new ColorScheme(__nid);
     }
     return factories.ButtonThemeData_readBack_colorScheme(nativeStruct);
@@ -64,7 +64,7 @@ public class ButtonThemeData extends NativeObj.Base implements ButtonThemeDataI 
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("buttonThemeDataConstraints", getId());
+      int __nid = __s.recordAccessor("buttonThemeDataConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.ButtonThemeData_readBack_constraints(nativeStruct);

@@ -36,7 +36,7 @@ public class PhysicalModel extends SingleChildRenderObjectWidget implements Phys
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("physicalModelBorderRadius", getId());
+      int __nid = __s.recordAccessor("physicalModelBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.PhysicalModel_readBack_borderRadius(nativeStruct);
@@ -48,7 +48,7 @@ public class PhysicalModel extends SingleChildRenderObjectWidget implements Phys
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("physicalModelColor", getId());
+      int __nid = __s.recordAccessor("physicalModelColor", this);
       return new Color(__nid);
     }
     return factories.PhysicalModel_readBack_color(nativeStruct);
@@ -56,7 +56,7 @@ public class PhysicalModel extends SingleChildRenderObjectWidget implements Phys
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("physicalModelShadowColor", getId());
+      int __nid = __s.recordAccessor("physicalModelShadowColor", this);
       return new Color(__nid);
     }
     return factories.PhysicalModel_readBack_shadowColor(nativeStruct);

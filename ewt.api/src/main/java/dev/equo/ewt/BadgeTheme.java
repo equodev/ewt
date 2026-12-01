@@ -28,7 +28,7 @@ public class BadgeTheme extends InheritedTheme implements BadgeThemeI {
   public BadgeThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("badgeThemeData", getId());
+      int __nid = __s.recordAccessor("badgeThemeData", this);
       return new BadgeThemeData(__nid);
     }
     return factories.BadgeTheme_readBack_data(nativeStruct);

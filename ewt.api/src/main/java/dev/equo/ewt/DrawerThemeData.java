@@ -37,7 +37,7 @@ public class DrawerThemeData extends NativeObj.Base implements DrawerThemeDataI 
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("drawerThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.DrawerThemeData_readBack_backgroundColor(nativeStruct);
@@ -45,7 +45,7 @@ public class DrawerThemeData extends NativeObj.Base implements DrawerThemeDataI 
   public Color scrimColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerThemeDataScrimColor", getId());
+      int __nid = __s.recordAccessor("drawerThemeDataScrimColor", this);
       return new Color(__nid);
     }
     return factories.DrawerThemeData_readBack_scrimColor(nativeStruct);
@@ -57,7 +57,7 @@ public class DrawerThemeData extends NativeObj.Base implements DrawerThemeDataI 
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerThemeDataShadowColor", getId());
+      int __nid = __s.recordAccessor("drawerThemeDataShadowColor", this);
       return new Color(__nid);
     }
     return factories.DrawerThemeData_readBack_shadowColor(nativeStruct);
@@ -65,7 +65,7 @@ public class DrawerThemeData extends NativeObj.Base implements DrawerThemeDataI 
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerThemeDataSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("drawerThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.DrawerThemeData_readBack_surfaceTintColor(nativeStruct);

@@ -28,7 +28,7 @@ public class ExpansionTileTheme extends InheritedTheme implements ExpansionTileT
   public ExpansionTileThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileThemeData", getId());
+      int __nid = __s.recordAccessor("expansionTileThemeData", this);
       return new ExpansionTileThemeData(__nid);
     }
     return factories.ExpansionTileTheme_readBack_data(nativeStruct);

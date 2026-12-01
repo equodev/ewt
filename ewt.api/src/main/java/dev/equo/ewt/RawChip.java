@@ -58,7 +58,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public ChipThemeData defaultProperties() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipDefaultProperties", getId());
+      int __nid = __s.recordAccessor("rawChipDefaultProperties", this);
       return new ChipThemeData(__nid);
     }
     return factories.RawChip_readBack_defaultProperties(nativeStruct);
@@ -74,7 +74,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipLabelStyle", getId());
+      int __nid = __s.recordAccessor("rawChipLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.RawChip_readBack_labelStyle(nativeStruct);
@@ -90,7 +90,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public Color deleteIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipDeleteIconColor", getId());
+      int __nid = __s.recordAccessor("rawChipDeleteIconColor", this);
       return new Color(__nid);
     }
     return factories.RawChip_readBack_deleteIconColor(nativeStruct);
@@ -114,7 +114,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipDisabledColor", getId());
+      int __nid = __s.recordAccessor("rawChipDisabledColor", this);
       return new Color(__nid);
     }
     return factories.RawChip_readBack_disabledColor(nativeStruct);
@@ -122,7 +122,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public Color selectedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipSelectedColor", getId());
+      int __nid = __s.recordAccessor("rawChipSelectedColor", this);
       return new Color(__nid);
     }
     return factories.RawChip_readBack_selectedColor(nativeStruct);
@@ -134,7 +134,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipSide", getId());
+      int __nid = __s.recordAccessor("rawChipSide", this);
       return new BorderSide(__nid);
     }
     return factories.RawChip_readBack_side(nativeStruct);
@@ -154,7 +154,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipBackgroundColor", getId());
+      int __nid = __s.recordAccessor("rawChipBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.RawChip_readBack_backgroundColor(nativeStruct);
@@ -166,7 +166,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipVisualDensity", getId());
+      int __nid = __s.recordAccessor("rawChipVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.RawChip_readBack_visualDensity(nativeStruct);
@@ -182,7 +182,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipShadowColor", getId());
+      int __nid = __s.recordAccessor("rawChipShadowColor", this);
       return new Color(__nid);
     }
     return factories.RawChip_readBack_shadowColor(nativeStruct);
@@ -190,7 +190,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipSurfaceTintColor", getId());
+      int __nid = __s.recordAccessor("rawChipSurfaceTintColor", this);
       return new Color(__nid);
     }
     return factories.RawChip_readBack_surfaceTintColor(nativeStruct);
@@ -198,7 +198,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public IconThemeData iconTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipIconTheme", getId());
+      int __nid = __s.recordAccessor("rawChipIconTheme", this);
       return new IconThemeData(__nid);
     }
     return factories.RawChip_readBack_iconTheme(nativeStruct);
@@ -206,7 +206,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public Color selectedShadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipSelectedShadowColor", getId());
+      int __nid = __s.recordAccessor("rawChipSelectedShadowColor", this);
       return new Color(__nid);
     }
     return factories.RawChip_readBack_selectedShadowColor(nativeStruct);
@@ -218,7 +218,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public Color checkmarkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipCheckmarkColor", getId());
+      int __nid = __s.recordAccessor("rawChipCheckmarkColor", this);
       return new Color(__nid);
     }
     return factories.RawChip_readBack_checkmarkColor(nativeStruct);
@@ -230,7 +230,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public BoxConstraints avatarBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipAvatarBoxConstraints", getId());
+      int __nid = __s.recordAccessor("rawChipAvatarBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.RawChip_readBack_avatarBoxConstraints(nativeStruct);
@@ -238,7 +238,7 @@ public class RawChip extends StatefulWidget implements RawChipI {
   public BoxConstraints deleteIconBoxConstraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("rawChipDeleteIconBoxConstraints", getId());
+      int __nid = __s.recordAccessor("rawChipDeleteIconBoxConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.RawChip_readBack_deleteIconBoxConstraints(nativeStruct);

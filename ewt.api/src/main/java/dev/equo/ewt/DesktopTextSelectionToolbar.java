@@ -23,7 +23,7 @@ public class DesktopTextSelectionToolbar extends StatelessWidget implements Desk
   public Offset anchor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("desktopTextSelectionToolbarAnchor", getId());
+      int __nid = __s.recordAccessor("desktopTextSelectionToolbarAnchor", this);
       return new Offset(__nid);
     }
     return factories.DesktopTextSelectionToolbar_readBack_anchor(nativeStruct);

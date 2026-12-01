@@ -26,7 +26,7 @@ public class CupertinoTabScaffold extends StatefulWidget implements CupertinoTab
   public CupertinoTabBar tabBar() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTabScaffoldTabBar", getId());
+      int __nid = __s.recordAccessor("cupertinoTabScaffoldTabBar", this);
       return new CupertinoTabBar(__nid);
     }
     return factories.CupertinoTabScaffold_readBack_tabBar(nativeStruct);
@@ -34,7 +34,7 @@ public class CupertinoTabScaffold extends StatefulWidget implements CupertinoTab
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTabScaffoldBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoTabScaffoldBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoTabScaffold_readBack_backgroundColor(nativeStruct);

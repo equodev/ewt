@@ -30,7 +30,7 @@ public class AnimatedSlide extends ImplicitlyAnimatedWidget implements AnimatedS
   public Offset offset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedSlideOffset", getId());
+      int __nid = __s.recordAccessor("animatedSlideOffset", this);
       return new Offset(__nid);
     }
     return factories.AnimatedSlide_readBack_offset(nativeStruct);

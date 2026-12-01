@@ -51,7 +51,7 @@ public class CupertinoSearchTextField extends StatefulWidget implements Cupertin
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSearchTextFieldStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoSearchTextFieldStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoSearchTextField_readBack_style(nativeStruct);
@@ -63,7 +63,7 @@ public class CupertinoSearchTextField extends StatefulWidget implements Cupertin
   public TextStyle placeholderStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSearchTextFieldPlaceholderStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoSearchTextFieldPlaceholderStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoSearchTextField_readBack_placeholderStyle(nativeStruct);
@@ -71,7 +71,7 @@ public class CupertinoSearchTextField extends StatefulWidget implements Cupertin
   public BoxDecoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSearchTextFieldDecoration", getId());
+      int __nid = __s.recordAccessor("cupertinoSearchTextFieldDecoration", this);
       return new BoxDecoration(__nid);
     }
     return factories.CupertinoSearchTextField_readBack_decoration(nativeStruct);
@@ -79,7 +79,7 @@ public class CupertinoSearchTextField extends StatefulWidget implements Cupertin
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSearchTextFieldBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSearchTextFieldBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSearchTextField_readBack_backgroundColor(nativeStruct);
@@ -87,7 +87,7 @@ public class CupertinoSearchTextField extends StatefulWidget implements Cupertin
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSearchTextFieldBorderRadius", getId());
+      int __nid = __s.recordAccessor("cupertinoSearchTextFieldBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.CupertinoSearchTextField_readBack_borderRadius(nativeStruct);
@@ -99,7 +99,7 @@ public class CupertinoSearchTextField extends StatefulWidget implements Cupertin
   public Color itemColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSearchTextFieldItemColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSearchTextFieldItemColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSearchTextField_readBack_itemColor(nativeStruct);
@@ -123,7 +123,7 @@ public class CupertinoSearchTextField extends StatefulWidget implements Cupertin
   public Icon suffixIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSearchTextFieldSuffixIcon", getId());
+      int __nid = __s.recordAccessor("cupertinoSearchTextFieldSuffixIcon", this);
       return new Icon(__nid);
     }
     return factories.CupertinoSearchTextField_readBack_suffixIcon(nativeStruct);
@@ -171,7 +171,7 @@ public class CupertinoSearchTextField extends StatefulWidget implements Cupertin
   public Radius cursorRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSearchTextFieldCursorRadius", getId());
+      int __nid = __s.recordAccessor("cupertinoSearchTextFieldCursorRadius", this);
       return new Radius(__nid);
     }
     return factories.CupertinoSearchTextField_readBack_cursorRadius(nativeStruct);
@@ -183,7 +183,7 @@ public class CupertinoSearchTextField extends StatefulWidget implements Cupertin
   public Color cursorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSearchTextFieldCursorColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSearchTextFieldCursorColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSearchTextField_readBack_cursorColor(nativeStruct);

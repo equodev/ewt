@@ -36,7 +36,7 @@ public class AnimatedRotation extends ImplicitlyAnimatedWidget implements Animat
   public Alignment alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedRotationAlignment", getId());
+      int __nid = __s.recordAccessor("animatedRotationAlignment", this);
       return new Alignment(__nid);
     }
     return factories.AnimatedRotation_readBack_alignment(nativeStruct);

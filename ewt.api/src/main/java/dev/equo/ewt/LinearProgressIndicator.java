@@ -42,7 +42,7 @@ public class LinearProgressIndicator extends ProgressIndicator implements Linear
   public Color stopIndicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("linearProgressIndicatorStopIndicatorColor", getId());
+      int __nid = __s.recordAccessor("linearProgressIndicatorStopIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.LinearProgressIndicator_readBack_stopIndicatorColor(nativeStruct);
@@ -62,7 +62,7 @@ public class LinearProgressIndicator extends ProgressIndicator implements Linear
   public AnimationController controller() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("linearProgressIndicatorController", getId());
+      int __nid = __s.recordAccessor("linearProgressIndicatorController", this);
       return new AnimationController(__nid);
     }
     return factories.LinearProgressIndicator_readBack_controller(nativeStruct);

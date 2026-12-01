@@ -96,7 +96,7 @@ public class CupertinoSliverNavigationBar extends StatefulWidget implements Cupe
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSliverNavigationBarBackgroundColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSliverNavigationBarBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSliverNavigationBar_readBack_backgroundColor(nativeStruct);
@@ -116,7 +116,7 @@ public class CupertinoSliverNavigationBar extends StatefulWidget implements Cupe
   public Border border() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSliverNavigationBarBorder", getId());
+      int __nid = __s.recordAccessor("cupertinoSliverNavigationBarBorder", this);
       return new Border(__nid);
     }
     return factories.CupertinoSliverNavigationBar_readBack_border(nativeStruct);

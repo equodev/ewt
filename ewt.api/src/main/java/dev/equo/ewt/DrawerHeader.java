@@ -39,7 +39,7 @@ public class DrawerHeader extends StatelessWidget implements DrawerHeaderI {
   public Duration duration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("drawerHeaderDuration", getId());
+      int __nid = __s.recordAccessor("drawerHeaderDuration", this);
       return new Duration(__nid);
     }
     return factories.DrawerHeader_readBack_duration(nativeStruct);

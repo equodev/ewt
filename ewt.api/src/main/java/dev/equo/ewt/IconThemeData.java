@@ -66,7 +66,7 @@ public class IconThemeData extends NativeObj.Base implements IconThemeDataI {
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("iconThemeDataColor", getId());
+      int __nid = __s.recordAccessor("iconThemeDataColor", this);
       return new Color(__nid);
     }
     return factories.IconThemeData_readBack_color(nativeStruct);

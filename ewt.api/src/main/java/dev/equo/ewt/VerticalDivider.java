@@ -43,7 +43,7 @@ public class VerticalDivider extends StatelessWidget implements VerticalDividerI
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("verticalDividerColor", getId());
+      int __nid = __s.recordAccessor("verticalDividerColor", this);
       return new Color(__nid);
     }
     return factories.VerticalDivider_readBack_color(nativeStruct);

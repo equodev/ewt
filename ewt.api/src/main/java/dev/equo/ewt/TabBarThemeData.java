@@ -46,7 +46,7 @@ public class TabBarThemeData extends NativeObj.Base implements TabBarThemeDataI 
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarThemeDataIndicatorColor", getId());
+      int __nid = __s.recordAccessor("tabBarThemeDataIndicatorColor", this);
       return new Color(__nid);
     }
     return factories.TabBarThemeData_readBack_indicatorColor(nativeStruct);
@@ -58,7 +58,7 @@ public class TabBarThemeData extends NativeObj.Base implements TabBarThemeDataI 
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarThemeDataDividerColor", getId());
+      int __nid = __s.recordAccessor("tabBarThemeDataDividerColor", this);
       return new Color(__nid);
     }
     return factories.TabBarThemeData_readBack_dividerColor(nativeStruct);
@@ -70,7 +70,7 @@ public class TabBarThemeData extends NativeObj.Base implements TabBarThemeDataI 
   public Color labelColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarThemeDataLabelColor", getId());
+      int __nid = __s.recordAccessor("tabBarThemeDataLabelColor", this);
       return new Color(__nid);
     }
     return factories.TabBarThemeData_readBack_labelColor(nativeStruct);
@@ -82,7 +82,7 @@ public class TabBarThemeData extends NativeObj.Base implements TabBarThemeDataI 
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarThemeDataLabelStyle", getId());
+      int __nid = __s.recordAccessor("tabBarThemeDataLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TabBarThemeData_readBack_labelStyle(nativeStruct);
@@ -90,7 +90,7 @@ public class TabBarThemeData extends NativeObj.Base implements TabBarThemeDataI 
   public Color unselectedLabelColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarThemeDataUnselectedLabelColor", getId());
+      int __nid = __s.recordAccessor("tabBarThemeDataUnselectedLabelColor", this);
       return new Color(__nid);
     }
     return factories.TabBarThemeData_readBack_unselectedLabelColor(nativeStruct);
@@ -98,7 +98,7 @@ public class TabBarThemeData extends NativeObj.Base implements TabBarThemeDataI 
   public TextStyle unselectedLabelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarThemeDataUnselectedLabelStyle", getId());
+      int __nid = __s.recordAccessor("tabBarThemeDataUnselectedLabelStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TabBarThemeData_readBack_unselectedLabelStyle(nativeStruct);
@@ -114,7 +114,7 @@ public class TabBarThemeData extends NativeObj.Base implements TabBarThemeDataI 
   public BorderRadius splashBorderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabBarThemeDataSplashBorderRadius", getId());
+      int __nid = __s.recordAccessor("tabBarThemeDataSplashBorderRadius", this);
       return new BorderRadius(__nid);
     }
     return factories.TabBarThemeData_readBack_splashBorderRadius(nativeStruct);

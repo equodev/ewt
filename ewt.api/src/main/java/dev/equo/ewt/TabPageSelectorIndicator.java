@@ -25,7 +25,7 @@ public class TabPageSelectorIndicator extends StatelessWidget implements TabPage
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabPageSelectorIndicatorBackgroundColor", getId());
+      int __nid = __s.recordAccessor("tabPageSelectorIndicatorBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.TabPageSelectorIndicator_readBack_backgroundColor(nativeStruct);
@@ -33,7 +33,7 @@ public class TabPageSelectorIndicator extends StatelessWidget implements TabPage
   public Color borderColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tabPageSelectorIndicatorBorderColor", getId());
+      int __nid = __s.recordAccessor("tabPageSelectorIndicatorBorderColor", this);
       return new Color(__nid);
     }
     return factories.TabPageSelectorIndicator_readBack_borderColor(nativeStruct);

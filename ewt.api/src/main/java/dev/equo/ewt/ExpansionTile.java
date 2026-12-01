@@ -63,7 +63,7 @@ public class ExpansionTile extends StatefulWidget implements ExpansionTileI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileBackgroundColor", getId());
+      int __nid = __s.recordAccessor("expansionTileBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTile_readBack_backgroundColor(nativeStruct);
@@ -71,7 +71,7 @@ public class ExpansionTile extends StatefulWidget implements ExpansionTileI {
   public Color collapsedBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileCollapsedBackgroundColor", getId());
+      int __nid = __s.recordAccessor("expansionTileCollapsedBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTile_readBack_collapsedBackgroundColor(nativeStruct);
@@ -111,7 +111,7 @@ public class ExpansionTile extends StatefulWidget implements ExpansionTileI {
   public Color iconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileIconColor", getId());
+      int __nid = __s.recordAccessor("expansionTileIconColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTile_readBack_iconColor(nativeStruct);
@@ -119,7 +119,7 @@ public class ExpansionTile extends StatefulWidget implements ExpansionTileI {
   public Color collapsedIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileCollapsedIconColor", getId());
+      int __nid = __s.recordAccessor("expansionTileCollapsedIconColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTile_readBack_collapsedIconColor(nativeStruct);
@@ -127,7 +127,7 @@ public class ExpansionTile extends StatefulWidget implements ExpansionTileI {
   public Color textColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileTextColor", getId());
+      int __nid = __s.recordAccessor("expansionTileTextColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTile_readBack_textColor(nativeStruct);
@@ -135,7 +135,7 @@ public class ExpansionTile extends StatefulWidget implements ExpansionTileI {
   public Color collapsedTextColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileCollapsedTextColor", getId());
+      int __nid = __s.recordAccessor("expansionTileCollapsedTextColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTile_readBack_collapsedTextColor(nativeStruct);
@@ -163,7 +163,7 @@ public class ExpansionTile extends StatefulWidget implements ExpansionTileI {
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileSplashColor", getId());
+      int __nid = __s.recordAccessor("expansionTileSplashColor", this);
       return new Color(__nid);
     }
     return factories.ExpansionTile_readBack_splashColor(nativeStruct);
@@ -171,7 +171,7 @@ public class ExpansionTile extends StatefulWidget implements ExpansionTileI {
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("expansionTileVisualDensity", getId());
+      int __nid = __s.recordAccessor("expansionTileVisualDensity", this);
       return new VisualDensity(__nid);
     }
     return factories.ExpansionTile_readBack_visualDensity(nativeStruct);

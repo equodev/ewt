@@ -26,7 +26,7 @@ public class AnimatedTheme extends ImplicitlyAnimatedWidget implements AnimatedT
   public ThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("animatedThemeData", getId());
+      int __nid = __s.recordAccessor("animatedThemeData", this);
       return new ThemeData(__nid);
     }
     return factories.AnimatedTheme_readBack_data(nativeStruct);

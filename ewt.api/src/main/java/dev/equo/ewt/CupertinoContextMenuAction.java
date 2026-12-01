@@ -38,7 +38,7 @@ public class CupertinoContextMenuAction extends StatefulWidget implements Cupert
   public IconData trailingIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoContextMenuActionTrailingIcon", getId());
+      int __nid = __s.recordAccessor("cupertinoContextMenuActionTrailingIcon", this);
       return new IconData(__nid);
     }
     return factories.CupertinoContextMenuAction_readBack_trailingIcon(nativeStruct);

@@ -47,7 +47,7 @@ public class PopupMenuDivider extends PopupMenuEntry<Object> implements PopupMen
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("popupMenuDividerColor", getId());
+      int __nid = __s.recordAccessor("popupMenuDividerColor", this);
       return new Color(__nid);
     }
     return factories.PopupMenuDivider_readBack_color(nativeStruct);

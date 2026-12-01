@@ -68,7 +68,7 @@ public class CircularProgressIndicator extends ProgressIndicator implements Circ
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("circularProgressIndicatorConstraints", getId());
+      int __nid = __s.recordAccessor("circularProgressIndicatorConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.CircularProgressIndicator_readBack_constraints(nativeStruct);
@@ -88,7 +88,7 @@ public class CircularProgressIndicator extends ProgressIndicator implements Circ
   public AnimationController controller() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("circularProgressIndicatorController", getId());
+      int __nid = __s.recordAccessor("circularProgressIndicatorController", this);
       return new AnimationController(__nid);
     }
     return factories.CircularProgressIndicator_readBack_controller(nativeStruct);

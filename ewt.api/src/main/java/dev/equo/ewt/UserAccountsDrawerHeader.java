@@ -49,7 +49,7 @@ public class UserAccountsDrawerHeader extends StatefulWidget implements UserAcco
   public Color arrowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("userAccountsDrawerHeaderArrowColor", getId());
+      int __nid = __s.recordAccessor("userAccountsDrawerHeaderArrowColor", this);
       return new Color(__nid);
     }
     return factories.UserAccountsDrawerHeader_readBack_arrowColor(nativeStruct);

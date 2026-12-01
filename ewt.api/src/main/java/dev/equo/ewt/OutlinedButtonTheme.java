@@ -28,7 +28,7 @@ public class OutlinedButtonTheme extends InheritedTheme implements OutlinedButto
   public OutlinedButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("outlinedButtonThemeData", getId());
+      int __nid = __s.recordAccessor("outlinedButtonThemeData", this);
       return new OutlinedButtonThemeData(__nid);
     }
     return factories.OutlinedButtonTheme_readBack_data(nativeStruct);

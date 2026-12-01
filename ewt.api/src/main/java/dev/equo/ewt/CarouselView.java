@@ -62,7 +62,7 @@ public class CarouselView extends StatefulWidget implements CarouselViewI {
   public EdgeInsets padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("carouselViewPadding", getId());
+      int __nid = __s.recordAccessor("carouselViewPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.CarouselView_readBack_padding(nativeStruct);
@@ -70,7 +70,7 @@ public class CarouselView extends StatefulWidget implements CarouselViewI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("carouselViewBackgroundColor", getId());
+      int __nid = __s.recordAccessor("carouselViewBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.CarouselView_readBack_backgroundColor(nativeStruct);

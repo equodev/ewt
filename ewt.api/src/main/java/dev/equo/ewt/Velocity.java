@@ -22,7 +22,7 @@ public class Velocity extends NativeObj.Base implements VelocityI {
   public Offset pixelsPerSecond() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("velocityPixelsPerSecond", getId());
+      int __nid = __s.recordAccessor("velocityPixelsPerSecond", this);
       return new Offset(__nid);
     }
     return factories.Velocity_readBack_pixelsPerSecond(nativeStruct);

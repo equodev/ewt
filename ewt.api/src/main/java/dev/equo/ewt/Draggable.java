@@ -56,7 +56,7 @@ public class Draggable<T> extends StatefulWidget implements DraggableI {
   public Offset feedbackOffset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("draggableFeedbackOffset", getId());
+      int __nid = __s.recordAccessor("draggableFeedbackOffset", this);
       return new Offset(__nid);
     }
     return factories.Draggable_readBack_feedbackOffset(nativeStruct);

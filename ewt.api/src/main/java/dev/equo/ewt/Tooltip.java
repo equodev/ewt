@@ -59,7 +59,7 @@ public class Tooltip extends StatefulWidget implements TooltipI {
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipConstraints", getId());
+      int __nid = __s.recordAccessor("tooltipConstraints", this);
       return new BoxConstraints(__nid);
     }
     return factories.Tooltip_readBack_constraints(nativeStruct);
@@ -95,7 +95,7 @@ public class Tooltip extends StatefulWidget implements TooltipI {
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipTextStyle", getId());
+      int __nid = __s.recordAccessor("tooltipTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.Tooltip_readBack_textStyle(nativeStruct);
@@ -107,7 +107,7 @@ public class Tooltip extends StatefulWidget implements TooltipI {
   public Duration waitDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipWaitDuration", getId());
+      int __nid = __s.recordAccessor("tooltipWaitDuration", this);
       return new Duration(__nid);
     }
     return factories.Tooltip_readBack_waitDuration(nativeStruct);
@@ -115,7 +115,7 @@ public class Tooltip extends StatefulWidget implements TooltipI {
   public Duration showDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipShowDuration", getId());
+      int __nid = __s.recordAccessor("tooltipShowDuration", this);
       return new Duration(__nid);
     }
     return factories.Tooltip_readBack_showDuration(nativeStruct);
@@ -123,7 +123,7 @@ public class Tooltip extends StatefulWidget implements TooltipI {
   public Duration exitDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("tooltipExitDuration", getId());
+      int __nid = __s.recordAccessor("tooltipExitDuration", this);
       return new Duration(__nid);
     }
     return factories.Tooltip_readBack_exitDuration(nativeStruct);

@@ -38,7 +38,7 @@ public class Theme extends StatelessWidget implements ThemeI {
   public ThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("themeData", getId());
+      int __nid = __s.recordAccessor("themeData", this);
       return new ThemeData(__nid);
     }
     return factories.Theme_readBack_data(nativeStruct);

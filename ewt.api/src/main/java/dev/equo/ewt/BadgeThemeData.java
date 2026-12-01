@@ -36,7 +36,7 @@ public class BadgeThemeData extends NativeObj.Base implements BadgeThemeDataI {
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("badgeThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("badgeThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.BadgeThemeData_readBack_backgroundColor(nativeStruct);
@@ -44,7 +44,7 @@ public class BadgeThemeData extends NativeObj.Base implements BadgeThemeDataI {
   public Color textColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("badgeThemeDataTextColor", getId());
+      int __nid = __s.recordAccessor("badgeThemeDataTextColor", this);
       return new Color(__nid);
     }
     return factories.BadgeThemeData_readBack_textColor(nativeStruct);
@@ -60,7 +60,7 @@ public class BadgeThemeData extends NativeObj.Base implements BadgeThemeDataI {
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("badgeThemeDataTextStyle", getId());
+      int __nid = __s.recordAccessor("badgeThemeDataTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.BadgeThemeData_readBack_textStyle(nativeStruct);
@@ -76,7 +76,7 @@ public class BadgeThemeData extends NativeObj.Base implements BadgeThemeDataI {
   public Offset offset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("badgeThemeDataOffset", getId());
+      int __nid = __s.recordAccessor("badgeThemeDataOffset", this);
       return new Offset(__nid);
     }
     return factories.BadgeThemeData_readBack_offset(nativeStruct);

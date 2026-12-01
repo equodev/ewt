@@ -28,7 +28,7 @@ public class MenuBarTheme extends InheritedTheme implements MenuBarThemeI {
   public MenuBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("menuBarThemeData", getId());
+      int __nid = __s.recordAccessor("menuBarThemeData", this);
       return new MenuBarThemeData(__nid);
     }
     return factories.MenuBarTheme_readBack_data(nativeStruct);

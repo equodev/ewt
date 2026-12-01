@@ -30,7 +30,7 @@ public class FlutterLogo extends StatelessWidget implements FlutterLogoI {
   public Color textColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("flutterLogoTextColor", getId());
+      int __nid = __s.recordAccessor("flutterLogoTextColor", this);
       return new Color(__nid);
     }
     return factories.FlutterLogo_readBack_textColor(nativeStruct);
@@ -42,7 +42,7 @@ public class FlutterLogo extends StatelessWidget implements FlutterLogoI {
   public Duration duration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("flutterLogoDuration", getId());
+      int __nid = __s.recordAccessor("flutterLogoDuration", this);
       return new Duration(__nid);
     }
     return factories.FlutterLogo_readBack_duration(nativeStruct);

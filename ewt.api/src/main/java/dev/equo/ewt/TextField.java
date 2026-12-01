@@ -73,7 +73,7 @@ public class TextField extends StatefulWidget implements TextFieldI {
   public InputDecoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textFieldDecoration", getId());
+      int __nid = __s.recordAccessor("textFieldDecoration", this);
       return new InputDecoration(__nid);
     }
     return factories.TextField_readBack_decoration(nativeStruct);
@@ -89,7 +89,7 @@ public class TextField extends StatefulWidget implements TextFieldI {
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textFieldStyle", getId());
+      int __nid = __s.recordAccessor("textFieldStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TextField_readBack_style(nativeStruct);
@@ -177,7 +177,7 @@ public class TextField extends StatefulWidget implements TextFieldI {
   public Radius cursorRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textFieldCursorRadius", getId());
+      int __nid = __s.recordAccessor("textFieldCursorRadius", this);
       return new Radius(__nid);
     }
     return factories.TextField_readBack_cursorRadius(nativeStruct);
@@ -189,7 +189,7 @@ public class TextField extends StatefulWidget implements TextFieldI {
   public Color cursorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textFieldCursorColor", getId());
+      int __nid = __s.recordAccessor("textFieldCursorColor", this);
       return new Color(__nid);
     }
     return factories.TextField_readBack_cursorColor(nativeStruct);
@@ -197,7 +197,7 @@ public class TextField extends StatefulWidget implements TextFieldI {
   public Color cursorErrorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textFieldCursorErrorColor", getId());
+      int __nid = __s.recordAccessor("textFieldCursorErrorColor", this);
       return new Color(__nid);
     }
     return factories.TextField_readBack_cursorErrorColor(nativeStruct);
@@ -217,7 +217,7 @@ public class TextField extends StatefulWidget implements TextFieldI {
   public EdgeInsets scrollPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("textFieldScrollPadding", getId());
+      int __nid = __s.recordAccessor("textFieldScrollPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.TextField_readBack_scrollPadding(nativeStruct);

@@ -53,7 +53,7 @@ public class DefaultTextStyle extends InheritedTheme implements DefaultTextStyle
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("defaultTextStyleStyle", getId());
+      int __nid = __s.recordAccessor("defaultTextStyleStyle", this);
       return new TextStyle(__nid);
     }
     return factories.DefaultTextStyle_readBack_style(nativeStruct);

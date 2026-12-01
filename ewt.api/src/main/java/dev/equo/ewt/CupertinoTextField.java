@@ -143,7 +143,7 @@ public class CupertinoTextField extends StatefulWidget implements CupertinoTextF
   public BoxDecoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextFieldDecoration", getId());
+      int __nid = __s.recordAccessor("cupertinoTextFieldDecoration", this);
       return new BoxDecoration(__nid);
     }
     return factories.CupertinoTextField_readBack_decoration(nativeStruct);
@@ -159,7 +159,7 @@ public class CupertinoTextField extends StatefulWidget implements CupertinoTextF
   public TextStyle placeholderStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextFieldPlaceholderStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextFieldPlaceholderStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextField_readBack_placeholderStyle(nativeStruct);
@@ -203,7 +203,7 @@ public class CupertinoTextField extends StatefulWidget implements CupertinoTextF
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextFieldStyle", getId());
+      int __nid = __s.recordAccessor("cupertinoTextFieldStyle", this);
       return new TextStyle(__nid);
     }
     return factories.CupertinoTextField_readBack_style(nativeStruct);
@@ -287,7 +287,7 @@ public class CupertinoTextField extends StatefulWidget implements CupertinoTextF
   public Radius cursorRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextFieldCursorRadius", getId());
+      int __nid = __s.recordAccessor("cupertinoTextFieldCursorRadius", this);
       return new Radius(__nid);
     }
     return factories.CupertinoTextField_readBack_cursorRadius(nativeStruct);
@@ -299,7 +299,7 @@ public class CupertinoTextField extends StatefulWidget implements CupertinoTextF
   public Color cursorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextFieldCursorColor", getId());
+      int __nid = __s.recordAccessor("cupertinoTextFieldCursorColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoTextField_readBack_cursorColor(nativeStruct);
@@ -319,7 +319,7 @@ public class CupertinoTextField extends StatefulWidget implements CupertinoTextF
   public EdgeInsets scrollPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoTextFieldScrollPadding", getId());
+      int __nid = __s.recordAccessor("cupertinoTextFieldScrollPadding", this);
       return new EdgeInsets(__nid);
     }
     return factories.CupertinoTextField_readBack_scrollPadding(nativeStruct);

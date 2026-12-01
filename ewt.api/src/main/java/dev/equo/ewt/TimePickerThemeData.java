@@ -50,7 +50,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataBackgroundColor", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.TimePickerThemeData_readBack_backgroundColor(nativeStruct);
@@ -58,7 +58,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public BorderSide dayPeriodBorderSide() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataDayPeriodBorderSide", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataDayPeriodBorderSide", this);
       return new BorderSide(__nid);
     }
     return factories.TimePickerThemeData_readBack_dayPeriodBorderSide(nativeStruct);
@@ -70,7 +70,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public Color dayPeriodTextColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataDayPeriodTextColor", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataDayPeriodTextColor", this);
       return new Color(__nid);
     }
     return factories.TimePickerThemeData_readBack_dayPeriodTextColor(nativeStruct);
@@ -78,7 +78,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public TextStyle dayPeriodTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataDayPeriodTextStyle", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataDayPeriodTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TimePickerThemeData_readBack_dayPeriodTextStyle(nativeStruct);
@@ -86,7 +86,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public Color dialBackgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataDialBackgroundColor", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataDialBackgroundColor", this);
       return new Color(__nid);
     }
     return factories.TimePickerThemeData_readBack_dialBackgroundColor(nativeStruct);
@@ -94,7 +94,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public Color dialHandColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataDialHandColor", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataDialHandColor", this);
       return new Color(__nid);
     }
     return factories.TimePickerThemeData_readBack_dialHandColor(nativeStruct);
@@ -102,7 +102,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public Color dialTextColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataDialTextColor", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataDialTextColor", this);
       return new Color(__nid);
     }
     return factories.TimePickerThemeData_readBack_dialTextColor(nativeStruct);
@@ -110,7 +110,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public TextStyle dialTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataDialTextStyle", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataDialTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TimePickerThemeData_readBack_dialTextStyle(nativeStruct);
@@ -122,7 +122,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public Color entryModeIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataEntryModeIconColor", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataEntryModeIconColor", this);
       return new Color(__nid);
     }
     return factories.TimePickerThemeData_readBack_entryModeIconColor(nativeStruct);
@@ -130,7 +130,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public TextStyle helpTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataHelpTextStyle", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataHelpTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TimePickerThemeData_readBack_helpTextStyle(nativeStruct);
@@ -138,7 +138,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public Color hourMinuteColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataHourMinuteColor", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataHourMinuteColor", this);
       return new Color(__nid);
     }
     return factories.TimePickerThemeData_readBack_hourMinuteColor(nativeStruct);
@@ -150,7 +150,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public Color hourMinuteTextColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataHourMinuteTextColor", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataHourMinuteTextColor", this);
       return new Color(__nid);
     }
     return factories.TimePickerThemeData_readBack_hourMinuteTextColor(nativeStruct);
@@ -158,7 +158,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public TextStyle hourMinuteTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataHourMinuteTextStyle", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataHourMinuteTextStyle", this);
       return new TextStyle(__nid);
     }
     return factories.TimePickerThemeData_readBack_hourMinuteTextStyle(nativeStruct);
@@ -174,7 +174,7 @@ public class TimePickerThemeData extends NativeObj.Base implements TimePickerThe
   public Color dayPeriodColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("timePickerThemeDataDayPeriodColor", getId());
+      int __nid = __s.recordAccessor("timePickerThemeDataDayPeriodColor", this);
       return new Color(__nid);
     }
     return factories.TimePickerThemeData_readBack_dayPeriodColor(nativeStruct);

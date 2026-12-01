@@ -23,7 +23,7 @@ public class DisplayFeatureSubScreen extends StatelessWidget implements DisplayF
   public Offset anchorPoint() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("displayFeatureSubScreenAnchorPoint", getId());
+      int __nid = __s.recordAccessor("displayFeatureSubScreenAnchorPoint", this);
       return new Offset(__nid);
     }
     return factories.DisplayFeatureSubScreen_readBack_anchorPoint(nativeStruct);

@@ -46,7 +46,7 @@ public class CupertinoSlider extends StatefulWidget implements CupertinoSliderI 
   public Color activeColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSliderActiveColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSliderActiveColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSlider_readBack_activeColor(nativeStruct);
@@ -54,7 +54,7 @@ public class CupertinoSlider extends StatefulWidget implements CupertinoSliderI 
   public Color thumbColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
-      int __nid = __s.recordAccessor("cupertinoSliderThumbColor", getId());
+      int __nid = __s.recordAccessor("cupertinoSliderThumbColor", this);
       return new Color(__nid);
     }
     return factories.CupertinoSlider_readBack_thumbColor(nativeStruct);
