@@ -28,7 +28,7 @@ RUN curl -L "https://github.com/adoptium/temurin22-binaries/releases/download/jd
 ENV JAVA_HOME=/opt/jdk-22.0.2+9
 ENV PATH="${JAVA_HOME}/bin:${PATH}"
 
-# Flutter SDK (version injected at build time)
+# Flutter SDK (version injected at build time from FLUTTER_SDK in .docker/versions.yml)
 ARG FLUTTER_VERSION
 RUN curl -L "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" \
     | tar xJ -C /opt
@@ -50,7 +50,7 @@ RUN git config --global --add safe.directory /opt/flutter \
 
 # jextract 25 — needed by :ewt.api:jextract to regenerate the Java FFM bindings from C headers.
 # Pass the Linux x64 tarball URL as a build arg; the arg is optional so images built without it
-# still work for flutter-only tasks (e.g. local dev). CI sets JEXTRACT_URL in project variables.
+# still work for flutter-only tasks (e.g. local dev). CI passes JEXTRACT_URL from .docker/versions.yml.
 # The tarball must unpack to a directory named jextract-25/ (matching the path in build.gradle.kts).
 ARG JEXTRACT_URL
 RUN if [ -n "$JEXTRACT_URL" ]; then \
