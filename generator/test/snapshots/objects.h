@@ -94,6 +94,9 @@ typedef struct {
 } RichTextObjSt;
 typedef struct {
   int id;
+  DartObj alignment;
+  double widthFactor;
+  double heightFactor;
 } CenterObjSt;
 typedef struct {
   int id;
@@ -103,6 +106,15 @@ typedef struct {
 } AlignObjSt;
 typedef struct {
   int id;
+  int direction;
+  int mainAxisAlignment;
+  int mainAxisSize;
+  int crossAxisAlignment;
+  int textDirection;
+  int verticalDirection;
+  int textBaseline;
+  int clipBehavior;
+  double spacing;
 } ColumnObjSt;
 typedef struct {
   int id;
@@ -118,6 +130,15 @@ typedef struct {
 } FlexObjSt;
 typedef struct {
   int id;
+  int direction;
+  int mainAxisAlignment;
+  int mainAxisSize;
+  int crossAxisAlignment;
+  int textDirection;
+  int verticalDirection;
+  int textBaseline;
+  int clipBehavior;
+  double spacing;
 } RowObjSt;
 typedef struct {
   int id;
@@ -251,6 +272,7 @@ typedef struct {
 } RoundedRectangleBorderObjSt;
 typedef struct {
   int id;
+  DartObj child;
   DartObj animation;
 } AnimatedBuilderObjSt;
 typedef struct {
@@ -319,6 +341,8 @@ typedef struct {
 } MouseRegionObjSt;
 typedef struct {
   int id;
+  int flex;
+  int fit;
 } ExpandedObjSt;
 typedef struct {
   int id;
@@ -344,6 +368,10 @@ typedef struct {
 } MatrixTransitionObjSt;
 typedef struct {
   int id;
+  AlignmentObjSt alignment;
+  int filterQuality;
+  DartObj child;
+  DartObj animation;
   DartObj turns;
 } RotationTransitionObjSt;
 typedef struct {
@@ -353,6 +381,10 @@ typedef struct {
 } FadeTransitionObjSt;
 typedef struct {
   int id;
+  AlignmentObjSt alignment;
+  int filterQuality;
+  DartObj child;
+  DartObj animation;
   DartObj scale;
 } ScaleTransitionObjSt;
 typedef struct {
@@ -1153,6 +1185,9 @@ typedef struct {
 } ReorderableDragStartListenerObjSt;
 typedef struct {
   int id;
+  DartObj child;
+  int index;
+  int enabled;
 } ReorderableDelayedDragStartListenerObjSt;
 typedef struct {
   int id;
@@ -1196,6 +1231,14 @@ typedef struct {
 } GridTileBarObjSt;
 typedef struct {
   int id;
+  double strokeWidth;
+  double strokeAlign;
+  int strokeCap;
+  BoxConstraintsObjSt constraints;
+  double trackGap;
+  int year2023;
+  DartObj padding;
+  DartObj controller;
   double elevation;
   DartObj indicatorMargin;
   DartObj indicatorPadding;
@@ -1404,6 +1447,10 @@ typedef struct {
 } TapRegionObjSt;
 typedef struct {
   int id;
+  int enabled;
+  int behavior;
+  int consumeOutsideTaps;
+  char* debugLabel;
 } TextFieldTapRegionObjSt;
 typedef struct {
   int id;
@@ -2769,6 +2816,21 @@ typedef struct {
 } SelectableTextObjSt;
 typedef struct {
   int id;
+  DartObj child;
+  int containedInkWell;
+  int highlightShape;
+  double radius;
+  BorderRadiusObjSt borderRadius;
+  DartObj customBorder;
+  DartObj focusColor;
+  DartObj hoverColor;
+  DartObj highlightColor;
+  DartObj splashColor;
+  int enableFeedback;
+  int excludeFromSemantics;
+  int autofocus;
+  int canRequestFocus;
+  DartObj hoverDuration;
 } InkWellObjSt;
 typedef struct {
   int id;
@@ -3052,6 +3114,11 @@ typedef struct {
 } PopupMenuDividerObjSt;
 typedef struct {
   int id;
+  int enabled;
+  double height;
+  EdgeInsetsObjSt padding;
+  TextStyleObjSt textStyle;
+  DartObj child;
   int checked;
 } CheckedPopupMenuItemObjSt;
 typedef struct {
@@ -3234,6 +3301,14 @@ typedef struct {
 } SearchBarObjSt;
 typedef struct {
   int id;
+  int brightness;
+  DartObj primaryColor;
+  DartObj primaryContrastingColor;
+  CupertinoTextThemeDataObjSt textTheme;
+  DartObj barBackgroundColor;
+  DartObj scaffoldBackgroundColor;
+  DartObj selectionHandleColor;
+  int applyThemeToAll;
 } CupertinoThemeDataObjSt;
 typedef struct {
   int id;
@@ -3597,15 +3672,87 @@ typedef struct {
 } IconThemeObjSt;
 typedef struct {
   int id;
+  double iconSize;
+  VisualDensityObjSt visualDensity;
+  DartObj padding;
+  DartObj alignment;
+  double splashRadius;
+  DartObj icon;
+  DartObj focusColor;
+  DartObj hoverColor;
+  DartObj color;
+  DartObj splashColor;
+  DartObj highlightColor;
+  DartObj disabledColor;
+  int autofocus;
+  char* tooltip;
+  int enableFeedback;
+  BoxConstraintsObjSt constraints;
+  int isSelected;
+  DartObj selectedIcon;
 } BackButtonObjSt;
 typedef struct {
   int id;
+  double iconSize;
+  VisualDensityObjSt visualDensity;
+  DartObj padding;
+  DartObj alignment;
+  double splashRadius;
+  DartObj icon;
+  DartObj focusColor;
+  DartObj hoverColor;
+  DartObj color;
+  DartObj splashColor;
+  DartObj highlightColor;
+  DartObj disabledColor;
+  int autofocus;
+  char* tooltip;
+  int enableFeedback;
+  BoxConstraintsObjSt constraints;
+  int isSelected;
+  DartObj selectedIcon;
 } CloseButtonObjSt;
 typedef struct {
   int id;
+  double iconSize;
+  VisualDensityObjSt visualDensity;
+  DartObj padding;
+  DartObj alignment;
+  double splashRadius;
+  DartObj icon;
+  DartObj focusColor;
+  DartObj hoverColor;
+  DartObj color;
+  DartObj splashColor;
+  DartObj highlightColor;
+  DartObj disabledColor;
+  int autofocus;
+  char* tooltip;
+  int enableFeedback;
+  BoxConstraintsObjSt constraints;
+  int isSelected;
+  DartObj selectedIcon;
 } DrawerButtonObjSt;
 typedef struct {
   int id;
+  double iconSize;
+  VisualDensityObjSt visualDensity;
+  DartObj padding;
+  DartObj alignment;
+  double splashRadius;
+  DartObj icon;
+  DartObj focusColor;
+  DartObj hoverColor;
+  DartObj color;
+  DartObj splashColor;
+  DartObj highlightColor;
+  DartObj disabledColor;
+  int autofocus;
+  char* tooltip;
+  int enableFeedback;
+  BoxConstraintsObjSt constraints;
+  int isSelected;
+  DartObj selectedIcon;
 } EndDrawerButtonObjSt;
 typedef struct {
   int id;
@@ -3644,6 +3791,14 @@ typedef struct {
 } FocusObjSt;
 typedef struct {
   int id;
+  DartObj child;
+  int autofocus;
+  int includeSemantics;
+  int canRequestFocus;
+  int skipTraversal;
+  int descendantsAreFocusable;
+  int descendantsAreTraversable;
+  char* debugLabel;
 } FocusScopeObjSt;
 typedef struct {
   int id;
@@ -4400,6 +4555,10 @@ typedef struct {
 } CupertinoRadioObjSt;
 typedef struct {
   int id;
+  char* forceErrorText;
+  int enabled;
+  int autovalidateMode;
+  char* restorationId;
   DartObj prefix;
   DartObj padding;
 } CupertinoTextFormFieldRowObjSt;
@@ -4455,6 +4614,15 @@ typedef struct {
 } SelectionListenerObjSt;
 typedef struct {
   int id;
+  double size;
+  double fill;
+  double weight;
+  double grade;
+  double opticalSize;
+  DartObj color;
+  int applyTextScaling;
+  int isConcrete;
+  double opacity;
 } CupertinoIconThemeDataObjSt;
 typedef struct {
   int id;

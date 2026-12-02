@@ -119,7 +119,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String type_registry_helpersWidgetTypeOf(int id) {
     var fn = WidgetFactories.widgetTypeOf(factories);
-    return WidgetFactories.widgetTypeOf.invoke(fn, id).getString(0);
+    return memToStr(WidgetFactories.widgetTypeOf.invoke(fn, id));
   }
   public int textStyleTextStyle(Optional<Boolean> inherit, Optional<Color> color, Optional<Color> backgroundColor, OptionalDouble fontSize, Optional<FontWeight> fontWeight, Optional<FontStyle> fontStyle, OptionalDouble letterSpacing, OptionalDouble wordSpacing, Optional<TextBaseline> textBaseline, OptionalDouble height, Optional<TextLeadingDistribution> leadingDistribution, Optional<List<Shadow>> shadows, Optional<TextDecoration> decoration, Optional<Color> decorationColor, Optional<TextDecorationStyle> decorationStyle, OptionalDouble decorationThickness, Optional<String> debugLabel, Optional<String> fontFamily, Optional<List<String>> fontFamilyFallback, Optional<String> _package, Optional<TextOverflow> overflow) {
     var st = WidgetFactories.textStyle(factories);
@@ -167,7 +167,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String TextStyle_readBack_fontFamily(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextStyleObjSt.fontFamily(st).getString(0);
+    return memToStr(TextStyleObjSt.fontFamily(st));
   }
   public double TextStyle_readBack_fontSize(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -219,7 +219,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String TextStyle_readBack_debugLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextStyleObjSt.debugLabel(st).getString(0);
+    return memToStr(TextStyleObjSt.debugLabel(st));
   }
   public TextOverflow TextStyle_readBack_overflow(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -451,7 +451,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Icon_readBack_semanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return IconObjSt.semanticLabel(st).getString(0);
+    return memToStr(IconObjSt.semanticLabel(st));
   }
   public TextDirection Icon_readBack_textDirection(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -577,11 +577,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String IconData_readBack_fontFamily(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return IconDataObjSt.fontFamily(st).getString(0);
+    return memToStr(IconDataObjSt.fontFamily(st));
   }
   public String IconData_readBack_fontPackage(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return IconDataObjSt.fontPackage(st).getString(0);
+    return memToStr(IconDataObjSt.fontPackage(st));
   }
   public boolean IconData_readBack_matchTextDirection(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -624,7 +624,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Text_readBack_data(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextObjSt.data(st).getString(0);
+    return memToStr(TextObjSt.data(st));
   }
   public InlineSpan Text_readBack_textSpan(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -660,11 +660,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Text_readBack_semanticsLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextObjSt.semanticsLabel(st).getString(0);
+    return memToStr(TextObjSt.semanticsLabel(st));
   }
   public String Text_readBack_semanticsIdentifier(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextObjSt.semanticsIdentifier(st).getString(0);
+    return memToStr(TextObjSt.semanticsIdentifier(st));
   }
   public TextWidthBasis Text_readBack_textWidthBasis(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -693,15 +693,15 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String TextSpan_readBack_text(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextSpanObjSt.text(st).getString(0);
+    return memToStr(TextSpanObjSt.text(st));
   }
   public String TextSpan_readBack_semanticsLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextSpanObjSt.semanticsLabel(st).getString(0);
+    return memToStr(TextSpanObjSt.semanticsLabel(st));
   }
   public String TextSpan_readBack_semanticsIdentifier(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextSpanObjSt.semanticsIdentifier(st).getString(0);
+    return memToStr(TextSpanObjSt.semanticsIdentifier(st));
   }
   public boolean TextSpan_readBack_spellOut(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -999,11 +999,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String EwtGraphView_readBack_edges(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return EwtGraphViewObjSt.edges(st).getString(0);
+    return memToStr(EwtGraphViewObjSt.edges(st));
   }
   public String EwtGraphView_readBack_positions(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return EwtGraphViewObjSt.positions(st).getString(0);
+    return memToStr(EwtGraphViewObjSt.positions(st));
   }
   public double EwtGraphView_readBack_nodeWidth(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -1034,23 +1034,23 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String EwtMapView_readBack_markerCoords(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return EwtMapViewObjSt.markerCoords(st).getString(0);
+    return memToStr(EwtMapViewObjSt.markerCoords(st));
   }
   public String EwtMapView_readBack_tileUrl(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return EwtMapViewObjSt.tileUrl(st).getString(0);
+    return memToStr(EwtMapViewObjSt.tileUrl(st));
   }
   public String EwtMapView_readBack_camera(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return EwtMapViewObjSt.camera(st).getString(0);
+    return memToStr(EwtMapViewObjSt.camera(st));
   }
   public String EwtMapView_readBack_polygons(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return EwtMapViewObjSt.polygons(st).getString(0);
+    return memToStr(EwtMapViewObjSt.polygons(st));
   }
   public String EwtMapView_readBack_polylines(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return EwtMapViewObjSt.polylines(st).getString(0);
+    return memToStr(EwtMapViewObjSt.polylines(st));
   }
   public int EwtMapView_readBack_selected(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -1058,7 +1058,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String EwtMapView_readBack_geojson(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return EwtMapViewObjSt.geojson(st).getString(0);
+    return memToStr(EwtMapViewObjSt.geojson(st));
   }
   public double EwtMapView_readBack_minZoom(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -3248,7 +3248,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Banner_readBack_message(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return BannerObjSt.message(st).getString(0);
+    return memToStr(BannerObjSt.message(st));
   }
   public TextDirection Banner_readBack_textDirection(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -3563,7 +3563,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String PageView_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return PageViewObjSt.restorationId(st).getString(0);
+    return memToStr(PageViewObjSt.restorationId(st));
   }
   public Axis PageView_readBack_scrollDirection(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -3660,7 +3660,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String ListWheelScrollView_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ListWheelScrollViewObjSt.restorationId(st).getString(0);
+    return memToStr(ListWheelScrollViewObjSt.restorationId(st));
   }
   public DragStartBehavior ListWheelScrollView_readBack_dragStartBehavior(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -5018,11 +5018,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String ModalBarrier_readBack_semanticsLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ModalBarrierObjSt.semanticsLabel(st).getString(0);
+    return memToStr(ModalBarrierObjSt.semanticsLabel(st));
   }
   public String ModalBarrier_readBack_semanticsOnTapHint(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ModalBarrierObjSt.semanticsOnTapHint(st).getString(0);
+    return memToStr(ModalBarrierObjSt.semanticsOnTapHint(st));
   }
 
   public int listenerListener(Optional<Consumer<PointerDownEvent>> onPointerDown, Optional<Consumer<PointerUpEvent>> onPointerUp, Optional<Consumer<PointerHoverEvent>> onPointerHover, Optional<HitTestBehavior> behavior, Optional<Widget> child) {
@@ -5287,7 +5287,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String ChoiceChip_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ChoiceChipObjSt.tooltip(st).getString(0);
+    return memToStr(ChoiceChipObjSt.tooltip(st));
   }
   public BorderSide ChoiceChip_readBack_side(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -5555,7 +5555,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String FilterChip_readBack_deleteButtonTooltipMessage(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return FilterChipObjSt.deleteButtonTooltipMessage(st).getString(0);
+    return memToStr(FilterChipObjSt.deleteButtonTooltipMessage(st));
   }
   public double FilterChip_readBack_pressElevation(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -5571,7 +5571,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String FilterChip_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return FilterChipObjSt.tooltip(st).getString(0);
+    return memToStr(FilterChipObjSt.tooltip(st));
   }
   public BorderSide FilterChip_readBack_side(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -5720,7 +5720,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String ActionChip_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ActionChipObjSt.tooltip(st).getString(0);
+    return memToStr(ActionChipObjSt.tooltip(st));
   }
   public BorderSide ActionChip_readBack_side(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -5837,7 +5837,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String SimpleDialog_readBack_semanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return SimpleDialogObjSt.semanticLabel(st).getString(0);
+    return memToStr(SimpleDialogObjSt.semanticLabel(st));
   }
   public EdgeInsets SimpleDialog_readBack_insetPadding(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6156,11 +6156,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String AboutListTile_readBack_applicationName(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return AboutListTileObjSt.applicationName(st).getString(0);
+    return memToStr(AboutListTileObjSt.applicationName(st));
   }
   public String AboutListTile_readBack_applicationVersion(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return AboutListTileObjSt.applicationVersion(st).getString(0);
+    return memToStr(AboutListTileObjSt.applicationVersion(st));
   }
   public Widget AboutListTile_readBack_applicationIcon(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6168,7 +6168,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String AboutListTile_readBack_applicationLegalese(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return AboutListTileObjSt.applicationLegalese(st).getString(0);
+    return memToStr(AboutListTileObjSt.applicationLegalese(st));
   }
   public boolean AboutListTile_readBack_dense(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6547,7 +6547,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputDecoration_readBack_labelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDecorationObjSt.labelText(st).getString(0);
+    return memToStr(InputDecorationObjSt.labelText(st));
   }
   public TextStyle InputDecoration_readBack_labelStyle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6563,7 +6563,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputDecoration_readBack_helperText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDecorationObjSt.helperText(st).getString(0);
+    return memToStr(InputDecorationObjSt.helperText(st));
   }
   public TextStyle InputDecoration_readBack_helperStyle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6575,7 +6575,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputDecoration_readBack_hintText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDecorationObjSt.hintText(st).getString(0);
+    return memToStr(InputDecorationObjSt.hintText(st));
   }
   public Widget InputDecoration_readBack_hint(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6615,7 +6615,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputDecoration_readBack_errorText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDecorationObjSt.errorText(st).getString(0);
+    return memToStr(InputDecorationObjSt.errorText(st));
   }
   public TextStyle InputDecoration_readBack_errorStyle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6655,7 +6655,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputDecoration_readBack_prefixText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDecorationObjSt.prefixText(st).getString(0);
+    return memToStr(InputDecorationObjSt.prefixText(st));
   }
   public TextStyle InputDecoration_readBack_prefixStyle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6675,7 +6675,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputDecoration_readBack_suffixText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDecorationObjSt.suffixText(st).getString(0);
+    return memToStr(InputDecorationObjSt.suffixText(st));
   }
   public TextStyle InputDecoration_readBack_suffixStyle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6691,7 +6691,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputDecoration_readBack_counterText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDecorationObjSt.counterText(st).getString(0);
+    return memToStr(InputDecorationObjSt.counterText(st));
   }
   public Widget InputDecoration_readBack_counter(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6747,7 +6747,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputDecoration_readBack_semanticCounterText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDecorationObjSt.semanticCounterText(st).getString(0);
+    return memToStr(InputDecorationObjSt.semanticCounterText(st));
   }
   public boolean InputDecoration_readBack_alignLabelWithHint(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6877,7 +6877,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputChip_readBack_deleteButtonTooltipMessage(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputChipObjSt.deleteButtonTooltipMessage(st).getString(0);
+    return memToStr(InputChipObjSt.deleteButtonTooltipMessage(st));
   }
   public double InputChip_readBack_pressElevation(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -6893,7 +6893,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputChip_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputChipObjSt.tooltip(st).getString(0);
+    return memToStr(InputChipObjSt.tooltip(st));
   }
   public BorderSide InputChip_readBack_side(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -7177,7 +7177,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String ErrorWidget_readBack_message(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ErrorWidgetObjSt.message(st).getString(0);
+    return memToStr(ErrorWidgetObjSt.message(st));
   }
 
   public int restorationScopeRestorationScope(Optional<String> restorationId, Widget child) {
@@ -7192,7 +7192,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String RestorationScope_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return RestorationScopeObjSt.restorationId(st).getString(0);
+    return memToStr(RestorationScopeObjSt.restorationId(st));
   }
 
   public int rootRestorationScopeRootRestorationScope(Optional<String> restorationId, Widget child) {
@@ -7207,7 +7207,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String RootRestorationScope_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return RootRestorationScopeObjSt.restorationId(st).getString(0);
+    return memToStr(RootRestorationScopeObjSt.restorationId(st));
   }
 
   public int stretchingOverscrollIndicatorStretchingOverscrollIndicator(AxisDirection axisDirection, Optional<Clip> clipBehavior, Optional<Widget> child) {
@@ -7262,7 +7262,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String TapRegion_readBack_debugLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TapRegionObjSt.debugLabel(st).getString(0);
+    return memToStr(TapRegionObjSt.debugLabel(st));
   }
 
   public int textFieldTapRegionTextFieldTapRegion(Optional<Widget> child, Optional<Boolean> enabled, Optional<Consumer<PointerDownEvent>> onTapOutside, Optional<Consumer<PointerDownEvent>> onTapInside, Optional<Consumer<PointerUpEvent>> onTapUpOutside, Optional<Consumer<PointerUpEvent>> onTapUpInside, Optional<Boolean> consumeOutsideTaps, Optional<String> debugLabel, Optional<NativeObj> groupId) {
@@ -11302,7 +11302,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String IconButton_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return IconButtonObjSt.tooltip(st).getString(0);
+    return memToStr(IconButtonObjSt.tooltip(st));
   }
   public boolean IconButton_readBack_enableFeedback(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -11599,7 +11599,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Scaffold_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ScaffoldObjSt.restorationId(st).getString(0);
+    return memToStr(ScaffoldObjSt.restorationId(st));
   }
 
   public int materialAppMaterialApp(Optional<Widget> home, Optional<String> initialRoute, Optional<BiFunction<BuildContext, Widget, Widget>> builder, Optional<String> title, Optional<Function<BuildContext, String>> onGenerateTitle, Optional<Color> color, Optional<ThemeData> theme, Optional<ThemeData> darkTheme, Optional<ThemeData> highContrastTheme, Optional<ThemeData> highContrastDarkTheme, Optional<ThemeMode> themeMode, Optional<Duration> themeAnimationDuration, Optional<Curve> themeAnimationCurve, Optional<Boolean> debugShowMaterialGrid, Optional<Boolean> showPerformanceOverlay, Optional<Boolean> checkerboardRasterCacheImages, Optional<Boolean> checkerboardOffscreenLayers, Optional<Boolean> showSemanticsDebugger, Optional<Boolean> debugShowCheckedModeBanner, Optional<String> restorationScopeId, Optional<Boolean> useInheritedMediaQuery) {
@@ -11656,11 +11656,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String MaterialApp_readBack_initialRoute(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return MaterialAppObjSt.initialRoute(st).getString(0);
+    return memToStr(MaterialAppObjSt.initialRoute(st));
   }
   public String MaterialApp_readBack_title(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return MaterialAppObjSt.title(st).getString(0);
+    return memToStr(MaterialAppObjSt.title(st));
   }
   public ThemeData MaterialApp_readBack_theme(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -11716,7 +11716,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String MaterialApp_readBack_restorationScopeId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return MaterialAppObjSt.restorationScopeId(st).getString(0);
+    return memToStr(MaterialAppObjSt.restorationScopeId(st));
   }
   public boolean MaterialApp_readBack_debugShowMaterialGrid(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -11832,7 +11832,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String FloatingActionButton_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return FloatingActionButtonObjSt.tooltip(st).getString(0);
+    return memToStr(FloatingActionButtonObjSt.tooltip(st));
   }
   public Color FloatingActionButton_readBack_foregroundColor(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -12101,11 +12101,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Navigator_readBack_initialRoute(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return NavigatorObjSt.initialRoute(st).getString(0);
+    return memToStr(NavigatorObjSt.initialRoute(st));
   }
   public String Navigator_readBack_restorationScopeId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return NavigatorObjSt.restorationScopeId(st).getString(0);
+    return memToStr(NavigatorObjSt.restorationScopeId(st));
   }
   public TraversalEdgeBehavior Navigator_readBack_routeTraversalEdgeBehavior(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -12270,7 +12270,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String AlertDialog_readBack_semanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return AlertDialogObjSt.semanticLabel(st).getString(0);
+    return memToStr(AlertDialogObjSt.semanticLabel(st));
   }
   public EdgeInsets AlertDialog_readBack_insetPadding(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -12383,7 +12383,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String TextField_readBack_obscuringCharacter(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextFieldObjSt.obscuringCharacter(st).getString(0);
+    return memToStr(TextFieldObjSt.obscuringCharacter(st));
   }
   public boolean TextField_readBack_obscureText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -12503,7 +12503,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String TextField_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TextFieldObjSt.restorationId(st).getString(0);
+    return memToStr(TextFieldObjSt.restorationId(st));
   }
   public boolean TextField_readBack_scribbleEnabled(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -12665,7 +12665,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String SnackBarAction_readBack_label(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return SnackBarActionObjSt.label(st).getString(0);
+    return memToStr(SnackBarActionObjSt.label(st));
   }
 
   public int snackBarSnackBar(Widget content, Optional<Color> backgroundColor, OptionalDouble elevation, Optional<EdgeInsetsGeometry> margin, Optional<EdgeInsetsGeometry> padding, OptionalDouble width, Optional<ShapeBorder> shape, Optional<HitTestBehavior> hitTestBehavior, Optional<SnackBarBehavior> behavior, Optional<SnackBarAction> action, OptionalDouble actionOverflowThreshold, Optional<Boolean> showCloseIcon, Optional<Color> closeIconColor, Optional<Duration> duration, Optional<Boolean> persist, Optional<Animation> animation, Optional<Runnable> onVisible, Optional<DismissDirection> dismissDirection, Optional<Clip> clipBehavior) {
@@ -12991,7 +12991,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Chip_readBack_deleteButtonTooltipMessage(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ChipObjSt.deleteButtonTooltipMessage(st).getString(0);
+    return memToStr(ChipObjSt.deleteButtonTooltipMessage(st));
   }
   public MaterialTapTargetSize Chip_readBack_materialTapTargetSize(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -13377,7 +13377,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String SingleChildScrollView_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return SingleChildScrollViewObjSt.restorationId(st).getString(0);
+    return memToStr(SingleChildScrollViewObjSt.restorationId(st));
   }
   public ScrollViewKeyboardDismissBehavior SingleChildScrollView_readBack_keyboardDismissBehavior(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -13526,7 +13526,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Checkbox_readBack_semanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CheckboxObjSt.semanticLabel(st).getString(0);
+    return memToStr(CheckboxObjSt.semanticLabel(st));
   }
 
   public int switch_Switch_(boolean value, Optional<Consumer<Boolean>> onChanged, Optional<Color> activeColor, Optional<Color> activeThumbColor, Optional<Color> activeTrackColor, Optional<Color> inactiveThumbColor, Optional<Color> inactiveTrackColor, Optional<Color> thumbColor, Optional<Color> trackColor, Optional<Color> trackOutlineColor, OptionalDouble trackOutlineWidth, Optional<Icon> thumbIcon, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<DragStartBehavior> dragStartBehavior, Optional<Color> focusColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<EdgeInsetsGeometry> padding) {
@@ -13706,7 +13706,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Slider_readBack_label(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return SliderObjSt.label(st).getString(0);
+    return memToStr(SliderObjSt.label(st));
   }
   public Color Slider_readBack_activeColor(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -13788,7 +13788,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Drawer_readBack_semanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DrawerObjSt.semanticLabel(st).getString(0);
+    return memToStr(DrawerObjSt.semanticLabel(st));
   }
   public Clip Drawer_readBack_clipBehavior(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -13827,7 +13827,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Tooltip_readBack_message(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TooltipObjSt.message(st).getString(0);
+    return memToStr(TooltipObjSt.message(st));
   }
   public InlineSpan Tooltip_readBack_richMessage(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -13917,7 +13917,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Tab_readBack_text(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TabObjSt.text(st).getString(0);
+    return memToStr(TabObjSt.text(st));
   }
   public Widget Tab_readBack_child(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -14337,7 +14337,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CheckboxListTile_readBack_checkboxSemanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CheckboxListTileObjSt.checkboxSemanticLabel(st).getString(0);
+    return memToStr(CheckboxListTileObjSt.checkboxSemanticLabel(st));
   }
 
   public int switchListTileSwitchListTile(boolean value, Optional<Consumer<Boolean>> onChanged, Optional<Color> activeColor, Optional<Color> activeThumbColor, Optional<Color> activeTrackColor, Optional<Color> inactiveThumbColor, Optional<Color> inactiveTrackColor, Optional<Color> thumbColor, Optional<Color> trackColor, Optional<Color> trackOutlineColor, Optional<Icon> thumbIcon, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<DragStartBehavior> dragStartBehavior, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Color> tileColor, Optional<Widget> title, Optional<Widget> subtitle, Optional<Boolean> isThreeLine, Optional<Boolean> dense, Optional<EdgeInsetsGeometry> contentPadding, Optional<Widget> secondary, Optional<Boolean> selected, Optional<ListTileControlAffinity> controlAffinity, Optional<ShapeBorder> shape, Optional<Color> selectedTileColor, Optional<VisualDensity> visualDensity, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, Optional<Color> hoverColor, Optional<Boolean> internalAddSemanticForOnTap) {
@@ -14670,7 +14670,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String SelectableText_readBack_data(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return SelectableTextObjSt.data(st).getString(0);
+    return memToStr(SelectableTextObjSt.data(st));
   }
   public TextSpan SelectableText_readBack_textSpan(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -14746,7 +14746,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String SelectableText_readBack_semanticsLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return SelectableTextObjSt.semanticsLabel(st).getString(0);
+    return memToStr(SelectableTextObjSt.semanticsLabel(st));
   }
   public TextWidthBasis SelectableText_readBack_textWidthBasis(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -14990,7 +14990,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String DataColumn_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DataColumnObjSt.tooltip(st).getString(0);
+    return memToStr(DataColumnObjSt.tooltip(st));
   }
   public boolean DataColumn_readBack_numeric(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -15923,11 +15923,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String NavigationDestination_readBack_label(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return NavigationDestinationObjSt.label(st).getString(0);
+    return memToStr(NavigationDestinationObjSt.label(st));
   }
   public String NavigationDestination_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return NavigationDestinationObjSt.tooltip(st).getString(0);
+    return memToStr(NavigationDestinationObjSt.tooltip(st));
   }
   public boolean NavigationDestination_readBack_enabled(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -16054,7 +16054,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String PopupMenuButton_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return PopupMenuButtonObjSt.tooltip(st).getString(0);
+    return memToStr(PopupMenuButtonObjSt.tooltip(st));
   }
   public double PopupMenuButton_readBack_elevation(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -16444,7 +16444,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String MenuItemButton_readBack_semanticsLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return MenuItemButtonObjSt.semanticsLabel(st).getString(0);
+    return memToStr(MenuItemButtonObjSt.semanticsLabel(st));
   }
   public Clip MenuItemButton_readBack_clipBehavior(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -16606,15 +16606,15 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String DatePickerDialog_readBack_cancelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DatePickerDialogObjSt.cancelText(st).getString(0);
+    return memToStr(DatePickerDialogObjSt.cancelText(st));
   }
   public String DatePickerDialog_readBack_confirmText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DatePickerDialogObjSt.confirmText(st).getString(0);
+    return memToStr(DatePickerDialogObjSt.confirmText(st));
   }
   public String DatePickerDialog_readBack_helpText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DatePickerDialogObjSt.helpText(st).getString(0);
+    return memToStr(DatePickerDialogObjSt.helpText(st));
   }
   public DatePickerMode DatePickerDialog_readBack_initialCalendarMode(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -16622,23 +16622,23 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String DatePickerDialog_readBack_errorFormatText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DatePickerDialogObjSt.errorFormatText(st).getString(0);
+    return memToStr(DatePickerDialogObjSt.errorFormatText(st));
   }
   public String DatePickerDialog_readBack_errorInvalidText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DatePickerDialogObjSt.errorInvalidText(st).getString(0);
+    return memToStr(DatePickerDialogObjSt.errorInvalidText(st));
   }
   public String DatePickerDialog_readBack_fieldHintText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DatePickerDialogObjSt.fieldHintText(st).getString(0);
+    return memToStr(DatePickerDialogObjSt.fieldHintText(st));
   }
   public String DatePickerDialog_readBack_fieldLabelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DatePickerDialogObjSt.fieldLabelText(st).getString(0);
+    return memToStr(DatePickerDialogObjSt.fieldLabelText(st));
   }
   public String DatePickerDialog_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DatePickerDialogObjSt.restorationId(st).getString(0);
+    return memToStr(DatePickerDialogObjSt.restorationId(st));
   }
   public Icon DatePickerDialog_readBack_switchToInputEntryModeIcon(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -16710,31 +16710,31 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String TimePickerDialog_readBack_cancelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TimePickerDialogObjSt.cancelText(st).getString(0);
+    return memToStr(TimePickerDialogObjSt.cancelText(st));
   }
   public String TimePickerDialog_readBack_confirmText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TimePickerDialogObjSt.confirmText(st).getString(0);
+    return memToStr(TimePickerDialogObjSt.confirmText(st));
   }
   public String TimePickerDialog_readBack_helpText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TimePickerDialogObjSt.helpText(st).getString(0);
+    return memToStr(TimePickerDialogObjSt.helpText(st));
   }
   public String TimePickerDialog_readBack_errorInvalidText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TimePickerDialogObjSt.errorInvalidText(st).getString(0);
+    return memToStr(TimePickerDialogObjSt.errorInvalidText(st));
   }
   public String TimePickerDialog_readBack_hourLabelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TimePickerDialogObjSt.hourLabelText(st).getString(0);
+    return memToStr(TimePickerDialogObjSt.hourLabelText(st));
   }
   public String TimePickerDialog_readBack_minuteLabelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TimePickerDialogObjSt.minuteLabelText(st).getString(0);
+    return memToStr(TimePickerDialogObjSt.minuteLabelText(st));
   }
   public String TimePickerDialog_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return TimePickerDialogObjSt.restorationId(st).getString(0);
+    return memToStr(TimePickerDialogObjSt.restorationId(st));
   }
   public TimePickerEntryMode TimePickerDialog_readBack_initialEntryMode(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -16794,51 +16794,51 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String DateRangePickerDialog_readBack_cancelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.cancelText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.cancelText(st));
   }
   public String DateRangePickerDialog_readBack_confirmText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.confirmText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.confirmText(st));
   }
   public String DateRangePickerDialog_readBack_saveText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.saveText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.saveText(st));
   }
   public String DateRangePickerDialog_readBack_helpText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.helpText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.helpText(st));
   }
   public String DateRangePickerDialog_readBack_errorInvalidRangeText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.errorInvalidRangeText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.errorInvalidRangeText(st));
   }
   public String DateRangePickerDialog_readBack_errorFormatText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.errorFormatText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.errorFormatText(st));
   }
   public String DateRangePickerDialog_readBack_errorInvalidText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.errorInvalidText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.errorInvalidText(st));
   }
   public String DateRangePickerDialog_readBack_fieldStartHintText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.fieldStartHintText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.fieldStartHintText(st));
   }
   public String DateRangePickerDialog_readBack_fieldEndHintText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.fieldEndHintText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.fieldEndHintText(st));
   }
   public String DateRangePickerDialog_readBack_fieldStartLabelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.fieldStartLabelText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.fieldStartLabelText(st));
   }
   public String DateRangePickerDialog_readBack_fieldEndLabelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.fieldEndLabelText(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.fieldEndLabelText(st));
   }
   public String DateRangePickerDialog_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return DateRangePickerDialogObjSt.restorationId(st).getString(0);
+    return memToStr(DateRangePickerDialogObjSt.restorationId(st));
   }
   public Icon DateRangePickerDialog_readBack_switchToInputEntryModeIcon(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -16915,19 +16915,19 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String InputDatePickerFormField_readBack_errorFormatText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDatePickerFormFieldObjSt.errorFormatText(st).getString(0);
+    return memToStr(InputDatePickerFormFieldObjSt.errorFormatText(st));
   }
   public String InputDatePickerFormField_readBack_errorInvalidText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDatePickerFormFieldObjSt.errorInvalidText(st).getString(0);
+    return memToStr(InputDatePickerFormFieldObjSt.errorInvalidText(st));
   }
   public String InputDatePickerFormField_readBack_fieldHintText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDatePickerFormFieldObjSt.fieldHintText(st).getString(0);
+    return memToStr(InputDatePickerFormFieldObjSt.fieldHintText(st));
   }
   public String InputDatePickerFormField_readBack_fieldLabelText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return InputDatePickerFormFieldObjSt.fieldLabelText(st).getString(0);
+    return memToStr(InputDatePickerFormFieldObjSt.fieldLabelText(st));
   }
   public boolean InputDatePickerFormField_readBack_autofocus(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -16970,7 +16970,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String SearchBar_readBack_hintText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return SearchBarObjSt.hintText(st).getString(0);
+    return memToStr(SearchBarObjSt.hintText(st));
   }
   public Widget SearchBar_readBack_leading(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -17057,11 +17057,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoApp_readBack_initialRoute(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoAppObjSt.initialRoute(st).getString(0);
+    return memToStr(CupertinoAppObjSt.initialRoute(st));
   }
   public String CupertinoApp_readBack_title(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoAppObjSt.title(st).getString(0);
+    return memToStr(CupertinoAppObjSt.title(st));
   }
   public Color CupertinoApp_readBack_color(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -17089,7 +17089,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoApp_readBack_restorationScopeId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoAppObjSt.restorationScopeId(st).getString(0);
+    return memToStr(CupertinoAppObjSt.restorationScopeId(st));
   }
   public boolean CupertinoApp_readBack_useInheritedMediaQuery(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -17198,7 +17198,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoNavigationBar_readBack_previousPageTitle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoNavigationBarObjSt.previousPageTitle(st).getString(0);
+    return memToStr(CupertinoNavigationBarObjSt.previousPageTitle(st));
   }
   public Widget CupertinoNavigationBar_readBack_middle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -17302,7 +17302,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoSliverNavigationBar_readBack_previousPageTitle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoSliverNavigationBarObjSt.previousPageTitle(st).getString(0);
+    return memToStr(CupertinoSliverNavigationBarObjSt.previousPageTitle(st));
   }
   public Widget CupertinoSliverNavigationBar_readBack_middle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -17366,11 +17366,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoTabView_readBack_defaultTitle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoTabViewObjSt.defaultTitle(st).getString(0);
+    return memToStr(CupertinoTabViewObjSt.defaultTitle(st));
   }
   public String CupertinoTabView_readBack_restorationScopeId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoTabViewObjSt.restorationScopeId(st).getString(0);
+    return memToStr(CupertinoTabViewObjSt.restorationScopeId(st));
   }
 
   public int cupertinoButtonCupertinoButton(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> foregroundColor, Optional<Color> disabledColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
@@ -17641,7 +17641,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoSearchTextField_readBack_placeholder(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoSearchTextFieldObjSt.placeholder(st).getString(0);
+    return memToStr(CupertinoSearchTextFieldObjSt.placeholder(st));
   }
   public TextStyle CupertinoSearchTextField_readBack_placeholderStyle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -17693,7 +17693,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoSearchTextField_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoSearchTextFieldObjSt.restorationId(st).getString(0);
+    return memToStr(CupertinoSearchTextFieldObjSt.restorationId(st));
   }
   public boolean CupertinoSearchTextField_readBack_autofocus(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -18302,7 +18302,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoTextField_readBack_placeholder(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoTextFieldObjSt.placeholder(st).getString(0);
+    return memToStr(CupertinoTextFieldObjSt.placeholder(st));
   }
   public TextStyle CupertinoTextField_readBack_placeholderStyle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -18334,7 +18334,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoTextField_readBack_clearButtonSemanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoTextFieldObjSt.clearButtonSemanticLabel(st).getString(0);
+    return memToStr(CupertinoTextFieldObjSt.clearButtonSemanticLabel(st));
   }
   public TextInputAction CupertinoTextField_readBack_textInputAction(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -18370,7 +18370,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoTextField_readBack_obscuringCharacter(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoTextFieldObjSt.obscuringCharacter(st).getString(0);
+    return memToStr(CupertinoTextFieldObjSt.obscuringCharacter(st));
   }
   public boolean CupertinoTextField_readBack_obscureText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -18470,7 +18470,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoTextField_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoTextFieldObjSt.restorationId(st).getString(0);
+    return memToStr(CupertinoTextFieldObjSt.restorationId(st));
   }
   public boolean CupertinoTextField_readBack_scribbleEnabled(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -18547,7 +18547,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoCheckbox_readBack_semanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoCheckboxObjSt.semanticLabel(st).getString(0);
+    return memToStr(CupertinoCheckboxObjSt.semanticLabel(st));
   }
 
   public int cupertinoExpansionTileCupertinoExpansionTile(Widget title, Widget child, Optional<ExpansionTileTransitionMode> transitionMode) {
@@ -18630,7 +18630,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoNavigationBarBackButton_readBack_previousPageTitle(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoNavigationBarBackButtonObjSt.previousPageTitle(st).getString(0);
+    return memToStr(CupertinoNavigationBarBackButtonObjSt.previousPageTitle(st));
   }
 
   public int cupertinoTabBarCupertinoTabBar(List<BottomNavigationBarItem> items, Optional<Consumer<Integer>> onTap, OptionalInt currentIndex, Optional<Color> backgroundColor, Optional<Color> activeColor, Optional<Color> inactiveColor, OptionalDouble iconSize, OptionalDouble height, Optional<Border> border) {
@@ -18709,7 +18709,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String CupertinoTabScaffold_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return CupertinoTabScaffoldObjSt.restorationId(st).getString(0);
+    return memToStr(CupertinoTabScaffoldObjSt.restorationId(st));
   }
 
   public int cupertinoContextMenuCupertinoContextMenu(List<Widget> actions, Widget child, Optional<Boolean> enableHapticFeedback) {
@@ -18890,11 +18890,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String AboutDialog_readBack_applicationName(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return AboutDialogObjSt.applicationName(st).getString(0);
+    return memToStr(AboutDialogObjSt.applicationName(st));
   }
   public String AboutDialog_readBack_applicationVersion(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return AboutDialogObjSt.applicationVersion(st).getString(0);
+    return memToStr(AboutDialogObjSt.applicationVersion(st));
   }
   public Widget AboutDialog_readBack_applicationIcon(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -18902,7 +18902,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String AboutDialog_readBack_applicationLegalese(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return AboutDialogObjSt.applicationLegalese(st).getString(0);
+    return memToStr(AboutDialogObjSt.applicationLegalese(st));
   }
 
   public int focusFocus(Widget child, Optional<Boolean> autofocus, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> canRequestFocus, Optional<Boolean> skipTraversal, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Boolean> includeSemantics, Optional<String> debugLabel) {
@@ -18953,7 +18953,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Focus_readBack_debugLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return FocusObjSt.debugLabel(st).getString(0);
+    return memToStr(FocusObjSt.debugLabel(st));
   }
 
   public int focusScopeFocusScope(Widget child, Optional<Boolean> autofocus, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> canRequestFocus, Optional<Boolean> skipTraversal, Optional<String> debugLabel, Optional<Boolean> includeSemantics, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable) {
@@ -19127,7 +19127,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String Image_readBack_semanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ImageObjSt.semanticLabel(st).getString(0);
+    return memToStr(ImageObjSt.semanticLabel(st));
   }
   public boolean Image_readBack_excludeFromSemantics(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -19148,7 +19148,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String ImageIcon_readBack_semanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return ImageIconObjSt.semanticLabel(st).getString(0);
+    return memToStr(ImageIconObjSt.semanticLabel(st));
   }
   public boolean ImageIcon_readBack_useOriginalColors(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -21390,7 +21390,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String FadeInImage_readBack_imageSemanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return FadeInImageObjSt.imageSemanticLabel(st).getString(0);
+    return memToStr(FadeInImageObjSt.imageSemanticLabel(st));
   }
   public FadeInImageTransition FadeInImage_readBack_transition(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -21435,7 +21435,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String RawImage_readBack_debugImageLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return RawImageObjSt.debugImageLabel(st).getString(0);
+    return memToStr(RawImageObjSt.debugImageLabel(st));
   }
   public double RawImage_readBack_width(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -21877,11 +21877,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String RefreshIndicator_readBack_semanticsLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return RefreshIndicatorObjSt.semanticsLabel(st).getString(0);
+    return memToStr(RefreshIndicatorObjSt.semanticsLabel(st));
   }
   public String RefreshIndicator_readBack_semanticsValue(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return RefreshIndicatorObjSt.semanticsValue(st).getString(0);
+    return memToStr(RefreshIndicatorObjSt.semanticsValue(st));
   }
   public double RefreshIndicator_readBack_strokeWidth(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -22188,7 +22188,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String RawChip_readBack_deleteButtonTooltipMessage(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return RawChipObjSt.deleteButtonTooltipMessage(st).getString(0);
+    return memToStr(RawChipObjSt.deleteButtonTooltipMessage(st));
   }
   public double RawChip_readBack_pressElevation(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -22212,7 +22212,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String RawChip_readBack_tooltip(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return RawChipObjSt.tooltip(st).getString(0);
+    return memToStr(RawChipObjSt.tooltip(st));
   }
   public BorderSide RawChip_readBack_side(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -22421,7 +22421,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
 
   public String FormField_readBack_forceErrorText(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return FormFieldObjSt.forceErrorText(st).getString(0);
+    return memToStr(FormFieldObjSt.forceErrorText(st));
   }
   public boolean FormField_readBack_enabled(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -22433,7 +22433,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String FormField_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return FormFieldObjSt.restorationId(st).getString(0);
+    return memToStr(FormFieldObjSt.restorationId(st));
   }
 
   public SnapshotMode SnapshotWidget_readBack_mode(Object __stObj) {
@@ -22635,7 +22635,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   }
   public String NestedScrollView_readBack_restorationId(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return NestedScrollViewObjSt.restorationId(st).getString(0);
+    return memToStr(NestedScrollViewObjSt.restorationId(st));
   }
 
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
@@ -22768,7 +22768,7 @@ MemorySegment ptrPointerExitEventListenerFn(Consumer<PointerExitEvent> jFn) {
 }
 MemorySegment ptrVoidCallbackcharPtrFn(Consumer<String> jFn) {
   return VoidCallbackcharPtrFFI.allocate((s) -> {
-    jFn.accept(s.getString(0));
+    jFn.accept(memToStr(s));
   }, arena);
 }
 MemorySegment ptrPointerHoverEventListenerFn(Consumer<PointerHoverEvent> jFn) {
@@ -22940,7 +22940,7 @@ MemorySegment ptrGenerateAppTitleFn(Function<BuildContext, String> jFn) {
 }
 <T> MemorySegment ptrValueChangedForStringFn(Consumer<String> jFn) {
   return ValueChangedForStringFFI.allocate((value) -> {
-    jFn.accept(value.getString(0));
+    jFn.accept(memToStr(value));
   }, arena);
 }
 MemorySegment ptrGestureTapCallbackFn(Runnable jFn) {
@@ -23217,7 +23217,7 @@ MemorySegment ptrMoveCursorHandlerFn(Consumer<Boolean> jFn) {
 }
 MemorySegment ptrSetTextHandlerFn(Consumer<String> jFn) {
   return SetTextHandlerFFI.allocate((text) -> {
-    jFn.accept(text.getString(0));
+    jFn.accept(memToStr(text));
   }, arena);
 }
 MemorySegment ptrAsyncCallbackFn(Supplier<Future<Void>> jFn) {
@@ -23256,12 +23256,12 @@ MemorySegment ptrRefreshCallbackFn(Supplier<Future<Void>> jFn) {
 }
 <T> MemorySegment ptrFormFieldSetterForStringFn(Consumer<String> jFn) {
   return FormFieldSetterForStringFFI.allocate((newValue) -> {
-    jFn.accept(newValue.getString(0));
+    jFn.accept(memToStr(newValue));
   }, arena);
 }
 <T> MemorySegment ptrFormFieldValidatorForStringFn(Function<String, String> jFn) {
   return FormFieldValidatorForStringFFI.allocate((value) -> {
-    final var jFnRet = jFn.apply(value.getString(0));
+    final var jFnRet = jFn.apply(memToStr(value));
     return arena.allocateFrom(jFnRet);
   }, arena);
 }
