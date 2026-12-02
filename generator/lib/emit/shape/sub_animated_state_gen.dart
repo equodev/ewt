@@ -19,14 +19,17 @@ class SubAnimatedStateGen extends SubclassGen {
 
   @override
   void emitStateWidgetAccessor() {
-    // SubAnimatedState's widget() throws on web (the SubStatefulWidget
-    // wrapper for animated states isn't synthesized by EwtWebCapture yet);
-    // still emits the accessor + struct field for consistent shape.
+    // On the comm path EwtWebCapture hands the state its owning widget (setWebWidget) before
+    // initState, exactly as for SubState, so widget() returns it; only a state outside any
+    // captured region has none.
     ctx.objectsHFile.writeln('  DartObj (*widget)(void);');
     ctx.javaFile
       ..writeln('  @SuppressWarnings("unchecked")')
       ..writeln('  public T widget() {')
-      ..writeln('    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("subAnimatedStateWidget not supported on web");')
+      ..writeln('    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {')
+      ..writeln('      if (webWidget != null) return (T) webWidget;')
+      ..writeln('      throw new UnsupportedOperationException("subAnimatedStateWidget: no owning widget outside a captured region");')
+      ..writeln('    }')
       // java-11 split: on FFM (java22) delegate to the impl, which reads the widget from the state's
       // struct via its id->struct map.
       ..writeln('    return (T) (NativeObj) new NativeObj.Base() {{ this.id = factories.subAnimatedStateWidget(getId()); }};')
