@@ -110,6 +110,14 @@ class WidgetConstructorsBase implements AutoCloseable {
     return out;
   }
 
+  /// Reads a `char*` as a Java String; a NULL pointer (a null Dart `String?`) reads as null.
+  static String memToStr(MemorySegment ptr) {
+    if (ptr == null || MemorySegment.NULL.equals(ptr)) {
+      return null;
+    }
+    return ptr.getString(0);
+  }
+
   static List<String> memToStrList(MemorySegment ptr) {
     List<String> list = new ArrayList<>();
     for (int i = 0; ; i++) {
