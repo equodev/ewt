@@ -1,0 +1,14 @@
+# The tool versions baked into the CI image (.docker/Dockerfile), included by .gitlab-ci.yml.
+#
+# They live next to the Dockerfile, not in .gitlab-ci.yml, so that the image is rebuilt only when
+# its inputs change: build_docker_image and the workflow rule that gives an MR its own image tag
+# both watch .docker/** (ewt#77). Watching .gitlab-ci.yml instead rebuilt the image (~12 min, on
+# the critical path) on every unrelated CI edit.
+#
+# FLUTTER_SDK is part of the image name (see FLUTTER_IMAGE_TAG), so a bump pulls a new image and
+# leaves the old one in place for branches that have not rebased yet. The macOS and Windows VM
+# images carry their own Flutter (.ci/shared-templates.yml): bump them together.
+variables:
+  FLUTTER_SDK: "3.50.1"
+  # jextract 25, used by :ewt.api:jextract. The tarball must unpack to jextract-25/.
+  JEXTRACT_URL: "https://download.java.net/java/early_access/jextract/25/2/openjdk-25-jextract+2-4_linux-x64_bin.tar.gz"

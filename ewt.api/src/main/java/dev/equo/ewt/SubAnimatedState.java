@@ -80,7 +80,10 @@ public abstract class SubAnimatedState<T extends StatefulWidget> extends State<T
   }
   @SuppressWarnings("unchecked")
   public T widget() {
-    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("subAnimatedStateWidget not supported on web");
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      if (webWidget != null) return (T) webWidget;
+      throw new UnsupportedOperationException("subAnimatedStateWidget: no owning widget outside a captured region");
+    }
     return (T) (NativeObj) new NativeObj.Base() {{ this.id = factories.subAnimatedStateWidget(getId()); }};
   }
   private SubStatefulWidget webWidget;

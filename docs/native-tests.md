@@ -34,7 +34,7 @@ work does not need xvfb or the Flutter runtime. In CI the same command runs
 under `xvfb-run -a` in the `ewt_native_render` job.
 
 **The job is soft-gated (`allow_failure: true`) for now** — it runs and
-uploads reports on every MR but does not block `ewt_build`. It becomes a
+uploads reports on every MR but does not block the `ewt_build:*` jobs. It becomes a
 hard gate once the slow frames described under "Coverage today" are
 explained.
 
@@ -109,14 +109,14 @@ policy described in ADR-0009.
 The numbers move with every widget added; the suite itself reports them.
 At the time of writing:
 
-- **269 widgets** get a variant catalog, for **1045 variants** — a mix of
+- **316 widgets** get a variant catalog, for **1115 variants** — a mix of
   `_required`, `_allSet`, `_boundary` and `_callbackWired` entries depending
   on which apply to each widget.
-- **104 widgets** EWT generates have no variant at all. Each one shows up in
+- **57 widgets** EWT generates have no variant at all. Each one shows up in
   the report as a skipped test, `<Widget>/no variant`, whose message is the
   reason the generator gave (a required param with no sample, a factory on
   the deny-list, a widget that cannot be mounted on its own). "0 failed"
-  therefore always reads next to "104 skipped": the green variants do not
+  therefore always reads next to "57 skipped": the green variants do not
   speak for those widgets.
 - Each variant runs through the full mount+layout+paint+capture cycle.
 

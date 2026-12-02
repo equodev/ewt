@@ -1,0 +1,41 @@
+name: ewt_swingevolve_app
+description: "EWT-owned combined app for the EWT ↔ Swing-Evolve same-surface integration."
+# The EWT-owned root of the combined Flutter binary (dependency direction EWT → Swing-Evolve):
+# it depends on Swing-Evolve's flutter-lib (package: swingflutter) AND EWT's pure-Dart web
+# decoders, so ONE binary contains both Dart trees. Its main() installs the EWT foreign-region
+# provider, then runs Swing-Evolve's main(). Swing-Evolve is always out-of-process (WebSocket),
+# so there is no FFM/ffigen dependency here — EWT renders over comm on every target.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Swing-Evolve's Flutter side (the mirror + the foreignRegionBuilder hook). EWT → Swing-Evolve.
+  # A git dependency on a ref, the contract swing-evolve documents for a host (its
+  # flutter-lib/pubspec.yaml). This ref is only the default: `:ewt.api:prepareSwingEvolveApp`
+  # writes a (gitignored) pubspec_overrides.yaml naming the ref that matches the swing-evolve Java
+  # artifact being packaged (-PswingEvolveRef, else v<swingEvolveVersion>), so the client's Dart and
+  # the -javaagent jar are always the same swing-evolve. Until swing-evolve releases ForeignRegion
+  # (its MR !104), the default is that MR's branch; switch it to the release tag then.
+  swingflutter:
+    git:
+      url: git@gitlab.com:maketechnology/equo/swing-evolve.git
+      ref: feat/foreign-region-mount
+      path: flutter-lib
+
+  # Pure-Dart web/comm decoders (no ffi) — the EWT subtree is rebuilt from EwtNode JSON.
+  widgets_web:
+    path: ../widgets_web
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,3 +1,6 @@
+import java.net.URI
+import java.security.MessageDigest
+import java.util.zip.ZipFile
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -374,6 +377,370 @@ if (!evolveAvailable) {
     tasks.named<JavaCompile>("compileTestJava") {
         exclude("org/eclipse/swt/widgets/EwtWidget*Test.java")
         exclude("dev/equo/ewt/evolve/SerializerArrayParseTest.java")
+    }
+}
+
+// --- EWT ↔ Swing-Evolve integration (#59, ADR-0010, packaging: docs/adr/0012-ewt-swing-evolve-packaging.md) ---
+// The comm-only mirror of the `evolve` source set: SwingEvolveComm + EwtSwingRegion, which drive an
+// EWT subtree into a swing-evolve ForeignRegion over comm (no FFM). swing-evolve is consumed the way
+// any host consumes it: the published Maven artifact dev.equo.swing:swing-evolve:<version> (the
+// shadow jar a host passes as -javaagent), compileOnly here.
+//
+// Enabled by ONE of (base ewt.api builds without either):
+//   -PswingEvolveVersion=<v>   resolve dev.equo.swing:swing-evolve:<v> (production path; packaging
+//                              tasks below only exist in this mode, since the artifact pins <v>).
+//                              Repository: swing-evolve's GitLab Maven registry (needs a token, see
+//                              swingEvolveRegistry below), or -PswingEvolveRepo=mavenLocal for a
+//                              `:dist:publishToMavenLocal` of an unreleased swing-evolve branch.
+//   -PswingEvolveHome=<path>   legacy dev loop: compile against a swing-evolve checkout's loose
+//                              module jars (swing-lib/<module>/build/libs). No packaging.
+val swingEvolveVersion: String? = (findProperty("swingEvolveVersion") as String?)?.takeIf { it.isNotEmpty() }
+val swingEvolveRepo: String = (findProperty("swingEvolveRepo") as String?)?.takeIf { it.isNotEmpty() } ?: "gitlab"
+val swingEvolveHomeProp: String? = (findProperty("swingEvolveHome") as String?)?.takeIf { it.isNotEmpty() }
+
+// swing-evolve's release registry (its swing-lib/build.gradle.kts `releaseRegistry`). It is private:
+//   -PswingEvolveToken=<token> or env SWING_EVOLVE_TOKEN  → sent as a Private-Token header (a PAT with
+//                                                           read_api; -PswingEvolveTokenHeader=Deploy-Token
+//                                                           for a deploy token);
+//   otherwise in CI, CI_JOB_TOKEN as a Job-Token header    → needs ewt in swing-evolve's job token allowlist.
+val swingEvolveRegistry = "https://gitlab.com/api/v4/projects/84343573/packages/maven"
+
+val swingEvolveJars: FileCollection = when {
+    swingEvolveVersion != null -> {
+        repositories {
+            // exclusiveContent: dev.equo.swing is looked up ONLY here (never on Maven Central), and
+            // nothing else is looked up here.
+            exclusiveContent {
+                forRepository {
+                    if (swingEvolveRepo == "mavenLocal") mavenLocal()
+                    else maven {
+                        name = "SwingEvolve"
+                        url = uri(swingEvolveRegistry)
+                        val token = (findProperty("swingEvolveToken") as String?) ?: System.getenv("SWING_EVOLVE_TOKEN")
+                        val jobToken = System.getenv("CI_JOB_TOKEN")
+                        if (token != null || jobToken != null) {
+                            credentials(HttpHeaderCredentials::class) {
+                                name = if (token != null) (findProperty("swingEvolveTokenHeader") as String?) ?: "Private-Token"
+                                       else "Job-Token"
+                                value = token ?: jobToken
+                            }
+                            authentication { create<HttpHeaderAuthentication>("header") }
+                        }
+                    }
+                }
+                filter { includeGroup("dev.equo.swing") }
+            }
+        }
+        val swingEvolve by configurations.creating {
+            isCanBeConsumed = false
+            isTransitive = false   // the shadow jar carries (relocated) every dependency it has
+        }
+        dependencies { swingEvolve("dev.equo.swing:swing-evolve:$swingEvolveVersion") }
+        swingEvolve
+    }
+    else -> {
+        // Legacy: -PswingEvolveHome, else probe the conventional dev layouts for a checkout that
+        // actually holds swing-evolve (swing-lib/).
+        val home = swingEvolveHomeProp?.let { rootProject.projectDir.resolve(it) }
+            ?: listOf("../swing-evolve", "../../swing-evolve", "../../../swing-evolve", "../../../../swing-evolve")
+                .map { rootProject.projectDir.resolve(it) }
+                .firstOrNull { it.resolve("swing-lib").isDirectory }
+        // Whatever version the checkout builds, one per module; the -sources/-javadoc jars are not classpath.
+        fun moduleJar(module: String): File? =
+            home?.resolve("swing-lib/$module/build/libs")
+                ?.listFiles { f -> f.name.startsWith("$module-") && f.name.endsWith(".jar") &&
+                    !f.name.endsWith("-sources.jar") && !f.name.endsWith("-javadoc.jar") }
+                ?.maxByOrNull { it.lastModified() }
+        if (moduleJar("engine") == null) files()
+        else files(listOf("engine", "bridge", "repaint", "laf", "toolkit", "modpatch", "graphics").mapNotNull { moduleJar(it) })
+    }
+}
+val swingEvolveAvailable = swingEvolveVersion != null || !swingEvolveJars.isEmpty
+
+if (swingEvolveAvailable) {
+    // Compile against the foreign-free release-11 core (compileCore11), NOT the full compileJava
+    // output: this layer uses only core types, and at run time it sits on the release-11 core on
+    // JDK 21+ (swing-evolve's own floor). This also sidesteps the FFM layer.
+    val core11Classes = files(layout.buildDirectory.dir("classes/java/core11"))
+    val swingevolve by sourceSets.creating {
+        compileClasspath += core11Classes + sourceSets.main.get().compileClasspath + swingEvolveJars
+        runtimeClasspath += core11Classes + swingEvolveJars
+    }
+    tasks.named<JavaCompile>("compileSwingevolveJava") {
+        dependsOn("compileCore11")
+        options.release.set(17)
+    }
+}
+
+if (swingEvolveVersion != null) {
+    val seVersion: String = swingEvolveVersion
+    val hostOs = System.getProperty("os.name").lowercase()
+    val hostArch = System.getProperty("os.arch").lowercase().let {
+        if (it.contains("aarch64") || it.contains("arm64")) "aarch64" else "x86_64"
+    }
+    val hostOsName = when {
+        hostOs.contains("linux") -> "linux"
+        hostOs.contains("win") -> "windows"
+        hostOs.contains("mac") -> "macos"
+        else -> throw GradleException("Unsupported OS: $hostOs")
+    }
+    // The platform the combined client is built for, in swing-evolve's own classifier vocabulary
+    // (linux-x86_64, macos-aarch64, macos-x86_64, windows-x86_64 — its standalone jars'), so the two
+    // projects name a platform the same way. -PswingEvolvePlatform overrides (CI: the two mac arches).
+    val sePlatform: String = (findProperty("swingEvolvePlatform") as String?)?.takeIf { it.isNotEmpty() }
+        ?: "$hostOsName-$hostArch"
+    val seOs = sePlatform.substringBefore('-')
+    val seArch = sePlatform.substringAfter('-')
+    val (seWs, seOsgiOs) = when (seOs) {
+        "linux" -> "gtk" to "linux"
+        "windows" -> "win32" to "win32"
+        "macos" -> "cocoa" to "macosx"
+        else -> throw GradleException("Unsupported -PswingEvolvePlatform=$sePlatform")
+    }
+
+    // The combined client's Dart side follows swing-evolve's contract for a host (flutter-lib/pubspec.yaml):
+    // swingflutter as a git dependency on a ref. pubspec.yaml names the default (an unreleased branch
+    // until swing-evolve tags a release with ForeignRegion); the build overrides it so the client's
+    // Dart is the SAME swing-evolve as the Java artifact the POM pins:
+    //   -PswingEvolveRef=<tag|branch|sha>  else v<swingEvolveVersion> for a release version (x.y.z),
+    //                                      else the pubspec.yaml default;
+    //   -PswingEvolveGitUrl=<url>          the repository (CI: an https URL carrying a token);
+    //   -PswingEvolveFlutterLib=<path>     dev only: a local flutter-lib checkout instead of git.
+    val seGitUrl: String = (findProperty("swingEvolveGitUrl") as String?)?.takeIf { it.isNotEmpty() }
+        ?: "git@gitlab.com:maketechnology/equo/swing-evolve.git"
+    val seRef: String? = (findProperty("swingEvolveRef") as String?)?.takeIf { it.isNotEmpty() }
+        ?: seVersion.takeIf { Regex("""^\d+\.\d+\.\d+$""").matches(it) }?.let { "v$it" }
+    val seFlutterLib: File? = (findProperty("swingEvolveFlutterLib") as String?)?.takeIf { it.isNotEmpty() }
+        ?.let { rootProject.projectDir.resolve(it) }
+
+    val seAppDir = rootProject.projectDir.resolve("swing-evolve-app")
+    val seFlutter = if (hostOsName == "windows") "flutter.bat" else "flutter"
+    // Where `flutter build <os> --release` leaves the app, and the client.properties `binary` inside
+    // the archive (whose single top-level entry is the app directory itself, as swing-evolve packs it).
+    val seClientApp: File = when (seOs) {
+        "linux" -> seAppDir.resolve("build/linux/${if (seArch == "aarch64") "arm64" else "x64"}/release/bundle")
+        "macos" -> seAppDir.resolve("build/macos/Build/Products/Release/swingflutter.app")
+        else -> seAppDir.resolve("build/windows/x64/runner/Release")
+    }
+    val seClientBinary = when (seOs) {
+        "linux" -> "bundle/swingflutter"
+        "macos" -> "swingflutter.app/Contents/MacOS/swingflutter"
+        else -> "Release/swingflutter.exe"
+    }
+    val seWebDir = seAppDir.resolve("build/web")
+    val seStaging = layout.buildDirectory.dir("swing-evolve-client")
+
+    // 1) Resolve swing-evolve-app against the pinned swingflutter, then copy the platform runner and
+    //    the web page template from THAT swingflutter: the runner is swing-evolve's, not `flutter
+    //    create`'s (it owns the window chrome, secondary windows and the tray, and the binary stays
+    //    `swingflutter`, the name BundledClient's properties point at).
+    val prepareSwingEvolveApp = tasks.register("prepareSwingEvolveApp") {
+        group = "swing-evolve"
+        description = "Resolve swing-evolve-app against the pinned swingflutter and copy its runner + web template."
+        outputs.upToDateWhen { false }   // a branch ref moves; always re-resolve
+        doLast {
+            val overrides = seAppDir.resolve("pubspec_overrides.yaml")
+            val source = when {
+                seFlutterLib != null -> "    path: ${seFlutterLib.absolutePath}\n"
+                seRef != null -> "    git:\n      url: $seGitUrl\n      ref: $seRef\n      path: flutter-lib\n"
+                else -> null
+            }
+            if (source == null) overrides.delete()
+            else overrides.writeText("# Generated by :ewt.api:prepareSwingEvolveApp — do not edit (gitignored).\n" +
+                "dependency_overrides:\n  swingflutter:\n$source")
+            // `upgrade swingflutter`, not `get`: a branch ref resolves to its current head, not to the
+            // commit a previous local resolution locked.
+            exec {
+                workingDir = seAppDir
+                commandLine(seFlutter, "pub", "upgrade", "swingflutter")
+            }
+            @Suppress("UNCHECKED_CAST")
+            val packages = (groovy.json.JsonSlurper().parse(seAppDir.resolve(".dart_tool/package_config.json"))
+                as Map<String, Any>)["packages"] as List<Map<String, String>>
+            val uri = packages.first { it["name"] == "swingflutter" }.getValue("rootUri")
+            val flutterLib = if (uri.startsWith("file:")) file(URI(uri))
+                else seAppDir.resolve(".dart_tool").resolve(uri).normalize()
+            for (dir in listOf(seOs, "web")) {
+                delete(seAppDir.resolve(dir))
+                copy { from(flutterLib.resolve(dir)); into(seAppDir.resolve(dir)) }
+            }
+            // Provenance for client.properties: the version pubspec names, and the commit pub locked.
+            val lock = seAppDir.resolve("pubspec.lock").readText()
+            val entry = Regex("""\n  swingflutter:\n((?: {4}.*\n)+)""").find(lock)?.groupValues?.get(1) ?: ""
+            val commit = Regex("""resolved-ref: "?([0-9a-f]+)"?""").find(entry)?.groupValues?.get(1) ?: "local"
+            val dartVersion = Regex("""version: "?([^"\s]+)"?""").find(entry)?.groupValues?.get(1) ?: "?"
+            if (dartVersion.substringBefore('-') != seVersion.substringBefore('-'))
+                logger.warn("swingflutter resolved $dartVersion, but the Java artifact is swing-evolve $seVersion " +
+                    "(fine for a local build of an unreleased branch; a release must use the matching tag).")
+            seStaging.get().asFile.mkdirs()
+            seStaging.get().file("provenance.properties").asFile.writeText(
+                "swingEvolveVersion=$seVersion\nswingEvolveRef=${seRef ?: seFlutterLib ?: "pubspec.yaml"}\n" +
+                "swingEvolveCommit=$commit\nswingflutterVersion=$dartVersion\n")
+            logger.lifecycle("swing-evolve-app: swingflutter $dartVersion @ $commit (runner from $flutterLib)")
+        }
+    }
+
+    // 2) The combined client, built on the platform it is for. --no-tree-shake-icons: the EWT subtree
+    //    picks its Icons.* in Java at run time, so tree shaking would drop every glyph Dart never names.
+    //    No --dart-define=commPort: BundledClient passes --commPort=<port> to the binary it starts.
+    val buildSwingEvolveClient = tasks.register<Exec>("buildSwingEvolveClient") {
+        group = "swing-evolve"
+        description = "Build the EWT+swing-evolve combined desktop client (release) for $sePlatform."
+        dependsOn(prepareSwingEvolveApp)
+        workingDir = seAppDir
+        commandLine(seFlutter, "build", seOs, "--release", "--no-tree-shake-icons")
+        doFirst {
+            if (seOs != hostOsName || (seOs == "linux" && seArch != hostArch))
+                throw GradleException("The $sePlatform client is built on $sePlatform (this host is $hostOsName-$hostArch).")
+        }
+    }
+
+    // The web client (served by swing-evolve's WebClient under -Dswing.evolve.client=web), built the
+    // way swing-evolve builds its own: release, CanvasKit served locally (--no-web-resources-cdn).
+    val buildSwingEvolveWebClient = tasks.register<Exec>("buildSwingEvolveWebClient") {
+        group = "swing-evolve"
+        description = "Build the EWT+swing-evolve combined web client (release)."
+        dependsOn(prepareSwingEvolveApp)
+        mustRunAfter(buildSwingEvolveClient)
+        workingDir = seAppDir
+        commandLine(seFlutter, "build", "web", "--release", "--no-tree-shake-icons", "--no-web-resources-cdn")
+    }
+
+    // 3) client.tar.gz + client.properties, in the format swing-evolve's BundledClient reads (its
+    //    swing-lib/dist :clientArchive / :clientProperties): tar keeps the symlinks and modes an app
+    //    bundle needs. The id names the unpack directory in the user's cache, so it must change with
+    //    the content: ewt-<ewtVer>-se-<seVer>-<platform>-<sha256 prefix of the archive>.
+    val swingEvolveClientArchive = tasks.register<Exec>("swingEvolveClientArchive") {
+        group = "swing-evolve"
+        dependsOn(buildSwingEvolveClient)
+        val out = seStaging.map { it.file("client/client.tar.gz") }
+        inputs.dir(seClientApp)
+        outputs.file(out)
+        doFirst { out.get().asFile.parentFile.mkdirs() }
+        commandLine("tar", "--exclude=*.lib", "-czf", out.get().asFile.absolutePath,
+            "-C", seClientApp.parentFile.absolutePath, seClientApp.name)
+    }
+    val swingEvolveClientProperties = tasks.register("swingEvolveClientProperties") {
+        group = "swing-evolve"
+        dependsOn(swingEvolveClientArchive)
+        val archive = seStaging.map { it.file("client/client.tar.gz") }
+        val out = seStaging.map { it.file("client/client.properties") }
+        inputs.file(archive)
+        outputs.file(out)
+        doLast {
+            val digest = MessageDigest.getInstance("SHA-256").digest(archive.get().asFile.readBytes())
+            val provenance = seStaging.get().file("provenance.properties").asFile.readText()
+            out.get().asFile.writeText(listOf(
+                "platform=$sePlatform",
+                "archive=client.tar.gz",
+                "binary=$seClientBinary",
+                "id=ewt-${project.version}-se-$seVersion-$sePlatform-" +
+                    digest.joinToString("") { "%02x".format(it) }.take(16),
+                "ewtVersion=${project.version}",
+            ).joinToString("\n", postfix = "\n") + provenance)
+        }
+    }
+
+    // 4) The integration artifact dev.equo:ewt-swing-evolve:<ewtVer>:<platform>. On the application's
+    //    class path BEFORE the -javaagent swing-evolve jar (which the JVM appends last), so its
+    //    dev/equo/swing/{client,web}/ shadow the plain jar's (which carries none) and the agent starts
+    //    the COMBINED client. Contents:
+    //      - the EWT core at release 11 (compileCore11) WITHOUT the FFM layer and WITHOUT
+    //        META-INF/services/dev.equo.ewt.NativeFactoryProvider: on JDK >= 22 Bootstrap would
+    //        otherwise ServiceLoad a provider class that is not in the jar (ServiceConfigurationError).
+    //        swing-evolve's client is another process, so EWT is always comm here.
+    //      - the swingevolve layer, without the samples;
+    //      - the combined desktop client for one platform + the combined web client.
+    //    Its POM depends on the EXACT swing-evolve it was built against (plain, no classifier: the
+    //    standalone platform jars would put a stock client on the class path).
+    val ewtSwingEvolveJar = tasks.register<Jar>("ewtSwingEvolveJar") {
+        group = "swing-evolve"
+        description = "Package dev.equo:ewt-swing-evolve (EWT core + swingevolve layer + combined clients) for $sePlatform."
+        archiveBaseName.set("ewt-swing-evolve")
+        archiveClassifier.set(sePlatform)
+        dependsOn(compileCore11, "compileSwingevolveJava", swingEvolveClientProperties, buildSwingEvolveWebClient)
+        from(compileCore11.map { it.destinationDirectory })
+        from(sourceSets["swingevolve"].output.classesDirs) { exclude("**/*Sample.class", "**/*Sample$*.class") }
+        from(seStaging.map { it.dir("client") }) { into("dev/equo/swing/client") }
+        from(seWebDir) { into("dev/equo/swing/web") }
+        // Never ship the FFM half, even if a future change widens the inputs above.
+        exclude("META-INF/services/dev.equo.ewt.NativeFactoryProvider")
+        exclude(ffmLayerClassPatterns)
+        manifest {
+            attributes(
+                "Bundle-ManifestVersion" to 2,
+                "Bundle-Name" to "EWT to Swing-Evolve integration",
+                "Bundle-Vendor" to "Equo Tech, Inc.",
+                // Per-platform identity (the jar carries a native client), as ewt-evolve's fragments.
+                "Bundle-SymbolicName" to "dev.equo.ewt.swingevolve.$seWs.$seOsgiOs.$seArch",
+                "Bundle-Version" to qualifiedOsgiVersion(project.version.toString()),
+                "Eclipse-PlatformFilter" to "(& (osgi.ws=$seWs) (osgi.os=$seOsgiOs) (osgi.arch=$seArch) )",
+                "Eclipse-BundleShape" to "jar",
+                // The exact swing-evolve this was built against (wrapped as a bundle by ewt-swing-evolve-p2).
+                "Require-Bundle" to "dev.equo.swing.evolve;bundle-version=\"[${osgiVersion(seVersion)},${osgiVersion(seVersion)}]\"",
+                "Export-Package" to "dev.equo.ewt,dev.equo.ewt.util,dev.equo.ewt.swingevolve",
+                "Automatic-Module-Name" to "dev.equo.ewt.swingevolve",
+                "Implementation-Title" to "ewt-swing-evolve",
+                "Implementation-Version" to project.version.toString(),
+                "Swing-Evolve-Version" to seVersion,
+            )
+        }
+        doFirst {
+            if (!seWebDir.resolve("index.html").isFile)
+                throw GradleException("No combined web client at $seWebDir (run :ewt.api:buildSwingEvolveWebClient).")
+        }
+        doLast {
+            ZipFile(archiveFile.get().asFile).use { jar ->
+                val bad = jar.entries().asSequence().map { it.name }.filter {
+                    it == "META-INF/services/dev.equo.ewt.NativeFactoryProvider" || it.startsWith("dev/equo/ewt/ffm/") ||
+                        it.startsWith("META-INF/versions/") || it.startsWith("native/")
+                }.toList()
+                if (bad.isNotEmpty()) throw GradleException("ewt-swing-evolve must be FFM-free, but carries: $bad")
+                for (need in listOf("dev/equo/swing/client/client.tar.gz", "dev/equo/swing/client/client.properties",
+                        "dev/equo/swing/web/index.html", "dev/equo/ewt/swingevolve/EwtSwingRegion.class"))
+                    if (jar.getEntry(need) == null) throw GradleException("ewt-swing-evolve is missing $need")
+            }
+        }
+    }
+
+    // The sample classes, as their own small jar: what a consumer's application is in the production
+    // recipe (swing-evolve-app/RUNNING.md). Not published.
+    tasks.register<Jar>("swingEvolveSamplesJar") {
+        group = "swing-evolve"
+        archiveBaseName.set("ewt-swing-evolve-samples")
+        from(sourceSets["swingevolve"].output.classesDirs) { include("**/*Sample.class", "**/*Sample$*.class") }
+    }
+
+    publishing {
+        publications {
+            create<MavenPublication>("ewtSwingEvolve") {
+                groupId = "dev.equo"
+                artifactId = "ewt-swing-evolve"
+                version = project.version.toString()
+                // The built file, not the task (as ewtEvolve): a CI publish job restores the jar
+                // built on its platform instead of rebuilding the client.
+                artifact(file("build/libs/ewt-swing-evolve-${project.version}-$sePlatform.jar")) {
+                    classifier = sePlatform
+                }
+                pom {
+                    name.set("EWT ↔ Swing-Evolve integration")
+                    description.set("EWT core (comm) + EwtSwingRegion + the combined EWT+swing-evolve " +
+                        "client (desktop $sePlatform + web), for a Swing app run under the swing-evolve " +
+                        "-javaagent $seVersion.")
+                    withXml {
+                        val deps = asNode().appendNode("dependencies")
+                        val dep = deps.appendNode("dependency")
+                        dep.appendNode("groupId", "dev.equo.swing")
+                        dep.appendNode("artifactId", "swing-evolve")
+                        // The exact version the client's Dart was built from (the jar also records it as
+                        // Swing-Evolve-Version). A plain version, not a [v] range: a range makes Maven
+                        // fetch repository metadata, and the jar a host runs is its -javaagent anyway.
+                        dep.appendNode("version", seVersion)
+                        dep.appendNode("scope", "runtime")
+                    }
+                }
+            }
+        }
     }
 }
 
