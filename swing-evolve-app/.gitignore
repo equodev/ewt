@@ -56,3 +56,6 @@ app.*.map.json
 /ios/
 .metadata
 pubspec_overrides.yaml
+# Not committed: swingflutter is a git dependency that follows the latest swing-evolve (a
+# release tag at packaging time), so the lock is whatever the build resolved.
+pubspec.lock
