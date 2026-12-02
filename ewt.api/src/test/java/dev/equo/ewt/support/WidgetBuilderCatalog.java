@@ -47,15 +47,17 @@ public final class WidgetBuilderCatalog {
    * <p>{@code EWT_VARIANT_FILTER} is a regex matched in full against the widget name
    * ({@code EWT_VARIANT_FILTER='Switch|Slider'}), for running only the widgets a change touched. A
    * filter that matches nothing leaves the parameterized test without arguments, which JUnit reports
-   * as a failure: a typo can't pass as a green run. {@code EWT_SHARD_COUNT} / {@code EWT_SHARD_INDEX}
-   * then split what is left across CI jobs.
+   * as a failure: a typo can't pass as a green run. A filtered run is small, so it ignores
+   * sharding: splitting a handful of variants across shards would leave some shards empty, and red.
+   * Without a filter, {@code EWT_SHARD_COUNT} / {@code EWT_SHARD_INDEX} split the variants across
+   * CI jobs.
    */
   public static Stream<Arguments> mountableVariants() {
     Stream<Arguments> all = dev.equo.ewt.support.variants.WidgetVariantsRegistry.allVariants();
     String filter = System.getenv("EWT_VARIANT_FILTER");
     if (filter != null && !filter.isBlank()) {
       java.util.regex.Pattern widgets = java.util.regex.Pattern.compile(filter);
-      all = all.filter(a -> widgets.matcher(String.valueOf(a.get()[0])).matches());
+      return all.filter(a -> widgets.matcher(String.valueOf(a.get()[0])).matches());
     }
     return shard(all);
   }
