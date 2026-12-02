@@ -4,6 +4,7 @@
 
 import 'dart:io';
 
+import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:generator/report/gap_analysis.dart';
@@ -20,13 +21,23 @@ Future<void> main() async {
   late Types types;
   late WidgetUniverse universe;
   late GapAnalysis analysis;
+  late List<ClassElement> fixture;
 
   setUpAll(() async {
     final (classes, _) = await widgetsToGenerate('test/fixtures/index_min.dart');
     types = Types(classes);
-    universe = await WidgetUniverse.load(types.widgetElement!.session!);
+    final session = types.widgetElement!.session!;
+    universe = await WidgetUniverse.load(session);
     analysis = GapAnalysis(types, types.widgets.toSet(), universe.classes);
+    final lib = await session.getResolvedLibrary(path.absolute('test/fixtures/gap_fixture.dart'));
+    fixture = (lib as ResolvedLibraryResult).element.classes;
   });
+
+  ClassElement fx(String name) => fixture.firstWhere((c) => c.name == name);
+
+  /// A fresh analysis over Flutter plus the fixture, so memoized answers from
+  /// other tests can't hide an order dependence.
+  GapAnalysis fresh() => GapAnalysis(types, types.widgets.toSet(), [...universe.classes, ...fixture]);
 
   ClassElement cls(String name) => universe.classes.firstWhere((c) => c.name == name);
   DartType field(String owner, String name) => cls(owner).fields.firstWhere((f) => f.name == name).type;
@@ -61,7 +72,8 @@ Future<void> main() async {
       final size = cls('Size').thisType;
       expect(analysis.supported(size), isFalse);
       expect(analysis.supportedWith(size, [cls('Size')]), isTrue);
-      expect(analysis.supported(size), isFalse);
+      // Straight to the generator's predicate, past the analysis memo.
+      expect(analysis.isolated(() => types.supportedType(size)), isFalse);
     });
   });
 
@@ -71,6 +83,12 @@ Future<void> main() async {
       final leaves = analysis.leavesOf(field('SliderThemeData', 'thumbSelector'));
       expect(keys(leaves), containsAll(['RangeValues', 'Size', 'fn-arity:6']));
       expect(leaves.firstWhere((l) => l.key == 'fn-arity:6').category, GapCategory.functionShape);
+    });
+
+    test('a callback with every param supported is still unsupported past five args', () {
+      final sixInts = fx('SixArgHolder').fields.firstWhere((f) => f.name == 'callback').type;
+      expect(analysis.isolated(() => types.supportedType(sixInts)), isFalse);
+      expect(keys(analysis.leavesOf(sixInts)), {'fn-arity:6'});
     });
 
     test('a Map<int, X> is only as supported as X', () {
@@ -88,10 +106,16 @@ Future<void> main() async {
     });
 
     test('an abstract type is satisfied through its cheapest concrete subclass', () {
-      final via = analysis.resolveAbstract(cls('ImageProvider'));
+      final provider = cls('ImageProvider');
+      final via = analysis.resolveAbstract(provider);
       expect(via.category, GapCategory.missingAbstract);
-      expect(via.subclass, isNotNull);
-      expect(via.subclass!.allSupertypes.map((t) => t.element.name), contains('ImageProvider'));
+      final costs = [
+        for (final s in universe.classes)
+          if (!s.isAbstract && s.allSupertypes.any((t) => t.element == provider))
+            if (analysis.planFor(s).cost case final c?) c,
+      ];
+      expect(costs.length, greaterThan(1));
+      expect(analysis.planFor(via.subclass!).cost, costs.reduce((a, b) => a < b ? a : b));
     });
 
     test('controllers and states are their own category', () {
@@ -131,6 +155,30 @@ Future<void> main() async {
     test('a class with nothing to call is deferred', () {
       final plan = analysis.planFor(cls('View'));
       expect(plan.isDeferred, isTrue);
+    });
+  });
+
+  group('loops', () {
+    // Wrapped(Shape inner) is a Shape: planning Wrapped asks how to support
+    // Shape, which asks about Wrapped again.
+    void expectStable(GapAnalysis a) {
+      expect(a.resolveAbstract(fx('Shape')).subclass?.name, 'Plain');
+      expect(keys(a.planFor(fx('Holder')).items), {'Plain'});
+      expect(keys(a.planFor(fx('NeedsWrapped')).items), {'Wrapped', 'Plain'});
+    }
+
+    test('an abstract type is never satisfied by a subclass that needs it', () {
+      final a = fresh();
+      a.planFor(fx('Holder'));
+      a.planFor(fx('NeedsWrapped'));
+      expectStable(a);
+    });
+
+    test('the answer does not depend on which class is asked first', () {
+      final a = fresh();
+      a.planFor(fx('NeedsWrapped'));
+      a.planFor(fx('Holder'));
+      expectStable(a);
     });
   });
 

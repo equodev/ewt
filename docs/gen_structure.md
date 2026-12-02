@@ -326,7 +326,9 @@ Reading it:
 The report only reads: it asks `Types.supportedType` inside
 `GapAnalysis.isolated`, which swaps out the sets that call records into,
 so the generated files and the `warn:` lines are byte-identical with or
-without it (`test/gap_report_test.dart` pins this).
+without it. The snapshot test and the `generate` job's drift checks would
+catch a change to the generated files; `test/gap_report_test.dart` checks
+the sandbox gives the sets back untouched.
 
 ---
 

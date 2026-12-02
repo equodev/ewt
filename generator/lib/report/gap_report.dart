@@ -14,7 +14,7 @@ import 'widget_universe.dart';
 void writeManifest(GenTrace trace, String file) {
   final out = StringBuffer()
     ..writeln('# Files written by the last generator run. Generated: never edit by hand.')
-    ..writeln('# Read by .claude/hooks/guard_generated.py.');
+    ..writeln('# Lists every generated file so tools can refuse hand edits to them.');
   for (final f in {...trace.written, ...trace.reused}.toList()..sort()) {
     out.writeln(f);
   }
@@ -177,19 +177,6 @@ class GapReport {
         libOf[w] = uri.split('/').last.replaceAll('.dart', '');
       }
     }
-    final share = <String, int>{};
-    for (final plan in plans.values.where((p) => !p.isDeferred)) {
-      for (final g in plan.items.map((i) => i.gapKey).toSet()) {
-        share[g] = (share[g] ?? 0) + 1;
-      }
-    }
-    for (final MapEntry(key: w, value: plan) in plans.entries) {
-      for (final g in plan.items.map((i) => i.gapKey).toSet()) {
-        gaps[g]?.closures.add(w.name!);
-      }
-    }
-    int sharing(Plan p) => p.items.map((i) => i.gapKey).toSet().fold(0, (a, g) => a + (share[g] ?? 1) - 1);
-
     for (final w in plans.keys.where((w) => known.containsKey(w.name)).toList()) {
       final plan = plans.remove(w)!;
       knownBlocked.add({
@@ -200,6 +187,22 @@ class GapReport {
       });
     }
     knownBlocked.sort((a, b) => (a['widget'] as String).compareTo(b['widget'] as String));
+
+    final share = <String, int>{};
+    for (final plan in plans.values.where((p) => !p.isDeferred)) {
+      for (final g in plan.items.map((i) => i.gapKey).toSet()) {
+        share[g] = (share[g] ?? 0) + 1;
+      }
+    }
+    for (final MapEntry(key: w, value: plan) in plans.entries) {
+      for (final item in plan.items) {
+        // A type only uncovered widgets need has no row yet: the index never
+        // tried it. The row is the abstract type for a chosen subclass.
+        final abstract = item.satisfiesElement;
+        _row(abstract == null ? item : analysis.classLeaf(abstract)).closures.add(w.name!);
+      }
+    }
+    int sharing(Plan p) => p.items.map((i) => i.gapKey).toSet().fold(0, (a, g) => a + (share[g] ?? 1) - 1);
     final ranked = plans.entries.where((e) => !e.value.isDeferred).toList()
       ..sort((a, b) {
         final pa = a.value, pb = b.value;
@@ -252,25 +255,35 @@ class GapReport {
         'cost': i.category.cost,
       };
 
-  /// Dependencies first: a dependency always plans at a lower level than
-  /// whatever needs it.
+  /// Dependencies first. Classes sort by their own plan level, which is
+  /// always lower than that of whatever needs them; items with no plan of
+  /// their own (shapes, arities) go first, since generator work has to land
+  /// before the index lines that rely on it.
   List<Leaf> _addOrder(List<Leaf> items) {
     int level(Leaf l) => l.element == null ? 0 : analysis.planFor(l.element!).level;
     return [...items]..sort((a, b) => level(a).compareTo(level(b)));
   }
 
   /// Re-checks a plan made only of index additions by asking the generator's
-  /// own predicate, with those classes added, whether the chosen factory
-  /// would now emit. Plans that need generator work can only be predicted.
+  /// own predicate, with those classes added, whether the widget's chosen
+  /// factory and the chosen factory of every class in the plan would now
+  /// emit. Plans that need generator work can only be predicted.
   Map<String, Object?>? _verify(ClassElement w, Plan plan) {
-    final via = plan.via;
-    if (via == null) return null;
+    if (plan.via == null) return null;
     if (plan.items.any((i) => !i.category.isIndexAdd)) return {'verified': 'predicted'};
     final extra = [for (final i in plan.items) if (i.element != null) i.element!];
-    final residual = [
-      for (final p in via.formalParameters.where((p) => p.isRequired))
-        if (!analysis.supportedWith(p.type, extra)) '${p.name}: ${p.type.getDisplayString()}',
-    ];
+    final residual = <String>[];
+    void check(ClassElement owner, FunctionTypedElement? via) {
+      if (via == null) return;
+      for (final p in via.formalParameters.where((p) => p.isRequired)) {
+        if (!analysis.supportedWith(p.type, extra)) residual.add('${owner.name}.${p.name}: ${p.type.getDisplayString()}');
+      }
+    }
+
+    check(w, plan.via);
+    for (final i in plan.items) {
+      if (i.element != null) check(i.element!, analysis.planFor(i.element!).via);
+    }
     return {'verified': residual.isEmpty ? 'yes' : 'no', if (residual.isNotEmpty) 'residual': residual};
   }
 

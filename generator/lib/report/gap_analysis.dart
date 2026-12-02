@@ -41,9 +41,11 @@ class Leaf {
 
   /// For a subclass chosen to satisfy an abstract type (or widget subtype),
   /// the type it satisfies.
-  final String? satisfies;
+  final ClassElement? satisfiesElement;
 
-  Leaf(this.key, this.category, this.label, {this.element, this.satisfies});
+  Leaf(this.key, this.category, this.label, {this.element, this.satisfiesElement});
+
+  String? get satisfies => satisfiesElement?.name;
 
   /// The gap this leaf closes: the abstract type for a chosen subclass,
   /// otherwise the leaf itself.
@@ -233,28 +235,58 @@ class GapAnalysis {
       ];
 
   final Map<ClassElement, Plan> _plans = {};
-  final Set<ClassElement> _planning = {};
+
+  // Plans and abstract resolutions recurse into each other and can loop back
+  // (`Wrapped(Shape inner)` is a `Shape`). An answer reached through a loop
+  // depends on where the loop was entered, so it is only memoized once the
+  // computation it looped back to has finished — the lowlink rule of Tarjan's
+  // SCC algorithm. Anything memoized is then the same whatever order the
+  // report asks in.
+  final List<Object> _stack = [];
+  static const _noLoop = 1 << 30;
+  int _low = _noLoop;
+
+  T _guarded<T extends Object>(Object key, T? Function() cached, void Function(T) store, T Function() compute,
+      T Function() onLoop) {
+    final hit = cached();
+    if (hit != null) return hit;
+    final at = _stack.indexOf(key);
+    if (at >= 0) {
+      if (at < _low) _low = at;
+      return onLoop();
+    }
+    final depth = _stack.length;
+    final outer = _low;
+    _low = _noLoop;
+    _stack.add(key);
+    try {
+      final result = compute();
+      if (_low >= depth) store(result);
+      return result;
+    } finally {
+      _stack.removeLast();
+      final mine = _low >= depth ? _noLoop : _low;
+      _low = outer < mine ? outer : mine;
+    }
+  }
+
+  bool _inProgress(ClassElement c) => _stack.contains(c);
 
   /// The cheapest way to make [c] constructible: for each candidate
   /// constructor, everything its required params (and return type) are
   /// missing, expanded transitively; the cheapest candidate wins.
-  Plan planFor(ClassElement c) {
-    final done = _plans[c];
-    if (done != null) return done;
-    // A cycle (a class whose constructor needs itself, directly or not) adds
-    // nothing new: the class is already in the plan that reached it.
-    if (!_planning.add(c)) return Plan.none;
-    try {
-      Plan? best;
-      for (final f in _candidates(c)) {
-        final plan = _planThrough(c, f);
-        if (best == null || _better(plan, best)) best = plan;
-      }
-      return _plans[c] = best ?? Plan([Leaf(c.name!, GapCategory.noPublicCtor, c.name!, element: c)], null, 1, null, const []);
-    } finally {
-      _planning.remove(c);
-    }
-  }
+  ///
+  /// A class whose constructor needs itself, directly or through others, adds
+  /// nothing new when the loop closes: it is already in the plan that reached
+  /// it.
+  Plan planFor(ClassElement c) => _guarded(c, () => _plans[c], (p) => _plans[c] = p, () {
+        Plan? best;
+        for (final f in _candidates(c)) {
+          final plan = _planThrough(c, f);
+          if (best == null || _better(plan, best)) best = plan;
+        }
+        return best ?? Plan([Leaf(c.name!, GapCategory.noPublicCtor, c.name!, element: c)], null, 1, null, const []);
+      }, () => Plan.none);
 
   static bool _better(Plan a, Plan b) {
     if (a.cost != null && b.cost == null) return true;
@@ -312,7 +344,7 @@ class GapAnalysis {
         final target = leaf.category == GapCategory.missingWidget ? _widgetTarget(e!) : resolveAbstract(e!).subclass;
         if (target == null) return ([leaf], 1);
         final sub = planFor(target);
-        final chosen = Leaf(target.name!, leaf.category, target.name!, element: target, satisfies: target == e ? null : e.name);
+        final chosen = Leaf(target.name!, leaf.category, target.name!, element: target, satisfiesElement: target == e ? null : e);
         return ([chosen, ...sub.items], sub.level + 1);
       default:
         return ([leaf], 1);
@@ -325,12 +357,15 @@ class GapAnalysis {
   /// public subclass (the abstract then passes `supportedType` via
   /// `isSubtype`), through its own factory constructors, or only through a
   /// user-written subclass (CustomPainter-like).
-  ({GapCategory category, ClassElement? subclass}) resolveAbstract(ClassElement a) {
-    final known = _abstracts[a];
-    if (known != null) return known;
-    // Provisional answer while the subclasses are planned, in case one of them
-    // needs the abstract type itself.
-    _abstracts[a] = (category: GapCategory.missingAbstract, subclass: null);
+  ///
+  /// A subclass still being planned is skipped: it is planned because
+  /// something on the way needs it, so it would need [a] itself, and picking
+  /// it would satisfy [a] with a class that can't be built yet.
+  ({GapCategory category, ClassElement? subclass}) resolveAbstract(ClassElement a) =>
+      _guarded(('abstract', a), () => _abstracts[a], (r) => _abstracts[a] = r, () => _resolveAbstract(a),
+          () => (category: GapCategory.missingAbstract, subclass: null));
+
+  ({GapCategory category, ClassElement? subclass}) _resolveAbstract(ClassElement a) {
     ClassElement? best;
     Plan? bestPlan;
     var onlyStateful = false;
@@ -339,6 +374,7 @@ class GapAnalysis {
         onlyStateful = true;
         continue;
       }
+      if (_inProgress(s)) continue;
       final plan = planFor(s);
       if (plan.isDeferred) continue;
       if (bestPlan == null || _better(plan, bestPlan)) {
@@ -356,7 +392,7 @@ class GapAnalysis {
     } else {
       category = GapCategory.userSubclass;
     }
-    return _abstracts[a] = (category: category, subclass: best);
+    return (category: category, subclass: best);
   }
 
   // --------------------------------------------------------------- widgets

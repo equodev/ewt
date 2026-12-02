@@ -23,7 +23,8 @@ Future<void> main(List<String> args) async {
   // now surface as failures. See lib/diagnostics.dart.
   Diagnostics.strict = args.contains('--strict');
   final gapReport = !args.contains('--no-gap-report');
-  final gapTop = int.tryParse(args.firstWhere((a) => a.startsWith('--gap-top='), orElse: () => '').split('=').last) ?? 30;
+  final gapTopArg = int.tryParse(args.firstWhere((a) => a.startsWith('--gap-top='), orElse: () => '').split('=').last);
+  final gapTop = gapTopArg == null || gapTopArg < 1 ? 30 : gapTopArg;
   final trace = GenTrace.current = GenTrace();
   var sw = Stopwatch()..start();
   var preindexName = 'pregeneration_index.dart';
@@ -65,7 +66,13 @@ Future<void> main(List<String> args) async {
   // and never touches the generated sources.
   writeManifest(trace, path.join('build', 'generated_files.txt'));
   if (gapReport) {
-    await GapReport.run(generation, trace, outDir: 'build', top: gapTop);
+    // Every generated file is on disk by now; a bug in the report must not
+    // turn a good generation red. Not a warn(): --strict gates on generation.
+    try {
+      await GapReport.run(generation, trace, outDir: 'build', top: gapTop);
+    } catch (e, st) {
+      stderr.writeln('gap report failed (generated files are fine): $e\n$st');
+    }
     print('-- GapReport ${sw.elapsedReset}');
   }
 
