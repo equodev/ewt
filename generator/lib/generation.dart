@@ -328,6 +328,7 @@ class Generation {
       return;
     }
     processed.add(dartClass.thisType.element);
+    GenTrace.current?.enterClass(dartClass, inIndex: widgets.contains(dartClass));
     var widGen = (types.getGen(dartClass) as WidgetGen);
     widGen.methodsCompanion = methodsCompanions[dartClass.name];
     widGen
@@ -369,6 +370,7 @@ class Generation {
         processDependency(this, requiredType);
       }
     }
+    GenTrace.current?.exitClass(dartClass, hasMembers: widGen.hasMembers);
   }
 
   Future<void> processDependency(Generation generation, DartType requiredType) async {

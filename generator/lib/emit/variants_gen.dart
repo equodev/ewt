@@ -20,6 +20,7 @@ import 'package:generator/gen.dart';
 import '../constructor_constraints.dart';
 import '../contextual_scaffolds.dart';
 import '../type_samples.dart';
+import '../report/gen_trace.dart';
 
 // ---------------------------------------------------------------------------
 // Deny-list (Task 4.4 will remove this; see issue #43)
@@ -432,19 +433,27 @@ class VariantsEmitter {
   /// leaving it out of the count.
   void emitForWidget(ClassElement dartClass) {
     final name = dartClass.name!;
+    final outcome = GenTrace.current?.variantsFor(name);
 
     // Skip non-widget infrastructure
-    if (_nonWidgetClasses.contains(name)) return;
+    if (_nonWidgetClasses.contains(name)) {
+      outcome?.status = 'infra';
+      return;
+    }
 
     // Abstract classes without factory constructors won't have emittable factories
     // (except abstract factory hosts like ImageFilter/ColorFilter — skip those too
     // since they're value objects, not widgets).
-    if (dartClass.isAbstract) return;
+    if (dartClass.isAbstract) {
+      outcome?.status = 'abstract';
+      return;
+    }
 
     final reasons = <String>[];
-    void skip(String reason) {
+    void skip(String reason, {String? factory, String? missingSample}) {
       stderr.writeln('variants: $name — $reason');
       reasons.add(reason);
+      if (factory != null && missingSample != null) outcome?.noSample[factory] = missingSample;
     }
 
     final emitted = _emitVariants(dartClass, skip);
@@ -452,11 +461,23 @@ class VariantsEmitter {
     if (!emitted && isWidget && !name.startsWith('_')) {
       _uncovered[name] = reasons.isEmpty ? 'no public constructor' : reasons.join('; ');
     }
+    if (outcome != null) {
+      outcome.status = emitted
+          ? 'emitted'
+          : _uncovered.containsKey(name)
+              ? 'uncovered'
+              : isWidget
+                  ? 'private'
+                  : 'non-widget';
+      outcome.reason = _uncovered[name];
+    }
   }
 
   /// Writes the variants file of [dartClass]; false when it has no variant.
-  /// Every factory left out is reported through [skip].
-  bool _emitVariants(ClassElement dartClass, void Function(String reason) skip) {
+  /// Every factory left out is reported through [skip], with the type when the
+  /// cause is a required param that has no sample.
+  bool _emitVariants(ClassElement dartClass,
+      void Function(String reason, {String? factory, String? missingSample}) skip) {
     final name = dartClass.name!;
 
     // Skip deferred widgets
@@ -489,8 +510,11 @@ class VariantsEmitter {
       if (unsupported == null) {
         constructors.add(c);
       } else {
-        skip('${_ctorLabel(c)}: no sample for required '
-            '${unsupported.type.getDisplayString()} ${unsupported.name}');
+        skip(
+            '${_ctorLabel(c)}: no sample for required '
+            '${unsupported.type.getDisplayString()} ${unsupported.name}',
+            factory: _ctorLabel(c),
+            missingSample: unsupported.type.element?.name ?? unsupported.type.getDisplayString());
       }
     }
 
@@ -556,7 +580,8 @@ class VariantsEmitter {
         }
       }
       if (requiredSkipReason != null) {
-        skip('$factoryLabel: no sample for required $requiredSkipReason');
+        skip('$factoryLabel: no sample for required $requiredSkipReason',
+            factory: factoryLabel, missingSample: requiredSkipReason);
         continue;
       }
 

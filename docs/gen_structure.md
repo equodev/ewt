@@ -288,6 +288,46 @@ Enforced by convention, not by tooling:
   that queues a private type for emission — grep for
   `element.name.startsWith('_')` before adding a new discovery hook.
 
+### 3d. Gap report
+
+Every generator run also writes, under `generator/build/` (gitignored,
+uploaded as artifacts by the CI `generate` job):
+
+| File | What it answers |
+|---|---|
+| `gap_report.md` | Which widget to add next, and what each missing type blocks. Read this instead of the `warn:` lines. |
+| `gap_report.json` | The same, for tools (the widget campaign and the MR review read it). |
+| `generated_files.txt` | Every file the run wrote. A hook refuses hand edits to anything listed. |
+
+`--no-gap-report` skips the report (the manifest is always written);
+`--gap-top=N` sets how many rows the Markdown tables show (default 30).
+
+Reading it:
+
+- **Next widgets** ranks the uncovered widgets of `widgets.dart`,
+  `material.dart` and `cupertino.dart` most primitive first: by the cost
+  of everything each one needs, transitively. Level 0 needs only its own
+  index line. A `Widget child` is never a dependency (the generator
+  accepts any widget there); a required param typed with a specific
+  widget (`CupertinoTabScaffold.tabBar`) is. "Check: yes" means the
+  generator's own predicate, re-run with the planned classes added,
+  emits the factory. It says nothing about Java compiling or the
+  variants rendering: the native render tests do.
+- **Gaps** lists each missing type once, decomposed without the
+  short-circuit of `supportedType` (a 6-arg callback shows every missing
+  param plus its arity), with the fix its category calls for.
+- **Left out on purpose** lists widgets with a `// X skipped:` comment in
+  the index or a section in §4 below. The predicate can't see those
+  problems (name collisions, ffigen quirks), so they never rank as ready.
+- **Shells** are concrete classes emitted without any factory;
+  **Variants coverage** names the widgets with no native render catalog
+  and the type with no sample that caused it.
+
+The report only reads: it asks `Types.supportedType` inside
+`GapAnalysis.isolated`, which swaps out the sets that call records into,
+so the generated files and the `warn:` lines are byte-identical with or
+without it (`test/gap_report_test.dart` pins this).
+
 ---
 
 ## 4. Deferred widgets

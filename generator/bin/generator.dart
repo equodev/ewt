@@ -9,6 +9,8 @@ import 'package:analyzer/dart/element/type.dart';
 import 'package:generator/diagnostics.dart';
 import 'package:generator/gen.dart';
 import 'package:generator/emit/variants_gen.dart';
+import 'package:generator/report/gen_trace.dart';
+import 'package:generator/report/gap_report.dart';
 import 'package:path/path.dart' as path;
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
 import 'package:analyzer/dart/analysis/results.dart';
@@ -20,6 +22,9 @@ Future<void> main(List<String> args) async {
   // exit at the end of the run. Useful for CI, where "silent skip" widgets
   // now surface as failures. See lib/diagnostics.dart.
   Diagnostics.strict = args.contains('--strict');
+  final gapReport = !args.contains('--no-gap-report');
+  final gapTop = int.tryParse(args.firstWhere((a) => a.startsWith('--gap-top='), orElse: () => '').split('=').last) ?? 30;
+  final trace = GenTrace.current = GenTrace();
   var sw = Stopwatch()..start();
   var preindexName = 'pregeneration_index.dart';
   var preindexCache = File(path.join('build', '$preindexName.ts'));
@@ -36,6 +41,7 @@ Future<void> main(List<String> args) async {
     await preindexCache.setLastModified(lastModified);
   } else {
     print('-- Skipped PreGeneration');
+    trace.reused.addAll([GenTrace.repoRelative('../widgets/lib/subwidgets.dart'), GenTrace.repoRelative('./lib/subwidgets.dart')]);
   }
 
   var widgets = await widgetsToGenerate(path.join('lib', 'generation_index.dart'));
@@ -54,6 +60,14 @@ Future<void> main(List<String> args) async {
   }
   variantsEmitter.emitRegistry();
   print('-- VariantsEmitter ${sw.elapsedReset}');
+
+  // Everything below only reads what the run did; it writes under build/
+  // and never touches the generated sources.
+  writeManifest(trace, path.join('build', 'generated_files.txt'));
+  if (gapReport) {
+    await GapReport.run(generation, trace, outDir: 'build', top: gapTop);
+    print('-- GapReport ${sw.elapsedReset}');
+  }
 
   if (Diagnostics.strict && Diagnostics.warned) {
     stderr.writeln('error: --strict mode: generation completed with warnings.');

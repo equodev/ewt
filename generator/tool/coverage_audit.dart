@@ -14,14 +14,11 @@ import 'dart:io';
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
 import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/dart/element/element.dart';
+import 'package:generator/report/widget_universe.dart';
 import 'package:path/path.dart' as path;
 
 /// Libraries to audit, in the order they appear in the report.
-const libraries = <String>[
-  'package:flutter/widgets.dart',
-  'package:flutter/material.dart',
-  'package:flutter/cupertino.dart',
-];
+const libraries = coverageLibraries;
 
 const titles = <String, List<String>>{
   'package:flutter/widgets.dart': [
@@ -69,7 +66,7 @@ Future<void> main() async {
     for (final element in lib.exportNamespace.definedNames2.values) {
       if (element is! ClassElement) continue;
       if (element.isPrivate || element.isAbstract) continue;
-      if (!isWidget(element)) continue;
+      if (!isWidgetClass(element)) continue;
       if (!declaredIn(element, uri)) continue;
       owned.add(element);
     }
@@ -160,25 +157,6 @@ Set<String> indexedTypes() {
     names.add(m.group(1)!);
   }
   return names;
-}
-
-bool isWidget(ClassElement element) {
-  for (var t = element.supertype; t != null; t = t.element.supertype) {
-    if (t.element.name == 'Widget') return true;
-  }
-  return false;
-}
-
-/// A class re-exported by several libraries is attributed to the one that
-/// declares it (material re-exports much of widgets).
-bool declaredIn(ClassElement c, String uri) {
-  final src = c.library.uri.toString();
-  return switch (uri) {
-    'package:flutter/widgets.dart' => src.startsWith('package:flutter/src/widgets/'),
-    'package:flutter/material.dart' => src.startsWith('package:flutter/src/material/'),
-    'package:flutter/cupertino.dart' => src.startsWith('package:flutter/src/cupertino/'),
-    _ => false,
-  };
 }
 
 String detectFlutterVersion() {
