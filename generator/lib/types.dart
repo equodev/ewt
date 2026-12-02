@@ -597,8 +597,13 @@ mixin TypeHandler {
 }
 
 class MapHandler with TypeHandler {
+  /// The value type is checked last, so a map whose key already disqualifies
+  /// it records nothing new in `unsupportedTypes`. Without the value check a
+  /// `Map<int, X>` with an unsupported `X` passed as supported and the build
+  /// failed later on the missing `X.java` (Table.columnWidths).
   @override
-  bool matches(DartType t) => t.isDartCoreMap && (t as ParameterizedType).typeArguments[0].isDartCoreInt;
+  bool matches(DartType t) => t.isDartCoreMap && (t as ParameterizedType).typeArguments[0].isDartCoreInt
+      && types.supportedType(t.typeArguments[1]);
   @override
   String type4C(DartType t) => 'MapC';
   @override
@@ -902,11 +907,19 @@ class FunctionHandler with TypeHandler {
     return t;
   }
 
+  /// The Java side has functional interfaces up to five arguments
+  /// (`PentaFunction`); [type4J] throws past that.
+  static const maxArity = 5;
+
+  /// The arity check goes last so it never short-circuits the
+  /// `supportedType` calls before it: their order decides which types get
+  /// recorded in `unsupportedTypes`, and so the `warn:` lines.
   @override
   bool matches(DartType t) =>
       t is FunctionType && (t.formalParameters.isEmpty ||
           t.formalParameters.every((p) => types.supportedType(p.type) || p.type is TypeParameterType)) &&
-          (t.returnType is VoidType || types.supportedType(t.returnType));
+          (t.returnType is VoidType || types.supportedType(t.returnType)) &&
+          t.formalParameters.length <= maxArity;
   @override
   String type4C(DartType t) {
     var fn = t as FunctionType;
