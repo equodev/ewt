@@ -184,6 +184,10 @@ const _sampleOverrides = <String, String?>{
   // Icon.builder() does not exist; use the real factory
   'Icon': 'Icon.icon(IconData(0xe000).build()).build()',
 
+  // A code point the bundled MaterialIcons font has a glyph for; the
+  // type-level int sample (1) is a control character.
+  'IconData': 'IconData(0xe000).fontFamily("MaterialIcons").build()',
+
   // TextStyle.builder() does not exist; use real factory
   'TextStyle': 'TextStyle.textStyle().build()',
 
@@ -260,6 +264,10 @@ const _sampleParamOverrides = <String, String?>{
   // prefix the key with a package that does not exist.
   'Image.asset.name': _bundledImageAsset,
   'Image.asset.package': null,
+
+  // Read as the complete set of defaults (`chipDefaults.showCheckmark!`),
+  // which a sampled ChipThemeData with nothing set is not.
+  'RawChip.rawChip.defaultProperties': null,
 
   // ListBody needs an unbounded main axis and a bounded cross axis; its
   // scaffold is a vertical scroll view, so only the default vertical axis
@@ -384,6 +392,15 @@ const _boundaryParamOverrides = <String, String?>{
 // Main emitter class
 // ---------------------------------------------------------------------------
 class VariantsEmitter {
+  /// [generated] is every class EWT generates a Java builder for. A param
+  /// typed as one of them can be sampled by calling that builder, so the
+  /// hand-written sample tables only need the types this cannot build.
+  VariantsEmitter([Iterable<ClassElement> generated = const []])
+      : _generated = {for (final c in generated) c.name!: c};
+
+  final Map<String, ClassElement> _generated;
+  final Map<String, String?> _generatedSamples = {};
+
   final TypeSamples _samples = TypeSamples();
 
   // Accumulates entries for WidgetVariantsRegistry
@@ -1068,7 +1085,37 @@ class VariantsEmitter {
     if (n != null && _sampleOverrides.containsKey(n)) {
       return _sampleOverrides[n]; // may be null (skip)
     }
-    return _samples.sampleCodeFor(t);
+    return _samples.sampleCodeFor(t) ?? _generatedSample(t);
+  }
+
+  /// A sample for a type EWT generates a builder for, made by calling that
+  /// builder: its unnamed constructor when every required param can itself be
+  /// sampled, else the first public constructor for which that holds. Null
+  /// for abstract classes, generic classes, and classes with no such
+  /// constructor.
+  String? _generatedSample(DartType t) {
+    if (t is! InterfaceType || t.typeArguments.isNotEmpty) return null;
+    final cls = _generated[t.element.name];
+    if (cls == null || cls != t.element || cls.isAbstract) return null;
+    final name = cls.name!;
+    if (_generatedSamples.containsKey(name)) return _generatedSamples[name];
+    _generatedSamples[name] = null; // a type that needs itself has no sample
+
+    final field = escapeReserved('${name[0].toLowerCase()}${name.substring(1)}');
+    final constructors = cls.constructors.where((c) => c.isPublic).toList()
+      ..sort((a, b) => (a.name == 'new' ? 0 : 1) - (b.name == 'new' ? 0 : 1));
+    for (final c in constructors) {
+      bool mandatory(FormalParameterElement p) => p.isRequired && !p.isOptionalOnSurface;
+      final leading = c.formalParameters.takeWhile(mandatory).toList();
+      // A mandatory param after an optional one becomes a builder setter;
+      // those constructors are left to the hand-written tables.
+      if (c.formalParameters.skip(leading.length).any(mandatory)) continue;
+      final args = leading.map((p) => _sampleCode(p.type)).toList();
+      if (args.contains(null)) continue;
+      final factory = factoryElementName(c).isEmpty ? field : factoryElementName(c);
+      return _generatedSamples[name] = '$name.$factory(${args.join(', ')}).build()';
+    }
+    return null;
   }
 
   /// Returns the boundary Java expression for type [t], applying local overrides.
@@ -1188,6 +1235,19 @@ class VariantsEmitter {
     for (final group in groups) {
       bool isSet(String n) =>
           alreadySet.contains(n) || plan.forced.keys.any((p) => p.name == n);
+      if (group.firstExcludesRest) {
+        // Keep the alternative that is already in use; with neither in use,
+        // keep the individual params, which say more than the bundle.
+        final rest = group.names.skip(1);
+        final dropped = isSet(group.names.first) && !rest.any(isSet)
+            ? rest
+            : [group.names.first];
+        for (final n in dropped) {
+          final p = byName[n];
+          if (p != null) plan.dropped.add(p);
+        }
+        continue;
+      }
       var winner = group.names.where(isSet).firstOrNull;
       if (winner == null && group.atLeastOne) {
         winner = group.names.where(force).firstOrNull;

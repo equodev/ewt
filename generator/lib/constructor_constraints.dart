@@ -32,10 +32,16 @@ class ParamGroup {
   /// At most one of [names] may be non-null.
   final bool atMostOne;
 
-  const ParamGroup(this.names, {required this.atLeastOne, required this.atMostOne});
+  /// The first of [names] may only be non-null when all the others are
+  /// null: it is an alternative to the rest taken together.
+  final bool firstExcludesRest;
+
+  const ParamGroup(this.names,
+      {required this.atLeastOne, required this.atMostOne, this.firstExcludesRest = false});
 
   @override
   String toString() {
+    if (firstExcludesRest) return '${names.first} excludes ${names.skip(1).join('/')}';
     final kind = atLeastOne && atMostOne
         ? 'exactly one of'
         : atLeastOne
@@ -54,6 +60,7 @@ class ParamGroup {
 ///   * `a == null || b == null`             → at most one
 ///   * `!(a != null && b != null)`          → at most one
 ///   * `(a == null) != (b == null)`         → exactly one
+///   * `a == null || (b ?? c ?? …) == null` → `a` excludes the rest
 ///
 /// A condition joined with `&&` is read as one constraint per operand.
 /// Anything else (ranges, relations between values) is ignored.
@@ -120,6 +127,17 @@ Iterable<Expression> _operands(Expression e, TokenType operator) sync* {
   return null;
 }
 
+/// The names in `(b ?? c ?? …) == null`, which holds when all are null; null
+/// for any other expression, including a plain `b == null`.
+List<String>? _allNullTest(Expression e) {
+  e = _unwrap(e);
+  if (e is! BinaryExpression || e.operator.type != TokenType.EQ_EQ) return null;
+  if (_unwrap(e.rightOperand) is! NullLiteral) return null;
+  final operands = _operands(e.leftOperand, TokenType.QUESTION_QUESTION).map(_unwrap).toList();
+  if (operands.length < 2 || operands.any((o) => o is! SimpleIdentifier)) return null;
+  return [for (final o in operands) (o as SimpleIdentifier).name];
+}
+
 /// The names in [tests] when every test has the given polarity, else null.
 List<String>? _namesIfAll(Iterable<Expression> tests, {required bool isNull}) {
   final names = <String>[];
@@ -154,6 +172,16 @@ ParamGroup? _groupOf(Expression condition) {
 
   final disjuncts = _operands(condition, TokenType.BAR_BAR).toList();
   if (disjuncts.length < 2) return null;
+
+  // a == null || (b ?? c ?? …) == null
+  if (disjuncts.length == 2) {
+    final first = _nullTest(disjuncts[0]);
+    final rest = _allNullTest(disjuncts[1]);
+    if (first != null && first.$2 && rest != null) {
+      return ParamGroup([first.$1, ...rest],
+          atLeastOne: false, atMostOne: false, firstExcludesRest: true);
+    }
+  }
 
   // a != null || b != null || …
   final nonNull = _namesIfAll(disjuncts, isNull: false);

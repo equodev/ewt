@@ -28,4 +28,8 @@ public final class BottomAppBarThemeVariants {
     return BottomAppBarTheme.bottomAppBarTheme().color(Color(0xff0000ff).build()).elevation(0.0).height(0.0).surfaceTintColor(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).padding(EdgeInsets_all(8.0).build()).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
+  public static Widget lerp_required() {
+    return BottomAppBarTheme.lerp(BottomAppBarTheme.bottomAppBarTheme().build(), BottomAppBarTheme.bottomAppBarTheme().build(), 1.0).build();
+  }
+
 }

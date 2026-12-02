@@ -15,11 +15,15 @@ public final class ButtonThemeVariants {
   }
 
   public static Widget buttonTheme_allSet() {
-    return ButtonTheme.buttonTheme().child(SizedBox().width(1.0).height(1.0).build()).textTheme(ButtonTextTheme.normal).layoutBehavior(ButtonBarLayoutBehavior.constrained).minWidth(1.0).height(1.0).padding(EdgeInsets_all(8.0).build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).alignedDropdown(true).buttonColor(Color(0xff0000ff).build()).disabledColor(Color(0xff0000ff).build()).focusColor(Color(0xff0000ff).build()).hoverColor(Color(0xff0000ff).build()).highlightColor(Color(0xff0000ff).build()).splashColor(Color(0xff0000ff).build()).materialTapTargetSize(MaterialTapTargetSize.padded).build();
+    return ButtonTheme.buttonTheme().child(SizedBox().width(1.0).height(1.0).build()).textTheme(ButtonTextTheme.normal).layoutBehavior(ButtonBarLayoutBehavior.constrained).minWidth(1.0).height(1.0).padding(EdgeInsets_all(8.0).build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).alignedDropdown(true).buttonColor(Color(0xff0000ff).build()).disabledColor(Color(0xff0000ff).build()).focusColor(Color(0xff0000ff).build()).hoverColor(Color(0xff0000ff).build()).highlightColor(Color(0xff0000ff).build()).splashColor(Color(0xff0000ff).build()).colorScheme(ColorScheme.fromSeed(Color(0xff0000ff).build()).build()).materialTapTargetSize(MaterialTapTargetSize.padded).build();
   }
 
   public static Widget buttonTheme_boundary() {
     return ButtonTheme.buttonTheme().child(SizedBox().width(1.0).height(1.0).build()).textTheme(ButtonTextTheme.normal).layoutBehavior(ButtonBarLayoutBehavior.constrained).minWidth(0.0).height(0.0).padding(EdgeInsets_all(8.0).build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).alignedDropdown(false).buttonColor(Color(0xff0000ff).build()).disabledColor(Color(0xff0000ff).build()).focusColor(Color(0xff0000ff).build()).hoverColor(Color(0xff0000ff).build()).highlightColor(Color(0xff0000ff).build()).splashColor(Color(0xff0000ff).build()).materialTapTargetSize(MaterialTapTargetSize.padded).build();
+  }
+
+  public static Widget fromButtonThemeData_required() {
+    return ButtonTheme.fromButtonThemeData(ButtonThemeData.buttonThemeData().build(), SizedBox().width(1.0).height(1.0).build()).build();
   }
 
 }

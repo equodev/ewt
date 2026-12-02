@@ -28,4 +28,8 @@ public final class DialogThemeVariants {
     return DialogTheme.dialogTheme().backgroundColor(Color(0xff0000ff).build()).elevation(0.0).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).alignment(Alignment.center()).iconColor(Color(0xff0000ff).build()).titleTextStyle(TextStyle.textStyle().build()).contentTextStyle(TextStyle.textStyle().build()).actionsPadding(EdgeInsets_all(8.0).build()).barrierColor(Color(0xff0000ff).build()).insetPadding(EdgeInsets_all(8.0).build()).clipBehavior(Clip.none).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
+  public static Widget lerp_required() {
+    return DialogTheme.lerp(DialogTheme.dialogTheme().build(), DialogTheme.dialogTheme().build(), 1.0).build();
+  }
+
 }

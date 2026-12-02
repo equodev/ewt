@@ -40,13 +40,15 @@ Future<void> main(List<String> args) async {
 
   var widgets = await widgetsToGenerate(path.join('lib', 'generation_index.dart'));
   print('-- Parse generation_index.dart ${sw.elapsedReset}');
-  Generation(widgets.$1, widgets.$2)
+  final generation = Generation(widgets.$1, widgets.$2)
     ..gen()
     ..write();
   print('-- Generation ${sw.elapsedReset}');
 
   // Emit per-widget variant catalogs + registry for the native render test suite.
-  final variantsEmitter = VariantsEmitter();
+  final variantsEmitter = VariantsEmitter(generation.processed
+      .whereType<ClassElement>()
+      .where((c) => !generation.droppedWidgets.contains(c)));
   for (final dartClass in widgets.$1) {
     variantsEmitter.emitForWidget(dartClass);
   }

@@ -28,4 +28,8 @@ public final class TabBarThemeVariants {
     return TabBarTheme.tabBarTheme().indicator(BoxDecoration.boxDecoration().build()).indicatorColor(Color(0xff0000ff).build()).indicatorSize(TabBarIndicatorSize.tab).dividerColor(Color(0xff0000ff).build()).dividerHeight(0.0).labelColor(Color(0xff0000ff).build()).labelPadding(EdgeInsets_all(8.0).build()).labelStyle(TextStyle.textStyle().build()).unselectedLabelColor(Color(0xff0000ff).build()).unselectedLabelStyle(TextStyle.textStyle().build()).tabAlignment(TabAlignment.start).indicatorAnimation(TabIndicatorAnimation.linear).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
+  public static Widget lerp_required() {
+    return TabBarTheme.lerp(TabBarTheme.tabBarTheme().build(), TabBarTheme.tabBarTheme().build(), 1.0).build();
+  }
+
 }

@@ -28,4 +28,8 @@ public final class CardThemeVariants {
     return CardTheme.cardTheme().clipBehavior(Clip.none).color(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).elevation(0.0).margin(EdgeInsets_all(8.0).build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
+  public static Widget lerp_required() {
+    return CardTheme.lerp(CardTheme.cardTheme().build(), CardTheme.cardTheme().build(), 1.0).build();
+  }
+
 }

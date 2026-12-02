@@ -43,6 +43,11 @@ Future<void> main() async {
         ]));
   });
 
+  test('`a == null || (b ?? c ?? …) == null` is one param excluding the rest', () {
+    expect(groupsOf('CardTheme'),
+        contains('data excludes clipBehavior/color/surfaceTintColor/shadowColor/elevation/margin/shape'));
+  });
+
   test('a constructor with no such assert has no groups', () {
     expect(groupsOf('Center'), isEmpty);
   });

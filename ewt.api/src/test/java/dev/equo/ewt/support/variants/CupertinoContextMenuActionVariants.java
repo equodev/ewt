@@ -12,7 +12,7 @@ public final class CupertinoContextMenuActionVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("cupertinoContextMenuAction_allSet", List.of(PropExpectation.equalTo("isDefaultAction", true), PropExpectation.equalTo("isDestructiveAction", true))),
+          Map.entry("cupertinoContextMenuAction_allSet", List.of(PropExpectation.equalTo("isDefaultAction", true), PropExpectation.equalTo("isDestructiveAction", true), PropExpectation.notNull("trailingIcon"))),
           Map.entry("cupertinoContextMenuAction_boundary", List.of(PropExpectation.equalTo("isDefaultAction", false), PropExpectation.equalTo("isDestructiveAction", false)))
       );
 
@@ -21,7 +21,7 @@ public final class CupertinoContextMenuActionVariants {
   }
 
   public static Widget cupertinoContextMenuAction_allSet() {
-    return CupertinoContextMenuAction.cupertinoContextMenuAction(SizedBox().width(1.0).height(1.0).build()).isDefaultAction(true).isDestructiveAction(true).onPressed(() -> {}).build();
+    return CupertinoContextMenuAction.cupertinoContextMenuAction(SizedBox().width(1.0).height(1.0).build()).isDefaultAction(true).isDestructiveAction(true).onPressed(() -> {}).trailingIcon(IconData(0xe000).fontFamily("MaterialIcons").build()).build();
   }
 
   public static Widget cupertinoContextMenuAction_boundary() {

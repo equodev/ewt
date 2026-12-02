@@ -12,7 +12,7 @@ public final class CupertinoCheckboxVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("cupertinoCheckbox_allSet", List.of(PropExpectation.equalTo("value", true), PropExpectation.equalTo("tristate", true), PropExpectation.notNull("activeColor"), PropExpectation.notNull("inactiveColor"), PropExpectation.notNull("checkColor"), PropExpectation.notNull("focusColor"), PropExpectation.equalTo("autofocus", true), PropExpectation.notNull("shape"), PropExpectation.equalTo("semanticLabel", "hello"))),
+          Map.entry("cupertinoCheckbox_allSet", List.of(PropExpectation.equalTo("value", true), PropExpectation.equalTo("tristate", true), PropExpectation.notNull("activeColor"), PropExpectation.notNull("inactiveColor"), PropExpectation.notNull("checkColor"), PropExpectation.notNull("focusColor"), PropExpectation.equalTo("autofocus", true), PropExpectation.notNull("side"), PropExpectation.notNull("shape"), PropExpectation.equalTo("semanticLabel", "hello"))),
           Map.entry("cupertinoCheckbox_boundary", List.of(PropExpectation.equalTo("value", false), PropExpectation.equalTo("tristate", false), PropExpectation.notNull("activeColor"), PropExpectation.notNull("inactiveColor"), PropExpectation.notNull("checkColor"), PropExpectation.notNull("focusColor"), PropExpectation.equalTo("autofocus", false), PropExpectation.notNull("shape"), PropExpectation.equalTo("semanticLabel", "")))
       );
 
@@ -21,7 +21,7 @@ public final class CupertinoCheckboxVariants {
   }
 
   public static Widget cupertinoCheckbox_allSet() {
-    return CupertinoCheckbox.cupertinoCheckbox().value(true).tristate(true).onChanged((_a0) -> {}).activeColor(Color(0xff0000ff).build()).inactiveColor(Color(0xff0000ff).build()).checkColor(Color(0xff0000ff).build()).focusColor(Color(0xff0000ff).build()).autofocus(true).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).semanticLabel("hello").build();
+    return CupertinoCheckbox.cupertinoCheckbox().value(true).tristate(true).onChanged((_a0) -> {}).activeColor(Color(0xff0000ff).build()).inactiveColor(Color(0xff0000ff).build()).checkColor(Color(0xff0000ff).build()).focusColor(Color(0xff0000ff).build()).autofocus(true).side(BorderSide.borderSide().build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).semanticLabel("hello").build();
   }
 
   public static Widget cupertinoCheckbox_boundary() {
