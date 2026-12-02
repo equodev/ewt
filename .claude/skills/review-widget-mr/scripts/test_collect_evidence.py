@@ -35,6 +35,11 @@ class NativeDiff(unittest.TestCase):
         self.assertEqual(d["new"], {"C/c": "failed", "D/d": "success"})
         self.assertEqual(d["regressions"], [])
 
+    def test_only_a_variant_that_passed_can_be_lost(self):
+        d = self.diff([("A/a", "failed", "x"), ("B/b", "success", None), ("C/no variant", "skipped", None)],
+                      [("B/no variant", "skipped", None), ("C/c", "success", None)])
+        self.assertEqual((d["gone"], d["lost"]), (["A/a", "B/b", "C/no variant"], ["B/b"]))
+
     def test_a_skipped_variant_that_used_to_pass_is_a_regression(self):
         self.assertEqual(self.diff([("A/a", "success", None)], [("A/a", "skipped", None)])["regressions"], ["A/a"])
 
@@ -112,7 +117,7 @@ class Smells(unittest.TestCase):
 
 class Verdict(unittest.TestCase):
     JOBS = {n: "success" for n in ce.HARD_JOBS}
-    NATIVE = {"regressions": [], "timeouts": [], "fixed": [], "gone": [], "new": {}}
+    NATIVE = {"regressions": [], "timeouts": [], "fixed": [], "gone": [], "lost": [], "new": {}}
 
     def checks(self, jobs=None, native=NATIVE, classes=(), forbidden=(), secret=(), removed=(), description="", callbacks=None):
         return {c["id"]: c["status"] for c in ce.hard_checks(
@@ -132,6 +137,15 @@ class Verdict(unittest.TestCase):
     def test_regressions(self):
         self.assertEqual(self.checks(native={**self.NATIVE, "regressions": ["A/a"]})["H2"], "fail")
         self.assertEqual(self.checks(native={**self.NATIVE, "regressions": ["A/a"], "timeouts": ["A/a"]})["H2"], "rerun")
+
+    def test_a_lost_variant_is_not_a_pass(self):
+        self.assertEqual(self.checks(native={**self.NATIVE, "lost": ["A/a"]})["H2"], "unknown")
+        self.assertEqual(self.checks(native={**self.NATIVE, "lost": ["A/a"], "regressions": ["B/b"]})["H2"], "fail")
+        timeout = {**self.NATIVE, "lost": ["A/a"], "regressions": ["B/b"], "timeouts": ["B/b"]}
+        self.assertEqual(self.checks(native=timeout)["H2"], "rerun")
+
+    def test_a_widget_reported_without_variants_fails_h3(self):
+        self.assertEqual(self.checks(classes=[self.widget(variants={"Foo/no variant": "skipped"})])["H3"], "fail")
 
     def test_no_native_results_is_not_a_pass(self):
         c = self.checks(native=None, classes=[self.widget()])

@@ -65,6 +65,7 @@ def native_diff(base, head):
         "timeouts": [n for n in regressions if head[n]["timeout"]],
         "fixed": sorted(n for n in both if head[n]["status"]["success"] > base[n]["status"]["success"]),
         "gone": sorted(n for n in base if n not in head),
+        "lost": sorted(n for n in base if n not in head and passes(base[n])),
         "new": {n: verdict(head[n]) for n in sorted(head) if n not in base},
     }
 
@@ -135,6 +136,8 @@ def hard_checks(jobs, native, classes, forbidden, secret, removed, description, 
         h2 = ("fail", ", ".join(native["regressions"]))
     elif native["regressions"]:
         h2 = ("rerun", "timeouts, retry the shard once: " + ", ".join(native["timeouts"]))
+    elif native["lost"]:
+        h2 = ("unknown", "passed before, not run now: " + ", ".join(native["lost"]))
     else:
         h2 = ("pass", "")
 
@@ -301,7 +304,7 @@ def markdown(e):
     out += [f"| {c['id']} | {c['title']} | {c['status']} | {c['evidence'].replace('|', '/')} |" for c in e["hard_checks"]]
     out += ["", f"Native render totals: {e['native_totals']}"]
     if e["native"]:
-        out += [f"- {k}: {e['native'][k] or 'none'}" for k in ("regressions", "timeouts", "fixed", "gone", "new")]
+        out += [f"- {k}: {e['native'][k] or 'none'}" for k in ("regressions", "timeouts", "lost", "fixed", "gone", "new")]
     out += ["", "## New classes", ""]
     out += [f"- {c['name']}: factory {c['factory']}, catalog {c['catalog']}, variants {c['variants'] or 'none'}"
             for c in e["new_classes"]] or ["none"]

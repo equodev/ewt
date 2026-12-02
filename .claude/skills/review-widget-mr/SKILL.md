@@ -31,9 +31,10 @@ native suites; when it finds none, pass `--baseline <pipeline-id>`.
   (`glab api -X POST projects/:id/jobs/<job-id>/retry`), wait, collect again.
   A variant that times out twice is a regression: H2 fails. One that passes is
   flaky: H2 passes, and the variant goes in a comment on issue #56.
-- **H3 or H7 `unknown`**: decide from the code and record `pass` or `fail` with
-  the reason. H3: is the class a widget at all? H7: does the description's
-  Breaking section announce exactly the removed signatures?
+- **H2, H3 or H7 `unknown`**: decide from the code and record `pass` or `fail`
+  with the reason. H2: did the MR drop each lost variant on purpose, and does the
+  description say so? H3: is the class a widget at all? H7: does the
+  description's Breaking section announce exactly the removed signatures?
 
 Done when every hard check is `pass`, `fail` or `n/a`.
 
