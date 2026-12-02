@@ -1,0 +1,333 @@
+"""Deterministic evidence for a widget MR: hard checks, native render diff, gap report diff.
+
+    python3 collect_evidence.py <mr-iid> --out <dir> [--baseline <pipeline-id>]
+
+Writes evidence.json and evidence.md. Read-only: it fetches from GitLab (glab) and git.
+"""
+
+import argparse
+import collections
+import fnmatch
+import json
+import os
+import re
+import subprocess
+import sys
+
+HARD_JOBS = ["generate", "generator_tests", "ewt_api_tests:linux", "flutter:linux", "flutter:windows",
+             "flutter:test:web"]
+NATIVE_SUITE = "ewt_native_render"
+JAVA = "ewt.api/src/main/java/dev/equo/ewt"
+VARIANTS = "ewt.api/src/test/java/dev/equo/ewt/support/variants"
+CATALOG = "ewt.api/src/test/java/dev/equo/ewt/support/WidgetBuilderCatalog.java"
+INDEX = "generator/lib/generation_index.dart"
+FORBIDDEN = ["docs/coverage.md", "*.claude/settings.local.json", "*.env", "widgets/src/factories.h",
+             "widgets/src/objects.h", "widgets/src/typedefs.h", "widgets/lib/factories_gen.dart",
+             "widgets/lib/subwidgets.dart", "widgets/lib/widgets_bindings_generated.dart",
+             "generator/lib/subwidgets.dart", f"{JAVA}/ffm/*", f"{VARIANTS}/WidgetVariantsRegistry.java"]
+SECRET = re.compile(r"glpat-[\w-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY|(?i:token|secret|password)\w*\s*[=:]\s*"
+                    r"['\"]?[\w.-]{32,}")
+SMELL = re.compile(r"widgetClass\s*==|factoryName\s*==|(?<![\w.])print\(")
+SIGNATURE = re.compile(r"^\s*((?:public|protected)\s[^=;{]*\))\s*(?:throws [^{;]+)?[{;]")
+TIMEOUT = re.compile(r"timed out", re.I)
+
+
+# ── pure functions ──────────────────────────────────────────────────────────
+
+def native_cases(report):
+    """{test name: {"status": Counter, "timeout": bool}}. Names repeat across shards."""
+    cases = {}
+    for suite in report.get("test_suites", []):
+        if not suite["name"].startswith(NATIVE_SUITE):
+            continue
+        for test in suite["test_cases"]:
+            case = cases.setdefault(test["name"], {"status": collections.Counter(), "timeout": False})
+            case["status"][test["status"]] += 1
+            output = test.get("system_output") or ""
+            if test["status"] != "success" and TIMEOUT.search(output if isinstance(output, str) else str(output)):
+                case["timeout"] = True
+    return cases
+
+
+def passes(case):
+    return set(case["status"]) == {"success"}
+
+
+def verdict(case):
+    return "success" if passes(case) else next(s for s in case["status"] if s != "success")
+
+
+def native_diff(base, head):
+    both = [n for n in head if n in base]
+    regressions = sorted(n for n in both if head[n]["status"]["success"] < base[n]["status"]["success"])
+    return {
+        "regressions": regressions,
+        "timeouts": [n for n in regressions if head[n]["timeout"]],
+        "fixed": sorted(n for n in both if head[n]["status"]["success"] > base[n]["status"]["success"]),
+        "gone": sorted(n for n in base if n not in head),
+        "new": {n: verdict(head[n]) for n in sorted(head) if n not in base},
+    }
+
+
+def forbidden_files(names):
+    return [n for n in names if any(fnmatch.fnmatchcase(n, p) for p in FORBIDDEN)]
+
+
+def added_lines(diff):
+    path = None
+    for line in diff.splitlines():
+        if line.startswith("+++ "):
+            path = line[4:].removeprefix("b/")
+        elif line.startswith("+"):
+            yield path, line[1:]
+
+
+def secrets(diff):
+    return [f"{path}: {SECRET.search(text).group(0)[:6]}…" for path, text in added_lines(diff) if SECRET.search(text)]
+
+
+def smells(diff):
+    return [f"{path}: {text.strip()}" for path, text in added_lines(diff)
+            if path.startswith("generator/lib/") and SMELL.search(text) and not text.lstrip().startswith("//")]
+
+
+def normalized(text):
+    return re.sub(r"\s*([(),<>])\s*", r"\1", " ".join(text.split()))
+
+
+def removed_signatures(diff):
+    """Public Java signatures the diff removes and does not add back in the same file."""
+    removed, added, path = collections.defaultdict(list), collections.defaultdict(set), None
+    for line in diff.splitlines():
+        if line.startswith("diff --git "):
+            path = line.rpartition(" b/")[2]
+        elif line[:1] in "+-" and not line.startswith(("+++", "---")):
+            if match := SIGNATURE.match(line[1:]):
+                signature = normalized(match.group(1))
+                if line[0] == "-":
+                    removed[path].append((signature, match.group(1).strip()))
+                else:
+                    added[path].add(signature)
+    return [f"{os.path.basename(p)}: {original}" for p, found in removed.items()
+            for signature, original in found if signature not in added[p]]
+
+
+def new_classes(index_diff):
+    def declared(sign):
+        return [m.group(1) for line in index_diff.splitlines()
+                if (m := re.match(rf"\{sign}\s*\w+\.(\w+)(?:<.*>)?\?\s+\w+;", line))]
+    removed = declared("-")
+    return [c for c in declared("+") if c not in removed]
+
+
+def has_factory(name, ewt_java):
+    return re.search(rf"public static [\w<>., ]+ {name}(?:_\w+)?\(", ewt_java) is not None
+
+
+def hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks):
+    def check(check_id, title, status, evidence=""):
+        return {"id": check_id, "title": title, "status": status, "evidence": evidence}
+
+    bad_jobs = [f"{n}: {jobs.get(n, 'missing')}" for n in HARD_JOBS if jobs.get(n) != "success"]
+    if native is None:
+        h2 = ("fail", "no native render results to compare")
+    elif set(native["regressions"]) - set(native["timeouts"]):
+        h2 = ("fail", ", ".join(native["regressions"]))
+    elif native["regressions"]:
+        h2 = ("rerun", "timeouts, retry the shard once: " + ", ".join(native["timeouts"]))
+    else:
+        h2 = ("pass", "")
+
+    failing = [f"{n}: {s}" for c in classes for n, s in c["variants"].items() if s != "success"]
+    without = [c["name"] for c in classes if c["widget"] and not c["variants"]]
+    unsure = [c["name"] for c in classes if c["widget"] is None and not c["variants"]]
+    if not any(c["widget"] or c["widget"] is None for c in classes):
+        h3 = ("n/a", "no new widgets")
+    elif native is None or failing or without:
+        h3 = ("fail", "; ".join(failing + [f"{n}: no variants ran" for n in without]) or "no native render results")
+    elif unsure:
+        h3 = ("unknown", "widget or value class? no variants: " + ", ".join(unsure))
+    else:
+        h3 = ("pass", "")
+
+    incomplete = [f"{c['name']}: no factory" for c in classes if not c["factory"]]
+    incomplete += [f"{c['name']}: not in WidgetBuilderCatalog" for c in classes if not c["catalog"]]
+    announced = re.search(r"^#+\s*breaking", description or "", re.I | re.M)
+    uncalled = [n for n, s in (callbacks or {}).items() if s != "success"]
+    return [
+        check("H1", "Hard jobs green (generate includes the drift checks)", "fail" if bad_jobs else "pass",
+              ", ".join(bad_jobs)),
+        check("H2", "No native render regression", *h2),
+        check("H3", "Every variant of every new widget passes", *h3),
+        check("H4", "Every new class has a factory and a catalog entry",
+              "n/a" if not classes else "fail" if incomplete else "pass", "; ".join(incomplete)),
+        check("H6", "No forbidden file, no secret", "fail" if forbidden or secret else "pass",
+              ", ".join([*forbidden, *secret])),
+        check("H7", "No unannounced public API removal",
+              "pass" if not removed else "unknown" if announced else "fail",
+              ("announced, confirm it is intended: " if announced else "") + "; ".join(removed[:20])),
+        check("H8", "Callbacks of new widgets were invoked",
+              "n/a" if callbacks is None else "fail" if uncalled else "pass", ", ".join(uncalled)),
+    ]
+
+
+def gap_diff(base, head):
+    """What the MR changed in the gap report; None when either side has no report."""
+    if not base or not head:
+        return None
+
+    def keyed(report, section, key):
+        return {row[key] for row in report[section]}
+    return {
+        "coverage": [base["summary"]["coverage"], head["summary"]["coverage"]],
+        "shells_added": sorted(keyed(head, "shells", "class") - keyed(base, "shells", "class")),
+        "gaps_closed": sorted(keyed(base, "gaps", "key") - keyed(head, "gaps", "key")),
+        "gaps_opened": sorted(keyed(head, "gaps", "key") - keyed(base, "gaps", "key")),
+    }
+
+
+# ── collection ──────────────────────────────────────────────────────────────
+
+def sh(*args, check=True):
+    done = subprocess.run(args, capture_output=True, text=True)
+    if check and done.returncode != 0:
+        sys.exit(f"{' '.join(args[:4])}: {done.stderr.strip()[:400]}")
+    return done.stdout if done.returncode == 0 else None
+
+
+def api(path, check=True):
+    out = sh("glab", "api", f"projects/:id/{path}", check=check)
+    try:
+        return json.loads(out) if out else None
+    except ValueError:
+        return None
+
+
+def pipeline_jobs(pipeline):
+    return api(f"pipelines/{pipeline}/jobs?per_page=100") or []
+
+
+def job_artifact(jobs, path):
+    job = next((j for j in jobs if j["name"] == "generate"), None)
+    return api(f"jobs/{job['id']}/artifacts/{path}", check=False) if job else None
+
+
+def find_baseline(base_sha):
+    """The newest main pipeline at or before the MR's base that ran the native suites."""
+    for pipeline in api("pipelines?ref=main&per_page=60") or []:
+        if sh("git", "merge-base", "--is-ancestor", pipeline["sha"], base_sha, check=False) is None:
+            continue
+        report = api(f"pipelines/{pipeline['id']}/test_report", check=False) or {}
+        if native_cases(report):
+            return pipeline, report
+    return None, {}
+
+
+def widget_names(report):
+    if not report:
+        return None
+    return {row["widget"] for section in ("candidates", "deferred", "knownIssues") for row in report[section]}
+
+
+def collect(iid, baseline):
+    mr = api(f"merge_requests/{iid}")
+    head_pipeline = mr.get("head_pipeline") or {}
+    if head_pipeline.get("status") not in ("success", "failed", "canceled", "skipped"):
+        sys.exit(f"!{iid}: head pipeline is {head_pipeline.get('status')}; wait for it (wait_pipeline.sh).")
+    if head_pipeline.get("sha") and head_pipeline["sha"] != mr["sha"]:
+        sys.exit(f"!{iid}: the last pipeline ran on {head_pipeline['sha'][:8]}, the head is {mr['sha'][:8]}.")
+    base, head = mr["diff_refs"]["base_sha"], mr["sha"]
+    sh("git", "fetch", "-q", "origin", f"merge-requests/{iid}/head", check=False)  # old MRs lose the ref
+    if sh("git", "cat-file", "-e", f"{head}^{{commit}}", check=False) is None:
+        sys.exit(f"!{iid}: commit {head[:8]} is not available here.")
+    diff = sh("git", "diff", f"{base}...{head}")
+    names = sh("git", "diff", "--name-only", f"{base}...{head}").split("\n")[:-1]
+
+    if baseline:
+        base_pipeline = api(f"pipelines/{baseline}")
+        base_report = api(f"pipelines/{baseline}/test_report")
+    else:
+        base_pipeline, base_report = find_baseline(base)
+    head_jobs = pipeline_jobs(head_pipeline["id"])
+    base_jobs = pipeline_jobs(base_pipeline["id"]) if base_pipeline else []
+    before = native_cases(base_report)
+    after = native_cases(api(f"pipelines/{head_pipeline['id']}/test_report") or {})
+    native = native_diff(before, after) if before and after else None
+    base_gap = job_artifact(base_jobs, "generator/build/gap_report.json")
+    head_gap = job_artifact(head_jobs, "generator/build/gap_report.json")
+
+    ewt_java = sh("git", "show", f"{head}:{JAVA}/EWT.java")
+    catalog = sh("git", "show", f"{head}:{CATALOG}")
+    known = widget_names(base_gap)
+    classes = []
+    for name in new_classes(sh("git", "diff", f"{base}...{head}", "--", INDEX)):
+        variants = {n: verdict(c) for n, c in after.items() if n.startswith(f"{name}/")}
+        classes.append({"name": name, "factory": has_factory(name, ewt_java), "variants": variants,
+                        "widget": True if variants else (name in known if known is not None else None),
+                        "catalog": re.search(rf"\b{name}(?:_\w+)?\(", catalog) is not None})
+    callbacks = None
+    if sh("git", "grep", "-lq", "_callbackInvoked", head, "--", VARIANTS, check=False) is not None:
+        callbacks = {}
+        for c in classes:
+            for wired in (n for n in c["variants"] if n.endswith("_callbackWired")):
+                invoked = wired.replace("_callbackWired", "_callbackInvoked")
+                callbacks[invoked] = c["variants"].get(invoked, "missing")
+
+    jobs = {j["name"]: j["status"] for j in head_jobs}
+    removed = removed_signatures(sh("git", "diff", "--diff-filter=MDR", f"{base}...{head}", "--", JAVA))
+    forbidden, secret = forbidden_files(names), secrets(diff)
+    return {
+        "mr": {"iid": mr["iid"], "title": mr["title"], "sha": head, "base": base, "source": mr["source_branch"],
+               "target": mr["target_branch"], "pipeline": head_pipeline["id"]},
+        "baseline": {"pipeline": base_pipeline["id"], "sha": base_pipeline["sha"]} if base_pipeline else None,
+        "hard_checks": hard_checks(jobs, native, classes, forbidden, secret, removed, mr["description"], callbacks),
+        "soft_jobs": {n: s for n, s in jobs.items() if n not in HARD_JOBS and s not in ("success", "manual", "skipped")},
+        "native": native,
+        "native_totals": {side: dict(collections.Counter(verdict(c) for c in cases.values()))
+                          for side, cases in (("baseline", before), ("head", after))},
+        "new_classes": classes,
+        "gap_report": gap_diff(base_gap, head_gap),
+        "smells": smells(diff),
+        "files": {"count": len(names), "generator": [n for n in names if n.startswith("generator/lib/")],
+                  "other": [n for n in names if not n.startswith((JAVA, VARIANTS, "generator/"))]},
+    }
+
+
+def markdown(e):
+    out = [f"# !{e['mr']['iid']} {e['mr']['title']}", "",
+           f"head `{e['mr']['sha']}` · pipeline {e['mr']['pipeline']} · baseline "
+           f"{e['baseline']['pipeline'] if e['baseline'] else 'none found'}", "",
+           "| Check | What | Status | Evidence |", "|---|---|---|---|"]
+    out += [f"| {c['id']} | {c['title']} | {c['status']} | {c['evidence'].replace('|', '/')} |" for c in e["hard_checks"]]
+    out += ["", f"Native render totals: {e['native_totals']}"]
+    if e["native"]:
+        out += [f"- {k}: {e['native'][k] or 'none'}" for k in ("regressions", "timeouts", "fixed", "gone", "new")]
+    out += ["", "## New classes", ""]
+    out += [f"- {c['name']}: factory {c['factory']}, catalog {c['catalog']}, variants {c['variants'] or 'none'}"
+            for c in e["new_classes"]] or ["none"]
+    out += ["", "## For judgement", "", f"- gap report diff: {e['gap_report'] or 'n/a (no report on one side)'}",
+            f"- generator smells: {e['smells'] or 'none'}", f"- soft jobs not green: {e['soft_jobs'] or 'none'}", f"- generator files: {e['files']['generator'] or 'none'}",
+            f"- other files: {e['files']['other'] or 'none'}", ""]
+    return "\n".join(out)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("iid")
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--baseline")
+    args = parser.parse_args()
+    args.out = os.path.abspath(args.out)
+    os.chdir(sh("git", "rev-parse", "--show-toplevel").strip())  # git pathspecs are relative to the cwd
+    evidence = collect(args.iid, args.baseline)
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "evidence.json"), "w", encoding="utf-8") as f:
+        json.dump(evidence, f, indent=1)
+    text = markdown(evidence)
+    with open(os.path.join(args.out, "evidence.md"), "w", encoding="utf-8") as f:
+        f.write(text)
+    print(text)
+
+
+if __name__ == "__main__":
+    main()
