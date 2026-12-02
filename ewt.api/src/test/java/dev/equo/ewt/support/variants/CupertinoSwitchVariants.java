@@ -12,8 +12,8 @@ public final class CupertinoSwitchVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("cupertinoSwitch_allSet", List.of(PropExpectation.notNull("thumbColor"), PropExpectation.notNull("inactiveThumbColor"), PropExpectation.equalTo("applyTheme", true), PropExpectation.notNull("focusColor"), PropExpectation.notNull("onLabelColor"), PropExpectation.notNull("offLabelColor"), PropExpectation.equalTo("autofocus", true), PropExpectation.equalTo("dragStartBehavior", DragStartBehavior.down))),
-          Map.entry("cupertinoSwitch_boundary", List.of(PropExpectation.notNull("thumbColor"), PropExpectation.notNull("inactiveThumbColor"), PropExpectation.equalTo("applyTheme", false), PropExpectation.notNull("focusColor"), PropExpectation.notNull("onLabelColor"), PropExpectation.notNull("offLabelColor"), PropExpectation.equalTo("autofocus", false), PropExpectation.equalTo("dragStartBehavior", DragStartBehavior.down)))
+          Map.entry("cupertinoSwitch_allSet", List.of(PropExpectation.notNull("activeTrackColor"), PropExpectation.notNull("inactiveTrackColor"), PropExpectation.notNull("thumbColor"), PropExpectation.notNull("inactiveThumbColor"), PropExpectation.equalTo("applyTheme", true), PropExpectation.notNull("focusColor"), PropExpectation.notNull("onLabelColor"), PropExpectation.notNull("offLabelColor"), PropExpectation.equalTo("autofocus", true), PropExpectation.equalTo("dragStartBehavior", DragStartBehavior.down))),
+          Map.entry("cupertinoSwitch_boundary", List.of(PropExpectation.notNull("activeTrackColor"), PropExpectation.notNull("inactiveTrackColor"), PropExpectation.notNull("thumbColor"), PropExpectation.notNull("inactiveThumbColor"), PropExpectation.equalTo("applyTheme", false), PropExpectation.notNull("focusColor"), PropExpectation.notNull("onLabelColor"), PropExpectation.notNull("offLabelColor"), PropExpectation.equalTo("autofocus", false), PropExpectation.equalTo("dragStartBehavior", DragStartBehavior.down)))
       );
 
   public static Widget cupertinoSwitch_required() {

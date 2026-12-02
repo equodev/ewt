@@ -10,6 +10,12 @@ public final class TabBarThemeVariants {
 
   private TabBarThemeVariants() {}
 
+  public static final Map<String, List<PropExpectation>> EXPECTATIONS =
+      Map.ofEntries(
+          Map.entry("tabBarTheme_allSet", List.of(PropExpectation.notNull("indicator"), PropExpectation.notNull("indicatorColor"), PropExpectation.equalTo("indicatorSize", TabBarIndicatorSize.tab), PropExpectation.notNull("dividerColor"), PropExpectation.equalTo("dividerHeight", 1.0), PropExpectation.notNull("labelColor"), PropExpectation.notNull("labelPadding"), PropExpectation.notNull("labelStyle"), PropExpectation.notNull("unselectedLabelColor"), PropExpectation.notNull("unselectedLabelStyle"), PropExpectation.equalTo("tabAlignment", TabAlignment.start), PropExpectation.equalTo("indicatorAnimation", TabIndicatorAnimation.linear))),
+          Map.entry("tabBarTheme_boundary", List.of(PropExpectation.notNull("indicator"), PropExpectation.notNull("indicatorColor"), PropExpectation.equalTo("indicatorSize", TabBarIndicatorSize.tab), PropExpectation.notNull("dividerColor"), PropExpectation.equalTo("dividerHeight", 0.0), PropExpectation.notNull("labelColor"), PropExpectation.notNull("labelPadding"), PropExpectation.notNull("labelStyle"), PropExpectation.notNull("unselectedLabelColor"), PropExpectation.notNull("unselectedLabelStyle"), PropExpectation.equalTo("tabAlignment", TabAlignment.start), PropExpectation.equalTo("indicatorAnimation", TabIndicatorAnimation.linear)))
+      );
+
   public static Widget tabBarTheme_required() {
     return TabBarTheme.tabBarTheme().build();
   }

@@ -10,6 +10,12 @@ public final class AppBarThemeVariants {
 
   private AppBarThemeVariants() {}
 
+  public static final Map<String, List<PropExpectation>> EXPECTATIONS =
+      Map.ofEntries(
+          Map.entry("appBarTheme_allSet", List.of(PropExpectation.notNull("foregroundColor"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.equalTo("scrolledUnderElevation", 1.0), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shape"), PropExpectation.equalTo("centerTitle", true), PropExpectation.equalTo("titleSpacing", 1.0), PropExpectation.equalTo("leadingWidth", 1.0), PropExpectation.equalTo("toolbarHeight", 1.0), PropExpectation.notNull("toolbarTextStyle"), PropExpectation.notNull("titleTextStyle"), PropExpectation.notNull("actionsPadding"))),
+          Map.entry("appBarTheme_boundary", List.of(PropExpectation.notNull("foregroundColor"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.equalTo("scrolledUnderElevation", 0.0), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shape"), PropExpectation.equalTo("centerTitle", false), PropExpectation.equalTo("titleSpacing", 0.0), PropExpectation.equalTo("leadingWidth", 0.0), PropExpectation.equalTo("toolbarHeight", 0.0), PropExpectation.notNull("toolbarTextStyle"), PropExpectation.notNull("titleTextStyle"), PropExpectation.notNull("actionsPadding")))
+      );
+
   public static Widget appBarTheme_required() {
     return AppBarTheme.appBarTheme().build();
   }

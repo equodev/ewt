@@ -12,8 +12,8 @@ public final class FormVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("form_allSet", List.of(PropExpectation.equalTo("canPop", true))),
-          Map.entry("form_boundary", List.of(PropExpectation.equalTo("canPop", false)))
+          Map.entry("form_allSet", List.of(PropExpectation.equalTo("canPop", true), PropExpectation.equalTo("autovalidateMode", AutovalidateMode.disabled))),
+          Map.entry("form_boundary", List.of(PropExpectation.equalTo("canPop", false), PropExpectation.equalTo("autovalidateMode", AutovalidateMode.disabled)))
       );
 
   public static Widget form_required() {

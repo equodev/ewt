@@ -10,6 +10,12 @@ public final class SliverSemanticsVariants {
 
   private SliverSemanticsVariants() {}
 
+  public static final Map<String, List<PropExpectation>> EXPECTATIONS =
+      Map.ofEntries(
+          Map.entry("sliverSemantics_allSet", List.of(PropExpectation.equalTo("container", true), PropExpectation.equalTo("explicitChildNodes", true), PropExpectation.equalTo("excludeSemantics", true), PropExpectation.equalTo("blockUserActions", true))),
+          Map.entry("sliverSemantics_boundary", List.of(PropExpectation.equalTo("container", false), PropExpectation.equalTo("explicitChildNodes", false), PropExpectation.equalTo("excludeSemantics", false), PropExpectation.equalTo("blockUserActions", false)))
+      );
+
   public static Widget sliverSemantics_required() {
     return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverSemantics.sliverSemantics(SliverToBoxAdapter.sliverToBoxAdapter().child(SizedBox().width(1.0).height(1.0).build()).build()).build())).build();
   }

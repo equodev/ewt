@@ -12,8 +12,8 @@ public final class CupertinoTextFormFieldRowVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("cupertinoTextFormFieldRow_allSet", List.of(PropExpectation.notNull("prefix"), PropExpectation.notNull("padding"), PropExpectation.equalTo("restorationId", "hello"))),
-          Map.entry("cupertinoTextFormFieldRow_boundary", List.of(PropExpectation.notNull("prefix"), PropExpectation.notNull("padding"), PropExpectation.equalTo("restorationId", "")))
+          Map.entry("cupertinoTextFormFieldRow_allSet", List.of(PropExpectation.notNull("prefix"), PropExpectation.notNull("padding"), PropExpectation.equalTo("autovalidateMode", AutovalidateMode.disabled), PropExpectation.equalTo("restorationId", "hello"))),
+          Map.entry("cupertinoTextFormFieldRow_boundary", List.of(PropExpectation.notNull("prefix"), PropExpectation.notNull("padding"), PropExpectation.equalTo("autovalidateMode", AutovalidateMode.disabled), PropExpectation.equalTo("restorationId", "")))
       );
 
   public static Widget cupertinoTextFormFieldRow_required() {

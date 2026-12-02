@@ -13,7 +13,9 @@ public final class AboutDialogVariants {
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
           Map.entry("aboutDialog_allSet", List.of(PropExpectation.equalTo("applicationName", "hello"), PropExpectation.equalTo("applicationVersion", "hello"), PropExpectation.notNull("applicationIcon"), PropExpectation.equalTo("applicationLegalese", "hello"))),
-          Map.entry("aboutDialog_boundary", List.of(PropExpectation.equalTo("applicationName", ""), PropExpectation.equalTo("applicationVersion", ""), PropExpectation.notNull("applicationIcon"), PropExpectation.equalTo("applicationLegalese", "")))
+          Map.entry("aboutDialog_boundary", List.of(PropExpectation.equalTo("applicationName", ""), PropExpectation.equalTo("applicationVersion", ""), PropExpectation.notNull("applicationIcon"), PropExpectation.equalTo("applicationLegalese", ""))),
+          Map.entry("adaptive_allSet", List.of(PropExpectation.equalTo("applicationName", "hello"), PropExpectation.equalTo("applicationVersion", "hello"), PropExpectation.notNull("applicationIcon"), PropExpectation.equalTo("applicationLegalese", "hello"))),
+          Map.entry("adaptive_boundary", List.of(PropExpectation.equalTo("applicationName", ""), PropExpectation.equalTo("applicationVersion", ""), PropExpectation.notNull("applicationIcon"), PropExpectation.equalTo("applicationLegalese", "")))
       );
 
   public static Widget aboutDialog_required() {
