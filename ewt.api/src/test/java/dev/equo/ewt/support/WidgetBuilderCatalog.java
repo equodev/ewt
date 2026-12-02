@@ -43,15 +43,30 @@ public final class WidgetBuilderCatalog {
    * for some emitted {@code _required} / {@code _nullExplicit} variants when
    * {@code WidgetBuilderSerializationTest} tries to build them.  Delegation lands in a
    * follow-up MR once the emitter closes that gap.
+   *
+   * <p>{@code EWT_VARIANT_FILTER} is a regex matched in full against the widget name
+   * ({@code EWT_VARIANT_FILTER='Switch|Slider'}), for running only the widgets a change touched. A
+   * filter that matches nothing leaves the parameterized test without arguments, which JUnit reports
+   * as a failure: a typo can't pass as a green run. {@code EWT_SHARD_COUNT} / {@code EWT_SHARD_INDEX}
+   * then split what is left across CI jobs.
    */
   public static Stream<Arguments> mountableVariants() {
-    return shard(dev.equo.ewt.support.variants.WidgetVariantsRegistry.allVariants());
+    Stream<Arguments> all = dev.equo.ewt.support.variants.WidgetVariantsRegistry.allVariants();
+    String filter = System.getenv("EWT_VARIANT_FILTER");
+    if (filter != null && !filter.isBlank()) {
+      java.util.regex.Pattern widgets = java.util.regex.Pattern.compile(filter);
+      all = all.filter(a -> widgets.matcher(String.valueOf(a.get()[0])).matches());
+    }
+    return shard(all);
   }
 
   /**
    * {@code (widgetName, reason)} for every concrete widget EWT generates that the
    * generator could not write a variant for. Sharded like {@link #mountableVariants()},
    * so each one is reported once across the shards.
+   *
+   * <p>{@code EWT_VARIANT_FILTER} does not narrow this list: a filtered run usually matches no
+   * uncovered widget, and JUnit 5.10 fails a parameterized test that gets no arguments.
    */
   public static Stream<Arguments> uncoveredWidgets() {
     return shard(dev.equo.ewt.support.variants.WidgetVariantsRegistry.uncoveredWidgets());
