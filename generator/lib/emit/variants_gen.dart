@@ -25,10 +25,6 @@ import '../type_samples.dart';
 // Deny-list (Task 4.4 will remove this; see issue #43)
 // ---------------------------------------------------------------------------
 const _deferred = {'SubmenuButton', 'PopupMenuButton', 'DragTarget',
-  // Getter round-trip on debugLabel() SIGSEGVs (reads null MemorySegment).
-  // Pre-existing bug — same shape as Chip.deleteButtonTooltipMessage — but
-  // this is the first widget whose all-optional-string is exercised.
-  'TapRegion',
   // CarouselView.weighted takes `List<int> flexWeights` — variants emitter
   // writes `List.<intI>of(1)` (primitive boxed as `intI` — no such class) and
   // `.weighted()` isn't in the generated Immutables surface either.
@@ -58,10 +54,9 @@ const _factoryDenyList = <String>{
   'DefaultSelectionStyle.fallback',
   'MaterialApp.router',
   'CupertinoApp.router',
-  // These load an external resource named by a String: an asset that is not
-  // in the test bundle, or a URL. The load fails asynchronously, so the
-  // variant passes or fails depending on when the error lands.
-  'Image.asset',
+  // These load a URL, and the suite has no network to serve one: the load
+  // fails asynchronously, so the variant passes or fails depending on when
+  // the error lands.
   'Image.network',
   'FadeInImage.assetNetwork',
 };
@@ -72,7 +67,8 @@ const _factoryDenyList = <String>{
 // ---------------------------------------------------------------------------
 const _notMountable = <String, String>{
   // Reads `widget.animation!` in initState; the animation is injected by
-  // ScaffoldMessenger.showSnackBar, which EWT has no entry point for.
+  // ScaffoldMessenger.showSnackBar, so a SnackBar placed in the tree as a
+  // plain child (which is all a variant can do) cannot work.
   'SnackBar': 'only mountable through ScaffoldMessenger.showSnackBar',
   // Needs onGenerateRoute or pages; EWT exposes no Route / Page types yet
   // (docs/gen_structure.md, deferred widgets).
@@ -83,13 +79,19 @@ const _notMountable = <String, String>{
 };
 
 // ---------------------------------------------------------------------------
-// Widgets whose size is legitimately zero in their default state, so a
-// zero-size render is not evidence that they failed to mount.
+// Params that make a widget lay out to nothing when set to the listed value,
+// so a zero-size render is the correct outcome and not evidence that the
+// widget failed to mount. Key: `Widget.factory.param`; a variant that leaves
+// the param unset is judged by its default (third field).
 // ---------------------------------------------------------------------------
-const _zeroSizeByDefault = <String>{
-  // `offstage` defaults to true, which lays the sliver out with zero geometry.
-  'SliverOffstage',
+const _collapsingParams = <String, ({String value, bool isDefault})>{
+  // An offstage sliver has zero geometry, and `offstage` defaults to true.
+  'SliverOffstage.sliverOffstage.offstage': (value: 'true', isDefault: true),
 };
+
+/// Param names that state an extent of the widget itself: set to zero, the
+/// widget is zero in that axis by request.
+final _extentParam = RegExp(r'^(width|height|size|extent|dimension)$|(Width|Height|Extent|Dimension)$');
 
 // ---------------------------------------------------------------------------
 // Optional params the widget dereferences at runtime without asserting on
@@ -253,11 +255,19 @@ const _sampleParamOverrides = <String, String?>{
   // object divides by (max - min).
   'CupertinoSlider.cupertinoSlider.min': '0.0',
 
+  // An asset the example bundle really ships (flutter_map declares it), so
+  // the image loads instead of failing after the frame. `package` would
+  // prefix the key with a package that does not exist.
+  'Image.asset.name': _bundledImageAsset,
+  'Image.asset.package': null,
+
   // ListBody needs an unbounded main axis and a bounded cross axis; its
   // scaffold is a vertical scroll view, so only the default vertical axis
   // can be laid out.
   'ListBody.listBody.mainAxis': null,
 };
+
+const _bundledImageAsset = '"packages/flutter_map/lib/assets/flutter_map_logo.png"';
 
 const _boundaryOverrides = <String, String?>{
   // Widget boundary — use same 1×1 SizedBox as sample so layout-extent
@@ -367,6 +377,7 @@ const _boundaryParamOverrides = <String, String?>{
   // scaffold only fits the vertical axis.
   'CupertinoSlider.cupertinoSlider.max': '1.0',
   'ListBody.listBody.mainAxis': null,
+  'Image.asset.package': null,
 };
 
 // ---------------------------------------------------------------------------
@@ -377,6 +388,9 @@ class VariantsEmitter {
 
   // Accumulates entries for WidgetVariantsRegistry
   final List<_RegistryEntry> _registryEntries = [];
+
+  // Concrete widgets that ended up with no variant, with why.
+  final Map<String, String> _uncovered = {};
 
   // Target directory (relative to generator/ working dir)
   static const _outDir =
@@ -390,28 +404,50 @@ class VariantsEmitter {
   ///   - non-widget / infrastructure classes
   ///   - deferred widgets (deny-list)
   ///   - widgets whose required params have no sample value
+  ///
+  /// A concrete widget that gets no variant is recorded with the reason, and
+  /// the registry lists it so the suite reports it as skipped instead of
+  /// leaving it out of the count.
   void emitForWidget(ClassElement dartClass) {
     final name = dartClass.name!;
 
     // Skip non-widget infrastructure
     if (_nonWidgetClasses.contains(name)) return;
 
-    // Skip deferred widgets
-    if (_deferred.contains(name)) {
-      stderr.writeln('variants: deferred $name — see issue #43');
-      return;
-    }
-
-    final notMountable = _notMountable[name];
-    if (notMountable != null) {
-      stderr.writeln('variants: not mountable $name — $notMountable');
-      return;
-    }
-
     // Abstract classes without factory constructors won't have emittable factories
     // (except abstract factory hosts like ImageFilter/ColorFilter — skip those too
     // since they're value objects, not widgets).
     if (dartClass.isAbstract) return;
+
+    final reasons = <String>[];
+    void skip(String reason) {
+      stderr.writeln('variants: $name — $reason');
+      reasons.add(reason);
+    }
+
+    final emitted = _emitVariants(dartClass, skip);
+    final isWidget = dartClass.allSupertypes.any((s) => s.element.name == 'Widget');
+    if (!emitted && isWidget && !name.startsWith('_')) {
+      _uncovered[name] = reasons.isEmpty ? 'no public constructor' : reasons.join('; ');
+    }
+  }
+
+  /// Writes the variants file of [dartClass]; false when it has no variant.
+  /// Every factory left out is reported through [skip].
+  bool _emitVariants(ClassElement dartClass, void Function(String reason) skip) {
+    final name = dartClass.name!;
+
+    // Skip deferred widgets
+    if (_deferred.contains(name)) {
+      skip('deferred, see issue #43');
+      return false;
+    }
+
+    final notMountable = _notMountable[name];
+    if (notMountable != null) {
+      skip(notMountable);
+      return false;
+    }
 
     // Value-object types (ThemeData subclasses, PageStorageBucket, dynamic-color
     // helpers, etc.) reach the emitter when they're indexed alongside real
@@ -421,13 +457,20 @@ class VariantsEmitter {
     // anything that isn't a Widget subclass.
     final isWidgetSubclass = dartClass.name == 'Widget' ||
         dartClass.allSupertypes.any((s) => s.element.name == 'Widget');
-    if (!isWidgetSubclass) return;
+    if (!isWidgetSubclass) return false;
 
     // Collect all constructors (same filter as WidgetGen.gen)
-    final constructors = dartClass.constructors
-        .where((c) => c.isPublic && !c.formalParameters.any((p) => p.isRequired && !_isSupported(p.type)))
-        .where((c) => c.isFactory || !dartClass.isAbstract)
-        .toList();
+    final constructors = <ConstructorElement>[];
+    for (final c in dartClass.constructors.where((c) => c.isPublic)) {
+      final unsupported =
+          c.formalParameters.where((p) => p.isRequired && !_isSupported(p.type)).firstOrNull;
+      if (unsupported == null) {
+        constructors.add(c);
+      } else {
+        skip('${_ctorLabel(c)}: no sample for required '
+            '${unsupported.type.getDisplayString()} ${unsupported.name}');
+      }
+    }
 
     // Also collect public static methods that return the widget type (static factory alternates)
     final staticMethods = dartClass.methods
@@ -439,7 +482,7 @@ class VariantsEmitter {
         .toList();
 
     final allFactories = [...constructors.cast<FunctionTypedElement>(), ...staticMethods.cast<FunctionTypedElement>()];
-    if (allFactories.isEmpty) return;
+    if (allFactories.isEmpty) return false;
 
     // widgetField: escaped camelCase widget name (matches WidgetGen's pattern)
     final widgetField = escapeReserved(
@@ -457,7 +500,6 @@ class VariantsEmitter {
     // getter round-trip is skipped for these variants — the render-time
     // in-tree / size assertions still run.
     final contaminated = _wrapContaminatesGetters(name);
-    final zeroSizeByDefault = _zeroSizeByDefault.contains(name);
 
     // Process each factory
     for (final node in allFactories) {
@@ -467,7 +509,7 @@ class VariantsEmitter {
       // Skip factories on the deny-list (e.g. DefaultTextStyle.fallback —
       // sentinel-only, asserts on mount).
       if (_factoryDenyList.contains('$name.$factoryLabel')) {
-        stderr.writeln('variants: skipping $name.$factoryLabel — factory deny-list');
+        skip('$factoryLabel: factory deny-list');
         continue;
       }
       // factoryName is widgetField + _firstUpper(factory) — matches WidgetGen
@@ -492,7 +534,7 @@ class VariantsEmitter {
         }
       }
       if (requiredSkipReason != null) {
-        stderr.writeln('variants: skipping $name ($factoryLabel) — no sample for $requiredSkipReason');
+        skip('$factoryLabel: no sample for required $requiredSkipReason');
         continue;
       }
 
@@ -534,8 +576,7 @@ class VariantsEmitter {
             for (final p in [...positionalRequired, ...trailingRequired]) p.name!,
           });
       if (plan.unsatisfiable != null) {
-        stderr.writeln(
-            'variants: skipping $name ($factoryLabel) — no sample to satisfy "${plan.unsatisfiable}"');
+        skip('$factoryLabel: no sample to satisfy "${plan.unsatisfiable}"');
         continue;
       }
       final optionalParams = sliverFreeParams
@@ -589,13 +630,31 @@ class VariantsEmitter {
               _sampleCode(p.type, forOptionalChain: true) != null)
           .toList();
 
+      // Whether a variant that sets [chain] on top of the forced params is
+      // asked to have no extent: a collapsing param at its collapsing value
+      // (or left at a collapsing default), or an extent param set to zero.
+      bool sizeMayBeZero(List<(FormalParameterElement, String?)> chain) {
+        final set = {
+          for (final e in plan.forced.entries) e.key.callName: e.value,
+          for (final (p, value) in chain) p.callName: value,
+        };
+        for (final e in _collapsingParams.entries) {
+          final prefix = '$name.$factoryLabel.';
+          if (!e.key.startsWith(prefix)) continue;
+          final value = set[e.key.substring(prefix.length)];
+          if (value == null ? e.value.isDefault : value == e.value.value) return true;
+        }
+        return set.entries.any((e) =>
+            _extentParam.hasMatch(e.key) && (e.value == '0.0' || e.value == '0'));
+      }
+
       // ── _required ──────────────────────────────────────────────────────
       {
         final expr = _wrap(name, '$baseCall.build()');
         final label = '${factoryLabel}_required';
         variantMethods.add(_VariantMethod(label, expr));
         _registryEntries.add(_RegistryEntry(name, label, '${name}Variants::$label', null,
-            sizeMayBeZero: zeroSizeByDefault));
+            sizeMayBeZero: sizeMayBeZero(const [])));
       }
 
       // ── _allSet ──────────────────────────────────────────────────────
@@ -608,11 +667,11 @@ class VariantsEmitter {
         final expr = _wrap(name, '$baseCall$chain.build()');
         final label = '${factoryLabel}_allSet';
         final expectations =
-            contaminated ? null : _buildExpectations(optsWithSamples);
+            contaminated ? null : _buildExpectations(node, optsWithSamples);
         variantMethods.add(_VariantMethod(label, expr));
         _registryEntries.add(_RegistryEntry(
             name, label, '${name}Variants::$label', expectations,
-            sizeMayBeZero: zeroSizeByDefault));
+            sizeMayBeZero: sizeMayBeZero(optsWithSamples)));
       }
 
       // ── _boundary ────────────────────────────────────────────────────
@@ -625,13 +684,13 @@ class VariantsEmitter {
         final expr = _wrap(name, '$baseCall$chain.build()');
         final label = '${factoryLabel}_boundary';
         final expectations =
-            contaminated ? null : _buildExpectations(optsWithBoundaries);
+            contaminated ? null : _buildExpectations(node, optsWithBoundaries);
         variantMethods.add(_VariantMethod(label, expr));
         // A boundary variant pushes its params to their edge values (0, 0.0,
         // ""), and a widget told to be 0 high is correct when it is 0 high.
         _registryEntries.add(_RegistryEntry(
             name, label, '${name}Variants::$label', expectations,
-            sizeMayBeZero: true));
+            sizeMayBeZero: sizeMayBeZero(optsWithBoundaries)));
       }
 
       // ── _nullExplicit ────────────────────────────────────────────────
@@ -658,11 +717,13 @@ class VariantsEmitter {
         final label = '${factoryLabel}_callbackWired';
         variantMethods.add(_VariantMethod(label, expr));
         _registryEntries.add(_RegistryEntry(name, label, '${name}Variants::$label', null,
-            sizeMayBeZero: zeroSizeByDefault));
+            sizeMayBeZero: sizeMayBeZero([
+              for (final p in callbackOpts) (p, _sampleCode(p.type)),
+            ])));
       }
     }
 
-    if (variantMethods.isEmpty) return;
+    if (variantMethods.isEmpty) return false;
 
     // ── Collect all EXPECTATIONS entries ────────────────────────────────
     final allExpectationsEntries = _registryEntries
@@ -711,6 +772,12 @@ class VariantsEmitter {
     buf.writeln('}');
 
     _writeVariant('${name}Variants', buf.toString());
+    return true;
+  }
+
+  String _ctorLabel(ConstructorElement c) {
+    final n = c.name;
+    return n == null || n.isEmpty || n == 'new' ? 'default constructor' : n;
   }
 
   /// Emit the monolithic WidgetVariantsRegistry.java
@@ -751,6 +818,21 @@ class VariantsEmitter {
           '        Arguments.of("${e.widgetName}", "${e.variantLabel}", (Callable<Widget>) ${e.methodRef}, $expArg, ${e.sizeMayBeZero})$comma');
     }
 
+    buf.writeln('    );');
+    buf.writeln('  }');
+    buf.writeln();
+    buf.writeln('  /**');
+    buf.writeln('   * Returns (widgetName, reason) for every concrete widget EWT generates');
+    buf.writeln('   * that has no variant, so the suite can report it as not covered.');
+    buf.writeln('   */');
+    buf.writeln('  public static Stream<Arguments> uncoveredWidgets() {');
+    buf.writeln('    return Stream.of(');
+    final uncovered = _uncovered.entries.toList();
+    for (var i = 0; i < uncovered.length; i++) {
+      final comma = i < uncovered.length - 1 ? ',' : '';
+      buf.writeln('        Arguments.of("${uncovered[i].key}", '
+          '"${_javaString(uncovered[i].value)}")$comma');
+    }
     buf.writeln('    );');
     buf.writeln('  }');
     buf.writeln('}');
@@ -1037,16 +1119,17 @@ class VariantsEmitter {
   /// Build a PropExpectation list string for the given (param, sampleCode) pairs.
   /// Function-type params are skipped (lambdas can't be equality-checked).
   /// Complex types use `notNull`; primitives / strings / enums use `equalTo`.
-  String _buildExpectations(List<(FormalParameterElement, String?)> opts) {
+  String _buildExpectations(
+      FunctionTypedElement node, List<(FormalParameterElement, String?)> opts) {
     final parts = <String>[];
     for (final (p, sample) in opts) {
       if (sample == null) continue;
       // Skip function-type params — lambdas can't be checked for equality
       if (p.type is FunctionType) continue;
       // A getter named after the param only has to return the argument when
-      // the param initializes that field. A plain param may be transformed,
-      // forwarded elsewhere or dropped on the way.
-      if (!_initializesField(p)) continue;
+      // the constructor stores it unchanged under that name. It may instead
+      // transform it, forward it elsewhere or drop it.
+      if (node is! ConstructorElement || !storesArgument(node, p)) continue;
       final name = p.callName;
       final t = p.type;
       if (_isPrimitiveOrEnum(t)) {
@@ -1057,21 +1140,6 @@ class VariantsEmitter {
     }
     if (parts.isEmpty) return '';
     return parts.join(', ');
-  }
-
-  /// True when [p] is `this.x`, or a `super.x` that resolves to one: the
-  /// field of the same name then holds exactly the argument.
-  ///
-  /// False for a plain param, whose value the constructor is free to change
-  /// before storing (`debugLabel = kReleaseMode ? null : debugLabel`) or to
-  /// hand to something other than the field (CupertinoTextFormFieldRow passes
-  /// `enabled` to its inner text field, not to FormField).
-  bool _initializesField(FormalParameterElement p) {
-    FormalParameterElement? current = p;
-    while (current is SuperFormalParameterElement) {
-      current = current.superConstructorParameter;
-    }
-    return current is FieldFormalParameterElement;
   }
 
   /// The Java expression a sampled callback returns for return type [t], or
@@ -1205,6 +1273,9 @@ class _RegistryEntry {
 // ---------------------------------------------------------------------------
 // String helpers — avoid re-declaring the extension that gen.dart already has.
 // ---------------------------------------------------------------------------
+String _javaString(String s) =>
+    s.replaceAll(r'\', r'\\').replaceAll('"', r'\"').replaceAll('\n', ' ');
+
 String _firstUpper(String s) => s.isEmpty ? '' : s[0].toUpperCase() + s.substring(1);
 
 // ---------------------------------------------------------------------------

@@ -45,7 +45,19 @@ public final class WidgetBuilderCatalog {
    * follow-up MR once the emitter closes that gap.
    */
   public static Stream<Arguments> mountableVariants() {
-    Stream<Arguments> all = dev.equo.ewt.support.variants.WidgetVariantsRegistry.allVariants();
+    return shard(dev.equo.ewt.support.variants.WidgetVariantsRegistry.allVariants());
+  }
+
+  /**
+   * {@code (widgetName, reason)} for every concrete widget EWT generates that the
+   * generator could not write a variant for. Sharded like {@link #mountableVariants()},
+   * so each one is reported once across the shards.
+   */
+  public static Stream<Arguments> uncoveredWidgets() {
+    return shard(dev.equo.ewt.support.variants.WidgetVariantsRegistry.uncoveredWidgets());
+  }
+
+  private static Stream<Arguments> shard(Stream<Arguments> all) {
     int count = envInt("EWT_SHARD_COUNT", 1);
     int index = envInt("EWT_SHARD_INDEX", 0);
     if (count <= 1) return all;

@@ -46,4 +46,46 @@ Future<void> main() async {
   test('a constructor with no such assert has no groups', () {
     expect(groupsOf('Center'), isEmpty);
   });
+
+  // storesArgument decides which getters the native render suite checks
+  // against the value a variant passed. Saying "stored" for a param the
+  // constructor changes makes a correct widget fail; saying "not stored" for
+  // one it keeps silently drops the check.
+  group('storesArgument', () {
+    bool stores(String className, String param, [String constructor = 'new']) {
+      final cls = widgets.firstWhere((w) => w.name == className);
+      final ctor = cls.constructors.firstWhere((c) => c.name == constructor);
+      return storesArgument(ctor, ctor.formalParameters.firstWhere((p) => p.name == param));
+    }
+
+    test('`super.x` that reaches a `this.x`', () {
+      expect(stores('Center', 'widthFactor'), isTrue);
+    });
+
+    test('`_x = x`, the private field behind the getter', () {
+      expect(stores('CardTheme', 'color'), isTrue);
+    });
+
+    test('a redirecting factory whose target stores it', () {
+      expect(stores('AlertDialog', 'title', 'adaptive'), isTrue);
+    });
+
+    test('a factory body that passes it on to its own class', () {
+      expect(stores('Positioned', 'width', 'directional'), isTrue);
+    });
+
+    test('not when the factory body turns it into another param', () {
+      expect(stores('Positioned', 'start', 'directional'), isFalse);
+    });
+
+    test('not when the initializer transforms it', () {
+      // debugLabel = kReleaseMode ? null : debugLabel
+      expect(stores('TapRegion', 'debugLabel'), isFalse);
+    });
+
+    test('not when it goes to something other than the field', () {
+      // `enabled` configures the inner text field; FormField.enabled is not set.
+      expect(stores('CupertinoTextFormFieldRow', 'enabled'), isFalse);
+    });
+  });
 }

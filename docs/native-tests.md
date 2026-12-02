@@ -34,9 +34,9 @@ work does not need xvfb or the Flutter runtime. In CI the same command runs
 under `xvfb-run -a` in the `ewt_native_render` job.
 
 **The job is soft-gated (`allow_failure: true`) for now** — it runs and
-uploads reports on every MR but does not block `ewt_build`. Once the two
-known-failure buckets are cleared (issue #44 and the extended contextual
-scaffolds — see "Coverage today" below), we flip it to a hard gate.
+uploads reports on every MR but does not block `ewt_build`. It becomes a
+hard gate once the slow frames described under "Coverage today" are
+explained.
 
 ## What the harness does — walked through `Text`
 
@@ -106,27 +106,48 @@ policy described in ADR-0009.
 
 ## Coverage today
 
-- **145 widgets** get variant catalogs emitted.
-- **647 variants** in the registry — a mix of `_required`, `_allSet`,
-  `_boundary`, and `_callbackWired` entries depending on which apply to
-  each widget.
+The numbers move with every widget added; the suite itself reports them.
+At the time of writing:
+
+- **269 widgets** get a variant catalog, for **1045 variants** — a mix of
+  `_required`, `_allSet`, `_boundary` and `_callbackWired` entries depending
+  on which apply to each widget.
+- **104 widgets** EWT generates have no variant at all. Each one shows up in
+  the report as a skipped test, `<Widget>/no variant`, whose message is the
+  reason the generator gave (a required param with no sample, a factory on
+  the deny-list, a widget that cannot be mounted on its own). "0 failed"
+  therefore always reads next to "104 skipped": the green variants do not
+  speak for those widgets.
 - Each variant runs through the full mount+layout+paint+capture cycle.
-- **~14 assertions per variant on average** (existence + size + errors
-  + one per checked getter for `_allSet`/`_boundary`), so the suite
-  executes on the order of 9k live rendering assertions.
-- **Current pass rate: 451/647 (~70%).** The 196 failures split into
-  two well-understood buckets that are follow-up work, not blockers:
-  - **~100 `AssertionError: variant builder threw`** — the emitter's
-    optionality detection (Dart analyzer's `isRequired`) does not match
-    what Immutables marks `@Value.Required` on the Java builder. Same
-    root cause as the deferred `mountableWidgets()` delegation.
-    Tracked by [issue #44](https://gitlab.com/maketechnology/equo/ewt/-/work_items/44).
-  - **~60 `_TypeError`** from widgets that need a more specific ancestor
-    than the harness's default `MaterialApp` wrap: `Material` for
-    buttons, `DefaultTabController` for tabs, `CupertinoApp` for
-    Cupertino widgets, `Scaffold` for `SnackBar`. Extending
-    `generator/lib/contextual_scaffolds.dart` (currently ~12 entries)
-    to cover these families closes the gap. Not blocked on anything.
+
+### What a variant does and does not check
+
+- **Size.** Width and height must be finite and positive. The one exception
+  is a variant that asks for no extent: it sets an extent param (`height`,
+  `width`, `…Extent`, …) to zero, or a param listed in `_collapsingParams`
+  (`SliverOffstage.offstage`) to its collapsing value. The generator decides
+  that per variant, from the values the variant actually sets.
+- **Getters.** A param is checked against its getter only when the
+  constructor stores the argument unchanged under that name
+  (`storesArgument` in `generator/lib/constructor_constraints.dart`:
+  `this.x`, `super.x`, `x = x`, `_x = x`, `x ?? …`, or passed as is to a
+  constructor that does). A param the constructor transforms
+  (`TapRegion.debugLabel` is nulled in release) or hands elsewhere
+  (`CupertinoTextFormFieldRow.enabled`) has no getter to compare with.
+- **Not checked: getters of a widget mounted inside a scaffold.** The
+  harness keeps the outer widget of the variant, so for the widgets
+  `contextual_scaffolds.dart` wraps, getter expectations are resolved
+  against the wrapper and mostly find no getter. Those variants verify
+  mount, size and errors only.
+- **Not checked: errors raised after the unmount frame** (a timer, an image
+  load, a future completing late). They are recorded but fall outside every
+  variant's window. This is why `Image.network` and
+  `FadeInImage.assetNetwork` are on the factory deny-list rather than
+  tested: with no network their failure lands at an arbitrary time.
+- **Slow frames are not failures.** A few variants take several seconds to
+  deliver their frame on CI (`NavigationToolbar_required` around 15 s of
+  the 20 s budget). The cause is not known yet; until it is, the job stays
+  soft-gated.
 
 ### What is not covered
 
@@ -142,8 +163,10 @@ policy described in ADR-0009.
 - Golden-image / pixel diffing — this suite verifies "the widget
   rendered", not "the widget rendered pixel-for-pixel like last week".
   A visual-regression suite is a separate future project.
-- `SubmenuButton`, `PopupMenuButton`, `DragTarget` — deferred from the
-  generator's registry with a stderr log (see issue #43).
+- `SubmenuButton`, `PopupMenuButton`, `DragTarget`, `CarouselView` —
+  deferred (see issue #43); `SnackBar`, `Navigator`, `TableCell` — cannot be
+  mounted as a plain child with what EWT generates today. All of them are
+  among the skipped `no variant` tests.
 
 ## Adding a new widget to the catalog
 

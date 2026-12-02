@@ -4,6 +4,7 @@ import dev.equo.ewt.support.GetterRoundTrip;
 import dev.equo.ewt.support.SnapshotNode;
 import dev.equo.ewt.support.TreeSnapshot;
 import dev.equo.ewt.support.variants.PropExpectation;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -59,5 +60,15 @@ public class WidgetNativeRenderTest extends FlutterRenderTestBase {
             Widget built = lastMountedVariant.get();
             if (built != null) GetterRoundTrip.verify(built, expectations);
         }
+    }
+
+    /**
+     * One skipped test per generated widget that has no variant, so the report says
+     * how many widgets the green variants above do not speak for, and why.
+     */
+    @ParameterizedTest(name = "{0}/no variant")
+    @MethodSource("dev.equo.ewt.support.WidgetBuilderCatalog#uncoveredWidgets")
+    void hasNoVariant(String widgetName, String reason) {
+        Assumptions.abort(widgetName + " is not render-tested: " + reason);
     }
 }
