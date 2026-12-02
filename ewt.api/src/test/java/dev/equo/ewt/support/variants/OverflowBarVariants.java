@@ -17,15 +17,15 @@ public final class OverflowBarVariants {
       );
 
   public static Widget overflowBar_required() {
-    return OverflowBar.overflowBar().build();
+    return OverflowBar.overflowBar().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget overflowBar_allSet() {
-    return OverflowBar.overflowBar().spacing(1.0).alignment(MainAxisAlignment.start).overflowSpacing(1.0).overflowAlignment(OverflowBarAlignment.start).overflowDirection(VerticalDirection.up).textDirection(TextDirection.rtl).build();
+    return OverflowBar.overflowBar().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).spacing(1.0).alignment(MainAxisAlignment.start).overflowSpacing(1.0).overflowAlignment(OverflowBarAlignment.start).overflowDirection(VerticalDirection.up).textDirection(TextDirection.rtl).build();
   }
 
   public static Widget overflowBar_boundary() {
-    return OverflowBar.overflowBar().spacing(0.0).alignment(MainAxisAlignment.start).overflowSpacing(0.0).overflowAlignment(OverflowBarAlignment.start).overflowDirection(VerticalDirection.up).textDirection(TextDirection.rtl).build();
+    return OverflowBar.overflowBar().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).spacing(0.0).alignment(MainAxisAlignment.start).overflowSpacing(0.0).overflowAlignment(OverflowBarAlignment.start).overflowDirection(VerticalDirection.up).textDirection(TextDirection.rtl).build();
   }
 
 }

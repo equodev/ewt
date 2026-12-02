@@ -17,15 +17,15 @@ public final class CupertinoActionSheetVariants {
       );
 
   public static Widget cupertinoActionSheet_required() {
-    return CupertinoActionSheet.cupertinoActionSheet().build();
+    return CupertinoActionSheet.cupertinoActionSheet().actions(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget cupertinoActionSheet_allSet() {
-    return CupertinoActionSheet.cupertinoActionSheet().title(SizedBox().width(1.0).height(1.0).build()).message(SizedBox().width(1.0).height(1.0).build()).cancelButton(SizedBox().width(1.0).height(1.0).build()).build();
+    return CupertinoActionSheet.cupertinoActionSheet().actions(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).title(SizedBox().width(1.0).height(1.0).build()).message(SizedBox().width(1.0).height(1.0).build()).cancelButton(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget cupertinoActionSheet_boundary() {
-    return CupertinoActionSheet.cupertinoActionSheet().title(SizedBox().width(1.0).height(1.0).build()).message(SizedBox().width(1.0).height(1.0).build()).cancelButton(SizedBox().width(1.0).height(1.0).build()).build();
+    return CupertinoActionSheet.cupertinoActionSheet().actions(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).title(SizedBox().width(1.0).height(1.0).build()).message(SizedBox().width(1.0).height(1.0).build()).cancelButton(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
 }

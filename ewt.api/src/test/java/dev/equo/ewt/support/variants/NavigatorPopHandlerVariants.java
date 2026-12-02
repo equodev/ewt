@@ -21,15 +21,15 @@ public final class NavigatorPopHandlerVariants {
   }
 
   public static Widget navigatorPopHandler_allSet() {
-    return NavigatorPopHandler.navigatorPopHandler().child(SizedBox().width(1.0).height(1.0).build()).onPop(() -> {}).onPopWithResult((_a0) -> {}).enabled(true).build();
+    return NavigatorPopHandler.navigatorPopHandler().child(SizedBox().width(1.0).height(1.0).build()).onPop(() -> {}).enabled(true).build();
   }
 
   public static Widget navigatorPopHandler_boundary() {
-    return NavigatorPopHandler.navigatorPopHandler().child(SizedBox().width(1.0).height(1.0).build()).onPop(() -> {}).onPopWithResult((_a0) -> {}).enabled(false).build();
+    return NavigatorPopHandler.navigatorPopHandler().child(SizedBox().width(1.0).height(1.0).build()).onPop(() -> {}).enabled(false).build();
   }
 
   public static Widget navigatorPopHandler_callbackWired() {
-    return NavigatorPopHandler.navigatorPopHandler().child(SizedBox().width(1.0).height(1.0).build()).onPop(() -> {}).onPopWithResult((_a0) -> {}).build();
+    return NavigatorPopHandler.navigatorPopHandler().child(SizedBox().width(1.0).height(1.0).build()).onPop(() -> {}).build();
   }
 
 }

@@ -28,8 +28,10 @@ import static java.util.concurrent.TimeUnit.SECONDS;
  * <p>Recovery policy (per ADR § 6):
  * <ul>
  *   <li>Builder throw or captured FlutterError: {@link FlutterRenderException} — engine survives.</li>
- *   <li>Per-variant timeout of 5s.  After 3 consecutive timeouts the engine is considered
- *       wedged, remaining variants are marked skipped by throwing, and shutdown fires.</li>
+ *   <li>Every variant is unmounted before the next one mounts, whatever its outcome.</li>
+ *   <li>A variant whose frame does not arrive in time fails alone.  If its unmount frame
+ *       does not arrive either the engine is wedged: remaining variants fail fast and
+ *       shutdown fires.</li>
  *   <li>Native crash: JVM dies, CI job fails red, {@code hs_err_pid*.log} uploaded.</li>
  * </ul>
  */
@@ -42,8 +44,15 @@ public abstract class FlutterRenderTestBase {
     protected static FlutterErrorCollector errors;
 
     private static Thread engineThread;
-    private static int consecutiveTimeouts = 0;
-    private static final int MAX_CONSECUTIVE_TIMEOUTS = 3;
+    /**
+     * How long a mount or unmount frame may take. Frames normally arrive in tens of
+     * milliseconds; on shared CI runners with software GL the same variants stall for
+     * several seconds, so the deadline is sized to tell a slow frame from a missing one.
+     */
+    private static final int FRAME_TIMEOUT_SECONDS = 20;
+
+    /** Why the engine can no longer be trusted, once an unmount frame failed to arrive. */
+    private static volatile String wedged;
 
     private static final AtomicReference<Supplier<Widget>> currentRoot = new AtomicReference<>();
 
@@ -117,14 +126,22 @@ public abstract class FlutterRenderTestBase {
     }
 
     /**
-     * Mount [variant] as the root, wait for the post-frame notification, and return the
-     * captured snapshot.
+     * Mount [variant] as the root, wait for its frame, unmount it again, and return the
+     * snapshot captured while it was mounted.
      *
-     * @throws FlutterRenderException if Flutter reported any error during the frame window.
+     * <p>The variant is always unmounted before this returns, whether it rendered, raised or
+     * timed out, and the next variant never starts until that unmount frame has arrived — so
+     * a variant's leftovers (a broken tree, a slow frame still in flight, tickers) cannot
+     * land on the variant that runs after it.
+     *
+     * @throws FlutterRenderException if Flutter reported any error while the variant was
+     *   mounted or being unmounted.
      * @throws java.util.concurrent.TimeoutException wrapped in RuntimeException if the frame
-     *   never arrives within 5 seconds.
+     *   never arrives within {@link #FRAME_TIMEOUT_SECONDS}.
      */
     protected static TreeSnapshot mountAndCapture(Callable<Widget> variant) throws Exception {
+        if (wedged != null) throw new RuntimeException("engine wedged by an earlier variant: " + wedged);
+
         long pre = postFrames.lastFrameId();
         EngineHandle.lastBuildFailure.set(null);
         lastMountedVariant.set(null);
@@ -139,10 +156,9 @@ public abstract class FlutterRenderTestBase {
         CompletableFuture<PostFrame> ready = postFrames.awaitFrameAfter(pre);
         engine.requestRebuild();
 
-        PostFrame pf;
+        PostFrame pf = null;
         try {
-            pf = ready.get(5, SECONDS);
-            consecutiveTimeouts = 0;
+            pf = ready.get(FRAME_TIMEOUT_SECONDS, SECONDS);
             // Surface build-side failures (e.g. Immutables required-attribute
             // violations from an over-eager variant emission) with the variant's
             // context — otherwise the assertion downstream would say "widget X
@@ -152,27 +168,39 @@ public abstract class FlutterRenderTestBase {
                 throw new AssertionError("variant builder threw: " + rootCauseMessage(buildFail), buildFail);
             }
         } catch (java.util.concurrent.TimeoutException e) {
-            consecutiveTimeouts++;
-            if (consecutiveTimeouts >= MAX_CONSECUTIVE_TIMEOUTS) {
-                engine.requestShutdown();
-                throw new RuntimeException(
-                    "engine wedged after " + MAX_CONSECUTIVE_TIMEOUTS + " consecutive timeouts", e);
-            }
-            throw new RuntimeException("timed out waiting for post-frame (variant " + (consecutiveTimeouts) + "/3)", e);
+            throw new RuntimeException(
+                "timed out after " + FRAME_TIMEOUT_SECONDS + "s waiting for the variant's frame", e);
+        } finally {
+            // The variant's rebuild took frame id pre+1 even if its frame has not arrived yet.
+            unmount(pf != null ? pf.frameId() : pre + 1);
         }
 
-        List<FlutterErrorRecord> errs = errors.errorsBetween(pre, pf.frameId());
+        // Read the errors only now: the window covers the variant's frame and its unmount
+        // frame, so an error raised while disposing the variant is charged to it too.
+        List<FlutterErrorRecord> errs = errors.errorsBetween(pre, postFrames.lastFrameId());
         if (!errs.isEmpty()) throw new FlutterRenderException(errs);
 
-        // Cooldown: swap to a sterile SizedBox and wait one frame before returning so
-        // Dart tickers/animations from this variant can dispose before the next mount.
-        long cooldownPre = pf.frameId();
-        currentRoot.set(() -> SizedBox().build());
-        CompletableFuture<PostFrame> cooled = postFrames.awaitFrameAfter(cooldownPre);
-        engine.requestRebuild();
-        try { cooled.get(2, SECONDS); }
-        catch (java.util.concurrent.TimeoutException ignored) { /* best-effort cooldown */ }
-
         return TreeSnapshot.parse(pf.snapshotJson());
+    }
+
+    /**
+     * Swap the root back to a sterile SizedBox and wait for that frame, so the variant's
+     * elements, tickers and animations are disposed before the next mount.
+     *
+     * <p>If the frame never arrives the engine is unusable: any later variant would be
+     * measured against a tree it did not mount. The suite stops instead, naming this
+     * variant as the one that wedged it.
+     */
+    private static void unmount(long variantFrameId) throws Exception {
+        currentRoot.set(() -> SizedBox().build());
+        CompletableFuture<PostFrame> unmounted = postFrames.awaitFrameAfter(variantFrameId);
+        engine.requestRebuild();
+        try {
+            unmounted.get(FRAME_TIMEOUT_SECONDS, SECONDS);
+        } catch (java.util.concurrent.TimeoutException e) {
+            wedged = "no frame within " + FRAME_TIMEOUT_SECONDS + "s after unmounting a variant";
+            engine.requestShutdown();
+            throw new RuntimeException("engine wedged: " + wedged, e);
+        }
     }
 }

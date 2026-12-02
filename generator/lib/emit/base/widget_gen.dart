@@ -284,6 +284,26 @@ class WidgetGen implements AGen {
   }
 
 
+  /// The nearest supertype with a public name; private intermediates are
+  /// never emitted (see the walk's rationale in [writeHeaders]).
+  InterfaceType? get _effectiveSupertype {
+    InterfaceType? s = dartClass.supertype;
+    while (s != null && s.element.name!.startsWith('_')) {
+      s = s.element.supertype;
+    }
+    return s;
+  }
+
+  /// The supertype the emitted Java class `extends`, or null when it extends
+  /// `NativeObj.Base` or is emitted as an interface. Mirrors the `extends`
+  /// decision in [writeHeaders].
+  InterfaceType? get javaSuperclass {
+    final s = _effectiveSupertype;
+    if (s == null || s.isDartCoreObject) return null;
+    if (isInterface(dartClass) && !_hasAbstractFactoryCtors) return null;
+    return isInterface(s.element) ? null : s;
+  }
+
   void writeHeaders(bool hasMembers) {
     ctx.javaFile
         .writeln('package dev.equo.ewt;');
@@ -303,10 +323,7 @@ class WidgetGen implements AGen {
     // library-private identifier rules (see the `_DropdownMenuItemContainer`
     // landmine that blocked `DropdownMenuItem`). Symmetric with the skip in
     // `Types.addRequiredType`, so the private class is never queued at all.
-    InterfaceType? effectiveSupertype = dartClass.supertype;
-    while (effectiveSupertype != null && effectiveSupertype.element.name!.startsWith('_')) {
-      effectiveSupertype = effectiveSupertype.element.supertype;
-    }
+    final effectiveSupertype = _effectiveSupertype;
     if (effectiveSupertype != null && !effectiveSupertype.isDartCoreObject) {
       if (!_isInterface && isInterface(effectiveSupertype.element)) {
         extend += ' extends NativeObj.Base';

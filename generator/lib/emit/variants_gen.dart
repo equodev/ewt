@@ -17,6 +17,7 @@ import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:generator/gen.dart';
 
+import '../constructor_constraints.dart';
 import '../contextual_scaffolds.dart';
 import '../type_samples.dart';
 
@@ -57,6 +58,51 @@ const _factoryDenyList = <String>{
   'DefaultSelectionStyle.fallback',
   'MaterialApp.router',
   'CupertinoApp.router',
+  // These load an external resource named by a String: an asset that is not
+  // in the test bundle, or a URL. The load fails asynchronously, so the
+  // variant passes or fails depending on when the error lands.
+  'Image.asset',
+  'Image.network',
+  'FadeInImage.assetNetwork',
+};
+
+// ---------------------------------------------------------------------------
+// Widgets that cannot be mounted on their own with what EWT exposes today.
+// Each entry says what is missing; remove it when that lands.
+// ---------------------------------------------------------------------------
+const _notMountable = <String, String>{
+  // Reads `widget.animation!` in initState; the animation is injected by
+  // ScaffoldMessenger.showSnackBar, which EWT has no entry point for.
+  'SnackBar': 'only mountable through ScaffoldMessenger.showSnackBar',
+  // Needs onGenerateRoute or pages; EWT exposes no Route / Page types yet
+  // (docs/gen_structure.md, deferred widgets).
+  'Navigator': 'needs Route / Page types EWT does not generate yet',
+  // Applies TableCellParentData, so it must sit in a Table, which is not
+  // generated yet (TableColumnWidth; docs/gen_structure.md).
+  'TableCell': 'needs Table, which EWT does not generate yet',
+};
+
+// ---------------------------------------------------------------------------
+// Widgets whose size is legitimately zero in their default state, so a
+// zero-size render is not evidence that they failed to mount.
+// ---------------------------------------------------------------------------
+const _zeroSizeByDefault = <String>{
+  // `offstage` defaults to true, which lays the sliver out with zero geometry.
+  'SliverOffstage',
+};
+
+// ---------------------------------------------------------------------------
+// Optional params the widget dereferences at runtime without asserting on
+// them in the constructor, so no constraint can be read from the source.
+// Key: `Widget.factory`. Every variant of that factory sets these.
+// ---------------------------------------------------------------------------
+const _runtimeRequiredParams = <String, Set<String>>{
+  // _WidgetsAppState.build: with no home/routes/onGenerateRoute it takes the
+  // builder-only path and dereferences `widget.builder!`.
+  'CupertinoApp.cupertinoApp': {'home'},
+  // CupertinoTabView._onUnknownRoute dereferences `widget.onUnknownRoute!`
+  // when neither `builder` nor `routes` resolves the initial route.
+  'CupertinoTabView.cupertinoTabView': {'builder'},
 };
 
 // ---------------------------------------------------------------------------
@@ -183,6 +229,34 @@ const _sampleOverrides = <String, String?>{
 
   // InputDecoration.builder() doesn't exist; use real factory
   'InputDecoration': 'InputDecoration.inputDecoration().build()',
+
+  'ImageFilter': 'ImageFilter.blur().build()',
+  'InlineSpan': 'TextSpan.textSpan().text("hello").build()',
+  'ExpansionPanel': 'ExpansionPanel.expansionPanel('
+      '(_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), '
+      'SizedBox().width(1.0).height(1.0).build()).build()',
+};
+
+// ---------------------------------------------------------------------------
+// Per-widget/param sample overrides, for params whose type-level sample is
+// invalid for that widget. Key format: `Widget.factory.param`. A null value
+// leaves the param unset.
+// ---------------------------------------------------------------------------
+const _sampleParamOverrides = <String, String?>{
+  // The radio list casts every child to ExpansionPanelRadio.
+  'ExpansionPanelList.radio.children': 'List.<ExpansionPanelI>of('
+      'ExpansionPanelRadio.expansionPanelRadio(Color(0xff0000ff).build(), '
+      '(_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), '
+      'SizedBox().width(1.0).height(1.0).build()).build())',
+
+  // The type-level double sample gives min == max == value, and the render
+  // object divides by (max - min).
+  'CupertinoSlider.cupertinoSlider.min': '0.0',
+
+  // ListBody needs an unbounded main axis and a bounded cross axis; its
+  // scaffold is a vertical scroll view, so only the default vertical axis
+  // can be laid out.
+  'ListBody.listBody.mainAxis': null,
 };
 
 const _boundaryOverrides = <String, String?>{
@@ -215,6 +289,8 @@ const _boundaryOverrides = <String, String?>{
   'ButtonStyle': null,
   'Animation': null,
   'InputDecoration': 'InputDecoration.inputDecoration().build()',
+  'ImageFilter': 'ImageFilter.blur().build()',
+  'InlineSpan': 'TextSpan.textSpan().text("").build()',
 };
 
 // ---------------------------------------------------------------------------
@@ -286,6 +362,11 @@ const _boundaryParamOverrides = <String, String?>{
   // mirroring the existing `GridView.count.childAspectRatio` override.
   'SliverGrid.count.childAspectRatio': '1.0',
   'SliverGrid.extent.childAspectRatio': '1.0',
+
+  // See _sampleParamOverrides: max must stay above min, and ListBody's
+  // scaffold only fits the vertical axis.
+  'CupertinoSlider.cupertinoSlider.max': '1.0',
+  'ListBody.listBody.mainAxis': null,
 };
 
 // ---------------------------------------------------------------------------
@@ -318,6 +399,12 @@ class VariantsEmitter {
     // Skip deferred widgets
     if (_deferred.contains(name)) {
       stderr.writeln('variants: deferred $name — see issue #43');
+      return;
+    }
+
+    final notMountable = _notMountable[name];
+    if (notMountable != null) {
+      stderr.writeln('variants: not mountable $name — $notMountable');
       return;
     }
 
@@ -370,6 +457,7 @@ class VariantsEmitter {
     // getter round-trip is skipped for these variants — the render-time
     // in-tree / size assertions still run.
     final contaminated = _wrapContaminatesGetters(name);
+    final zeroSizeByDefault = _zeroSizeByDefault.contains(name);
 
     // Process each factory
     for (final node in allFactories) {
@@ -435,18 +523,34 @@ class VariantsEmitter {
       // Sliver-host runtime-required slots are injected into baseCall (see
       // _requiredSliverInjections); exclude them from the natural optional
       // chain to prevent Immutables' duplicate-setter IllegalStateException.
-      final optionalParams = allOptionalParams
+      final sliverFreeParams = allOptionalParams
           .where((p) => !_isInjectedSliverParam(name, p))
           .toList();
 
+      // Optional params every variant has to set, and the ones none may set,
+      // for the instance to be one the constructor accepts.
+      final plan = _planConstraints(name, factoryLabel, node, sliverFreeParams,
+          alreadySet: {
+            for (final p in [...positionalRequired, ...trailingRequired]) p.name!,
+          });
+      if (plan.unsatisfiable != null) {
+        stderr.writeln(
+            'variants: skipping $name ($factoryLabel) — no sample to satisfy "${plan.unsatisfiable}"');
+        continue;
+      }
+      final optionalParams = sliverFreeParams
+          .where((p) => !plan.forced.containsKey(p) && !plan.dropped.contains(p))
+          .toList();
+
       // Build the required-args call expression
-      final reqArgs =
-          positionalRequired.map((p) => _sampleForParam(name, p)!).join(', ');
+      final reqArgs = positionalRequired
+          .map((p) => _sampleForParam(name, p, factory: factoryLabel)!)
+          .join(', ');
       // Immutables generates `addAll<Name>(Iterable)` (plus `add<Name>(T)`) for
       // a raw `List<T>` builder param and no top-level `<Name>(List)` setter,
       // so the trailing-required chain has to pick the right shape per type.
       final trailingReqChain = trailingRequired.map((p) {
-        final sample = _sampleForParam(name, p)!;
+        final sample = _sampleForParam(name, p, factory: factoryLabel)!;
         final pName = _escapedName(p);
         if (p.type is InterfaceType && (p.type as InterfaceType).isDartCoreList) {
           return '.addAll${_firstUpper(pName)}($sample)';
@@ -455,12 +559,16 @@ class VariantsEmitter {
       }).join('');
       final requiredInjections =
           _requiredSliverInjections(name, allOptionalParams);
+      final forcedChain = plan.forced.entries
+          .map((e) => '.${_escapedName(e.key)}(${e.value})')
+          .join('');
       final baseCall =
-          '$name.$publicFactory($reqArgs)$trailingReqChain$requiredInjections';
+          '$name.$publicFactory($reqArgs)$trailingReqChain$requiredInjections$forcedChain';
 
       // Collect optional params with samples (forOptionalChain=true to skip List<T>)
       final optsWithSamples = optionalParams
-          .map((p) => (p, _sampleForParam(name, p, forOptionalChain: true)))
+          .map((p) => (p,
+              _sampleForParam(name, p, factory: factoryLabel, forOptionalChain: true)))
           .where((t) => t.$2 != null)
           .toList();
       final optsWithBoundaries = optionalParams
@@ -486,7 +594,8 @@ class VariantsEmitter {
         final expr = _wrap(name, '$baseCall.build()');
         final label = '${factoryLabel}_required';
         variantMethods.add(_VariantMethod(label, expr));
-        _registryEntries.add(_RegistryEntry(name, label, '${name}Variants::$label', null));
+        _registryEntries.add(_RegistryEntry(name, label, '${name}Variants::$label', null,
+            sizeMayBeZero: zeroSizeByDefault));
       }
 
       // ── _allSet ──────────────────────────────────────────────────────
@@ -501,8 +610,9 @@ class VariantsEmitter {
         final expectations =
             contaminated ? null : _buildExpectations(optsWithSamples);
         variantMethods.add(_VariantMethod(label, expr));
-        _registryEntries
-            .add(_RegistryEntry(name, label, '${name}Variants::$label', expectations));
+        _registryEntries.add(_RegistryEntry(
+            name, label, '${name}Variants::$label', expectations,
+            sizeMayBeZero: zeroSizeByDefault));
       }
 
       // ── _boundary ────────────────────────────────────────────────────
@@ -517,8 +627,11 @@ class VariantsEmitter {
         final expectations =
             contaminated ? null : _buildExpectations(optsWithBoundaries);
         variantMethods.add(_VariantMethod(label, expr));
-        _registryEntries
-            .add(_RegistryEntry(name, label, '${name}Variants::$label', expectations));
+        // A boundary variant pushes its params to their edge values (0, 0.0,
+        // ""), and a widget told to be 0 high is correct when it is 0 high.
+        _registryEntries.add(_RegistryEntry(
+            name, label, '${name}Variants::$label', expectations,
+            sizeMayBeZero: true));
       }
 
       // ── _nullExplicit ────────────────────────────────────────────────
@@ -544,8 +657,8 @@ class VariantsEmitter {
         final expr = _wrap(name, '$baseCall$chain.build()');
         final label = '${factoryLabel}_callbackWired';
         variantMethods.add(_VariantMethod(label, expr));
-        _registryEntries
-            .add(_RegistryEntry(name, label, '${name}Variants::$label', null));
+        _registryEntries.add(_RegistryEntry(name, label, '${name}Variants::$label', null,
+            sizeMayBeZero: zeroSizeByDefault));
       }
     }
 
@@ -620,8 +733,10 @@ class VariantsEmitter {
     buf.writeln();
     buf.writeln('  /**');
     buf.writeln('   * Returns a stream of (widgetName, variantLabel, Callable<Widget>,');
-    buf.writeln('   * List<PropExpectation>) arguments for use in \\@ParameterizedTest.');
-    buf.writeln('   * The fourth column is null when no EXPECTATIONS entry exists.');
+    buf.writeln('   * List<PropExpectation>, boolean sizeMayBeZero) arguments for use in');
+    buf.writeln('   * \\@ParameterizedTest. The fourth column is null when no EXPECTATIONS');
+    buf.writeln('   * entry exists; the fifth is true when a zero-size render is a valid');
+    buf.writeln('   * outcome for the variant.');
     buf.writeln('   */');
     buf.writeln('  public static Stream<Arguments> allVariants() {');
     buf.writeln('    return Stream.of(');
@@ -633,7 +748,7 @@ class VariantsEmitter {
           ? '${e.widgetName}Variants.EXPECTATIONS.get("${e.variantLabel}")'
           : 'null';
       buf.writeln(
-          '        Arguments.of("${e.widgetName}", "${e.variantLabel}", (Callable<Widget>) ${e.methodRef}, $expArg)$comma');
+          '        Arguments.of("${e.widgetName}", "${e.variantLabel}", (Callable<Widget>) ${e.methodRef}, $expArg, ${e.sizeMayBeZero})$comma');
     }
 
     buf.writeln('    );');
@@ -719,7 +834,9 @@ class VariantsEmitter {
   /// `List<Widget>` positional params on sliver hosts (`SliverMainAxisGroup`,
   /// `SliverCrossAxisGroup`).
   String? _sampleForParam(String widgetName, FormalParameterElement p,
-      {bool forOptionalChain = false}) {
+      {String? factory, bool forOptionalChain = false}) {
+    final key = '$widgetName.$factory.${p.callName}';
+    if (_sampleParamOverrides.containsKey(key)) return _sampleParamOverrides[key];
     final base = _sampleCode(p.type, forOptionalChain: forOptionalChain);
     if (base == null) return null;
     if (!_isSliverHost(widgetName)) return base;
@@ -826,7 +943,8 @@ class VariantsEmitter {
   /// optional chain; List<T> params are skipped here because the Immutables
   /// builder API for optional lists vs required lists differs in ways that
   /// cannot be determined at codegen time without parsing the Java output.
-  String? _sampleCode(DartType t, {bool forOptionalChain = false}) {
+  String? _sampleCode(DartType t,
+      {bool forOptionalChain = false, bool allowReturning = false}) {
     // List<T>: skip in optional chains (Immutables uses addAll vs direct setter
     // depending on whether the Dart param was required or optional, and that
     // distinction is lost by the time we see FormalParameterElement.isOptional).
@@ -851,10 +969,11 @@ class VariantsEmitter {
     // unsupported param types (StackTrace, Route, Map<String,dynamic>, etc.)
     // are excluded from the Java builder entirely and must be skipped here too.
     if (t is FunctionType) {
-      if (t.returnType is VoidType && _callbackParamsSafe(t)) {
-        return _samples.sampleCodeFor(t);
-      }
-      return null;
+      if (!_callbackParamsSafe(t)) return null;
+      if (t.returnType is VoidType) return _samples.sampleCodeFor(t);
+      if (!allowReturning) return null;
+      final returns = sampleReturnFor(t.returnType);
+      return returns == null ? null : _samples.lambdaFor(t, returns: returns);
     }
     // Also handle typedef aliases resolving to non-void function types.
     if (t.alias != null) {
@@ -884,6 +1003,9 @@ class VariantsEmitter {
     }
     // For List<T> in optional chains: skip (same reason as _sampleCode)
     if (t is InterfaceType && t.isDartCoreList) return null;
+    // A callback has no boundary value; it is wired or it is not. Callbacks
+    // that return a value are never set in an optional chain.
+    if (t is FunctionType) return _sampleCode(t, forOptionalChain: true);
     final n = t.element?.name;
     if (n != null && _boundaryOverrides.containsKey(n)) {
       return _boundaryOverrides[n];
@@ -896,7 +1018,9 @@ class VariantsEmitter {
   bool _isSupported(DartType t) {
     // A type is "supported" if it has a non-null sample for required-args context.
     // Optional chain will further filter with forOptionalChain=true.
-    return _sampleCode(t) != null;
+    // Callbacks that return a value count too: they are only ever sampled to
+    // satisfy a constraint (see _planConstraints), never in the optional chain.
+    return _sampleCode(t, allowReturning: true) != null;
   }
 
   /// Escaped parameter name (matching Java identifier rules).
@@ -919,6 +1043,10 @@ class VariantsEmitter {
       if (sample == null) continue;
       // Skip function-type params — lambdas can't be checked for equality
       if (p.type is FunctionType) continue;
+      // A getter named after the param only has to return the argument when
+      // the param initializes that field. A plain param may be transformed,
+      // forwarded elsewhere or dropped on the way.
+      if (!_initializesField(p)) continue;
       final name = p.callName;
       final t = p.type;
       if (_isPrimitiveOrEnum(t)) {
@@ -929,6 +1057,99 @@ class VariantsEmitter {
     }
     if (parts.isEmpty) return '';
     return parts.join(', ');
+  }
+
+  /// True when [p] is `this.x`, or a `super.x` that resolves to one: the
+  /// field of the same name then holds exactly the argument.
+  ///
+  /// False for a plain param, whose value the constructor is free to change
+  /// before storing (`debugLabel = kReleaseMode ? null : debugLabel`) or to
+  /// hand to something other than the field (CupertinoTextFormFieldRow passes
+  /// `enabled` to its inner text field, not to FormField).
+  bool _initializesField(FormalParameterElement p) {
+    FormalParameterElement? current = p;
+    while (current is SuperFormalParameterElement) {
+      current = current.superConstructorParameter;
+    }
+    return current is FieldFormalParameterElement;
+  }
+
+  /// The Java expression a sampled callback returns for return type [t], or
+  /// null when [t] has no sample.
+  String? sampleReturnFor(DartType t) => t is VoidType ? null : _sampleCode(t);
+
+  /// Works out which optional params every variant of [node] must set and
+  /// which none may set, from the constraints its constructor asserts
+  /// ([paramGroupsOf]), the hand-listed runtime requirements
+  /// ([_runtimeRequiredParams]) and its child collection.
+  _ConstraintPlan _planConstraints(
+      String widgetName,
+      String factoryLabel,
+      FunctionTypedElement node,
+      List<FormalParameterElement> optional,
+      {required Set<String> alreadySet}) {
+    final plan = _ConstraintPlan();
+    final byName = {for (final p in optional) p.name!: p};
+    String? forcedSample(FormalParameterElement p) {
+      final key = '$widgetName.$factoryLabel.${p.callName}';
+      if (_sampleParamOverrides.containsKey(key)) return _sampleParamOverrides[key];
+      final sample = _sampleCode(p.type, allowReturning: true);
+      if (sample == null) return null;
+      return _isSliverHost(widgetName) ? _sliverWrapSample(widgetName, p, sample) : sample;
+    }
+
+    bool force(String paramName) {
+      final p = byName[paramName];
+      if (p == null) return false;
+      if (plan.forced.containsKey(p)) return true;
+      final sample = forcedSample(p);
+      if (sample == null) return false;
+      plan.forced[p] = sample;
+      return true;
+    }
+
+    for (final paramName
+        in _runtimeRequiredParams['$widgetName.$factoryLabel'] ?? const <String>{}) {
+      if (!force(paramName)) {
+        plan.unsatisfiable = 'runtime-required $paramName';
+        return plan;
+      }
+    }
+
+    final groups = node is ConstructorElement ? paramGroupsOf(node) : const <ParamGroup>[];
+    for (final group in groups) {
+      bool isSet(String n) =>
+          alreadySet.contains(n) || plan.forced.keys.any((p) => p.name == n);
+      var winner = group.names.where(isSet).firstOrNull;
+      if (winner == null && group.atLeastOne) {
+        winner = group.names.where(force).firstOrNull;
+        if (winner == null) {
+          plan.unsatisfiable = group.toString();
+          return plan;
+        }
+      }
+      if (group.atMostOne) {
+        // With nothing forced, the first member that can be sampled keeps its
+        // place in the optional chain and the rest are left unset.
+        winner ??= group.names
+            .where((n) => byName[n] != null && forcedSample(byName[n]!) != null)
+            .firstOrNull;
+        for (final n in group.names) {
+          final p = byName[n];
+          if (n != winner && p != null) plan.dropped.add(p);
+        }
+      }
+    }
+
+    // A widget with an empty child collection lays out to nothing, which says
+    // nothing about whether it renders. Give every variant one child.
+    for (final p in optional) {
+      if (p.callName != 'children' || plan.dropped.contains(p)) continue;
+      if (p.type is InterfaceType && (p.type as InterfaceType).isDartCoreList) {
+        force(p.name!);
+      }
+    }
+    return plan;
   }
 
   bool _isPrimitiveOrEnum(DartType t) {
@@ -951,6 +1172,16 @@ class VariantsEmitter {
 // Internal data classes
 // ---------------------------------------------------------------------------
 
+/// Which optional params a factory's variants must all set ([forced], with
+/// the Java expression to pass) and which none may set ([dropped]).
+class _ConstraintPlan {
+  final Map<FormalParameterElement, String> forced = {};
+  final Set<FormalParameterElement> dropped = {};
+
+  /// Set when a constraint cannot be met with the samples available.
+  String? unsatisfiable;
+}
+
 class _VariantMethod {
   final String label;
   final String expr;
@@ -963,7 +1194,11 @@ class _RegistryEntry {
   final String methodRef;
   final String? expectations; // Java expression or null
 
-  _RegistryEntry(this.widgetName, this.variantLabel, this.methodRef, String? exp)
+  /// True when rendering with a zero width or height is a valid outcome.
+  final bool sizeMayBeZero;
+
+  _RegistryEntry(this.widgetName, this.variantLabel, this.methodRef, String? exp,
+      {this.sizeMayBeZero = false})
       : expectations = (exp != null && exp.isNotEmpty) ? exp : null;
 }
 

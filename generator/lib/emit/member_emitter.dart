@@ -46,8 +46,13 @@ class ImmutableMemberEmitter implements MemberEmitter {
     final gen = wg as ImmutableGen;
     gen.writeStructHeader();
 
-    for (final field in gen.callableFields()) {
+    final structFields = gen.structFields();
+    for (final field in structFields) {
       gen.ctx.objectsHFile.writeln('  ${CLang(gen.types).field(field.name!, gen.types.type4C(field.type))}');
+    }
+    // Only the fields this class declares get a Java accessor; the inherited
+    // ones are read through the superclass's getters.
+    for (final field in gen.callableFields()) {
       gen.writeJavaFieldAccessor(field);
     }
 
@@ -61,7 +66,7 @@ class ImmutableMemberEmitter implements MemberEmitter {
     gen.writeDartStructCreation('w');
     gen.ctx.dartFns.writeln('  if (w == null) return stObj;');
 
-    for (var m in gen.callableFields()) {
+    for (var m in structFields) {
       gen.ctx.dartFns
           .writeln('  stObj.${m.name} = ${Params.paramValueDtoC(gen.types, paramElement('w.${m.name}', m.type))};');
     }

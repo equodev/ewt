@@ -17,15 +17,15 @@ public final class FlexibleVariants {
       );
 
   public static Widget flexible_required() {
-    return Row.row().children(List.<WidgetI>of(Flexible.flexible().child(SizedBox().width(1.0).height(1.0).build()).build())).build();
+    return Row.row().crossAxisAlignment(CrossAxisAlignment.stretch).children(List.<WidgetI>of(Flexible.flexible().child(SizedBox().width(1.0).height(1.0).build()).build())).build();
   }
 
   public static Widget flexible_allSet() {
-    return Row.row().children(List.<WidgetI>of(Flexible.flexible().child(SizedBox().width(1.0).height(1.0).build()).flex(1).fit(FlexFit.tight).build())).build();
+    return Row.row().crossAxisAlignment(CrossAxisAlignment.stretch).children(List.<WidgetI>of(Flexible.flexible().child(SizedBox().width(1.0).height(1.0).build()).flex(1).fit(FlexFit.tight).build())).build();
   }
 
   public static Widget flexible_boundary() {
-    return Row.row().children(List.<WidgetI>of(Flexible.flexible().child(SizedBox().width(1.0).height(1.0).build()).flex(1).fit(FlexFit.tight).build())).build();
+    return Row.row().crossAxisAlignment(CrossAxisAlignment.stretch).children(List.<WidgetI>of(Flexible.flexible().child(SizedBox().width(1.0).height(1.0).build()).flex(1).fit(FlexFit.tight).build())).build();
   }
 
 }

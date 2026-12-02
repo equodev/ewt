@@ -10,12 +10,6 @@ public final class DialogThemeVariants {
 
   private DialogThemeVariants() {}
 
-  public static final Map<String, List<PropExpectation>> EXPECTATIONS =
-      Map.ofEntries(
-          Map.entry("dialogTheme_allSet", List.of(PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shape"), PropExpectation.notNull("alignment"), PropExpectation.notNull("iconColor"), PropExpectation.notNull("titleTextStyle"), PropExpectation.notNull("contentTextStyle"), PropExpectation.notNull("actionsPadding"), PropExpectation.notNull("barrierColor"), PropExpectation.notNull("insetPadding"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("child"))),
-          Map.entry("dialogTheme_boundary", List.of(PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shape"), PropExpectation.notNull("alignment"), PropExpectation.notNull("iconColor"), PropExpectation.notNull("titleTextStyle"), PropExpectation.notNull("contentTextStyle"), PropExpectation.notNull("actionsPadding"), PropExpectation.notNull("barrierColor"), PropExpectation.notNull("insetPadding"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("child")))
-      );
-
   public static Widget dialogTheme_required() {
     return DialogTheme.dialogTheme().build();
   }

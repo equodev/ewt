@@ -157,7 +157,12 @@ public final class TreeSnapshot {
         return new StrResult(s.substring(start, i), i + 1);
     }
 
+    /** Reads a number, or a quoted non-finite one ({@code "Infinity"}, {@code "NaN"}). */
     private static NumResult readNumber(String s, int i) {
+        if (i < s.length() && s.charAt(i) == '"') {
+            StrResult quoted = readString(s, i);
+            return new NumResult(Double.parseDouble(quoted.value), quoted.next);
+        }
         int start = i;
         while (i < s.length() && "0123456789.-eE+".indexOf(s.charAt(i)) >= 0) i++;
         return new NumResult(Double.parseDouble(s.substring(start, i)), i);

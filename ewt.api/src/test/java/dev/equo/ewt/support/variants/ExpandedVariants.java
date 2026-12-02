@@ -17,15 +17,15 @@ public final class ExpandedVariants {
       );
 
   public static Widget expanded_required() {
-    return Row.row().children(List.<WidgetI>of(Expanded.expanded().child(SizedBox().width(1.0).height(1.0).build()).build())).build();
+    return Row.row().crossAxisAlignment(CrossAxisAlignment.stretch).children(List.<WidgetI>of(Expanded.expanded().child(SizedBox().width(1.0).height(1.0).build()).build())).build();
   }
 
   public static Widget expanded_allSet() {
-    return Row.row().children(List.<WidgetI>of(Expanded.expanded().child(SizedBox().width(1.0).height(1.0).build()).flex(1).build())).build();
+    return Row.row().crossAxisAlignment(CrossAxisAlignment.stretch).children(List.<WidgetI>of(Expanded.expanded().child(SizedBox().width(1.0).height(1.0).build()).flex(1).build())).build();
   }
 
   public static Widget expanded_boundary() {
-    return Row.row().children(List.<WidgetI>of(Expanded.expanded().child(SizedBox().width(1.0).height(1.0).build()).flex(1).build())).build();
+    return Row.row().crossAxisAlignment(CrossAxisAlignment.stretch).children(List.<WidgetI>of(Expanded.expanded().child(SizedBox().width(1.0).height(1.0).build()).flex(1).build())).build();
   }
 
 }

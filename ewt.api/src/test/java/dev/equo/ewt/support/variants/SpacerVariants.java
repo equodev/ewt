@@ -17,15 +17,15 @@ public final class SpacerVariants {
       );
 
   public static Widget spacer_required() {
-    return Row.row().children(List.<WidgetI>of(Spacer.spacer().build())).build();
+    return Row.row().crossAxisAlignment(CrossAxisAlignment.stretch).children(List.<WidgetI>of(Spacer.spacer().build())).build();
   }
 
   public static Widget spacer_allSet() {
-    return Row.row().children(List.<WidgetI>of(Spacer.spacer().flex(1).build())).build();
+    return Row.row().crossAxisAlignment(CrossAxisAlignment.stretch).children(List.<WidgetI>of(Spacer.spacer().flex(1).build())).build();
   }
 
   public static Widget spacer_boundary() {
-    return Row.row().children(List.<WidgetI>of(Spacer.spacer().flex(1).build())).build();
+    return Row.row().crossAxisAlignment(CrossAxisAlignment.stretch).children(List.<WidgetI>of(Spacer.spacer().flex(1).build())).build();
   }
 
 }

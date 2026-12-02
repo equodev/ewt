@@ -115,7 +115,7 @@ class TypeSamples {
     }
 
     // Function types: synthesize a lambda of matching arity
-    if (t is FunctionType) return _lambdaFor(t);
+    if (t is FunctionType) return lambdaFor(t);
 
     // List<T>: delegate to inner type
     if (t is InterfaceType && t.isDartCoreList) {
@@ -150,15 +150,14 @@ class TypeSamples {
   // Private helpers
   // ---------------------------------------------------------------------------
 
-  /// Synthesizes a Java lambda with matching parameter arity.
+  /// Synthesizes a Java lambda with matching parameter arity. With [returns]
+  /// (a Java expression) the lambda returns it; otherwise its body is empty.
   ///
   ///   0-arg  → `() -> {}`
   ///   1-arg  → `(_a0) -> {}`
   ///   n-arg  → `(_a0, _a1, …) -> {}`
-  String _lambdaFor(FunctionType f) {
-    final arity = f.formalParameters.length;
-    if (arity == 0) return '() -> {}';
-    final args = List.generate(arity, (i) => '_a$i').join(', ');
-    return '($args) -> {}';
+  String lambdaFor(FunctionType f, {String? returns}) {
+    final args = List.generate(f.formalParameters.length, (i) => '_a$i').join(', ');
+    return '($args) -> ${returns ?? '{}'}';
   }
 }

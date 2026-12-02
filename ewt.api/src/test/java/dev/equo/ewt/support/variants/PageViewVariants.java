@@ -17,19 +17,19 @@ public final class PageViewVariants {
       );
 
   public static Widget pageView_required() {
-    return PageView.pageView().build();
+    return PageView.pageView().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget pageView_allSet() {
-    return PageView.pageView().scrollDirection(Axis.horizontal).reverse(true).pageSnapping(true).onPageChanged((_a0) -> {}).dragStartBehavior(DragStartBehavior.down).allowImplicitScrolling(true).restorationId("hello").clipBehavior(Clip.none).hitTestBehavior(HitTestBehavior.deferToChild).padEnds(true).build();
+    return PageView.pageView().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).scrollDirection(Axis.horizontal).reverse(true).pageSnapping(true).onPageChanged((_a0) -> {}).dragStartBehavior(DragStartBehavior.down).allowImplicitScrolling(true).restorationId("hello").clipBehavior(Clip.none).hitTestBehavior(HitTestBehavior.deferToChild).padEnds(true).build();
   }
 
   public static Widget pageView_boundary() {
-    return PageView.pageView().scrollDirection(Axis.horizontal).reverse(false).pageSnapping(false).onPageChanged((_a0) -> {}).dragStartBehavior(DragStartBehavior.down).allowImplicitScrolling(false).restorationId("").clipBehavior(Clip.none).hitTestBehavior(HitTestBehavior.deferToChild).padEnds(false).build();
+    return PageView.pageView().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).scrollDirection(Axis.horizontal).reverse(false).pageSnapping(false).onPageChanged((_a0) -> {}).dragStartBehavior(DragStartBehavior.down).allowImplicitScrolling(false).restorationId("").clipBehavior(Clip.none).hitTestBehavior(HitTestBehavior.deferToChild).padEnds(false).build();
   }
 
   public static Widget pageView_callbackWired() {
-    return PageView.pageView().onPageChanged((_a0) -> {}).build();
+    return PageView.pageView().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).onPageChanged((_a0) -> {}).build();
   }
 
 }

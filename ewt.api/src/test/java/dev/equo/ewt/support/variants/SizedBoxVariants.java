@@ -20,8 +20,8 @@ public final class SizedBoxVariants {
           Map.entry("shrink_boundary", List.of(PropExpectation.notNull("child"))),
           Map.entry("fromSize_allSet", List.of(PropExpectation.notNull("child"))),
           Map.entry("fromSize_boundary", List.of(PropExpectation.notNull("child"))),
-          Map.entry("square_allSet", List.of(PropExpectation.notNull("child"), PropExpectation.equalTo("dimension", 1.0))),
-          Map.entry("square_boundary", List.of(PropExpectation.notNull("child"), PropExpectation.equalTo("dimension", 0.0)))
+          Map.entry("square_allSet", List.of(PropExpectation.notNull("child"))),
+          Map.entry("square_boundary", List.of(PropExpectation.notNull("child")))
       );
 
   public static Widget sizedBox_required() {

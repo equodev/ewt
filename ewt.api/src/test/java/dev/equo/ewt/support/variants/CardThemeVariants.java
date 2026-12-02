@@ -10,12 +10,6 @@ public final class CardThemeVariants {
 
   private CardThemeVariants() {}
 
-  public static final Map<String, List<PropExpectation>> EXPECTATIONS =
-      Map.ofEntries(
-          Map.entry("cardTheme_allSet", List.of(PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("color"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("margin"), PropExpectation.notNull("shape"), PropExpectation.notNull("child"))),
-          Map.entry("cardTheme_boundary", List.of(PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("color"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("margin"), PropExpectation.notNull("shape"), PropExpectation.notNull("child")))
-      );
-
   public static Widget cardTheme_required() {
     return CardTheme.cardTheme().build();
   }

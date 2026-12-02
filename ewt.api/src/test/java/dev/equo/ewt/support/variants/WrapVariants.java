@@ -17,15 +17,15 @@ public final class WrapVariants {
       );
 
   public static Widget wrap_required() {
-    return Wrap.wrap().build();
+    return Wrap.wrap().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget wrap_allSet() {
-    return Wrap.wrap().direction(Axis.horizontal).alignment(WrapAlignment.start).spacing(1.0).runAlignment(WrapAlignment.start).runSpacing(1.0).crossAxisAlignment(WrapCrossAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).clipBehavior(Clip.none).build();
+    return Wrap.wrap().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).direction(Axis.horizontal).alignment(WrapAlignment.start).spacing(1.0).runAlignment(WrapAlignment.start).runSpacing(1.0).crossAxisAlignment(WrapCrossAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).clipBehavior(Clip.none).build();
   }
 
   public static Widget wrap_boundary() {
-    return Wrap.wrap().direction(Axis.horizontal).alignment(WrapAlignment.start).spacing(0.0).runAlignment(WrapAlignment.start).runSpacing(0.0).crossAxisAlignment(WrapCrossAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).clipBehavior(Clip.none).build();
+    return Wrap.wrap().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).direction(Axis.horizontal).alignment(WrapAlignment.start).spacing(0.0).runAlignment(WrapAlignment.start).runSpacing(0.0).crossAxisAlignment(WrapCrossAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).clipBehavior(Clip.none).build();
   }
 
 }

@@ -17,15 +17,15 @@ public final class RowVariants {
       );
 
   public static Widget row_required() {
-    return Row.row().build();
+    return Row.row().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget row_allSet() {
-    return Row.row().mainAxisAlignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).crossAxisAlignment(CrossAxisAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).textBaseline(TextBaseline.alphabetic).spacing(1.0).build();
+    return Row.row().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).mainAxisAlignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).crossAxisAlignment(CrossAxisAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).textBaseline(TextBaseline.alphabetic).spacing(1.0).build();
   }
 
   public static Widget row_boundary() {
-    return Row.row().mainAxisAlignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).crossAxisAlignment(CrossAxisAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).textBaseline(TextBaseline.alphabetic).spacing(0.0).build();
+    return Row.row().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).mainAxisAlignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).crossAxisAlignment(CrossAxisAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).textBaseline(TextBaseline.alphabetic).spacing(0.0).build();
   }
 
 }

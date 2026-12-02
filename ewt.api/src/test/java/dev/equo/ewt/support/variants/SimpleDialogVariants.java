@@ -17,15 +17,15 @@ public final class SimpleDialogVariants {
       );
 
   public static Widget simpleDialog_required() {
-    return SimpleDialog.simpleDialog().build();
+    return SimpleDialog.simpleDialog().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget simpleDialog_allSet() {
-    return SimpleDialog.simpleDialog().title(SizedBox().width(1.0).height(1.0).build()).titlePadding(EdgeInsets_all(8.0).build()).titleTextStyle(TextStyle.textStyle().build()).contentPadding(EdgeInsets_all(8.0).build()).contentTextStyle(TextStyle.textStyle().build()).backgroundColor(Color(0xff0000ff).build()).elevation(1.0).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).semanticLabel("hello").insetPadding(EdgeInsets_all(8.0).build()).clipBehavior(Clip.none).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).alignment(Alignment.center()).constraints(BoxConstraints.boxConstraints().build()).build();
+    return SimpleDialog.simpleDialog().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).title(SizedBox().width(1.0).height(1.0).build()).titlePadding(EdgeInsets_all(8.0).build()).titleTextStyle(TextStyle.textStyle().build()).contentPadding(EdgeInsets_all(8.0).build()).contentTextStyle(TextStyle.textStyle().build()).backgroundColor(Color(0xff0000ff).build()).elevation(1.0).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).semanticLabel("hello").insetPadding(EdgeInsets_all(8.0).build()).clipBehavior(Clip.none).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).alignment(Alignment.center()).constraints(BoxConstraints.boxConstraints().build()).build();
   }
 
   public static Widget simpleDialog_boundary() {
-    return SimpleDialog.simpleDialog().title(SizedBox().width(1.0).height(1.0).build()).titlePadding(EdgeInsets_all(8.0).build()).titleTextStyle(TextStyle.textStyle().build()).contentPadding(EdgeInsets_all(8.0).build()).contentTextStyle(TextStyle.textStyle().build()).backgroundColor(Color(0xff0000ff).build()).elevation(0.0).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).semanticLabel("").insetPadding(EdgeInsets_all(8.0).build()).clipBehavior(Clip.none).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).alignment(Alignment.center()).constraints(BoxConstraints.boxConstraints().build()).build();
+    return SimpleDialog.simpleDialog().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).title(SizedBox().width(1.0).height(1.0).build()).titlePadding(EdgeInsets_all(8.0).build()).titleTextStyle(TextStyle.textStyle().build()).contentPadding(EdgeInsets_all(8.0).build()).contentTextStyle(TextStyle.textStyle().build()).backgroundColor(Color(0xff0000ff).build()).elevation(0.0).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).semanticLabel("").insetPadding(EdgeInsets_all(8.0).build()).clipBehavior(Clip.none).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).alignment(Alignment.center()).constraints(BoxConstraints.boxConstraints().build()).build();
   }
 
 }

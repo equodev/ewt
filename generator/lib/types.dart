@@ -436,7 +436,9 @@ class Types {
           : 'intToBool($value)';
     }
     else if (t.isDartCoreString) {
-      return '$value.getString(0)';
+      // A null `String?` crosses as a NULL `char*`; reading through it would
+      // take the JVM down, so the helper maps NULL to null.
+      return 'memToStr($value)';
     }
     else if (t.element is EnumElement) {
       // Nullable enum callback args cross as `int*` (see `int*` for `bool?` above).

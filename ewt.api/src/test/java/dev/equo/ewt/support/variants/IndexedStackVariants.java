@@ -17,15 +17,15 @@ public final class IndexedStackVariants {
       );
 
   public static Widget indexedStack_required() {
-    return IndexedStack.indexedStack().build();
+    return IndexedStack.indexedStack().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget indexedStack_allSet() {
-    return IndexedStack.indexedStack().alignment(Alignment.center()).textDirection(TextDirection.rtl).clipBehavior(Clip.none).sizing(StackFit.loose).index(1).build();
+    return IndexedStack.indexedStack().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).alignment(Alignment.center()).textDirection(TextDirection.rtl).clipBehavior(Clip.none).sizing(StackFit.loose).index(1).build();
   }
 
   public static Widget indexedStack_boundary() {
-    return IndexedStack.indexedStack().alignment(Alignment.center()).textDirection(TextDirection.rtl).clipBehavior(Clip.none).sizing(StackFit.loose).index(0).build();
+    return IndexedStack.indexedStack().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).alignment(Alignment.center()).textDirection(TextDirection.rtl).clipBehavior(Clip.none).sizing(StackFit.loose).index(0).build();
   }
 
 }
