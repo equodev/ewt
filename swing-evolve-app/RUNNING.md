@@ -22,7 +22,51 @@ plain Swing app + ForeignRegion   ──comm──►  SwingMirror → ForeignRe
 Transport is **comm only** (no FFM): Swing-Evolve's client is out-of-process. The region id is
 `Engine.compIdOf(region)`, agreed by both ends (swing-evolve ADR-040). EWT owns this combined binary (ADR-0010).
 
-## Prerequisites
+## Production consumption (the packaged artifact)
+
+An application needs two jars and no other setup (design: `docs/adr/0012-ewt-swing-evolve-packaging.md`):
+
+- `dev.equo.swing:swing-evolve:<v>`: the **plain** swing-evolve jar, passed as `-javaagent`.
+- `dev.equo:ewt-swing-evolve:<ewtVersion>:<platform>` on the class path. It holds the EWT core
+  (comm, FFM-free), `EwtSwingRegion`, and the combined EWT+swing-evolve client for that platform
+  (`dev/equo/swing/client/`) plus the combined web client (`dev/equo/swing/web/`). Its POM depends
+  on the exact `<v>` it was built against. Use that one.
+
+```bash
+java -javaagent:swing-evolve-<v>.jar \
+  -cp ewt-swing-evolve-<ewtVersion>-linux-x86_64.jar:<the application> \
+  com.example.Main                                   # add -Dswing.evolve.client=web for the browser
+```
+
+The agent starts the client the class path carries. The application's class path comes before the
+agent jar, which the JVM appends last, so the combined client is found before swing-evolve's own.
+Do not also put a swing-evolve *standalone* (`-<platform>`) jar earlier on the class path: its stock
+client would win. No `-Dswing.evolve.flutterApp` and no `--patch-module`/argfile: the agent applies
+those itself. JDK 21 or newer, including 22+. The jar has no FFM provider, so EWT stays on comm.
+
+### Building the artifact
+
+```bash
+# swing-evolve from its registry (private: -PswingEvolveToken=<PAT read_api> or SWING_EVOLVE_TOKEN),
+# or, for an unreleased swing-evolve branch, `./gradlew :dist:publishToMavenLocal` there first and
+# add -PswingEvolveRepo=mavenLocal.
+./gradlew :ewt.api:ewtSwingEvolveJar -PswingEvolveVersion=<v> [-PswingEvolveRef=<tag|branch>] -x buildFlutter
+#   → ewt.api/build/libs/ewt-swing-evolve-<ewtVersion>-<platform>.jar
+./gradlew :ewt.api:swingEvolveSamplesJar ...            # the samples as a jar (not published)
+./gradlew -p ewt-swing-evolve-p2 assembleP2             # p2 repo from the jars in ewt.api/build/libs
+```
+
+`prepareSwingEvolveApp` writes `pubspec_overrides.yaml` so swingflutter comes from the swing-evolve
+git ref that matches `<v>` (`v<v>`, or `-PswingEvolveRef`; `-PswingEvolveFlutterLib=<path>` for a
+local checkout). It then copies swing-evolve's runner and web template from that ref.
+`buildSwingEvolveClient` / `buildSwingEvolveWebClient` build the release clients
+(`--no-tree-shake-icons`). The desktop client is built on its own platform (`-PswingEvolvePlatform`,
+default the host). `client.properties` records the swing-evolve version, the ref and the commit pub
+resolved.
+
+## Development loop (prebuilt binary, loose jars)
+
+### Prerequisites
 
 1. **JDK 17 or 21** (Swing-Evolve's floor; the EWT side runs on the release-11 core). **Not 22/23.**
 2. **Flutter 3.50.1** (EWT's pinned SDK; `widgets_web` is generated against it) + Linux desktop enabled (`flutter config --enable-linux-desktop`).
@@ -48,10 +92,11 @@ Transport is **comm only** (no FFM): Swing-Evolve's client is out-of-process. Th
    rm -rf linux && cp -r <swing-evolve>/flutter-lib/linux linux
    flutter build linux --debug --dart-define=commPort=8765
    ```
-   To build against a swing-evolve checkout elsewhere than the sibling layout, point a
-   (gitignored) `pubspec_overrides.yaml` at it: `dependency_overrides: {swingflutter: {path: …}}`.
+   `swingflutter` is a git dependency (see `pubspec.yaml`). To build against a local swing-evolve
+   checkout instead, point a (gitignored) `pubspec_overrides.yaml` at it:
+   `dependency_overrides: {swingflutter: {path: <swing-evolve>/flutter-lib}}`.
 
-## Run
+### Run
 
 Point Swing-Evolve's launcher at the **prebuilt binary** (avoids `flutter run` project detection),
 on **JDK 21**, with the same port on both sides (a prebuilt binary dials the port compiled into
