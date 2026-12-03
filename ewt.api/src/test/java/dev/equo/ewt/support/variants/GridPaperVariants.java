@@ -12,7 +12,7 @@ public final class GridPaperVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("gridPaper_allSet", List.of(PropExpectation.notNull("color"), PropExpectation.equalTo("interval", 1.0), PropExpectation.equalTo("divisions", 1), PropExpectation.equalTo("subdivisions", 1), PropExpectation.notNull("child"))),
+          Map.entry("gridPaper_allSet", List.of(PropExpectation.notNull("color"), PropExpectation.equalTo("interval", 100.0), PropExpectation.equalTo("divisions", 1), PropExpectation.equalTo("subdivisions", 1), PropExpectation.notNull("child"))),
           Map.entry("gridPaper_boundary", List.of(PropExpectation.notNull("color"), PropExpectation.equalTo("interval", 0.0), PropExpectation.equalTo("divisions", 0), PropExpectation.equalTo("subdivisions", 0), PropExpectation.notNull("child")))
       );
 
@@ -21,7 +21,7 @@ public final class GridPaperVariants {
   }
 
   public static Widget gridPaper_allSet() {
-    return GridPaper.gridPaper().color(Color(0xff0000ff).build()).interval(1.0).divisions(1).subdivisions(1).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return GridPaper.gridPaper().color(Color(0xff0000ff).build()).interval(100.0).divisions(1).subdivisions(1).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget gridPaper_boundary() {

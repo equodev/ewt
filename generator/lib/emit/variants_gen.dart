@@ -273,6 +273,11 @@ const _sampleParamOverrides = <String, String?>{
   // scaffold is a vertical scroll view, so only the default vertical axis
   // can be laid out.
   'ListBody.listBody.mainAxis': null,
+
+  // The type-level double sample (1.0) asks for a line per pixel: about two
+  // thousand strokes on the test window, which is seconds of software GL on
+  // CI. Flutter's own default spacing draws the same grid at a real density.
+  'GridPaper.gridPaper.interval': '100.0',
 };
 
 const _bundledImageAsset = '"packages/flutter_map/lib/assets/flutter_map_logo.png"';

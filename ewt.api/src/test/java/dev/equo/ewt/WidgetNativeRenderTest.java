@@ -64,11 +64,14 @@ public class WidgetNativeRenderTest extends FlutterRenderTestBase {
 
     /**
      * One skipped test per generated widget that has no variant, so the report says
-     * how many widgets the green variants above do not speak for, and why.
+     * how many widgets the green variants above do not speak for. The reason goes to
+     * stderr as well, because the JUnit XML report drops the message of a skipped test.
      */
     @ParameterizedTest(name = "{0}/no variant")
     @MethodSource("dev.equo.ewt.support.WidgetBuilderCatalog#uncoveredWidgets")
     void hasNoVariant(String widgetName, String reason) {
-        Assumptions.abort(widgetName + " is not render-tested: " + reason);
+        String message = widgetName + " is not render-tested: " + reason;
+        System.err.println("[native-render] " + message);
+        Assumptions.abort(message);
     }
 }

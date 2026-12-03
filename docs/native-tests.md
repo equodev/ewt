@@ -143,8 +143,11 @@ At the time of writing:
   `_required`, `_allSet`, `_boundary` and `_callbackWired` entries depending
   on which apply to each widget.
 - **57 widgets** EWT generates have no variant at all. Each one shows up in
-  the report as a skipped test, `<Widget>/no variant`, whose message is the
-  reason the generator gave (a required param with no sample, a factory on
+  the report as a skipped test, `<Widget>/no variant`. The report does not
+  carry a skip's message, so the reason is printed instead: by the test on
+  stderr (`[native-render] <Widget> is not render-tested: …`, in the
+  report's standard error) and by the generator in the `generate` job
+  (`variants: <Widget> — …`). It is the reason the generator gave (a required param with no sample, a factory on
   the deny-list, a widget that cannot be mounted on its own). "0 failed"
   therefore always reads next to "57 skipped": the green variants do not
   speak for those widgets.
@@ -177,18 +180,22 @@ At the time of writing:
 - **Drawing is slow without a GPU, and that is the suite's whole cost.**
   Under `xvfb-run` there is no GPU: Mesa's llvmpipe draws every frame on the
   CPU. Building a frame takes milliseconds; drawing the heaviest ones takes
-  CPU-seconds. The heaviest is `GridPaper_allSet`, whose sample values
-  (`interval: 1.0` on a 1280×720 window) ask for about two thousand strokes:
-  roughly 3 CPU-seconds of llvmpipe, against 0.2 s of wall time on a
-  developer machine. `SemanticsDebugger_*`, `MaterialApp_allSet` and
+  CPU-seconds: `SemanticsDebugger_*`, `MaterialApp_allSet` and
   `CupertinoApp_allSet` (performance overlay, checkerboards, material grid,
-  semantics debugger all switched on) follow at under a CPU-second each.
-  How long that takes on the clock depends on how much CPU the job gets,
-  and the job does not reserve any: in pipeline 3145565142 three shards
-  shared one 4-vCPU node and the `GridPaper_allSet` frame took over 20
-  seconds to draw. Expect the heaviest frames to take several seconds on a
-  busy node while everything else stays under a second; the 20-second
-  limit is not tightened for that reason.
+  semantics debugger all switched on) took 5 to 10 s in pipeline
+  3149944110, against under 0.2 s on a developer machine. How long a frame
+  takes on the clock depends on how much CPU the job gets, and the job does
+  not reserve any, so those numbers move with the load of the node.
+  A sample value can make a frame needlessly heavy: `GridPaper_allSet` took
+  15 s of the 20 s limit while its `interval` was the generic `1.0` (a line
+  per pixel), and is sampled with Flutter's default `100.0` since.
+- **The harness waits for each variant's frame to be drawn**, with one empty
+  frame after the unmount: the engine only builds it once the variant's
+  frame has left the rasterizer. It costs one frame interval per variant
+  (about 16 ms, 5 s per shard) and returns as soon as the drawing is done.
+  Without it the drawing time of a heavy variant falls on the next one,
+  which is how `NavigationToolbar_required` used to time out behind
+  `GridPaper_allSet`.
 
 ### What is not covered
 

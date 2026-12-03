@@ -49,8 +49,8 @@ public abstract class FlutterRenderTestBase {
      * Safety net for one frame: how long the harness waits for a frame to be built, and
      * for the variant's frame to be rasterized. Building takes tens of milliseconds.
      * Rasterizing is the expensive part where there is no GPU: the CI runners draw with
-     * software GL, and the heaviest frame of the suite ({@code GridPaper_allSet}, about
-     * two thousand strokes) costs seconds of CPU there.
+     * software GL, and a heavy frame (thousands of strokes, every debug overlay on)
+     * costs seconds of CPU there.
      */
     private static final int FRAME_TIMEOUT_SECONDS = 20;
 
