@@ -838,7 +838,13 @@ ewt_evolve_build:
     - (cd ../swt-evolve && ./gradlew :swt_native:linux-x86_64Jar --no-daemon)
     # Build the standalone ewt.api jar (so the examples compile via -PuseLocal), the
     # self-contained ewt-evolve jar, and the example classes used by the smoke job.
-    - ./gradlew :ewt.api:jar :ewt.api:ewtEvolveJar :examples:compileJava -PuseLocal=true -PevolveHome=../swt-evolve -PevolveAppTarget="$EVOLVE_APP_TARGET" -PevolveLock="$EVOLVE_LOCK" --no-daemon
+    # -DskipFlutterBuild: nothing this job publishes reads the standalone widgets/example bundle.
+    # ewtEvolveJar takes only META-INF/** from ewt.api's resources (its native payload is the
+    # combined bundle), and the ewt.api jar is here only as the examples' compile classpath. Without
+    # the flag buildFlutter (outputs.upToDateWhen { false }) built that bundle on every run, 161 s,
+    # to fill a native/ directory no artifact carries. No flutter:linux in `needs` for the same
+    # reason: there is nothing of it to download.
+    - ./gradlew :ewt.api:jar :ewt.api:ewtEvolveJar :examples:compileJava -PuseLocal=true -PevolveHome=../swt-evolve -PevolveAppTarget="$EVOLVE_APP_TARGET" -PevolveLock="$EVOLVE_LOCK" -DskipFlutterBuild --no-daemon
     # Stage the swt-evolve jar next to the ewt-evolve jar so both travel as artifacts.
     - cp ../swt-evolve/swt_native/build/libs/swt_evolve-linux-x86_64.jar ewt.api/build/libs/
   artifacts:
@@ -903,13 +909,16 @@ ewt_evolve_build:macos:
     - !reference [.plug_ee_host, script]
     - MAC_ARCH=$([ "$(uname -m)" = "arm64" ] && echo aarch64 || echo x86_64)
     - (cd ../swt-evolve && ./gradlew ":swt_native:macos-${MAC_ARCH}Jar" --no-daemon)
-    - ./gradlew :ewt.api:jar -PuseLocal=true -PevolveHome=../swt-evolve --no-daemon
+    # -DskipFlutterBuild on every Gradle run of this job: see ewt_evolve_build. Here buildFlutter ran
+    # three times (once per invocation), each a full `flutter build macos` of widgets/example, and
+    # neither fragment carries any of it: the two arches differ only in the combined bundle.
+    - ./gradlew :ewt.api:jar -PuseLocal=true -PevolveHome=../swt-evolve -DskipFlutterBuild --no-daemon
     # One fragment per arch (distinct Bundle-SymbolicName + PlatformFilter via -Parch). -Parch also sets the
     # combined bundle's arch, so each iteration rebuilds App/FlutterMacOS/widgets for that arch, and
     # ewtEvolveJar checks them with lipo. The eclipse POC ships a macOS x64 build, so both are needed.
     - |
       for A in aarch64 x86_64; do
-        ./gradlew :ewt.api:ewtEvolveJar -Pclassifier=macos -Parch=$A -PuseLocal=true -PevolveHome=../swt-evolve -PevolveAppTarget="$EVOLVE_APP_TARGET" -PevolveLock="$EVOLVE_LOCK" --no-daemon
+        ./gradlew :ewt.api:ewtEvolveJar -Pclassifier=macos -Parch=$A -PuseLocal=true -PevolveHome=../swt-evolve -PevolveAppTarget="$EVOLVE_APP_TARGET" -PevolveLock="$EVOLVE_LOCK" -DskipFlutterBuild --no-daemon
       done
     - cp "../swt-evolve/swt_native/build/libs/swt_evolve-macos-${MAC_ARCH}.jar" ewt.api/build/libs/
   artifacts:
@@ -980,6 +989,7 @@ ewt_evolve_build:windows:
     # Resolve the clone's absolute Windows path INSIDE powershell (the job's bash lacks MSYS
     # cygpath / pwd -W). The relative '../swt-evolve' missed gradle's evolveAvailable probe on
     # Windows (mixed \ and / with ..), which left ewtEvolveJar unregistered.
+    # -DskipFlutterBuild: see ewt_evolve_build (the standalone widgets/example bundle is in no artifact).
     - >-
       powershell.exe -C "\$env:JAVA_HOME='C:\\jdk\\jdk-22.0.2+9'; \$env:FLUTTER_ROOT='c:\\flutter'; \$env:PATH='c:\\flutter\\bin;'+\$env:JAVA_HOME+'\\bin;'+\$env:PATH;
       \$evolveHome=(Resolve-Path ..\\swt-evolve).Path;
@@ -991,7 +1001,7 @@ ewt_evolve_build:windows:
       if(\$vsPath -and (Test-Path (\$cmakeBin+'\\cmake.exe'))){\$env:PATH=\$cmakeBin+';'+\$env:PATH; Write-Host ('DIAG cmake: '+\$cmakeBin)}else{Write-Host 'DIAG cmake not found via vsWhere'};
       \$env:ORG_GRADLE_PROJECT_evolveAppTarget='$EVOLVE_APP_TARGET';
       \$env:ORG_GRADLE_PROJECT_evolveLock='$EVOLVE_LOCK';
-      \$null | .\\gradlew.bat :ewt.api:jar :ewt.api:ewtEvolveJar -Pclassifier=windows -PuseLocal=true --no-daemon 2>&1 | Out-Host; exit \$LASTEXITCODE"
+      \$null | .\\gradlew.bat :ewt.api:jar :ewt.api:ewtEvolveJar -Pclassifier=windows -PuseLocal=true -DskipFlutterBuild --no-daemon 2>&1 | Out-Host; exit \$LASTEXITCODE"
     - cp ../swt-evolve/swt_native/build/libs/swt_evolve-windows-x86_64.jar ewt.api/build/libs/
   artifacts:
     paths:
