@@ -435,7 +435,9 @@ class WidgetGen implements AGen {
   }
 
   void writeFactory(FunctionTypedElement node) {
-    if (node.formalParameters.any((p) => p.isRequired && !types.supportedType(p.type)) || !types.supportedType(node.returnType)) {
+    final blocked = node.formalParameters.any((p) => p.isRequired && !types.supportedType(p.type)) || !types.supportedType(node.returnType);
+    GenTrace.current?.factory(dartClass, node, emitted: !blocked);
+    if (blocked) {
       return;
     }
     final elementName = factoryElementName(node);

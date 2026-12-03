@@ -22,6 +22,7 @@ import 'emit/emit_context.dart';
 import 'lang_writers.dart';
 import 'types.dart';
 import 'context_bindings.dart';
+import 'report/gen_trace.dart';
 
 export 'element_model.dart';
 

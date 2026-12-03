@@ -306,7 +306,13 @@ generate:
       fi
       rm -f generate.log
   artifacts:
+    # `always`, so the gap report survives a red generate: the review compares
+    # the MR's report against main's (generator/lib/report/).
+    when: always
     paths:
+      - generator/build/gap_report.json
+      - generator/build/gap_report.md
+      - generator/build/generated_files.txt
       - widgets/src/factories.h
       - widgets/src/objects.h
       - widgets/src/typedefs.h
@@ -486,7 +492,7 @@ generator_tests:
     - dart pub global activate junitreport
     - export PATH="$PATH:$HOME/.pub-cache/bin"
     - |
-      dart test test/generation_test.dart --reporter json > test-report.json
+      dart test test/generation_test.dart test/gap_report_test.dart --reporter json > test-report.json
       rc=$?
       tojunit --output test-results.xml < test-report.json 2>/dev/null || : > test-results.xml
       exit $rc

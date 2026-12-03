@@ -145,25 +145,35 @@ String _escape4D(String id) => switch (id) {
 
 void _writeJ(String clazz, String javaContent) {
   print('Generating $clazz');
-  File('../ewt.api/src/main/java/dev/equo/ewt/$clazz.java').writeAsStringSync(javaContent);
+  final target = '../ewt.api/src/main/java/dev/equo/ewt/$clazz.java';
+  File(target).writeAsStringSync(javaContent);
+  GenTrace.current?.wrote(target);
 }
 
 void _writeC(String file, String content) {
   print('Generating $file');
-  File('../widgets/src/$file').writeAsStringSync(content);
+  final target = '../widgets/src/$file';
+  File(target).writeAsStringSync(content);
+  GenTrace.current?.wrote(target);
 }
 
 void _writeD(String file, String content) {
   print('Generating $file');
-  File('../widgets/lib/$file').writeAsStringSync(content);
+  final target = '../widgets/lib/$file';
+  File(target).writeAsStringSync(content);
+  GenTrace.current?.wrote(target);
 }
 
 void _writeDCopy(String file, String content) {
   print('Generating $file');
-  File('./lib/$file').writeAsStringSync(content);
+  final target = './lib/$file';
+  File(target).writeAsStringSync(content);
+  GenTrace.current?.wrote(target);
 }
 
 void _writeWW(String file, String content) {
   print('Generating $file');
-  File('../widgets_web/lib/$file').writeAsStringSync(content);
+  final target = '../widgets_web/lib/$file';
+  File(target).writeAsStringSync(content);
+  GenTrace.current?.wrote(target);
 }

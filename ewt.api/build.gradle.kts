@@ -756,6 +756,13 @@ tasks.test {
 
     systemProperty("os.name", System.getProperty("os.name"))
 
+    // WidgetBuilderCatalog reads these to pick which native variants run. Gradle does not
+    // track environment variables, so without them as inputs a changed filter or shard
+    // reuses the last result (UP-TO-DATE, or a build-cache hit) instead of running.
+    for (name in listOf("EWT_VARIANT_FILTER", "EWT_SHARD_COUNT", "EWT_SHARD_INDEX")) {
+        inputs.property(name, System.getenv(name) ?: "")
+    }
+
     // Propagate -DrunNativeTests to the test-worker JVM so @EnabledIfSystemProperty
     // on FlutterRenderTestBase / NativeRenderSmokeTest sees the flag.  Without
     // this, the property is only visible to the Gradle build script's JVM and the
