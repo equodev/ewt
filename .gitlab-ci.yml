@@ -567,8 +567,13 @@ ewt_native_render:
   parallel:
     matrix:
       - EWT_SHARD_INDEX: ["0", "1", "2", "3"]
+  # The suite draws with software GL, so a frame costs CPU and nothing else. Without a request
+  # the scheduler packs the four shards onto one 4-vCPU node, where they starve each other:
+  # in pipeline 3145565142 three shards shared a node, took 304 s to reach the first test
+  # (77 s for the one that ran elsewhere) and the heaviest frame took over 20 s to draw.
   variables:
     EWT_SHARD_COUNT: "4"
+    KUBERNETES_CPU_REQUEST: "2"
   # -DskipFlutterBuild: the `flutter:linux` needs dep already downloaded
   # widgets/example/build/linux/ into the workspace, so copyNativeLibs /
   # copyFlutterData can read the built bundle directly. Without this flag

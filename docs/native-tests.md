@@ -35,8 +35,8 @@ under `xvfb-run -a` in the `ewt_native_render` job.
 
 **The job is soft-gated (`allow_failure: true`) for now** — it runs and
 uploads reports on every MR but does not block the `ewt_build:*` jobs. It becomes a
-hard gate once the slow frames described under "Coverage today" are
-explained.
+hard gate when the team decides the suite has been stable for long enough;
+the slow frames that held it back are explained under "Why a third frame".
 
 ## What the harness does — walked through `Text`
 
@@ -80,7 +80,8 @@ For every row:
    post-frame callback walks the element tree depth-first and pushes a JSON
    snapshot back to Java via an FFM upcall.
 4. Java swaps the root back to a sterile `SizedBox()` and waits for that
-   frame too, then asserts:
+   frame too, then for one more sterile frame (see "Why a third frame"
+   below), then asserts:
    - the snapshot contains a `{"t":"Text",…}` node,
    - that node has `hasSize == true` with a finite `width > 0` and
      `height > 0`,
@@ -93,16 +94,45 @@ For every row:
      homonymous with the constructor param.
 
 The unmount in step 4 happens for every variant, whether it rendered,
-raised or timed out, and the next variant does not start until the unmount
-frame has arrived. That is what keeps one variant's leftovers (a broken
-tree, a slow frame still in flight, tickers and animation controllers)
-from failing the variant that runs after it.
+raised or timed out, and the next variant does not start until the variant's
+frame has been rasterized. That is what keeps one variant's leftovers (a
+broken tree, a frame still being drawn, tickers and animation controllers)
+from landing on the variant that runs after it.
 
-A mount or unmount frame has 20 seconds to arrive. A variant whose mount
-frame is late fails alone. If the unmount frame is late the engine is
-wedged: the remaining variants fail fast naming that cause, and the engine
-shuts down. This supersedes the "5 seconds, three consecutive timeouts"
-policy described in ADR-0009.
+### Why a third frame
+
+A frame reaches Java when Dart has built, laid out and painted it. Drawing
+it is a later step, on the engine's raster thread, and the engine lets at
+most two frames sit between the two steps: it does not start building
+another one until the oldest has been drawn. So a variant's mount frame and
+its unmount frame both arrive at once, however expensive the mount frame is
+to draw, and it is the *next* frame that waits for the drawing. Without the
+third frame that next frame is the following variant's mount, and the wait
+is charged to a variant that has nothing to do with it.
+
+That is what the "slow variants" seen on CI were. `NavigationToolbar_required`
+(an empty toolbar) ran right after `GridPaper_allSet`, `ExcludeFocus_*` after
+`SemanticsDebugger_*`, `FloatingActionButton_allSet` after
+`MaterialApp_allSet`, `CupertinoPageScaffold_allSet` after
+`CupertinoApp_allSet`: each one was waiting for its predecessor's frame.
+
+The third frame makes every variant pay for its own drawing, so the time
+JUnit reports for a variant is the time that variant costs. A variant that
+takes more than a second also prints where the time went:
+
+```
+[native-render] slow variant GridPaper/gridPaper_allSet: frame built in 201 ms, unmounted and rasterized in 6398 ms
+```
+
+### Time limits
+
+There is one limit, 20 seconds, and it is a safety net rather than a
+budget: a frame has that long to be built, and a variant's frame has that
+long to be drawn. A variant that exceeds either fails alone. If the engine
+then does not come back to idle within 60 seconds it is wedged: the
+remaining variants fail fast naming that cause, and the engine shuts down.
+This supersedes the "5 seconds, three consecutive timeouts" policy described
+in ADR-0009.
 
 ## Coverage today
 
@@ -144,10 +174,19 @@ At the time of writing:
   variant's window. This is why `Image.network` and
   `FadeInImage.assetNetwork` are on the factory deny-list rather than
   tested: with no network their failure lands at an arbitrary time.
-- **Slow frames are not failures.** A few variants take several seconds to
-  deliver their frame on CI (`NavigationToolbar_required` around 15 s of
-  the 20 s budget). The cause is not known yet; until it is, the job stays
-  soft-gated.
+- **Drawing is slow without a GPU, and that is the suite's whole cost.**
+  Under `xvfb-run` there is no GPU: Mesa's llvmpipe draws every frame on the
+  CPU. Building a frame takes milliseconds; drawing the heaviest ones takes
+  CPU-seconds. The heaviest is `GridPaper_allSet`, whose sample values
+  (`interval: 1.0` on a 1280×720 window) ask for about two thousand strokes:
+  roughly 3 CPU-seconds of llvmpipe, against 0.2 s of wall time on a
+  developer machine. `SemanticsDebugger_*`, `MaterialApp_allSet` and
+  `CupertinoApp_allSet` (performance overlay, checkerboards, material grid,
+  semantics debugger all switched on) follow at under a CPU-second each.
+  How long that takes on the clock depends only on how much CPU the job
+  gets, which is why `ewt_native_render` requests 2 CPUs per shard: without
+  the request the four shards land on one 4-vCPU node and a 3 CPU-second
+  frame takes over 20 seconds.
 
 ### What is not covered
 

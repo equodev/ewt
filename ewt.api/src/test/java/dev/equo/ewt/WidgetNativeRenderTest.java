@@ -34,7 +34,7 @@ public class WidgetNativeRenderTest extends FlutterRenderTestBase {
                         List<PropExpectation> expectations,
                         boolean sizeMayBeZero) throws Exception {
 
-        TreeSnapshot snap = mountAndCapture(factory);
+        TreeSnapshot snap = mountAndCapture(widgetName + "/" + variantLabel, factory);
 
         Optional<SnapshotNode> node = snap.findFirst(widgetName);
         assertTrue(node.isPresent(),
