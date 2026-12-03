@@ -794,6 +794,11 @@ resolve_evolve_ref:
 ewt_evolve_build:
   stage: build
   image: $FLUTTER_IMAGE_TAG
+  # Without it this job downloaded the Gradle distribution and every plugin and dependency on each
+  # run: 140 s from `./gradlew` to its first task, against about 10 s in ewt_build:linux, whose
+  # restore takes 30 s. (swt-evolve's own Gradle 9 and dependencies are not in this cache: the one
+  # job that pushes it never builds swt-evolve.)
+  cache: *gradle_cache
   # The Gradle JVM (3 GiB), dart2js for the combined web bundle and the swt-evolve build run in
   # one container that peaked at 5.8 GiB; without a request the scheduler packs it onto a full node
   # and the kubelet evicts it ("The node was low on resource: memory", release 0.1.9).
@@ -912,7 +917,8 @@ ewt_evolve_build:macos:
     # -DskipFlutterBuild on every Gradle run of this job: see ewt_evolve_build. Here buildFlutter ran
     # three times (once per invocation), each a full `flutter build macos` of widgets/example, and
     # neither fragment carries any of it: the two arches differ only in the combined bundle.
-    - ./gradlew :ewt.api:jar -PuseLocal=true -PevolveHome=../swt-evolve -DskipFlutterBuild --no-daemon
+    # No `:ewt.api:jar` run first: ewtEvolveJar does not depend on that jar (it packages the compiled
+    # classes), nothing here compiles the examples against it, and it is not an artifact of this job.
     # One fragment per arch (distinct Bundle-SymbolicName + PlatformFilter via -Parch). -Parch also sets the
     # combined bundle's arch, so each iteration rebuilds App/FlutterMacOS/widgets for that arch, and
     # ewtEvolveJar checks them with lipo. The eclipse POC ships a macOS x64 build, so both are needed.
@@ -990,6 +996,8 @@ ewt_evolve_build:windows:
     # cygpath / pwd -W). The relative '../swt-evolve' missed gradle's evolveAvailable probe on
     # Windows (mixed \ and / with ..), which left ewtEvolveJar unregistered.
     # -DskipFlutterBuild: see ewt_evolve_build (the standalone widgets/example bundle is in no artifact).
+    # Only ewtEvolveJar: the ewt.api jar this used to build too is neither one of its inputs nor an
+    # artifact of this job.
     - >-
       powershell.exe -C "\$env:JAVA_HOME='C:\\jdk\\jdk-22.0.2+9'; \$env:FLUTTER_ROOT='c:\\flutter'; \$env:PATH='c:\\flutter\\bin;'+\$env:JAVA_HOME+'\\bin;'+\$env:PATH;
       \$evolveHome=(Resolve-Path ..\\swt-evolve).Path;
@@ -1001,7 +1009,7 @@ ewt_evolve_build:windows:
       if(\$vsPath -and (Test-Path (\$cmakeBin+'\\cmake.exe'))){\$env:PATH=\$cmakeBin+';'+\$env:PATH; Write-Host ('DIAG cmake: '+\$cmakeBin)}else{Write-Host 'DIAG cmake not found via vsWhere'};
       \$env:ORG_GRADLE_PROJECT_evolveAppTarget='$EVOLVE_APP_TARGET';
       \$env:ORG_GRADLE_PROJECT_evolveLock='$EVOLVE_LOCK';
-      \$null | .\\gradlew.bat :ewt.api:jar :ewt.api:ewtEvolveJar -Pclassifier=windows -PuseLocal=true -DskipFlutterBuild --no-daemon 2>&1 | Out-Host; exit \$LASTEXITCODE"
+      \$null | .\\gradlew.bat :ewt.api:ewtEvolveJar -Pclassifier=windows -PuseLocal=true -DskipFlutterBuild --no-daemon 2>&1 | Out-Host; exit \$LASTEXITCODE"
     - cp ../swt-evolve/swt_native/build/libs/swt_evolve-windows-x86_64.jar ewt.api/build/libs/
   artifacts:
     paths:
