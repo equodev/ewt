@@ -51,6 +51,14 @@ class NativeDiff(unittest.TestCase):
     def test_other_suites_are_ignored(self):
         self.assertEqual(ce.native_cases(report(("A/a", "failed", "x"), suite="generator_tests")), {})
 
+    def test_a_shard_without_a_report_makes_the_pipeline_incomplete(self):
+        jobs = [{"name": f"ewt_native_render: [{i}]", "status": "failed"} for i in range(4)]
+        jobs.append({"name": "ewt_native_render: [9]", "status": "skipped"})
+        suites = {"test_suites": [{"name": f"ewt_native_render: [{i}]"} for i in (0, 1, 3)]}
+        self.assertEqual(ce.missing_native_shards(suites, jobs), ["ewt_native_render: [2]"])
+        suites["test_suites"].append({"name": "ewt_native_render: [2]"})
+        self.assertEqual(ce.missing_native_shards(suites, jobs), [])
+
 
 class Files(unittest.TestCase):
     def test_forbidden(self):
@@ -61,10 +69,16 @@ class Files(unittest.TestCase):
              "ewt.api/src/main/java/dev/equo/ewt/ffm/X.java", "conf/discord.env"])
 
     def test_a_secret_is_located_without_being_printed(self):
-        found = ce.secrets("+++ b/a.py\n+TOKEN = 'glpat-ABCDEFGHIJ0123456789'\n+x = 1\n")
+        token = "glpat-" + "ABCDEFGHIJ0123456789"  # split so this file is not a hit itself
+        found = ce.secrets(f"+++ b/a.py\n+TOKEN = '{token}'\n+x = 1\n")
         self.assertEqual(len(found), 1)
         self.assertIn("a.py", found[0])
         self.assertNotIn("ABCDEFGHIJ", found[0])
+
+
+    def test_this_file_is_not_a_hit(self):
+        with open(__file__) as f:
+            self.assertEqual(ce.secrets("+++ b/test.py\n" + "".join("+" + l for l in f)), [])
 
 
 DIFF = """diff --git a/ewt.api/src/main/java/dev/equo/ewt/Foo.java b/ewt.api/src/main/java/dev/equo/ewt/Foo.java

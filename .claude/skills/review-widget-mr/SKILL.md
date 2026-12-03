@@ -22,8 +22,9 @@ python3 .claude/skills/review-widget-mr/scripts/collect_evidence.py <iid> --out 
 ```
 
 Done when `evidence.md` exists and its `head` is the MR's current head. The
-baseline is the newest main pipeline at or before the MR's base that ran the
-native suites; when it finds none, pass `--baseline <pipeline-id>`.
+baseline is the newest main pipeline at or before the MR's base where every
+native shard reported; when it finds none, pass `--baseline <pipeline-id>` (the
+script refuses one with a shard missing).
 
 ## 2. Resolve what the script left open
 

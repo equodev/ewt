@@ -49,6 +49,15 @@ def native_cases(report):
     return cases
 
 
+def missing_native_shards(report, jobs):
+    """Native jobs that ran but left no suite in the report (e.g. a runner_system_failure).
+
+    Their variants are absent from that side of the diff, so on a baseline they would read as new."""
+    suites = {suite["name"] for suite in report.get("test_suites", [])}
+    return sorted(j["name"] for j in jobs if j["name"].startswith(NATIVE_SUITE)
+                  and j["status"] not in ("skipped", "manual", "created") and j["name"] not in suites)
+
+
 def passes(case):
     return set(case["status"]) == {"success"}
 
@@ -216,12 +225,12 @@ def job_artifact(jobs, path):
 
 
 def find_baseline(base_sha):
-    """The newest main pipeline at or before the MR's base that ran the native suites."""
+    """The newest main pipeline at or before the MR's base where every native shard reported."""
     for pipeline in api("pipelines?ref=main&per_page=60") or []:
         if sh("git", "merge-base", "--is-ancestor", pipeline["sha"], base_sha, check=False) is None:
             continue
         report = api(f"pipelines/{pipeline['id']}/test_report", check=False) or {}
-        if native_cases(report):
+        if native_cases(report) and not missing_native_shards(report, pipeline_jobs(pipeline["id"])):
             return pipeline, report
     return None, {}
 
@@ -249,6 +258,9 @@ def collect(iid, baseline):
     if baseline:
         base_pipeline = api(f"pipelines/{baseline}")
         base_report = api(f"pipelines/{baseline}/test_report")
+        missing = missing_native_shards(base_report, pipeline_jobs(baseline))
+        if missing:
+            sys.exit(f"baseline {baseline} has no report for {', '.join(missing)}; pick another --baseline.")
     else:
         base_pipeline, base_report = find_baseline(base)
     head_jobs = pipeline_jobs(head_pipeline["id"])
