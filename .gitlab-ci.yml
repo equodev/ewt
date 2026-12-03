@@ -564,18 +564,12 @@ ewt_api_tests:linux:
 # widget × variant through it (see docs/adr/0009-native-render-test-harness.md
 # and docs/native-tests.md).
 #
-# SOFT-GATED (allow_failure: true) until the two follow-up buckets are cleared:
-#   - ~100 variants fail Immutables required-attr checks (issue #44).
-#   - ~60 variants need ancestor scaffolds beyond MaterialApp (Material,
-#     DefaultTabController, CupertinoApp, Scaffold) — extend
-#     generator/lib/contextual_scaffolds.dart.
-# Once the pass count is stable at 647/647 for ~1-2 weeks, drop allow_failure
-# and re-add this job to the ewt_build:* needs to make it a hard merge gate.
+# A failing variant fails the pipeline. It does not stop the ewt_build:* jobs, which do not
+# list this job in their needs: add it there to make the suite block builds and releases too.
 ewt_native_render:
   stage: test
   image: $FLUTTER_IMAGE_TAG
   cache: *gradle_cache
-  allow_failure: true
   needs:
     - generate
     - flutter:linux
@@ -631,8 +625,8 @@ ewt_native_render:
   image: $FLUTTER_IMAGE_TAG
   cache: *gradle_cache
 # needs, per job below: generate + that OS's flutter:* + the gate (generator_tests and
-# ewt_api_tests:linux must pass before we build for deploy). ewt_native_render intentionally NOT
-# in the gate — see its soft-gate note above.
+# ewt_api_tests:linux must pass before we build for deploy). ewt_native_render is not in the gate:
+# its failure turns the pipeline red without holding the builds back — see its note above.
 
 ewt_build:linux:
   extends: .ewt_build

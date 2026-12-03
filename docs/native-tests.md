@@ -33,10 +33,9 @@ gate keeps these out of a regular `./gradlew test` run, so day-to-day dev
 work does not need xvfb or the Flutter runtime. In CI the same command runs
 under `xvfb-run -a` in the `ewt_native_render` job.
 
-**The job is soft-gated (`allow_failure: true`) for now** — it runs and
-uploads reports on every MR but does not block the `ewt_build:*` jobs. It becomes a
-hard gate when the team decides the suite has been stable for long enough;
-the slow frames that held it back are explained under "Why a third frame".
+**A failing variant fails the pipeline**, on MRs and on `main`. The job is
+not among the `needs` of the `ewt_build:*` jobs, so a failure turns the
+pipeline red without holding back the builds that follow.
 
 ## What the harness does — walked through `Text`
 
