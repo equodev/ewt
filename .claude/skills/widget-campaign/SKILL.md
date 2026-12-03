@@ -54,7 +54,7 @@ far more than the run that answers.
 
 | What the row needs (report category) | Unit | Skill |
 |---|---|---|
-| Nothing, or `missing-class` | index lines | add-widget |
+| Nothing, `missing-class` or `missing-widget` | index lines | add-widget |
 | `missing-abstract` | index lines of the public subclass the report names | add-widget |
 | `abstract-with-factory-ctors` | `AbstractFactoryHostGen` entry in `Types.getGen` | modify-generator |
 | `container-shape`, `function-shape` | a TypeHandler, new or extended | modify-generator |

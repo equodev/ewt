@@ -90,7 +90,10 @@ matches nothing fails. Needs an X display (prefix `xvfb-run -a` if installed).
 `docs/native-tests.md` explains the harness.
 
 Every variant of your widget passes; failures of other widgets only matter if
-you touched what they use. These runs are release builds: Dart asserts are
+you touched what they use. The run also reports each widget that has no
+variant as a skipped `<Widget>/no variant` test, with the reason on stderr.
+Your widget among them means it got no variant at all, which fails this step:
+the reason (often a type with no sample) is what to fix. These runs are release builds: Dart asserts are
 stripped, and `_callbackWired` proves a callback is accepted, not called.
 
 ## 7. Commit, then the generator tests
