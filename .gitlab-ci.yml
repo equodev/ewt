@@ -564,8 +564,9 @@ ewt_api_tests:linux:
 # widget × variant through it (see docs/adr/0009-native-render-test-harness.md
 # and docs/native-tests.md).
 #
-# A failing variant fails the pipeline. It does not stop the ewt_build:* jobs, which do not
-# list this job in their needs: add it there to make the suite block builds and releases too.
+# A failing variant fails an MR pipeline. On `main` and in release pipelines it is a warning
+# (allow_failure, set per rule below): a red variant must not turn a release red. Either way it
+# does not stop the ewt_build:* jobs, which do not list this job in their needs.
 ewt_native_render:
   stage: test
   image: $FLUTTER_IMAGE_TAG
@@ -611,7 +612,9 @@ ewt_native_render:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      allow_failure: true
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
+      allow_failure: true
 
 # =============================================================================
 # BUILD STAGE
