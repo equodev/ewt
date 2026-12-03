@@ -564,18 +564,13 @@ ewt_api_tests:linux:
 # widget × variant through it (see docs/adr/0009-native-render-test-harness.md
 # and docs/native-tests.md).
 #
-# SOFT-GATED (allow_failure: true) until the two follow-up buckets are cleared:
-#   - ~100 variants fail Immutables required-attr checks (issue #44).
-#   - ~60 variants need ancestor scaffolds beyond MaterialApp (Material,
-#     DefaultTabController, CupertinoApp, Scaffold) — extend
-#     generator/lib/contextual_scaffolds.dart.
-# Once the pass count is stable at 647/647 for ~1-2 weeks, drop allow_failure
-# and re-add this job to the ewt_build:* needs to make it a hard merge gate.
+# A failing variant fails an MR pipeline. On `main` and in release pipelines it is a warning
+# (allow_failure, set per rule below): a red variant must not turn a release red. Either way it
+# does not stop the ewt_build:* jobs, which do not list this job in their needs.
 ewt_native_render:
   stage: test
   image: $FLUTTER_IMAGE_TAG
   cache: *gradle_cache
-  allow_failure: true
   needs:
     - generate
     - flutter:linux
@@ -585,6 +580,12 @@ ewt_native_render:
     - job: release_gate
       optional: true
   timeout: 15m
+  # One retry, and only when the runner is what failed (a pod evicted for memory, twice in two
+  # days): a failing variant is never retried.
+  retry:
+    max: 1
+    when:
+      - runner_system_failure
   parallel:
     matrix:
       - EWT_SHARD_INDEX: ["0", "1", "2", "3"]
@@ -611,7 +612,9 @@ ewt_native_render:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      allow_failure: true
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
+      allow_failure: true
 
 # =============================================================================
 # BUILD STAGE
@@ -631,8 +634,8 @@ ewt_native_render:
   image: $FLUTTER_IMAGE_TAG
   cache: *gradle_cache
 # needs, per job below: generate + that OS's flutter:* + the gate (generator_tests and
-# ewt_api_tests:linux must pass before we build for deploy). ewt_native_render intentionally NOT
-# in the gate — see its soft-gate note above.
+# ewt_api_tests:linux must pass before we build for deploy). ewt_native_render is not in the gate:
+# its failure turns the pipeline red without holding the builds back — see its note above.
 
 ewt_build:linux:
   extends: .ewt_build
