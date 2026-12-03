@@ -62,8 +62,11 @@ def call(config, method, path, body=None):
 
 
 def find_channel(config, mr):
+    """The MR's channel, looked up only in the campaign's category: the server is shared with
+    other projects, whose MR numbers repeat ours."""
     channels = call(config, "GET", f"/guilds/{config['EWT_DISCORD_GUILD_ID']}/channels")
-    return next((c for c in channels if c["name"].startswith(f"mr-{mr}-")), None)
+    return next((c for c in channels if c["name"].startswith(f"mr-{mr}-")
+                 and c.get("parent_id") == config["EWT_DISCORD_CATEGORY_ID"]), None)
 
 
 def split(text):

@@ -12,24 +12,26 @@ glab label create --name widget-blocked --color "#d9534f" --description "Widget 
 
 ## Discord bot
 
-1. <https://discord.com/developers/applications> → New Application → Bot →
-   Reset Token. Copy it once.
-2. OAuth2 → URL Generator: scope `bot`; permissions View Channels, Manage
-   Channels, Send Messages. Open the URL and add it to the server.
-3. User settings → Advanced → Developer Mode. Right-click → Copy ID for the
-   server, the category that will hold the MR channels, and the alerts channel.
-4. Write the file with an editor, so the token stays out of the shell history:
+The campaign uses the team's existing bot (`claude_create_channel`, the one
+swt-flutter's `discord-channel` skill uses). Its token and the server id are in
+that repo, in `.claude/skills/discord-channel/.env`. The rest is fixed:
 
-   ```bash
-   mkdir -p ~/.config/ewt-campaign && install -m 600 /dev/null ~/.config/ewt-campaign/discord.env
-   ```
-   ```
-   EWT_DISCORD_BOT_TOKEN=...
-   EWT_DISCORD_GUILD_ID=...
-   EWT_DISCORD_CATEGORY_ID=...
-   EWT_DISCORD_ALERTS_CHANNEL_ID=...
-   ```
-5. `python3 .claude/skills/widget-campaign/scripts/discord.py alert --text "widget campaign: test"`
+- category for the per-MR channels: `EWT`, id `1513669612145999902`
+- alerts channel: `#ewt-widget-campaign`, id `1578169923614543954`
+
+Write the config with an editor, so the token stays out of the shell history:
+
+```bash
+mkdir -p ~/.config/ewt-campaign && install -m 600 /dev/null ~/.config/ewt-campaign/discord.env
+```
+```
+EWT_DISCORD_BOT_TOKEN=<DISCORD_BOT_TOKEN from swt-flutter's .env>
+EWT_DISCORD_GUILD_ID=<DISCORD_GUILD_ID from swt-flutter's .env>
+EWT_DISCORD_CATEGORY_ID=1513669612145999902
+EWT_DISCORD_ALERTS_CHANNEL_ID=1578169923614543954
+```
+
+Check it: `python3 .claude/skills/widget-campaign/scripts/discord.py alert --text "widget campaign: test"`.
 
 ## Native render tests
 

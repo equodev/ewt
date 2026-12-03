@@ -86,6 +86,14 @@ class Discord(unittest.TestCase):
         self.assertNotEqual(self.run_it("post", "--mr", "7", "--text", "x").returncode, 0)
         self.assertEqual(self.posts(), [])
 
+    def test_a_same_named_channel_outside_the_category_is_not_it(self):
+        # The server is shared with other projects, whose MR numbers repeat ours.
+        Fake.channels = [{"id": "other", "name": "mr-7-batch", "parent_id": "OTHER"}]
+        self.assertNotEqual(self.run_it("post", "--mr", "7", "--text", "x").returncode, 0)
+        self.assertEqual(self.posts(), [])
+        self.assertEqual(self.run_it("create-channel", "--mr", "7", "--name", "batch").returncode, 0)
+        self.assertEqual(self.posts()[0][1]["parent_id"], "CAT")
+
     def test_text_from_stdin_and_long_text_is_split(self):
         r = self.run_it("alert", "--text", "-", stdin="línea\n" * 700)
         self.assertEqual(r.returncode, 0, r.stderr)
