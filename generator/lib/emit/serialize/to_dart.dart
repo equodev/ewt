@@ -81,6 +81,9 @@ class FfiToDart extends SerializeStrategy {
           : t.toString();
       return '_widgetsMap[${param.callName}]! as $targetType';
     }
+    // With no default to fall back on, the value is only read when the
+    // pointer is set: WidgetGen.writeDFactory leaves the argument out of the
+    // constructor call otherwise (see Params.hasNoDefaultToPass).
     return t.nullabilitySuffix == NullabilitySuffix.none
         ? '${param.callName}.objOr(${Params.defaultObjCode(param)})'
         : '${param.callName}.objOrNul()';

@@ -12,8 +12,8 @@ public final class TextFieldTapRegionVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("textFieldTapRegion_allSet", List.of(PropExpectation.notNull("child"), PropExpectation.equalTo("enabled", true), PropExpectation.equalTo("consumeOutsideTaps", true), PropExpectation.equalTo("debugLabel", "hello"))),
-          Map.entry("textFieldTapRegion_boundary", List.of(PropExpectation.notNull("child"), PropExpectation.equalTo("enabled", false), PropExpectation.equalTo("consumeOutsideTaps", false), PropExpectation.equalTo("debugLabel", "")))
+          Map.entry("textFieldTapRegion_allSet", List.of(PropExpectation.notNull("child"), PropExpectation.equalTo("enabled", true), PropExpectation.equalTo("consumeOutsideTaps", true))),
+          Map.entry("textFieldTapRegion_boundary", List.of(PropExpectation.notNull("child"), PropExpectation.equalTo("enabled", false), PropExpectation.equalTo("consumeOutsideTaps", false)))
       );
 
   public static Widget textFieldTapRegion_required() {

@@ -17,15 +17,15 @@ public final class CupertinoTabViewVariants {
       );
 
   public static Widget cupertinoTabView_required() {
-    return CupertinoTabView.cupertinoTabView().build();
+    return CupertinoTabView.cupertinoTabView().builder((_a0) -> SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget cupertinoTabView_allSet() {
-    return CupertinoTabView.cupertinoTabView().defaultTitle("hello").restorationScopeId("hello").build();
+    return CupertinoTabView.cupertinoTabView().builder((_a0) -> SizedBox().width(1.0).height(1.0).build()).defaultTitle("hello").restorationScopeId("hello").build();
   }
 
   public static Widget cupertinoTabView_boundary() {
-    return CupertinoTabView.cupertinoTabView().defaultTitle("").restorationScopeId("").build();
+    return CupertinoTabView.cupertinoTabView().builder((_a0) -> SizedBox().width(1.0).height(1.0).build()).defaultTitle("").restorationScopeId("").build();
   }
 
 }

@@ -284,6 +284,26 @@ class WidgetGen implements AGen {
   }
 
 
+  /// The nearest supertype with a public name; private intermediates are
+  /// never emitted (see the walk's rationale in [writeHeaders]).
+  InterfaceType? get _effectiveSupertype {
+    InterfaceType? s = dartClass.supertype;
+    while (s != null && s.element.name!.startsWith('_')) {
+      s = s.element.supertype;
+    }
+    return s;
+  }
+
+  /// The supertype the emitted Java class `extends`, or null when it extends
+  /// `NativeObj.Base` or is emitted as an interface. Mirrors the `extends`
+  /// decision in [writeHeaders].
+  InterfaceType? get javaSuperclass {
+    final s = _effectiveSupertype;
+    if (s == null || s.isDartCoreObject) return null;
+    if (isInterface(dartClass) && !_hasAbstractFactoryCtors) return null;
+    return isInterface(s.element) ? null : s;
+  }
+
   void writeHeaders(bool hasMembers) {
     ctx.javaFile
         .writeln('package dev.equo.ewt;');
@@ -303,10 +323,7 @@ class WidgetGen implements AGen {
     // library-private identifier rules (see the `_DropdownMenuItemContainer`
     // landmine that blocked `DropdownMenuItem`). Symmetric with the skip in
     // `Types.addRequiredType`, so the private class is never queued at all.
-    InterfaceType? effectiveSupertype = dartClass.supertype;
-    while (effectiveSupertype != null && effectiveSupertype.element.name!.startsWith('_')) {
-      effectiveSupertype = effectiveSupertype.element.supertype;
-    }
+    final effectiveSupertype = _effectiveSupertype;
     if (effectiveSupertype != null && !effectiveSupertype.isDartCoreObject) {
       if (!_isInterface && isInterface(effectiveSupertype.element)) {
         extend += ' extends NativeObj.Base';
@@ -629,9 +646,10 @@ class WidgetGen implements AGen {
     // _create*ObjSt(null) yields an empty struct (id 0) and paramValueDtoC
     // falls back to 0 / nullptr for a null value.
     final ctorClass = dartFactoryCtorClass(node);
+    final ctorName = '$ctorClass${factoryElementName(node).isEmpty ? '' : '.$factory'}';
     ctx.dartFns
       ..writeln('${types.type4DRet(node.returnType)} $factoryName(${dartParams.decl}) {')
-      ..writeln('  ${gen == null ? '' : 'final w = '}$ctorClass${factoryElementName(node).isEmpty ? '' : '.$factory'}(${dartParams.names});');
+      ..writeln('  ${gen == null ? '' : 'final w = '}${_dartCtorCall(ctorName, node)};');
     if (gen == null) {
     }
     else if (gen.objType().endsWith('ObjSt')) {
@@ -641,6 +659,43 @@ class WidgetGen implements AGen {
       ctx.dartFns.writeln('  return ${Params.paramValueDtoC(types, paramElement('w', node.returnType))};');
     }
     ctx.dartFns .writeln('}');
+  }
+
+  /// The Dart expression that invokes [ctorName] with [node]'s params.
+  ///
+  /// A param that can only be left out ([Params.hasNoDefaultToPass]) cannot
+  /// be part of a single argument list, so the call is emitted once with it
+  /// and once without, selected on whether the caller set it.
+  String _dartCtorCall(String ctorName, FunctionTypedElement node) {
+    final omittable = node.formalParameters
+        .where((p) => types.supportedType(p.type) && !hasPrivateDefault(p))
+        .where((p) => Params.hasNoDefaultToPass(types, p))
+        .toList();
+    // Each one doubles the emitted calls; no Flutter constructor comes close.
+    if (omittable.length > 3) {
+      warn('$ctorName: ${omittable.length} non-nullable params with no default; '
+          'the factory throws unless the caller sets them all');
+      omittable.clear();
+    }
+
+    String call(Set<FormalParameterElement> omitted) {
+      final params = Params(
+          types,
+          node.formalParameters.where((p) => !omitted.contains(p)).toList(),
+          Params.paramDef4D,
+          paramValue: Params.paramValue4D);
+      return '$ctorName(${params.names})';
+    }
+
+    String select(int i, Set<FormalParameterElement> omitted) {
+      if (i == omittable.length) return call(omitted);
+      final p = omittable[i];
+      return '${p.callName} == ffi.nullptr\n'
+          '      ? ${select(i + 1, {...omitted, p})}\n'
+          '      : ${select(i + 1, omitted)}';
+    }
+
+    return select(0, const {});
   }
 
   void writeJavaFactory(FunctionTypedElement node, String factoryName, String builderClass, String factory) {

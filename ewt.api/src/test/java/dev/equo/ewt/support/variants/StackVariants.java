@@ -17,15 +17,15 @@ public final class StackVariants {
       );
 
   public static Widget stack_required() {
-    return Stack.stack().build();
+    return Stack.stack().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget stack_allSet() {
-    return Stack.stack().alignment(Alignment.center()).textDirection(TextDirection.rtl).fit(StackFit.loose).clipBehavior(Clip.none).build();
+    return Stack.stack().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).alignment(Alignment.center()).textDirection(TextDirection.rtl).fit(StackFit.loose).clipBehavior(Clip.none).build();
   }
 
   public static Widget stack_boundary() {
-    return Stack.stack().alignment(Alignment.center()).textDirection(TextDirection.rtl).fit(StackFit.loose).clipBehavior(Clip.none).build();
+    return Stack.stack().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).alignment(Alignment.center()).textDirection(TextDirection.rtl).fit(StackFit.loose).clipBehavior(Clip.none).build();
   }
 
 }

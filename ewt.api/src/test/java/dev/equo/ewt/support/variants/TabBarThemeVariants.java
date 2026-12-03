@@ -12,8 +12,8 @@ public final class TabBarThemeVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("tabBarTheme_allSet", List.of(PropExpectation.notNull("indicator"), PropExpectation.notNull("indicatorColor"), PropExpectation.equalTo("indicatorSize", TabBarIndicatorSize.tab), PropExpectation.notNull("dividerColor"), PropExpectation.equalTo("dividerHeight", 1.0), PropExpectation.notNull("labelColor"), PropExpectation.notNull("labelPadding"), PropExpectation.notNull("labelStyle"), PropExpectation.notNull("unselectedLabelColor"), PropExpectation.notNull("unselectedLabelStyle"), PropExpectation.equalTo("tabAlignment", TabAlignment.start), PropExpectation.equalTo("indicatorAnimation", TabIndicatorAnimation.linear), PropExpectation.notNull("child"))),
-          Map.entry("tabBarTheme_boundary", List.of(PropExpectation.notNull("indicator"), PropExpectation.notNull("indicatorColor"), PropExpectation.equalTo("indicatorSize", TabBarIndicatorSize.tab), PropExpectation.notNull("dividerColor"), PropExpectation.equalTo("dividerHeight", 0.0), PropExpectation.notNull("labelColor"), PropExpectation.notNull("labelPadding"), PropExpectation.notNull("labelStyle"), PropExpectation.notNull("unselectedLabelColor"), PropExpectation.notNull("unselectedLabelStyle"), PropExpectation.equalTo("tabAlignment", TabAlignment.start), PropExpectation.equalTo("indicatorAnimation", TabIndicatorAnimation.linear), PropExpectation.notNull("child")))
+          Map.entry("tabBarTheme_allSet", List.of(PropExpectation.notNull("indicator"), PropExpectation.notNull("indicatorColor"), PropExpectation.equalTo("indicatorSize", TabBarIndicatorSize.tab), PropExpectation.notNull("dividerColor"), PropExpectation.equalTo("dividerHeight", 1.0), PropExpectation.notNull("labelColor"), PropExpectation.notNull("labelPadding"), PropExpectation.notNull("labelStyle"), PropExpectation.notNull("unselectedLabelColor"), PropExpectation.notNull("unselectedLabelStyle"), PropExpectation.equalTo("tabAlignment", TabAlignment.start), PropExpectation.equalTo("indicatorAnimation", TabIndicatorAnimation.linear))),
+          Map.entry("tabBarTheme_boundary", List.of(PropExpectation.notNull("indicator"), PropExpectation.notNull("indicatorColor"), PropExpectation.equalTo("indicatorSize", TabBarIndicatorSize.tab), PropExpectation.notNull("dividerColor"), PropExpectation.equalTo("dividerHeight", 0.0), PropExpectation.notNull("labelColor"), PropExpectation.notNull("labelPadding"), PropExpectation.notNull("labelStyle"), PropExpectation.notNull("unselectedLabelColor"), PropExpectation.notNull("unselectedLabelStyle"), PropExpectation.equalTo("tabAlignment", TabAlignment.start), PropExpectation.equalTo("indicatorAnimation", TabIndicatorAnimation.linear)))
       );
 
   public static Widget tabBarTheme_required() {
@@ -26,6 +26,10 @@ public final class TabBarThemeVariants {
 
   public static Widget tabBarTheme_boundary() {
     return TabBarTheme.tabBarTheme().indicator(BoxDecoration.boxDecoration().build()).indicatorColor(Color(0xff0000ff).build()).indicatorSize(TabBarIndicatorSize.tab).dividerColor(Color(0xff0000ff).build()).dividerHeight(0.0).labelColor(Color(0xff0000ff).build()).labelPadding(EdgeInsets_all(8.0).build()).labelStyle(TextStyle.textStyle().build()).unselectedLabelColor(Color(0xff0000ff).build()).unselectedLabelStyle(TextStyle.textStyle().build()).tabAlignment(TabAlignment.start).indicatorAnimation(TabIndicatorAnimation.linear).child(SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget lerp_required() {
+    return TabBarTheme.lerp(TabBarTheme.tabBarTheme().build(), TabBarTheme.tabBarTheme().build(), 1.0).build();
   }
 
 }

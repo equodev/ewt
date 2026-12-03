@@ -19,27 +19,27 @@ public final class BackdropFilterVariants {
       );
 
   public static Widget backdropFilter_required() {
-    return BackdropFilter.backdropFilter().build();
+    return BackdropFilter.backdropFilter().filter(ImageFilter.blur().build()).build();
   }
 
   public static Widget backdropFilter_allSet() {
-    return BackdropFilter.backdropFilter().child(SizedBox().width(1.0).height(1.0).build()).blendMode(BlendMode.clear).enabled(true).build();
+    return BackdropFilter.backdropFilter().filter(ImageFilter.blur().build()).child(SizedBox().width(1.0).height(1.0).build()).blendMode(BlendMode.clear).enabled(true).build();
   }
 
   public static Widget backdropFilter_boundary() {
-    return BackdropFilter.backdropFilter().child(SizedBox().width(1.0).height(1.0).build()).blendMode(BlendMode.clear).enabled(false).build();
+    return BackdropFilter.backdropFilter().filter(ImageFilter.blur().build()).child(SizedBox().width(1.0).height(1.0).build()).blendMode(BlendMode.clear).enabled(false).build();
   }
 
   public static Widget grouped_required() {
-    return BackdropFilter.grouped().build();
+    return BackdropFilter.grouped().filter(ImageFilter.blur().build()).build();
   }
 
   public static Widget grouped_allSet() {
-    return BackdropFilter.grouped().child(SizedBox().width(1.0).height(1.0).build()).blendMode(BlendMode.clear).enabled(true).build();
+    return BackdropFilter.grouped().filter(ImageFilter.blur().build()).child(SizedBox().width(1.0).height(1.0).build()).blendMode(BlendMode.clear).enabled(true).build();
   }
 
   public static Widget grouped_boundary() {
-    return BackdropFilter.grouped().child(SizedBox().width(1.0).height(1.0).build()).blendMode(BlendMode.clear).enabled(false).build();
+    return BackdropFilter.grouped().filter(ImageFilter.blur().build()).child(SizedBox().width(1.0).height(1.0).build()).blendMode(BlendMode.clear).enabled(false).build();
   }
 
 }

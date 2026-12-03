@@ -125,8 +125,16 @@ void _onPostFrame(Duration _) {
   }
   if (!_captureNext) return;
   _captureNext = false;
-  final json = _captureElementTreeSnapshot();
-  _pushSnapshot(_frameId, json);
+  // The snapshot is the signal that releases the Java waiter, which then reads
+  // the errors recorded for this frame. Persistent callbacks run before the
+  // frame's post-frame callbacks (the mouse tracker update among them), so
+  // pushing from here would release Java while this frame can still raise.
+  // Post-frame callbacks run in registration order and the framework's own
+  // are registered during build/layout/paint, so this one runs after them.
+  final frameId = _frameId;
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    _pushSnapshot(frameId, _captureElementTreeSnapshot());
+  });
 }
 
 void _onFlutterError(FlutterErrorDetails details) {
@@ -158,11 +166,21 @@ void _pushSnapshot(int frameId, String json) {
   }
 }
 
+/// Writes a layout extent as a JSON value. JSON has no token for a non-finite
+/// number, so `Infinity` / `NaN` (a box laid out under unbounded constraints)
+/// go out as strings the Java side parses back to the same double.
+void _writeExtent(StringBuffer sb, double extent) {
+  sb.write(extent.isFinite ? extent : '"$extent"');
+}
+
 /// Depth-first walk of the Element tree starting at
 /// [WidgetsBinding.instance.rootElement].
 ///
 /// Each element produces one JSON object:
 ///   {"t":"WidgetType","d":depth,"r":hasRO[,"s":true,"w":W,"h":H][,"k":"key"]}
+///
+/// W and H are numbers, or the strings "Infinity" / "-Infinity" / "NaN" when
+/// the extent is not finite.
 ///
 /// "s"/"w"/"h" are emitted only when the RenderObject is a RenderBox with
 /// hasSize == true.  "k" is emitted only when widget.key != null.
@@ -197,15 +215,15 @@ String _captureElementTreeSnapshot() {
     if (isBox) {
       final sz = (ro).size;
       sb.write(',"s":true,"w":');
-      sb.write(sz.width);
+      _writeExtent(sb, sz.width);
       sb.write(',"h":');
-      sb.write(sz.height);
+      _writeExtent(sb, sz.height);
     } else if (isSliverGeom) {
       final g = (ro).geometry!;
       sb.write(',"s":true,"w":');
-      sb.write(g.paintExtent);
+      _writeExtent(sb, g.paintExtent);
       sb.write(',"h":');
-      sb.write(ro.constraints.crossAxisExtent);
+      _writeExtent(sb, ro.constraints.crossAxisExtent);
     }
 
     if (key != null) {

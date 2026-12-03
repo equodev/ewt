@@ -753,6 +753,9 @@ CenterObjSt _createCenterObjSt(Center? w) {
   final CenterObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.alignment = _addWidget(w.alignment);
+  stObj.widthFactor = (w.widthFactor != null) ? w.widthFactor! : 0;
+  stObj.heightFactor = (w.heightFactor != null) ? w.heightFactor! : 0;
   return stObj;
 }
 
@@ -794,6 +797,15 @@ ColumnObjSt _createColumnObjSt(Column? w) {
   final ColumnObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.direction = w.direction.index;
+  stObj.mainAxisAlignment = w.mainAxisAlignment.index;
+  stObj.mainAxisSize = w.mainAxisSize.index;
+  stObj.crossAxisAlignment = w.crossAxisAlignment.index;
+  stObj.textDirection = (w.textDirection != null) ? w.textDirection!.index : 0;
+  stObj.verticalDirection = w.verticalDirection.index;
+  stObj.textBaseline = (w.textBaseline != null) ? w.textBaseline!.index : 0;
+  stObj.clipBehavior = w.clipBehavior.index;
+  stObj.spacing = w.spacing;
   return stObj;
 }
 
@@ -847,6 +859,15 @@ RowObjSt _createRowObjSt(Row? w) {
   final RowObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.direction = w.direction.index;
+  stObj.mainAxisAlignment = w.mainAxisAlignment.index;
+  stObj.mainAxisSize = w.mainAxisSize.index;
+  stObj.crossAxisAlignment = w.crossAxisAlignment.index;
+  stObj.textDirection = (w.textDirection != null) ? w.textDirection!.index : 0;
+  stObj.verticalDirection = w.verticalDirection.index;
+  stObj.textBaseline = (w.textBaseline != null) ? w.textBaseline!.index : 0;
+  stObj.clipBehavior = w.clipBehavior.index;
+  stObj.spacing = w.spacing;
   return stObj;
 }
 
@@ -1583,6 +1604,7 @@ AnimatedBuilderObjSt _createAnimatedBuilderObjSt(AnimatedBuilder? w) {
   final AnimatedBuilderObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
   stObj.animation = _addWidget(w.animation);
   return stObj;
 }
@@ -2370,6 +2392,8 @@ ExpandedObjSt _createExpandedObjSt(Expanded? w) {
   final ExpandedObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.flex = w.flex;
+  stObj.fit = w.fit.index;
   return stObj;
 }
 
@@ -2432,6 +2456,10 @@ RotationTransitionObjSt _createRotationTransitionObjSt(RotationTransition? w) {
   final RotationTransitionObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.alignment = _createAlignmentObjSt(w.alignment);
+  stObj.filterQuality = (w.filterQuality != null) ? w.filterQuality!.index : 0;
+  stObj.child = _addWidget(w.child);
+  stObj.animation = _addWidget(w.animation);
   stObj.turns = _addWidget(w.turns);
   return stObj;
 }
@@ -2468,6 +2496,10 @@ ScaleTransitionObjSt _createScaleTransitionObjSt(ScaleTransition? w) {
   final ScaleTransitionObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.alignment = _createAlignmentObjSt(w.alignment);
+  stObj.filterQuality = (w.filterQuality != null) ? w.filterQuality!.index : 0;
+  stObj.child = _addWidget(w.child);
+  stObj.animation = _addWidget(w.animation);
   stObj.scale = _addWidget(w.scale);
   return stObj;
 }
@@ -5510,6 +5542,9 @@ ReorderableDelayedDragStartListenerObjSt _createReorderableDelayedDragStartListe
   final ReorderableDelayedDragStartListenerObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.index = w.index;
+  stObj.enabled = w.enabled.toInt();
   return stObj;
 }
 
@@ -5653,6 +5688,14 @@ RefreshProgressIndicatorObjSt _createRefreshProgressIndicatorObjSt(RefreshProgre
   final RefreshProgressIndicatorObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.strokeWidth = (w.strokeWidth != null) ? w.strokeWidth! : 0;
+  stObj.strokeAlign = (w.strokeAlign != null) ? w.strokeAlign! : 0;
+  stObj.strokeCap = (w.strokeCap != null) ? w.strokeCap!.index : 0;
+  stObj.constraints = _createBoxConstraintsObjSt(w.constraints);
+  stObj.trackGap = (w.trackGap != null) ? w.trackGap! : 0;
+  stObj.year2023 = (w.year2023 != null) ? w.year2023!.toInt() : 0;
+  stObj.padding = _addWidget(w.padding);
+  stObj.controller = _addWidget(w.controller);
   stObj.elevation = w.elevation;
   stObj.indicatorMargin = _addWidget(w.indicatorMargin);
   stObj.indicatorPadding = _addWidget(w.indicatorPadding);
@@ -6275,6 +6318,10 @@ TextFieldTapRegionObjSt _createTextFieldTapRegionObjSt(TextFieldTapRegion? w) {
   final TextFieldTapRegionObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.enabled = w.enabled.toInt();
+  stObj.behavior = w.behavior.index;
+  stObj.consumeOutsideTaps = w.consumeOutsideTaps.toInt();
+  stObj.debugLabel = (w.debugLabel != null) ? w.debugLabel!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
   return stObj;
 }
 
@@ -9605,7 +9652,36 @@ AlertDialogObjSt alertDialogAlertDialog(ffi.Pointer<DartObj> icon, ffi.Pointer<D
   return _createAlertDialogObjSt(w);
 }
 AlertDialogObjSt alertDialogAdaptive(ffi.Pointer<DartObj> icon, ffi.Pointer<DartObj> iconPadding, ffi.Pointer<DartObj> iconColor, ffi.Pointer<DartObj> title, ffi.Pointer<DartObj> titlePadding, ffi.Pointer<DartObj> titleTextStyle, ffi.Pointer<DartObj> content, ffi.Pointer<DartObj> contentPadding, ffi.Pointer<DartObj> contentTextStyle, ffi.Pointer<ArrayC> actions, ffi.Pointer<DartObj> actionsPadding, ffi.Pointer<ffi.Int> actionsAlignment, ffi.Pointer<ffi.Int> actionsOverflowAlignment, ffi.Pointer<ffi.Int> actionsOverflowDirection, ffi.Pointer<ffi.Double> actionsOverflowButtonSpacing, ffi.Pointer<DartObj> buttonPadding, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<ffi.Double> elevation, ffi.Pointer<DartObj> shadowColor, ffi.Pointer<DartObj> surfaceTintColor, ffi.Pointer<ffi.Char> semanticLabel, ffi.Pointer<DartObj> insetPadding, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<DartObj> shape, ffi.Pointer<DartObj> alignment, ffi.Pointer<DartObj> constraints, ffi.Pointer<ffi.Int> scrollable, ffi.Pointer<DartObj> insetAnimationDuration, ffi.Pointer<DartObj> insetAnimationCurve) {
-  final w = AlertDialog.adaptive(icon: icon.objOrNul(),
+  final w = insetPadding == ffi.nullptr
+      ? AlertDialog.adaptive(icon: icon.objOrNul(),
+      iconPadding: iconPadding.objOrNul(),
+      iconColor: iconColor.objOrNul(),
+      title: title.objOrNul(),
+      titlePadding: titlePadding.objOrNul(),
+      titleTextStyle: titleTextStyle.objOrNul(),
+      content: content.objOrNul(),
+      contentPadding: contentPadding.objOrNul(),
+      contentTextStyle: contentTextStyle.objOrNul(),
+      actions: actions.listOrNul(),
+      actionsPadding: actionsPadding.objOrNul(),
+      actionsAlignment: actionsAlignment.enumOrNul(MainAxisAlignment.values),
+      actionsOverflowAlignment: actionsOverflowAlignment.enumOrNul(OverflowBarAlignment.values),
+      actionsOverflowDirection: actionsOverflowDirection.enumOrNul(VerticalDirection.values),
+      actionsOverflowButtonSpacing: actionsOverflowButtonSpacing.doubleOrNul(),
+      buttonPadding: buttonPadding.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      elevation: elevation.doubleOrNul(),
+      shadowColor: shadowColor.objOrNul(),
+      surfaceTintColor: surfaceTintColor.objOrNul(),
+      semanticLabel: semanticLabel.strOrNul(),
+      clipBehavior: clipBehavior.enumOrNul(Clip.values),
+      shape: shape.objOrNul(),
+      alignment: alignment.objOrNul(),
+      constraints: constraints.objOrNul(),
+      scrollable: scrollable.boolOr(false),
+      insetAnimationDuration: insetAnimationDuration.objOr(const Duration(milliseconds: 100)),
+      insetAnimationCurve: insetAnimationCurve.objOr(Curves.decelerate))
+      : AlertDialog.adaptive(icon: icon.objOrNul(),
       iconPadding: iconPadding.objOrNul(),
       iconColor: iconColor.objOrNul(),
       title: title.objOrNul(),
@@ -9632,8 +9708,8 @@ AlertDialogObjSt alertDialogAdaptive(ffi.Pointer<DartObj> icon, ffi.Pointer<Dart
       alignment: alignment.objOrNul(),
       constraints: constraints.objOrNul(),
       scrollable: scrollable.boolOr(false),
-      insetAnimationDuration: insetAnimationDuration.objOr(null),
-      insetAnimationCurve: insetAnimationCurve.objOr(null));
+      insetAnimationDuration: insetAnimationDuration.objOr(const Duration(milliseconds: 100)),
+      insetAnimationCurve: insetAnimationCurve.objOr(Curves.decelerate));
   return _createAlertDialogObjSt(w);
 }
 AlertDialogObjSt _createAlertDialogObjSt(AlertDialog? w) {
@@ -11256,6 +11332,21 @@ InkWellObjSt _createInkWellObjSt(InkWell? w) {
   final InkWellObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.containedInkWell = w.containedInkWell.toInt();
+  stObj.highlightShape = w.highlightShape.index;
+  stObj.radius = (w.radius != null) ? w.radius! : 0;
+  stObj.borderRadius = _createBorderRadiusObjSt(w.borderRadius);
+  stObj.customBorder = _addWidget(w.customBorder);
+  stObj.focusColor = _addWidget(w.focusColor);
+  stObj.hoverColor = _addWidget(w.hoverColor);
+  stObj.highlightColor = _addWidget(w.highlightColor);
+  stObj.splashColor = _addWidget(w.splashColor);
+  stObj.enableFeedback = w.enableFeedback.toInt();
+  stObj.excludeFromSemantics = w.excludeFromSemantics.toInt();
+  stObj.autofocus = w.autofocus.toInt();
+  stObj.canRequestFocus = w.canRequestFocus.toInt();
+  stObj.hoverDuration = _addWidget(w.hoverDuration);
   return stObj;
 }
 
@@ -12187,6 +12278,11 @@ CheckedPopupMenuItemObjSt _createCheckedPopupMenuItemObjSt(CheckedPopupMenuItem?
   final CheckedPopupMenuItemObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.enabled = w.enabled.toInt();
+  stObj.height = w.height;
+  stObj.padding = _createEdgeInsetsObjSt(w.padding);
+  stObj.textStyle = _createTextStyleObjSt(w.textStyle);
+  stObj.child = _addWidget(w.child);
   stObj.checked = w.checked.toInt();
   return stObj;
 }
@@ -12784,6 +12880,14 @@ CupertinoThemeDataObjSt _createCupertinoThemeDataObjSt(CupertinoThemeData? w) {
   final CupertinoThemeDataObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.brightness = (w.brightness != null) ? w.brightness!.index : 0;
+  stObj.primaryColor = _addWidget(w.primaryColor);
+  stObj.primaryContrastingColor = _addWidget(w.primaryContrastingColor);
+  stObj.textTheme = _createCupertinoTextThemeDataObjSt(w.textTheme);
+  stObj.barBackgroundColor = _addWidget(w.barBackgroundColor);
+  stObj.scaffoldBackgroundColor = _addWidget(w.scaffoldBackgroundColor);
+  stObj.selectionHandleColor = _addWidget(w.selectionHandleColor);
+  stObj.applyThemeToAll = (w.applyThemeToAll != null) ? w.applyThemeToAll!.toInt() : 0;
   return stObj;
 }
 
@@ -13979,6 +14083,24 @@ BackButtonObjSt _createBackButtonObjSt(BackButton? w) {
   final BackButtonObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.iconSize = (w.iconSize != null) ? w.iconSize! : 0;
+  stObj.visualDensity = _createVisualDensityObjSt(w.visualDensity);
+  stObj.padding = _addWidget(w.padding);
+  stObj.alignment = _addWidget(w.alignment);
+  stObj.splashRadius = (w.splashRadius != null) ? w.splashRadius! : 0;
+  stObj.icon = _addWidget(w.icon);
+  stObj.focusColor = _addWidget(w.focusColor);
+  stObj.hoverColor = _addWidget(w.hoverColor);
+  stObj.color = _addWidget(w.color);
+  stObj.splashColor = _addWidget(w.splashColor);
+  stObj.highlightColor = _addWidget(w.highlightColor);
+  stObj.disabledColor = _addWidget(w.disabledColor);
+  stObj.autofocus = w.autofocus.toInt();
+  stObj.tooltip = (w.tooltip != null) ? w.tooltip!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.enableFeedback = (w.enableFeedback != null) ? w.enableFeedback!.toInt() : 0;
+  stObj.constraints = _createBoxConstraintsObjSt(w.constraints);
+  stObj.isSelected = (w.isSelected != null) ? w.isSelected!.toInt() : 0;
+  stObj.selectedIcon = _addWidget(w.selectedIcon);
   return stObj;
 }
 
@@ -13994,6 +14116,24 @@ CloseButtonObjSt _createCloseButtonObjSt(CloseButton? w) {
   final CloseButtonObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.iconSize = (w.iconSize != null) ? w.iconSize! : 0;
+  stObj.visualDensity = _createVisualDensityObjSt(w.visualDensity);
+  stObj.padding = _addWidget(w.padding);
+  stObj.alignment = _addWidget(w.alignment);
+  stObj.splashRadius = (w.splashRadius != null) ? w.splashRadius! : 0;
+  stObj.icon = _addWidget(w.icon);
+  stObj.focusColor = _addWidget(w.focusColor);
+  stObj.hoverColor = _addWidget(w.hoverColor);
+  stObj.color = _addWidget(w.color);
+  stObj.splashColor = _addWidget(w.splashColor);
+  stObj.highlightColor = _addWidget(w.highlightColor);
+  stObj.disabledColor = _addWidget(w.disabledColor);
+  stObj.autofocus = w.autofocus.toInt();
+  stObj.tooltip = (w.tooltip != null) ? w.tooltip!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.enableFeedback = (w.enableFeedback != null) ? w.enableFeedback!.toInt() : 0;
+  stObj.constraints = _createBoxConstraintsObjSt(w.constraints);
+  stObj.isSelected = (w.isSelected != null) ? w.isSelected!.toInt() : 0;
+  stObj.selectedIcon = _addWidget(w.selectedIcon);
   return stObj;
 }
 
@@ -14009,6 +14149,24 @@ DrawerButtonObjSt _createDrawerButtonObjSt(DrawerButton? w) {
   final DrawerButtonObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.iconSize = (w.iconSize != null) ? w.iconSize! : 0;
+  stObj.visualDensity = _createVisualDensityObjSt(w.visualDensity);
+  stObj.padding = _addWidget(w.padding);
+  stObj.alignment = _addWidget(w.alignment);
+  stObj.splashRadius = (w.splashRadius != null) ? w.splashRadius! : 0;
+  stObj.icon = _addWidget(w.icon);
+  stObj.focusColor = _addWidget(w.focusColor);
+  stObj.hoverColor = _addWidget(w.hoverColor);
+  stObj.color = _addWidget(w.color);
+  stObj.splashColor = _addWidget(w.splashColor);
+  stObj.highlightColor = _addWidget(w.highlightColor);
+  stObj.disabledColor = _addWidget(w.disabledColor);
+  stObj.autofocus = w.autofocus.toInt();
+  stObj.tooltip = (w.tooltip != null) ? w.tooltip!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.enableFeedback = (w.enableFeedback != null) ? w.enableFeedback!.toInt() : 0;
+  stObj.constraints = _createBoxConstraintsObjSt(w.constraints);
+  stObj.isSelected = (w.isSelected != null) ? w.isSelected!.toInt() : 0;
+  stObj.selectedIcon = _addWidget(w.selectedIcon);
   return stObj;
 }
 
@@ -14024,6 +14182,24 @@ EndDrawerButtonObjSt _createEndDrawerButtonObjSt(EndDrawerButton? w) {
   final EndDrawerButtonObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.iconSize = (w.iconSize != null) ? w.iconSize! : 0;
+  stObj.visualDensity = _createVisualDensityObjSt(w.visualDensity);
+  stObj.padding = _addWidget(w.padding);
+  stObj.alignment = _addWidget(w.alignment);
+  stObj.splashRadius = (w.splashRadius != null) ? w.splashRadius! : 0;
+  stObj.icon = _addWidget(w.icon);
+  stObj.focusColor = _addWidget(w.focusColor);
+  stObj.hoverColor = _addWidget(w.hoverColor);
+  stObj.color = _addWidget(w.color);
+  stObj.splashColor = _addWidget(w.splashColor);
+  stObj.highlightColor = _addWidget(w.highlightColor);
+  stObj.disabledColor = _addWidget(w.disabledColor);
+  stObj.autofocus = w.autofocus.toInt();
+  stObj.tooltip = (w.tooltip != null) ? w.tooltip!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.enableFeedback = (w.enableFeedback != null) ? w.enableFeedback!.toInt() : 0;
+  stObj.constraints = _createBoxConstraintsObjSt(w.constraints);
+  stObj.isSelected = (w.isSelected != null) ? w.isSelected!.toInt() : 0;
+  stObj.selectedIcon = _addWidget(w.selectedIcon);
   return stObj;
 }
 
@@ -14188,6 +14364,14 @@ FocusScopeObjSt _createFocusScopeObjSt(FocusScope? w) {
   final FocusScopeObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.autofocus = w.autofocus.toInt();
+  stObj.includeSemantics = w.includeSemantics.toInt();
+  stObj.canRequestFocus = w.canRequestFocus.toInt();
+  stObj.skipTraversal = w.skipTraversal.toInt();
+  stObj.descendantsAreFocusable = w.descendantsAreFocusable.toInt();
+  stObj.descendantsAreTraversable = w.descendantsAreTraversable.toInt();
+  stObj.debugLabel = (w.debugLabel != null) ? w.debugLabel!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
   return stObj;
 }
 
@@ -16961,6 +17145,10 @@ CupertinoTextFormFieldRowObjSt _createCupertinoTextFormFieldRowObjSt(CupertinoTe
   final CupertinoTextFormFieldRowObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.forceErrorText = (w.forceErrorText != null) ? w.forceErrorText!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.enabled = w.enabled.toInt();
+  stObj.autovalidateMode = w.autovalidateMode.index;
+  stObj.restorationId = (w.restorationId != null) ? w.restorationId!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
   stObj.prefix = _addWidget(w.prefix);
   stObj.padding = _addWidget(w.padding);
   return stObj;
@@ -17059,6 +17247,15 @@ CupertinoIconThemeDataObjSt _createCupertinoIconThemeDataObjSt(CupertinoIconThem
   final CupertinoIconThemeDataObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.size = (w.size != null) ? w.size! : 0;
+  stObj.fill = (w.fill != null) ? w.fill! : 0;
+  stObj.weight = (w.weight != null) ? w.weight! : 0;
+  stObj.grade = (w.grade != null) ? w.grade! : 0;
+  stObj.opticalSize = (w.opticalSize != null) ? w.opticalSize! : 0;
+  stObj.color = _addWidget(w.color);
+  stObj.applyTextScaling = (w.applyTextScaling != null) ? w.applyTextScaling!.toInt() : 0;
+  stObj.isConcrete = w.isConcrete.toInt();
+  stObj.opacity = (w.opacity != null) ? w.opacity! : 0;
   return stObj;
 }
 

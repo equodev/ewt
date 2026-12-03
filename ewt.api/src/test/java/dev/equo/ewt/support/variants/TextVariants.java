@@ -13,7 +13,9 @@ public final class TextVariants {
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
           Map.entry("text_allSet", List.of(PropExpectation.notNull("style"), PropExpectation.equalTo("textAlign", TextAlign.left), PropExpectation.equalTo("textDirection", TextDirection.rtl), PropExpectation.equalTo("softWrap", true), PropExpectation.equalTo("overflow", TextOverflow.clip), PropExpectation.equalTo("textScaleFactor", 1.0), PropExpectation.equalTo("maxLines", 1), PropExpectation.equalTo("semanticsLabel", "hello"), PropExpectation.equalTo("semanticsIdentifier", "hello"), PropExpectation.equalTo("textWidthBasis", TextWidthBasis.parent), PropExpectation.equalTo("hyphens", Hyphens.manual), PropExpectation.notNull("selectionColor"))),
-          Map.entry("text_boundary", List.of(PropExpectation.notNull("style"), PropExpectation.equalTo("textAlign", TextAlign.left), PropExpectation.equalTo("textDirection", TextDirection.rtl), PropExpectation.equalTo("softWrap", false), PropExpectation.equalTo("overflow", TextOverflow.clip), PropExpectation.equalTo("textScaleFactor", 0.0), PropExpectation.equalTo("maxLines", 0), PropExpectation.equalTo("semanticsLabel", ""), PropExpectation.equalTo("semanticsIdentifier", ""), PropExpectation.equalTo("textWidthBasis", TextWidthBasis.parent), PropExpectation.equalTo("hyphens", Hyphens.manual), PropExpectation.notNull("selectionColor")))
+          Map.entry("text_boundary", List.of(PropExpectation.notNull("style"), PropExpectation.equalTo("textAlign", TextAlign.left), PropExpectation.equalTo("textDirection", TextDirection.rtl), PropExpectation.equalTo("softWrap", false), PropExpectation.equalTo("overflow", TextOverflow.clip), PropExpectation.equalTo("textScaleFactor", 0.0), PropExpectation.equalTo("maxLines", 0), PropExpectation.equalTo("semanticsLabel", ""), PropExpectation.equalTo("semanticsIdentifier", ""), PropExpectation.equalTo("textWidthBasis", TextWidthBasis.parent), PropExpectation.equalTo("hyphens", Hyphens.manual), PropExpectation.notNull("selectionColor"))),
+          Map.entry("rich_allSet", List.of(PropExpectation.notNull("style"), PropExpectation.equalTo("textAlign", TextAlign.left), PropExpectation.equalTo("textDirection", TextDirection.rtl), PropExpectation.equalTo("softWrap", true), PropExpectation.equalTo("overflow", TextOverflow.clip), PropExpectation.equalTo("textScaleFactor", 1.0), PropExpectation.equalTo("maxLines", 1), PropExpectation.equalTo("semanticsLabel", "hello"), PropExpectation.equalTo("semanticsIdentifier", "hello"), PropExpectation.equalTo("textWidthBasis", TextWidthBasis.parent), PropExpectation.equalTo("hyphens", Hyphens.manual), PropExpectation.notNull("selectionColor"))),
+          Map.entry("rich_boundary", List.of(PropExpectation.notNull("style"), PropExpectation.equalTo("textAlign", TextAlign.left), PropExpectation.equalTo("textDirection", TextDirection.rtl), PropExpectation.equalTo("softWrap", false), PropExpectation.equalTo("overflow", TextOverflow.clip), PropExpectation.equalTo("textScaleFactor", 0.0), PropExpectation.equalTo("maxLines", 0), PropExpectation.equalTo("semanticsLabel", ""), PropExpectation.equalTo("semanticsIdentifier", ""), PropExpectation.equalTo("textWidthBasis", TextWidthBasis.parent), PropExpectation.equalTo("hyphens", Hyphens.manual), PropExpectation.notNull("selectionColor")))
       );
 
   public static Widget text_required() {
@@ -26,6 +28,18 @@ public final class TextVariants {
 
   public static Widget text_boundary() {
     return Text.text("hello").style(TextStyle.textStyle().build()).textAlign(TextAlign.left).textDirection(TextDirection.rtl).softWrap(false).overflow(TextOverflow.clip).textScaleFactor(0.0).maxLines(0).semanticsLabel("").semanticsIdentifier("").textWidthBasis(TextWidthBasis.parent).hyphens(Hyphens.manual).selectionColor(Color(0xff0000ff).build()).build();
+  }
+
+  public static Widget rich_required() {
+    return Text.rich(TextSpan.textSpan().text("hello").build()).build();
+  }
+
+  public static Widget rich_allSet() {
+    return Text.rich(TextSpan.textSpan().text("hello").build()).style(TextStyle.textStyle().build()).textAlign(TextAlign.left).textDirection(TextDirection.rtl).softWrap(true).overflow(TextOverflow.clip).textScaleFactor(1.0).maxLines(1).semanticsLabel("hello").semanticsIdentifier("hello").textWidthBasis(TextWidthBasis.parent).hyphens(Hyphens.manual).selectionColor(Color(0xff0000ff).build()).build();
+  }
+
+  public static Widget rich_boundary() {
+    return Text.rich(TextSpan.textSpan().text("hello").build()).style(TextStyle.textStyle().build()).textAlign(TextAlign.left).textDirection(TextDirection.rtl).softWrap(false).overflow(TextOverflow.clip).textScaleFactor(0.0).maxLines(0).semanticsLabel("").semanticsIdentifier("").textWidthBasis(TextWidthBasis.parent).hyphens(Hyphens.manual).selectionColor(Color(0xff0000ff).build()).build();
   }
 
 }

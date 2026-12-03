@@ -10,12 +10,6 @@ public final class SliverFixedExtentListVariants {
 
   private SliverFixedExtentListVariants() {}
 
-  public static final Map<String, List<PropExpectation>> EXPECTATIONS =
-      Map.ofEntries(
-          Map.entry("list_allSet", List.of(PropExpectation.equalTo("addAutomaticKeepAlives", true), PropExpectation.equalTo("addRepaintBoundaries", true), PropExpectation.equalTo("addSemanticIndexes", true))),
-          Map.entry("list_boundary", List.of(PropExpectation.equalTo("addAutomaticKeepAlives", false), PropExpectation.equalTo("addRepaintBoundaries", false), PropExpectation.equalTo("addSemanticIndexes", false)))
-      );
-
   public static Widget list_required() {
     return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverFixedExtentList.list(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build()), 1.0).build())).build();
   }

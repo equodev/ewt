@@ -19,27 +19,27 @@ public final class AboutDialogVariants {
       );
 
   public static Widget aboutDialog_required() {
-    return AboutDialog.aboutDialog().build();
+    return AboutDialog.aboutDialog().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget aboutDialog_allSet() {
-    return AboutDialog.aboutDialog().applicationName("hello").applicationVersion("hello").applicationIcon(SizedBox().width(1.0).height(1.0).build()).applicationLegalese("hello").build();
+    return AboutDialog.aboutDialog().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).applicationName("hello").applicationVersion("hello").applicationIcon(SizedBox().width(1.0).height(1.0).build()).applicationLegalese("hello").build();
   }
 
   public static Widget aboutDialog_boundary() {
-    return AboutDialog.aboutDialog().applicationName("").applicationVersion("").applicationIcon(SizedBox().width(1.0).height(1.0).build()).applicationLegalese("").build();
+    return AboutDialog.aboutDialog().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).applicationName("").applicationVersion("").applicationIcon(SizedBox().width(1.0).height(1.0).build()).applicationLegalese("").build();
   }
 
   public static Widget adaptive_required() {
-    return AboutDialog.adaptive().build();
+    return AboutDialog.adaptive().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget adaptive_allSet() {
-    return AboutDialog.adaptive().applicationName("hello").applicationVersion("hello").applicationIcon(SizedBox().width(1.0).height(1.0).build()).applicationLegalese("hello").build();
+    return AboutDialog.adaptive().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).applicationName("hello").applicationVersion("hello").applicationIcon(SizedBox().width(1.0).height(1.0).build()).applicationLegalese("hello").build();
   }
 
   public static Widget adaptive_boundary() {
-    return AboutDialog.adaptive().applicationName("").applicationVersion("").applicationIcon(SizedBox().width(1.0).height(1.0).build()).applicationLegalese("").build();
+    return AboutDialog.adaptive().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).applicationName("").applicationVersion("").applicationIcon(SizedBox().width(1.0).height(1.0).build()).applicationLegalese("").build();
   }
 
 }

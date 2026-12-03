@@ -17,15 +17,15 @@ public final class FlexVariants {
       );
 
   public static Widget flex_required() {
-    return Flex.flex(Axis.horizontal).build();
+    return Flex.flex(Axis.horizontal).children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build();
   }
 
   public static Widget flex_allSet() {
-    return Flex.flex(Axis.horizontal).mainAxisAlignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).crossAxisAlignment(CrossAxisAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).textBaseline(TextBaseline.alphabetic).clipBehavior(Clip.none).spacing(1.0).build();
+    return Flex.flex(Axis.horizontal).children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).mainAxisAlignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).crossAxisAlignment(CrossAxisAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).textBaseline(TextBaseline.alphabetic).clipBehavior(Clip.none).spacing(1.0).build();
   }
 
   public static Widget flex_boundary() {
-    return Flex.flex(Axis.horizontal).mainAxisAlignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).crossAxisAlignment(CrossAxisAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).textBaseline(TextBaseline.alphabetic).clipBehavior(Clip.none).spacing(0.0).build();
+    return Flex.flex(Axis.horizontal).children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).mainAxisAlignment(MainAxisAlignment.start).mainAxisSize(MainAxisSize.min).crossAxisAlignment(CrossAxisAlignment.start).textDirection(TextDirection.rtl).verticalDirection(VerticalDirection.up).textBaseline(TextBaseline.alphabetic).clipBehavior(Clip.none).spacing(0.0).build();
   }
 
 }

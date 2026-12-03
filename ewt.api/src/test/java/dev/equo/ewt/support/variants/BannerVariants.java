@@ -12,7 +12,7 @@ public final class BannerVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("banner_allSet", List.of(PropExpectation.notNull("child"), PropExpectation.equalTo("textDirection", TextDirection.rtl), PropExpectation.equalTo("layoutDirection", TextDirection.rtl), PropExpectation.notNull("color"))),
+          Map.entry("banner_allSet", List.of(PropExpectation.notNull("child"), PropExpectation.equalTo("textDirection", TextDirection.rtl), PropExpectation.equalTo("layoutDirection", TextDirection.rtl), PropExpectation.notNull("color"), PropExpectation.notNull("shadow"))),
           Map.entry("banner_boundary", List.of(PropExpectation.notNull("child"), PropExpectation.equalTo("textDirection", TextDirection.rtl), PropExpectation.equalTo("layoutDirection", TextDirection.rtl), PropExpectation.notNull("color")))
       );
 
@@ -21,7 +21,7 @@ public final class BannerVariants {
   }
 
   public static Widget banner_allSet() {
-    return Banner.banner().message("hello").location(BannerLocation.topStart).child(SizedBox().width(1.0).height(1.0).build()).textDirection(TextDirection.rtl).layoutDirection(TextDirection.rtl).color(Color(0xff0000ff).build()).build();
+    return Banner.banner().message("hello").location(BannerLocation.topStart).child(SizedBox().width(1.0).height(1.0).build()).textDirection(TextDirection.rtl).layoutDirection(TextDirection.rtl).color(Color(0xff0000ff).build()).shadow(BoxShadow.boxShadow().build()).build();
   }
 
   public static Widget banner_boundary() {

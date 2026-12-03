@@ -294,6 +294,40 @@ Future<void> main() async {
     });
   });
 
+  group('ObjSt layout — a subclass struct starts with its Java superclass struct', () {
+    // A Java widget class inherits its superclass's read-back getters, and
+    // each of those reads the widget's own native struct at the superclass
+    // struct's offsets (`Column.mainAxisAlignment()` runs
+    // `Flex_readBack_mainAxisAlignment` on a ColumnObjSt). That is only sound
+    // while the subclass struct begins with the superclass struct's members,
+    // in the same order and with the same C types.
+    List<String> structMembers(ClassElement cls) {
+      final gen = types.getGen(cls) as WidgetGen..gen();
+      final struct = RegExp(r'typedef struct \{\n(.*?)\} \w+;', dotAll: true)
+          .firstMatch(gen.ctx.objectsHFile.toString())!;
+      return struct.group(1)!.trim().split('\n').map((l) => l.trim()).toList();
+    }
+
+    for (final name in ['Column', 'Center']) {
+      test('$name extends its superclass layout', () {
+        final cls = widgets.firstWhere((w) => w.name == name);
+        final superclass = cls.supertype!.element as ClassElement;
+        final own = structMembers(cls);
+        final inherited = structMembers(superclass);
+
+        expect(inherited.length, greaterThan(1),
+            reason: '${superclass.name} must expose read-back fields for this to test anything');
+        expect(own.take(inherited.length), inherited);
+      });
+    }
+
+    test('Column populates the inherited members from the widget', () {
+      final cls = widgets.firstWhere((w) => w.name == 'Column');
+      final dart = (types.getGen(cls) as WidgetGen..gen()).genDartFactories();
+      expect(dart, contains('stObj.mainAxisAlignment = w.mainAxisAlignment.index;'));
+    });
+  });
+
   // No top-level Generation.gen() smoke test: gen() calls WidgetGen.write()
   // via processWidget, which writes directly to ../ewt.api/src/main/java/…
   // regardless of which fixture drives it. Running it here rewrote the real

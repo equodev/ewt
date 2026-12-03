@@ -28,8 +28,11 @@ import static java.util.concurrent.TimeUnit.SECONDS;
  * <p>Recovery policy (per ADR § 6):
  * <ul>
  *   <li>Builder throw or captured FlutterError: {@link FlutterRenderException} — engine survives.</li>
- *   <li>Per-variant timeout of 5s.  After 3 consecutive timeouts the engine is considered
- *       wedged, remaining variants are marked skipped by throwing, and shutdown fires.</li>
+ *   <li>Every variant is unmounted before the next one mounts, whatever its outcome, and
+ *       its frame has left the rasterizer by then (see {@link #unmount(long)}).</li>
+ *   <li>A variant whose frame is not built or not rasterized in time fails alone.  If the
+ *       engine does not come back to idle after that it is wedged: remaining variants
+ *       fail fast and shutdown fires.</li>
  *   <li>Native crash: JVM dies, CI job fails red, {@code hs_err_pid*.log} uploaded.</li>
  * </ul>
  */
@@ -42,8 +45,27 @@ public abstract class FlutterRenderTestBase {
     protected static FlutterErrorCollector errors;
 
     private static Thread engineThread;
-    private static int consecutiveTimeouts = 0;
-    private static final int MAX_CONSECUTIVE_TIMEOUTS = 3;
+    /**
+     * Safety net for one frame: how long the harness waits for a frame to be built, and
+     * for the variant's frame to be rasterized. Building takes tens of milliseconds.
+     * Rasterizing is the expensive part where there is no GPU: the CI runners draw with
+     * software GL, and a heavy frame (thousands of strokes, every debug overlay on)
+     * costs seconds of CPU there.
+     */
+    private static final int FRAME_TIMEOUT_SECONDS = 20;
+
+    /**
+     * How long the engine gets to come back to idle after a variant, before the suite
+     * gives up on it. Longer than {@link #FRAME_TIMEOUT_SECONDS} so that a variant whose
+     * frame is too slow fails alone instead of taking the rest of the suite with it.
+     */
+    private static final int WEDGED_TIMEOUT_SECONDS = 3 * FRAME_TIMEOUT_SECONDS;
+
+    /** A variant that takes longer than this says on stderr where the time went. */
+    private static final long SLOW_VARIANT_NANOS = SECONDS.toNanos(1);
+
+    /** Why the engine can no longer be trusted, once an unmount frame failed to arrive. */
+    private static volatile String wedged;
 
     private static final AtomicReference<Supplier<Widget>> currentRoot = new AtomicReference<>();
 
@@ -117,14 +139,28 @@ public abstract class FlutterRenderTestBase {
     }
 
     /**
-     * Mount [variant] as the root, wait for the post-frame notification, and return the
-     * captured snapshot.
+     * Mount [variant] as the root, wait for its frame, unmount it again, and return the
+     * snapshot captured while it was mounted.
      *
-     * @throws FlutterRenderException if Flutter reported any error during the frame window.
+     * <p>The variant is always unmounted before this returns, whether it rendered, raised or
+     * timed out, and the next variant never starts until the variant's frame has been
+     * rasterized and the unmount frame has been built — so a variant's leftovers (a broken
+     * tree, a frame still being drawn, tickers) cannot land on the variant that runs after it,
+     * and the time a variant takes is the time its own frames cost.
+     *
+     * @throws FlutterRenderException if Flutter reported any error while the variant was
+     *   mounted or being unmounted.
      * @throws java.util.concurrent.TimeoutException wrapped in RuntimeException if the frame
-     *   never arrives within 5 seconds.
+     *   is not built, or not rasterized, within {@link #FRAME_TIMEOUT_SECONDS}.
      */
     protected static TreeSnapshot mountAndCapture(Callable<Widget> variant) throws Exception {
+        return mountAndCapture("variant", variant);
+    }
+
+    /** {@link #mountAndCapture(Callable)}, naming the variant in the slow-frame diagnostics. */
+    protected static TreeSnapshot mountAndCapture(String label, Callable<Widget> variant) throws Exception {
+        if (wedged != null) throw new RuntimeException("engine wedged by an earlier variant: " + wedged);
+
         long pre = postFrames.lastFrameId();
         EngineHandle.lastBuildFailure.set(null);
         lastMountedVariant.set(null);
@@ -137,12 +173,14 @@ public abstract class FlutterRenderTestBase {
         });
 
         CompletableFuture<PostFrame> ready = postFrames.awaitFrameAfter(pre);
+        long start = System.nanoTime();
+        long built = start;
         engine.requestRebuild();
 
-        PostFrame pf;
+        PostFrame pf = null;
         try {
-            pf = ready.get(5, SECONDS);
-            consecutiveTimeouts = 0;
+            pf = ready.get(FRAME_TIMEOUT_SECONDS, SECONDS);
+            built = System.nanoTime();
             // Surface build-side failures (e.g. Immutables required-attribute
             // violations from an over-eager variant emission) with the variant's
             // context — otherwise the assertion downstream would say "widget X
@@ -152,27 +190,86 @@ public abstract class FlutterRenderTestBase {
                 throw new AssertionError("variant builder threw: " + rootCauseMessage(buildFail), buildFail);
             }
         } catch (java.util.concurrent.TimeoutException e) {
-            consecutiveTimeouts++;
-            if (consecutiveTimeouts >= MAX_CONSECUTIVE_TIMEOUTS) {
-                engine.requestShutdown();
-                throw new RuntimeException(
-                    "engine wedged after " + MAX_CONSECUTIVE_TIMEOUTS + " consecutive timeouts", e);
+            throw new RuntimeException(
+                "timed out after " + FRAME_TIMEOUT_SECONDS + "s waiting for the variant's frame", e);
+        } finally {
+            if (pf == null) built = System.nanoTime();
+            // The variant's rebuild took frame id pre+1 even if its frame has not arrived yet.
+            try {
+                unmount(pf != null ? pf.frameId() : pre + 1);
+            } finally {
+                reportIfSlow(label, start, built, System.nanoTime());
             }
-            throw new RuntimeException("timed out waiting for post-frame (variant " + (consecutiveTimeouts) + "/3)", e);
         }
 
-        List<FlutterErrorRecord> errs = errors.errorsBetween(pre, pf.frameId());
+        // Read the errors only now: the window covers the variant's frame and its unmount
+        // frame, so an error raised while disposing the variant is charged to it too.
+        List<FlutterErrorRecord> errs = errors.errorsBetween(pre, postFrames.lastFrameId());
         if (!errs.isEmpty()) throw new FlutterRenderException(errs);
 
-        // Cooldown: swap to a sterile SizedBox and wait one frame before returning so
-        // Dart tickers/animations from this variant can dispose before the next mount.
-        long cooldownPre = pf.frameId();
-        currentRoot.set(() -> SizedBox().build());
-        CompletableFuture<PostFrame> cooled = postFrames.awaitFrameAfter(cooldownPre);
-        engine.requestRebuild();
-        try { cooled.get(2, SECONDS); }
-        catch (java.util.concurrent.TimeoutException ignored) { /* best-effort cooldown */ }
-
         return TreeSnapshot.parse(pf.snapshotJson());
+    }
+
+    /**
+     * Swap the root back to a sterile SizedBox, so the variant's elements, tickers and
+     * animations are disposed, and wait until the variant's own frame has been rasterized.
+     *
+     * <p>A frame reaches Java when Dart has built, laid out and painted it; the engine
+     * rasterizes it afterwards, on another thread. The engine keeps at most two frames
+     * between those two steps and does not start building a third until the oldest has left
+     * the rasterizer. So the unmount frame arrives at once whatever the variant painted,
+     * and it is the frame after it that waits for the variant's frame to be drawn. Without
+     * that extra frame the wait falls on whichever variant mounts next: with software GL a
+     * heavy frame made the variant after it look stalled for many seconds.
+     *
+     * <p>If the variant's frame is not rasterized in time the variant fails, alone. If the
+     * engine does not come back to idle at all it is unusable: any later variant would be
+     * measured against a tree it did not mount. The suite stops instead, naming the cause.
+     */
+    private static void unmount(long variantFrameId) throws Exception {
+        currentRoot.set(() -> SizedBox().build());
+        long unmountFrameId = awaitSterileFrame(variantFrameId, FRAME_TIMEOUT_SECONDS,
+            "no frame within " + FRAME_TIMEOUT_SECONDS + "s after unmounting a variant").frameId();
+
+        CompletableFuture<PostFrame> rasterized = postFrames.awaitFrameAfter(unmountFrameId);
+        engine.requestRebuild();
+        try {
+            rasterized.get(FRAME_TIMEOUT_SECONDS, SECONDS);
+        } catch (java.util.concurrent.TimeoutException slow) {
+            awaitFrame(rasterized, WEDGED_TIMEOUT_SECONDS - FRAME_TIMEOUT_SECONDS,
+                "a variant's frame was still being rasterized after " + WEDGED_TIMEOUT_SECONDS + "s");
+            throw new RuntimeException(
+                "the variant's frame took more than " + FRAME_TIMEOUT_SECONDS + "s to rasterize", slow);
+        }
+    }
+
+    /** Requests a frame of the sterile root and waits for it; a late one wedges the engine. */
+    private static PostFrame awaitSterileFrame(long afterFrameId, int seconds, String ifLate) throws Exception {
+        CompletableFuture<PostFrame> frame = postFrames.awaitFrameAfter(afterFrameId);
+        engine.requestRebuild();
+        return awaitFrame(frame, seconds, ifLate);
+    }
+
+    private static PostFrame awaitFrame(CompletableFuture<PostFrame> frame, int seconds, String ifLate)
+            throws Exception {
+        try {
+            return frame.get(seconds, SECONDS);
+        } catch (java.util.concurrent.TimeoutException e) {
+            wedged = ifLate;
+            engine.requestShutdown();
+            throw new RuntimeException("engine wedged: " + wedged, e);
+        }
+    }
+
+    /**
+     * One line on stderr for a variant that took long, splitting the time between building
+     * its frame and getting it drawn. JUnit only reports the sum, and the two have different
+     * causes: a late build is the framework or the variant's own code, a late draw is the
+     * rasterizer.
+     */
+    private static void reportIfSlow(String label, long start, long built, long end) {
+        if (end - start < SLOW_VARIANT_NANOS) return;
+        System.err.printf("[native-render] slow variant %s: frame built in %d ms, unmounted and rasterized in %d ms%n",
+            label, (built - start) / 1_000_000, (end - built) / 1_000_000);
     }
 }

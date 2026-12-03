@@ -11,15 +11,15 @@ public final class ListBodyVariants {
   private ListBodyVariants() {}
 
   public static Widget listBody_required() {
-    return SingleChildScrollView.singleChildScrollView().child(ListBody.listBody().build()).build();
+    return SingleChildScrollView.singleChildScrollView().child(ListBody.listBody().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build()).build();
   }
 
   public static Widget listBody_allSet() {
-    return SingleChildScrollView.singleChildScrollView().child(ListBody.listBody().mainAxis(Axis.horizontal).reverse(true).build()).build();
+    return SingleChildScrollView.singleChildScrollView().child(ListBody.listBody().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).reverse(true).build()).build();
   }
 
   public static Widget listBody_boundary() {
-    return SingleChildScrollView.singleChildScrollView().child(ListBody.listBody().mainAxis(Axis.horizontal).reverse(false).build()).build();
+    return SingleChildScrollView.singleChildScrollView().child(ListBody.listBody().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).reverse(false).build()).build();
   }
 
 }

@@ -12,8 +12,8 @@ public final class CardThemeVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("cardTheme_allSet", List.of(PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("color"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("margin"), PropExpectation.notNull("shape"), PropExpectation.notNull("child"))),
-          Map.entry("cardTheme_boundary", List.of(PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("color"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("margin"), PropExpectation.notNull("shape"), PropExpectation.notNull("child")))
+          Map.entry("cardTheme_allSet", List.of(PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("color"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("margin"), PropExpectation.notNull("shape"))),
+          Map.entry("cardTheme_boundary", List.of(PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("color"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("margin"), PropExpectation.notNull("shape")))
       );
 
   public static Widget cardTheme_required() {
@@ -26,6 +26,10 @@ public final class CardThemeVariants {
 
   public static Widget cardTheme_boundary() {
     return CardTheme.cardTheme().clipBehavior(Clip.none).color(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).elevation(0.0).margin(EdgeInsets_all(8.0).build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).child(SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget lerp_required() {
+    return CardTheme.lerp(CardTheme.cardTheme().build(), CardTheme.cardTheme().build(), 1.0).build();
   }
 
 }

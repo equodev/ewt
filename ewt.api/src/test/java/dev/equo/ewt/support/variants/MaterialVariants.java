@@ -12,8 +12,8 @@ public final class MaterialVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("material_allSet", List.of(PropExpectation.equalTo("type", MaterialType.canvas), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("color"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("textStyle"), PropExpectation.notNull("borderRadius"), PropExpectation.notNull("shape"), PropExpectation.equalTo("borderOnForeground", true), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("animationDuration"), PropExpectation.notNull("child"), PropExpectation.equalTo("animateColor", true))),
-          Map.entry("material_boundary", List.of(PropExpectation.equalTo("type", MaterialType.canvas), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("color"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("textStyle"), PropExpectation.notNull("borderRadius"), PropExpectation.notNull("shape"), PropExpectation.equalTo("borderOnForeground", false), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("animationDuration"), PropExpectation.notNull("child"), PropExpectation.equalTo("animateColor", false)))
+          Map.entry("material_allSet", List.of(PropExpectation.equalTo("type", MaterialType.canvas), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("color"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("textStyle"), PropExpectation.notNull("shape"), PropExpectation.equalTo("borderOnForeground", true), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("animationDuration"), PropExpectation.notNull("child"), PropExpectation.equalTo("animateColor", true))),
+          Map.entry("material_boundary", List.of(PropExpectation.equalTo("type", MaterialType.canvas), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("color"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("textStyle"), PropExpectation.notNull("shape"), PropExpectation.equalTo("borderOnForeground", false), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("animationDuration"), PropExpectation.notNull("child"), PropExpectation.equalTo("animateColor", false)))
       );
 
   public static Widget material_required() {
@@ -21,11 +21,11 @@ public final class MaterialVariants {
   }
 
   public static Widget material_allSet() {
-    return Material.material().type(MaterialType.canvas).elevation(1.0).color(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).textStyle(TextStyle.textStyle().build()).borderRadius(BorderRadius_all(Radius_circular(8.0).build()).build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).borderOnForeground(true).clipBehavior(Clip.none).animationDuration(Duration.duration().milliseconds(200).build()).child(SizedBox().width(1.0).height(1.0).build()).animateColor(true).build();
+    return Material.material().type(MaterialType.canvas).elevation(1.0).color(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).textStyle(TextStyle.textStyle().build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).borderOnForeground(true).clipBehavior(Clip.none).animationDuration(Duration.duration().milliseconds(200).build()).child(SizedBox().width(1.0).height(1.0).build()).animateColor(true).build();
   }
 
   public static Widget material_boundary() {
-    return Material.material().type(MaterialType.canvas).elevation(0.0).color(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).textStyle(TextStyle.textStyle().build()).borderRadius(BorderRadius_all(Radius_circular(8.0).build()).build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).borderOnForeground(false).clipBehavior(Clip.none).animationDuration(Duration.duration().build()).child(SizedBox().width(1.0).height(1.0).build()).animateColor(false).build();
+    return Material.material().type(MaterialType.canvas).elevation(0.0).color(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).textStyle(TextStyle.textStyle().build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).borderOnForeground(false).clipBehavior(Clip.none).animationDuration(Duration.duration().build()).child(SizedBox().width(1.0).height(1.0).build()).animateColor(false).build();
   }
 
 }

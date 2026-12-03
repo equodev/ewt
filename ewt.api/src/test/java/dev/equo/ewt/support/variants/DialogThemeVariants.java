@@ -12,8 +12,8 @@ public final class DialogThemeVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("dialogTheme_allSet", List.of(PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shape"), PropExpectation.notNull("alignment"), PropExpectation.notNull("iconColor"), PropExpectation.notNull("titleTextStyle"), PropExpectation.notNull("contentTextStyle"), PropExpectation.notNull("actionsPadding"), PropExpectation.notNull("barrierColor"), PropExpectation.notNull("insetPadding"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("child"))),
-          Map.entry("dialogTheme_boundary", List.of(PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shape"), PropExpectation.notNull("alignment"), PropExpectation.notNull("iconColor"), PropExpectation.notNull("titleTextStyle"), PropExpectation.notNull("contentTextStyle"), PropExpectation.notNull("actionsPadding"), PropExpectation.notNull("barrierColor"), PropExpectation.notNull("insetPadding"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("child")))
+          Map.entry("dialogTheme_allSet", List.of(PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shape"), PropExpectation.notNull("alignment"), PropExpectation.notNull("iconColor"), PropExpectation.notNull("titleTextStyle"), PropExpectation.notNull("contentTextStyle"), PropExpectation.notNull("actionsPadding"), PropExpectation.notNull("barrierColor"), PropExpectation.notNull("insetPadding"), PropExpectation.equalTo("clipBehavior", Clip.none))),
+          Map.entry("dialogTheme_boundary", List.of(PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shape"), PropExpectation.notNull("alignment"), PropExpectation.notNull("iconColor"), PropExpectation.notNull("titleTextStyle"), PropExpectation.notNull("contentTextStyle"), PropExpectation.notNull("actionsPadding"), PropExpectation.notNull("barrierColor"), PropExpectation.notNull("insetPadding"), PropExpectation.equalTo("clipBehavior", Clip.none)))
       );
 
   public static Widget dialogTheme_required() {
@@ -26,6 +26,10 @@ public final class DialogThemeVariants {
 
   public static Widget dialogTheme_boundary() {
     return DialogTheme.dialogTheme().backgroundColor(Color(0xff0000ff).build()).elevation(0.0).shadowColor(Color(0xff0000ff).build()).surfaceTintColor(Color(0xff0000ff).build()).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).alignment(Alignment.center()).iconColor(Color(0xff0000ff).build()).titleTextStyle(TextStyle.textStyle().build()).contentTextStyle(TextStyle.textStyle().build()).actionsPadding(EdgeInsets_all(8.0).build()).barrierColor(Color(0xff0000ff).build()).insetPadding(EdgeInsets_all(8.0).build()).clipBehavior(Clip.none).child(SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget lerp_required() {
+    return DialogTheme.lerp(DialogTheme.dialogTheme().build(), DialogTheme.dialogTheme().build(), 1.0).build();
   }
 
 }

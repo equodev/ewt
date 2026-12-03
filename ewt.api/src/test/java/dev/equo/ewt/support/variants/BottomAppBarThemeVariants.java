@@ -12,8 +12,8 @@ public final class BottomAppBarThemeVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("bottomAppBarTheme_allSet", List.of(PropExpectation.notNull("color"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.equalTo("height", 1.0), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("padding"), PropExpectation.notNull("child"))),
-          Map.entry("bottomAppBarTheme_boundary", List.of(PropExpectation.notNull("color"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.equalTo("height", 0.0), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("padding"), PropExpectation.notNull("child")))
+          Map.entry("bottomAppBarTheme_allSet", List.of(PropExpectation.notNull("color"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.equalTo("height", 1.0), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("padding"))),
+          Map.entry("bottomAppBarTheme_boundary", List.of(PropExpectation.notNull("color"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.equalTo("height", 0.0), PropExpectation.notNull("surfaceTintColor"), PropExpectation.notNull("shadowColor"), PropExpectation.notNull("padding")))
       );
 
   public static Widget bottomAppBarTheme_required() {
@@ -26,6 +26,10 @@ public final class BottomAppBarThemeVariants {
 
   public static Widget bottomAppBarTheme_boundary() {
     return BottomAppBarTheme.bottomAppBarTheme().color(Color(0xff0000ff).build()).elevation(0.0).height(0.0).surfaceTintColor(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).padding(EdgeInsets_all(8.0).build()).child(SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget lerp_required() {
+    return BottomAppBarTheme.lerp(BottomAppBarTheme.bottomAppBarTheme().build(), BottomAppBarTheme.bottomAppBarTheme().build(), 1.0).build();
   }
 
 }

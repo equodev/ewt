@@ -12,16 +12,16 @@ public final class CupertinoAppVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("cupertinoApp_allSet", List.of(PropExpectation.notNull("home"), PropExpectation.equalTo("initialRoute", "hello"), PropExpectation.equalTo("title", "hello"), PropExpectation.notNull("color"), PropExpectation.equalTo("showPerformanceOverlay", true), PropExpectation.equalTo("checkerboardRasterCacheImages", true), PropExpectation.equalTo("checkerboardOffscreenLayers", true), PropExpectation.equalTo("showSemanticsDebugger", true), PropExpectation.equalTo("debugShowCheckedModeBanner", true), PropExpectation.equalTo("restorationScopeId", "hello"), PropExpectation.equalTo("useInheritedMediaQuery", true))),
-          Map.entry("cupertinoApp_boundary", List.of(PropExpectation.notNull("home"), PropExpectation.equalTo("initialRoute", ""), PropExpectation.equalTo("title", ""), PropExpectation.notNull("color"), PropExpectation.equalTo("showPerformanceOverlay", false), PropExpectation.equalTo("checkerboardRasterCacheImages", false), PropExpectation.equalTo("checkerboardOffscreenLayers", false), PropExpectation.equalTo("showSemanticsDebugger", false), PropExpectation.equalTo("debugShowCheckedModeBanner", false), PropExpectation.equalTo("restorationScopeId", ""), PropExpectation.equalTo("useInheritedMediaQuery", false)))
+          Map.entry("cupertinoApp_allSet", List.of(PropExpectation.notNull("theme"), PropExpectation.equalTo("initialRoute", "hello"), PropExpectation.equalTo("title", "hello"), PropExpectation.notNull("color"), PropExpectation.equalTo("showPerformanceOverlay", true), PropExpectation.equalTo("checkerboardRasterCacheImages", true), PropExpectation.equalTo("checkerboardOffscreenLayers", true), PropExpectation.equalTo("showSemanticsDebugger", true), PropExpectation.equalTo("debugShowCheckedModeBanner", true), PropExpectation.equalTo("restorationScopeId", "hello"), PropExpectation.equalTo("useInheritedMediaQuery", true))),
+          Map.entry("cupertinoApp_boundary", List.of(PropExpectation.equalTo("initialRoute", ""), PropExpectation.equalTo("title", ""), PropExpectation.notNull("color"), PropExpectation.equalTo("showPerformanceOverlay", false), PropExpectation.equalTo("checkerboardRasterCacheImages", false), PropExpectation.equalTo("checkerboardOffscreenLayers", false), PropExpectation.equalTo("showSemanticsDebugger", false), PropExpectation.equalTo("debugShowCheckedModeBanner", false), PropExpectation.equalTo("restorationScopeId", ""), PropExpectation.equalTo("useInheritedMediaQuery", false)))
       );
 
   public static Widget cupertinoApp_required() {
-    return CupertinoApp.cupertinoApp().build();
+    return CupertinoApp.cupertinoApp().home(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget cupertinoApp_allSet() {
-    return CupertinoApp.cupertinoApp().home(SizedBox().width(1.0).height(1.0).build()).initialRoute("hello").title("hello").color(Color(0xff0000ff).build()).showPerformanceOverlay(true).checkerboardRasterCacheImages(true).checkerboardOffscreenLayers(true).showSemanticsDebugger(true).debugShowCheckedModeBanner(true).restorationScopeId("hello").useInheritedMediaQuery(true).build();
+    return CupertinoApp.cupertinoApp().home(SizedBox().width(1.0).height(1.0).build()).theme(CupertinoThemeData.cupertinoThemeData().build()).initialRoute("hello").title("hello").color(Color(0xff0000ff).build()).showPerformanceOverlay(true).checkerboardRasterCacheImages(true).checkerboardOffscreenLayers(true).showSemanticsDebugger(true).debugShowCheckedModeBanner(true).restorationScopeId("hello").useInheritedMediaQuery(true).build();
   }
 
   public static Widget cupertinoApp_boundary() {
