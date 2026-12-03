@@ -571,9 +571,13 @@ ewt_native_render:
   # the scheduler packs the four shards onto one 4-vCPU node, where they starve each other:
   # in pipeline 3145565142 three shards shared a node, took 304 s to reach the first test
   # (77 s for the one that ran elsewhere) and the heaviest frame took over 20 s to draw.
+  # Memory: the container (Gradle JVM + test JVM + engine) uses 3.2 GiB against a default request
+  # of 1.5 GiB, and the kubelet evicted a shard for it in pipeline 3149837178 ("The node was low
+  # on resource: memory").
   variables:
     EWT_SHARD_COUNT: "4"
     KUBERNETES_CPU_REQUEST: "2"
+    KUBERNETES_MEMORY_REQUEST: 4Gi
   # -DskipFlutterBuild: the `flutter:linux` needs dep already downloaded
   # widgets/example/build/linux/ into the workspace, so copyNativeLibs /
   # copyFlutterData can read the built bundle directly. Without this flag
