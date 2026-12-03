@@ -585,14 +585,11 @@ ewt_native_render:
     - job: release_gate
       optional: true
   timeout: 15m
-  # Two shards, not four: with the classes coming from the build cache a shard is mostly its own
-  # fixed cost (pod, clone, cache, artifacts, Gradle and engine start: about 90 s) around 25 to
-  # 125 s of tests, so four shards paid that cost four times to save little on the clock.
   parallel:
     matrix:
-      - EWT_SHARD_INDEX: ["0", "1"]
+      - EWT_SHARD_INDEX: ["0", "1", "2", "3"]
   variables:
-    EWT_SHARD_COUNT: "2"
+    EWT_SHARD_COUNT: "4"
   # -DskipFlutterBuild: the `flutter:linux` needs dep already downloaded
   # widgets/example/build/linux/ into the workspace, so copyNativeLibs /
   # copyFlutterData can read the built bundle directly. Without this flag
