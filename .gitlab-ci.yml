@@ -55,6 +55,10 @@ variables:
   # wrapper distribution (~gradle-8.10.2-bin.zip, ~6-7 min cold download on
   # services.gradle.org) and the dependency cache across jobs and pipelines.
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  # Where --build-cache keeps compiled outputs (settings.gradle.kts reads it). ewt_api_tests:linux
+  # fills it and uploads it; the Gradle jobs that need that job take the classes from it instead
+  # of compiling the same sources again.
+  EWT_BUILD_CACHE_DIR: "$CI_PROJECT_DIR/.gradle-build-cache"
   # --- CI image (ewt#77, ewt#80) ---
   # The image lives in the Artifact Registry repository swt-flutter uses, next to the GKE runners:
   # their node pools stream images from it, so a job's container starts without a full pull (on
@@ -223,6 +227,9 @@ generate:
     # so the post-generator diff below has something to compare against.
     - cp -r ewt.api/src/test/java/dev/equo/ewt/support/variants ewt.api/src/test/java/dev/equo/ewt/support/variants.snapshot
     - rm -f generator/build/pregeneration_index.dart.ts
+    # pubspec.lock re-owned by the container UID before the generator's `dart run` touches it:
+    # see generator_tests.
+    - cp generator/pubspec.lock generator/pubspec.lock.new && mv generator/pubspec.lock.new generator/pubspec.lock
     # finalizedBy in generator/build.gradle.kts automatically runs :widgets:ffigen and
     # :ewt.api:jextract after the generator finishes — no need to call them separately.
     # `2>&1 | tee` captures the combined output so the diagnostics check below can grep
@@ -514,6 +521,13 @@ generator_tests:
 # jextract'd FFM sources under ewt.api/src/main/java/dev/equo/ewt/ffm/.
 # NOTE: :ewt.api:test does NOT trigger :generator:generator (no dependsOn wire),
 # so `generate` still runs exactly once per pipeline — shared with ewt_build:*.
+#
+# -DskipFlutterBuild: these tests never load the Flutter bundle, and flutter:linux builds it for
+# the jobs that do. Without the flag this job built it a second time (146 s of its 324 s).
+#
+# This is the job that compiles: --build-cache stores the compiled classes (main, tests, the
+# annotation processor, the hot-reload plugin) in $EWT_BUILD_CACHE_DIR, uploaded below. Every
+# Gradle job that needs this one runs with --build-cache too and reads them back.
 ewt_api_tests:linux:
   stage: test
   image: $FLUTTER_IMAGE_TAG
@@ -527,7 +541,7 @@ ewt_api_tests:linux:
     - job: release_gate
       optional: true
   script:
-    - ./gradlew :ewt.api:test :ewt.api:jacocoTestReport --no-daemon
+    - ./gradlew :ewt.api:test :ewt.api:jacocoTestReport -DskipFlutterBuild --build-cache --no-daemon
   coverage: '/Total.*?([0-9]{1,3})%/'
   artifacts:
     when: always
@@ -539,6 +553,7 @@ ewt_api_tests:linux:
     paths:
       - ewt.api/build/reports/tests/test/
       - ewt.api/build/reports/jacoco/test/html/
+      - .gradle-build-cache/
     expire_in: 1 week
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -584,7 +599,7 @@ ewt_native_render:
     - xvfb-run -a ./gradlew :ewt.api:test -DrunNativeTests=1 -DskipFlutterBuild
         --tests dev.equo.ewt.NativeRenderSmokeTest
         --tests dev.equo.ewt.WidgetNativeRenderTest
-        --no-daemon
+        --build-cache --no-daemon
   artifacts:
     when: always
     reports:
@@ -633,7 +648,7 @@ ewt_build:linux:
   # generateVersionEnv in the same Gradle run: one JVM start and configuration instead of two
   # (ewt#79). Its dotenv (RELEASE_NEXT) reaches the release jobs through this job.
   script:
-    - ./gradlew :ewt.api:build generateVersionEnv -Pclassifier=linux -x test -DskipFlutterBuild -DskipNativeTests --no-daemon
+    - ./gradlew :ewt.api:build generateVersionEnv -Pclassifier=linux -x test -DskipFlutterBuild -DskipNativeTests --build-cache --no-daemon
   artifacts:
     paths:
       - ewt.api/build/libs/ewt.api-*-linux.jar
@@ -662,7 +677,7 @@ ewt_build:macos:
     - job: release_gate
       optional: true
   script:
-    - ./gradlew :ewt.api:build -Pclassifier=macos -x test -DskipFlutterBuild -DskipNativeTests --no-daemon
+    - ./gradlew :ewt.api:build -Pclassifier=macos -x test -DskipFlutterBuild -DskipNativeTests --build-cache --no-daemon
   artifacts:
     paths:
       - ewt.api/build/libs/ewt.api-*-macos.jar
@@ -680,7 +695,7 @@ ewt_build:windows:
     - job: release_gate
       optional: true
   script:
-    - ./gradlew :ewt.api:build -Pclassifier=windows -x test -DskipFlutterBuild -DskipNativeTests --no-daemon
+    - ./gradlew :ewt.api:build -Pclassifier=windows -x test -DskipFlutterBuild -DskipNativeTests --build-cache --no-daemon
   artifacts:
     paths:
       - ewt.api/build/libs/ewt.api-*-windows.jar
