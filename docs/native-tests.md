@@ -183,15 +183,12 @@ At the time of writing:
   developer machine. `SemanticsDebugger_*`, `MaterialApp_allSet` and
   `CupertinoApp_allSet` (performance overlay, checkerboards, material grid,
   semantics debugger all switched on) follow at under a CPU-second each.
-  How long that takes on the clock depends only on how much CPU the job
-  gets, which is why `ewt_native_render` requests 2 CPUs and 4 GiB per
-  shard. Without the request, pipeline 3145565142 put three shards on one
-  4-vCPU node and the `GridPaper_allSet` frame took over 20 seconds to
-  draw. With the CPU request, pipelines 3149774278 and 3149837178 drew it
-  in 6.6 s and 6.9 s. It is the slowest variant of the suite; on a busy
-  node a handful of others reach 3 to 6 s, and everything else stays
-  under a second. The 20-second limit is not tightened for that reason:
-  the heaviest frame legitimately uses a third of it on CI.
+  How long that takes on the clock depends on how much CPU the job gets,
+  and the job does not reserve any: in pipeline 3145565142 three shards
+  shared one 4-vCPU node and the `GridPaper_allSet` frame took over 20
+  seconds to draw. Expect the heaviest frames to take several seconds on a
+  busy node while everything else stays under a second; the 20-second
+  limit is not tightened for that reason.
 
 ### What is not covered
 
