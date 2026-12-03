@@ -849,7 +849,7 @@ ewt_evolve_build:
     # the flag buildFlutter (outputs.upToDateWhen { false }) built that bundle on every run, 161 s,
     # to fill a native/ directory no artifact carries. No flutter:linux in `needs` for the same
     # reason: there is nothing of it to download.
-    - ./gradlew :ewt.api:jar :ewt.api:ewtEvolveJar :examples:compileJava -PuseLocal=true -PevolveHome=../swt-evolve -PevolveAppTarget="$EVOLVE_APP_TARGET" -PevolveLock="$EVOLVE_LOCK" -DskipFlutterBuild --no-daemon
+    - ./gradlew :ewt.api:jar :ewt.api:ewtEvolveJar :examples:compileJava -PuseLocal=true -PevolveHome=../swt-evolve -PevolveAppTarget="$EVOLVE_APP_TARGET" -PevolveLock="$EVOLVE_LOCK" -DskipFlutterBuild --build-cache --no-daemon
     # Stage the swt-evolve jar next to the ewt-evolve jar so both travel as artifacts.
     - cp ../swt-evolve/swt_native/build/libs/swt_evolve-linux-x86_64.jar ewt.api/build/libs/
   artifacts:
