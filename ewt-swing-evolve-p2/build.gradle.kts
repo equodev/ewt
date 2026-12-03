@@ -198,7 +198,8 @@ tasks.register("assembleP2") {
 }
 
 // Publish stub (as ../ewt-evolve-p2): rsync to <bucket>/<swingEvolveVersion>/p2 (immutable) and
-// <bucket>/latest/p2. Needs -Pp2Bucket. Not wired into CI (phase 2).
+// <bucket>/latest/p2. Needs -Pp2Bucket. For a manual publish: CI publishes with gsutil in
+// publish_ewt_swing_evolve_p2 (.gitlab-ci.yml).
 tasks.register<Exec>("publishP2") {
     group = "p2"
     description = "rsync the assembled p2 repo to <bucket>/{<swingEvolveVersion>,latest}/p2 (needs -Pp2Bucket)."

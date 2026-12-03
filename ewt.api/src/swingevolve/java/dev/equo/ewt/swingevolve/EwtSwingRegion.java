@@ -72,6 +72,8 @@ public final class EwtSwingRegion {
      * went out. So a client (re)subscribing gets these replayed after its full snapshot.
      */
     private final LinkedHashMap<String, String> animState = new LinkedHashMap<>();
+    /** {@code -Ddev.equo.ewt.swingevolve.trace=true} logs each subtree request from the client. */
+    static final String TRACE_PROPERTY = "dev.equo.ewt.swingevolve.trace";
     private static final Pattern ANIM_HEAD =
         Pattern.compile("^\\{\"ctrlId\":(-?\\d+),\"action\":\"([^\"]*)\"");
 
@@ -244,6 +246,11 @@ public final class EwtSwingRegion {
         if (detached) return;
         EwtNode tree = lastTree;
         if (tree == null) return;
+        // Only the combined client's mount asks (the stock swing-evolve client has no EWT builder), so
+        // this line says the right client started, connected and mounted the region: CI's smoke
+        // (ewt_swing_evolve_smoke) waits for it.
+        if (Boolean.getBoolean(TRACE_PROPERTY))
+            System.out.println("EWT swing-evolve region " + subtreeChannel + ": client requested the subtree");
         publish(EwtPatchJson.encodeFull(tree));
         List<String> replay;
         synchronized (animState) {

@@ -22,4 +22,5 @@ cd .. && ./gradlew -p ewt-swing-evolve-p2 assembleP2 \
 
 The swing-evolve version comes from the ewt jars' `Swing-Evolve-Version` (they must all agree). The
 jar comes from `~/.m2` unless `-PswingEvolveJar` names it, and the build refuses one whose
-`Implementation-Version` differs. Not wired into CI yet (phase 2).
+`Implementation-Version` differs. CI: `ewt_swing_evolve_p2` assembles it and
+`publish_ewt_swing_evolve_p2` publishes it to `https://dl.equo.dev/ewt/ewt-swing-evolve/{<v>,latest}/p2`.
