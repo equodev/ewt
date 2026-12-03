@@ -1,13 +1,13 @@
 ---
 name: modify-generator
-description: Use when modifying the EWT generator itself — adding a new widget shape, refactoring emitters, changing type mappings, or debugging why a widget won't generate. Not for the common case of exposing a new Flutter widget (use `add-widget` for that).
+description: Use when modifying the EWT generator itself — adding a TypeHandler or a new widget shape, refactoring emitters, changing type mappings, or debugging why a widget won't generate or a param is dropped. Not for the common case of exposing a new Flutter widget (use `add-widget` for that).
 ---
 
 # Modify the EWT Generator
 
 ## Overview
 
-The generator (`ewt/generator/lib/`) is behavior-organized: divergent
+The generator (`generator/lib/`) is behavior-organized: divergent
 widget shapes live in `emit/shape/`, the three FFI-bridge directions
 share a `SerializeStrategy` template, and `Types.getGen` is the single
 dispatch site that maps a Dart class to a generator. Any modification
@@ -32,6 +32,8 @@ Use this skill when you're doing any of these:
 - Refactoring one of the emitters (`emit/java_emitter.dart`,
   `emit/c_emitter.dart`, `emit/dart_emitter.dart`, `emit/web_emitter.dart`).
 - Changing type resolution (`type_mapping.dart`, `types.dart`).
+- Adding or extending a **TypeHandler** because a param's type (a
+  container, a callback form, an alias) is not marshaled.
 - Adding or reworking one of the serialize strategies
   (`emit/serialize/to_dart.dart`, `to_c.dart`, `to_json.dart`).
 - Adding a new hook on `WidgetGen` that other shapes will override.
@@ -50,7 +52,7 @@ anything under `generator/lib/` you want this skill.
 Before any change:
 
 ```bash
-cd ewt/generator && dart test test/snapshot_test.dart
+cd generator && dart test test/snapshot_test.dart
 ```
 
 If it's red at the starting point, stop and figure out why. The whole
@@ -60,9 +62,16 @@ is lost.
 
 ---
 
-## Step 2 — Decide: existing shape, new hook, or new shape?
+## Step 2 — Decide: handler, existing shape, new hook, or new shape?
 
-Walk the decision tree in this order:
+The gap report's category decides the first split: `container-shape` and
+`function-shape` are a **TypeHandler** (next section), except `fn-arity:6` or
+more, which is deferred; a param type with no sample is a case in
+`type_samples.dart`;
+`abstract-with-factory-ctors` is an `AbstractFactoryHostGen` case;
+`controller-or-state` and `user-subclass` are a shape. A `missing-class` is an
+index line (`add-widget`) and needs no generator change. For shapes, walk this
+tree in order:
 
 **a) Does an existing shape (or a fallback) already cover it?**
 See `docs/gen_structure.md` §2b for the catalog. Nine shapes today —
@@ -97,11 +106,49 @@ file. The refactor removed all of those. Grep the codebase before
 committing:
 
 ```bash
-grep -rn "widgetClass\s*==\|factoryName\s*==" ewt/generator/lib/
+grep -rn "widgetClass\s*==\|factoryName\s*==" generator/lib/
 ```
 
 Should return **zero** hits in code (docstrings that document the
 pattern don't count).
+
+---
+
+## Adding or extending a TypeHandler
+
+A handler teaches the generator one *form* of type (a container, a callback, an
+alias), for every widget that uses it. Extending one is cheaper than adding one:
+check the existing ones first (`mixin TypeHandler` and its users in
+`generator/lib/types.dart`). `IterableHandler` (one form rewritten as another)
+and `WidgetStatePropertyHandler` (a wrapper that shows its inner type in Java)
+are the two patterns to copy.
+
+| Member | Answers |
+|---|---|
+| `matches` | Is this type mine, **and are all its parts supported**? |
+| `type4C`, `type4D`, `type4J` | Its name on each side |
+| `value4D` | Dart expression that rebuilds it from the FFI value |
+| `value4FFM` | Java expression that passes it to C |
+| `value4Json` | The same for the web decoder; null means callback defaults |
+| `unwrapParam` | The inner param to show in the Java builder, for aliases |
+
+- **`matches` must be exact.** It is asked by `supportedType`: a yes for a type
+  another member then can't handle surfaces as a crash or as code that doesn't
+  compile, in the widget that happens to use it. Check element types and arity.
+- **`supportedType` records as it answers** (`unsupportedTypes`, in call order,
+  becomes the `warn:` lines). Add new conditions last in `matches`, so earlier
+  ones keep asking in the same order.
+- Place it in `Types.handlers` before any handler that would also match.
+- A callback has at most five params (`PentaFunction`).
+- What crosses as a pointer can be null: guard with `address() == 0` in Java
+  before reading, and decide what an unset optional means on each side.
+- A non-nullable optional callback left unset falls back to Flutter's own
+  default value, because Flutter calls it anyway.
+- Support both transports: FFI (`value4D`, `value4FFM`) and web (`value4Json`).
+
+Done when the gap report shows the gap closed, the widgets it blocked have
+factories and their native variants pass, and a sample exists in
+`type_samples.dart` so the variants exercise it.
 
 ---
 
@@ -169,10 +216,11 @@ Alphabetical order with the other `part 'emit/shape/...'` lines.
 ## Step 5 — Run the snapshot test
 
 ```bash
-cd ewt/generator && dart test test/snapshot_test.dart
+cd generator && dart test test/snapshot_test.dart
 ```
 
-Three outcomes:
+It compares the tracked outputs with git, so commit them before reading the
+result (amend afterwards if needed). Three outcomes:
 
 **Green.** Your change preserves byte-for-byte output. Good — commit.
 
@@ -181,7 +229,7 @@ intentionally alters emitted code for widgets that route through the
 new shape. Refresh snapshots:
 
 ```bash
-cd ewt/generator && dart run tool/update_snapshots.dart
+cd generator && dart run tool/update_snapshots.dart
 ```
 
 Then re-run the test to confirm green. Commit the snapshot diff and
@@ -203,7 +251,6 @@ causes:
 ## Step 6 — Full pipeline check
 
 ```bash
-cd ewt
 rm -f generator/build/pregeneration_index.dart.ts
 JAVA_HOME=~/bin/jdk-22 ./gradlew :generator:generator
 JAVA_HOME=~/bin/jdk-22 ./gradlew :ewt.api:jar -PuseLocal=true
@@ -217,16 +264,16 @@ issue is downstream (annotation processor, jextract) — usually because
 
 ---
 
-## Step 7 — Strict-mode audit
+## Step 7 — Compare the gap report
 
-```bash
-cd ewt/generator && rm -f build/pregeneration_index.dart.ts && \
-  dart run bin/generator.dart --strict
-```
+Before the change, keep a copy of `generator/build/gap_report.json`; after it,
+compare. The gaps you aimed at are gone, no shell is new, and every other
+difference is explained by the change. (`--strict` exits 1 today whatever you
+do: hundreds of known `warn:` lines.)
 
-Exit code 1 means at least one `warn:` fired. If a widget dropped
-because of your change, that's a regression — the shape should either
-absorb it or you should be conscious about a widget dropping.
+Then render what you touched, as in `add-widget` step 6, with
+`EWT_VARIANT_FILTER` naming the widgets whose emitted code changed. When that is
+most of them, run the whole suite and compare with main's pipeline.
 
 ---
 
@@ -261,12 +308,12 @@ Symptoms: after adding to `generation_index.dart`, the widget doesn't
 appear in `EWT.java`, its `.java` file is stub-only, or the build fails
 with a missing symbol.
 
-1. **Run `--strict`.** The `warn:` line names the specific gap
-   (unsupported type, dropped widget).
+1. **Read its row in `generator/build/gap_report.md`.** It decomposes the
+   blocking type completely, where the `warn:` line stops at the first part.
 2. **Find the type in `docs/gen_structure.md` §4** (deferred widgets).
    If it's listed, follow the "To enable" note.
-3. **Grep `warn: unsupported type: <T>`** — if `<T>` isn't in §4, add
-   it. Understanding a new gap is part of closing it.
+3. If it's in neither, the predicate accepts it: the fault is in an
+   emitter. Read the emitted Java, C and Dart for it.
 4. **Check whether the widget's shape matches one of the nine.** If
    it looks like an existing shape but isn't routed, the `getGen` case
    may be missing — or the `@Immutable` fallback isn't firing because

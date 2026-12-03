@@ -1,0 +1,25 @@
+## Summary
+<!-- One paragraph: what Java developers can use now. -->
+
+## Widgets
+<!-- Complete ones only: factory, variants passing, catalog entry. The title's count is this list's length. -->
+
+## Generator
+<!-- Handlers and shapes added, each with what it unlocked. "None" when the batch is index lines only. -->
+
+## Breaking
+<!-- Removed or changed public signatures. Delete the section when there are none: the review reads its presence. -->
+
+## Partial
+<!-- Optional params still dropped, per widget, with the type that drops them. -->
+
+## Deferred
+<!-- Widget, gap, §4 heading, issue. -->
+
+## Evidence
+<!-- Gap report before → after (coverage, gaps closed, shells). Native variants run and passed. Suites run. -->
+
+## Not verified
+<!-- Always: callbacks wired but not invoked, Dart asserts (release build), macOS and Windows rendering. -->
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
