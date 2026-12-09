@@ -1758,8 +1758,10 @@ trigger_poc_refresh_swing:
   stage: release
   needs:
     - publish_ewt_swing_evolve_p2
+  # inherit:variables:false hides the workflow's SWING_EVOLVE_PIN from this job's rules, so they
+  # read the pin commit itself, through predefined variables.
   rules:
-    - if: '$SWING_EVOLVE_PIN == "true"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /^build\(swing-evolve\): pin swing-evolve [0-9]/'
 
 # A chain that fails still refreshes the POCs: the ones without EWT move to the new swing-evolve, the
 # ones with it stay where they are until the p2 is published (retry the failed job) and a refresh runs.
@@ -1777,8 +1779,10 @@ trigger_poc_refresh_swing_without_ewt:
     - ewt_swing_evolve_smoke
     - ewt_swing_evolve_p2
     - publish_ewt_swing_evolve_p2
+  # inherit:variables:false hides the workflow's SWING_EVOLVE_PIN from this job's rules, so they
+  # read the pin commit itself, through predefined variables.
   rules:
-    - if: '$SWING_EVOLVE_PIN == "true"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /^build\(swing-evolve\): pin swing-evolve [0-9]/'
       when: on_failure
 # =============================================================================
 # RELEASE STAGE (cont.)
