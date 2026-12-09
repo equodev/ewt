@@ -648,7 +648,8 @@ if (swingEvolveVersion != null) {
     }
 
     // 4) The integration artifact dev.equo:ewt-swing-evolve:<ewtVer>:<platform>. On the application's
-    //    class path BEFORE the -javaagent swing-evolve jar (which the JVM appends last), so its
+    //    class path BEFORE the -javaagent swing-evolve jar (which the JVM appends last), or, for an
+    //    application started with -jar, as a -javaagent listed before swing-evolve's, so its
     //    dev/equo/swing/{client,web}/ shadow the plain jar's (which carries none) and the agent starts
     //    the COMBINED client. Contents:
     //      - the EWT core at release 11 (compileCore11) WITHOUT the FFM layer and WITHOUT
@@ -689,6 +690,10 @@ if (swingEvolveVersion != null) {
                 "Implementation-Title" to "ewt-swing-evolve",
                 "Implementation-Version" to project.version.toString(),
                 "Swing-Evolve-Version" to seVersion,
+                // An application started with -jar takes no class-path entry, so the jar is also an
+                // agent whose premain does nothing: -javaagent jars join the system class path in
+                // command-line order, and this one goes before swing-evolve's (ClassPathAgent).
+                "Premain-Class" to "dev.equo.ewt.swingevolve.ClassPathAgent",
             )
         }
         doFirst {
@@ -703,7 +708,8 @@ if (swingEvolveVersion != null) {
                 }.toList()
                 if (bad.isNotEmpty()) throw GradleException("ewt-swing-evolve must be FFM-free, but carries: $bad")
                 for (need in listOf("dev/equo/swing/client/client.tar.gz", "dev/equo/swing/client/client.properties",
-                        "dev/equo/swing/web/index.html", "dev/equo/ewt/swingevolve/EwtSwingRegion.class"))
+                        "dev/equo/swing/web/index.html", "dev/equo/ewt/swingevolve/EwtSwingRegion.class",
+                        "dev/equo/ewt/swingevolve/ClassPathAgent.class"))
                     if (jar.getEntry(need) == null) throw GradleException("ewt-swing-evolve is missing $need")
                 // CI passes the git URL with a job token in it (-PswingEvolveGitUrl): it must never
                 // reach what ships. client.properties is the one entry that records where pub resolved from.
