@@ -36,6 +36,15 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
+    # swing-evolve's release pins its version here (`pin-ewt`, one API commit "build(swing-evolve):
+    # pin swing-evolve <v>"). That push builds the ewt-swing-evolve chain without release_gate,
+    # publishes its p2 and refreshes the POCs (SWING_EVOLVE_PIN): a Swing POC with an EWT view of its
+    # own moves to the new swing-evolve by itself. Still a main push, so it marks a release pending;
+    # Maven waits for that release, since its version is EWT's (ADR-0012).
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /^build\(swing-evolve\): pin swing-evolve [0-9]/'
+      variables:
+        MARK_PIPELINE: "true"
+        SWING_EVOLVE_PIN: "true"
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       variables:
         MARK_PIPELINE: "true"
@@ -225,6 +234,14 @@ generate:
       optional: true
     - job: release_gate
       optional: true
+  rules:
+    # A pin push runs it without release_gate, which stays manual there: only the ewt-swing-evolve
+    # chain is let through.
+    - if: '$SWING_EVOLVE_PIN == "true"'
+      needs:
+        - job: build_docker_image
+          optional: true
+    - when: on_success
   script:
     # subwidgets.dart is gitignored but imported by generation_index.dart; the pregeneration
     # step that writes it is cached against pregeneration_index.dart.ts. Delete the cache so
@@ -517,6 +534,10 @@ generator_tests:
       - generator/test-results.xml
     expire_in: 1 week
   rules:
+    - if: '$SWING_EVOLVE_PIN == "true"'
+      needs:
+        - job: build_docker_image
+          optional: true
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
@@ -562,6 +583,11 @@ ewt_api_tests:linux:
       - .gradle-build-cache/
     expire_in: 1 week
   rules:
+    - if: '$SWING_EVOLVE_PIN == "true"'
+      needs:
+        - generate
+        - job: build_docker_image
+          optional: true
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
@@ -1142,7 +1168,16 @@ ewt_swing_evolve_build:
       optional: true
     - job: release_gate
       optional: true
-  rules: !reference [.swing_evolve_rules, rules]
+  rules:
+    - if: '$SWING_EVOLVE_PIN == "true"'
+      needs:
+        - resolve_swing_evolve_ref
+        - generate
+        - generator_tests
+        - "ewt_api_tests:linux"
+        - job: build_docker_image
+          optional: true
+    - !reference [.swing_evolve_rules, rules]
   script:
     - !reference [.swing_evolve_git, script]
     - >-
@@ -1176,7 +1211,12 @@ ewt_swing_evolve_build:macos:
     - generate
     - job: release_gate
       optional: true
-  rules: !reference [.swing_evolve_rules, rules]
+  rules:
+    - if: '$SWING_EVOLVE_PIN == "true"'
+      needs:
+        - resolve_swing_evolve_ref
+        - generate
+    - !reference [.swing_evolve_rules, rules]
   before_script:
     - !reference [.flutter:macos, before_script]
     - flutter config --enable-swift-package-manager
@@ -1251,7 +1291,12 @@ ewt_swing_evolve_build:windows:
     - generate
     - job: release_gate
       optional: true
-  rules: !reference [.swing_evolve_rules, rules]
+  rules:
+    - if: '$SWING_EVOLVE_PIN == "true"'
+      needs:
+        - resolve_swing_evolve_ref
+        - generate
+    - !reference [.swing_evolve_rules, rules]
   before_script:
     - !reference [.flutter:windows, before_script]
     - curl -L -o jdk.zip "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22.0.2%2B9/OpenJDK22U-jdk_x64_windows_hotspot_22.0.2_9.zip"
@@ -1263,11 +1308,14 @@ ewt_swing_evolve_build:windows:
     # The job shell is WSL, and its environment does not reach powershell.exe (no WSLENV): every
     # value Gradle reads is set inside the call, CI_JOB_TOKEN included — without it the private
     # registry answers 401. stageSwingEvolveJar first, so that fails in seconds, not after the clients.
+    # CI_PIPELINE_CREATED_AT is the build qualifier: without it Gradle takes this job's own clock and
+    # the jar is another build than the other three (measured: v…-1302 beside v…-1250).
     - >-
       powershell.exe -C "\$env:JAVA_HOME='C:\\jdk\\jdk-22.0.2+9'; \$env:PATH='c:\\flutter\\bin;'+\$env:JAVA_HOME+'\\bin;'+\$env:PATH;
       \$env:ORG_GRADLE_PROJECT_swingEvolveGitUrl='$SE_GIT_URL';
       \$env:ORG_GRADLE_PROJECT_swingEvolveVersion='$SWING_EVOLVE_VERSION';
       \$env:ORG_GRADLE_PROJECT_swingEvolveRef='$SWING_EVOLVE_REF';
+      \$env:CI_PIPELINE_CREATED_AT='$CI_PIPELINE_CREATED_AT';
       \$env:CI_JOB_TOKEN='$CI_JOB_TOKEN';
       \$null | .\\gradlew.bat :ewt.api:stageSwingEvolveJar :ewt.api:ewtSwingEvolveJar -PswingEvolvePlatform=windows-x86_64 -DskipFlutterBuild --no-daemon 2>&1 | Out-Host; exit \$LASTEXITCODE"
   artifacts:
@@ -1520,6 +1568,14 @@ ewt_swing_evolve_p2:
       for P in linux-x86_64 macos-aarch64 macos-x86_64 windows-x86_64; do
         ls ewt.api/build/libs/ewt-swing-evolve-*-$P.jar >/dev/null 2>&1 || { echo "no $P jar"; exit 1; }
       done
+    # One build: the feature's version is its newest bundle's, and a Swing POC installs its platform's
+    # bundle under that version (equo-cli refuses one whose Bundle-Version differs).
+    - |
+      BUILDS=$(for P in linux-x86_64 macos-aarch64 macos-x86_64 windows-x86_64; do
+        unzip -p ewt.api/build/libs/ewt-swing-evolve-*-$P.jar META-INF/MANIFEST.MF | tr -d '\r' | sed -n 's/^Bundle-Version: //p'
+      done | sort -u)
+      echo "Bundle-Version: $BUILDS"
+      test "$(printf '%s\n' "$BUILDS" | wc -l)" -eq 1 || { echo "the four jars are not one build"; exit 1; }
     - >-
       ./gradlew -p ewt-swing-evolve-p2 assembleP2
       -PewtSwingEvolveJarsDir="$PWD/ewt.api/build/libs"
@@ -1686,11 +1742,44 @@ publish_ewt_swing_evolve_p2:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "pipeline"'
       when: never
+    - if: '$SWING_EVOLVE_PIN == "true"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: manual
       allow_failure: true
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
 
+
+# The POC refresh of a swing-evolve release, once its p2 is published. evolve-pocs reads which EWT
+# build serves a swing-evolve from that p2 (the feature's version): a Swing POC with an EWT view of its
+# own that a refresh reached first stayed on the previous swing-evolve, blocked, as
+# EWT_REBUILD_PENDING does for Evolve, and this one moves it.
+trigger_poc_refresh_swing:
+  extends: .poc_refresh_trigger
+  stage: release
+  needs:
+    - publish_ewt_swing_evolve_p2
+  rules:
+    - if: '$SWING_EVOLVE_PIN == "true"'
+
+# A chain that fails still refreshes the POCs: the ones without EWT move to the new swing-evolve, the
+# ones with it stay where they are until the p2 is published (retry the failed job) and a refresh runs.
+trigger_poc_refresh_swing_without_ewt:
+  extends: .poc_refresh_trigger
+  stage: .post
+  needs:
+    - generate
+    - generator_tests
+    - "ewt_api_tests:linux"
+    - resolve_swing_evolve_ref
+    - ewt_swing_evolve_build
+    - "ewt_swing_evolve_build:macos"
+    - "ewt_swing_evolve_build:windows"
+    - ewt_swing_evolve_smoke
+    - ewt_swing_evolve_p2
+    - publish_ewt_swing_evolve_p2
+  rules:
+    - if: '$SWING_EVOLVE_PIN == "true"'
+      when: on_failure
 # =============================================================================
 # RELEASE STAGE (cont.)
 # =============================================================================
