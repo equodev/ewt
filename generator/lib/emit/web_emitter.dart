@@ -41,9 +41,9 @@ extension _WebEmit on WidgetGen {
   /// Whether a factory can be rebuilt from a serialized JSON tree in pure Dart.
   /// Excludes out-of-scope constructions that need live runtime objects or
   /// non-inert callbacks: EWT state wrappers (Sub*), render-layer internals
-  /// (*ParentData), Animation/CurvedAnimation params, Map params, and builder
-  /// callbacks that return a value (an inert closure can't stand in for a
-  /// widget-returning builder). These fall back to "no decoder" (logged) at
+  /// (*ParentData), required Animation/CurvedAnimation params, Map params, and
+  /// builder callbacks that return a value (an inert closure can't stand in for
+  /// a widget-returning builder). These fall back to "no decoder" (logged) at
   /// runtime.
   bool _webDecodable(FunctionTypedElement node) {
     if (widgetClass.startsWith('Sub') || widgetClass.endsWith('ParentData')) return false;
@@ -56,7 +56,13 @@ extension _WebEmit on WidgetGen {
       final t = p.type;
       if (t is InterfaceType) {
         final n = t.element.name;
-        if (n == 'Animation' || n == 'CurvedAnimation' || t.isDartCoreMap) return false;
+        if (t.isDartCoreMap) return false;
+        // A required Animation is what the widget animates (the *Transition family, whose decoders
+        // are hand-maintained in gen.dart). An optional one (ProgressIndicator.valueColor,
+        // SnackBar.animation, Image.opacity) decodes as its node cast to the param's own type
+        // arguments (see _jsonCastType), so it no longer keeps the whole widget off the web.
+        if ((n == 'Animation' || n == 'CurvedAnimation') &&
+            (!p.isOptional || _jsonCastType(t) == null)) return false;
         // OverflowBoxFit lives in Flutter's private src/rendering and is not re-exported by any
         // public library, so the decoder file cannot import it. Only reachable here when it is a
         // required param (the optional case is omitted by _webSkippable, e.g. OverflowBox).

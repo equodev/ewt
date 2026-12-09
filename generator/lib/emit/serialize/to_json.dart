@@ -101,7 +101,7 @@ class JsonToDart extends SerializeStrategy {
   @override
   String onObject(Types types, FormalParameterElement param, InterfaceType t) {
     final read = _read(param);
-    final name = t.element.name!;
+    final name = _jsonCastType(t) ?? t.element.name!;
     if (!param.isOptional) return _jsonObjDecode(read, name);
     return _nonNullableOptional(t, param)
         ? '$read == null ? ${Params.defaultObjCode(param)} : ${_jsonObjDecode(read, name)}'
@@ -125,6 +125,28 @@ String _jsonListDecode(String read, InterfaceType listType) {
   }
   final elemName = (elem is InterfaceType) ? elem.element.name! : 'dynamic';
   return '$base.map((e) => ${_jsonObjDecode('e', elemName)}).toList()';
+}
+
+/// The type a decoded object param is cast to: its class name, with the
+/// param's own type arguments when it is generic. A raw generic name is a
+/// different type (`as Animation` is `Animation<dynamic>`, not assignable to
+/// `Animation<Color?>?`). Null when an argument cannot be named in the decoder
+/// file (a type parameter of the widget, a function type).
+String? _jsonCastType(InterfaceType t) {
+  if (t.typeArguments.isEmpty) return t.element.name;
+  final args = <String>[];
+  for (final a in t.typeArguments) {
+    if (a is DynamicType) {
+      args.add('dynamic');
+    } else if (a is InterfaceType) {
+      final inner = _jsonCastType(a);
+      if (inner == null) return null;
+      args.add(a.nullabilitySuffix == NullabilitySuffix.question ? '$inner?' : inner);
+    } else {
+      return null;
+    }
+  }
+  return '${t.element.name}<${args.join(', ')}>';
 }
 
 /// Widget children route through decodeEwtWidget so a missing/failed child
