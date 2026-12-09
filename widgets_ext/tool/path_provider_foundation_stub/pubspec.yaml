@@ -16,8 +16,10 @@ description: >-
   plugin with no pluginClass is filtered out of the native method-channel registrant
   (flutter_tools: `hasMethodChannel() => pluginClass != null`), so nothing native is
   imported or linked and no CocoaPods/SPM pod is needed. The EwtMapView widget uses
-  NetworkTileProvider and never calls path_provider at runtime, so the inherited
-  UnimplementedError defaults are never reached.
+  NetworkTileProvider, whose built-in tile cache (flutter_map 8) asks path_provider
+  for the application cache directory at runtime, so the stub answers the cache and
+  temporary paths from the system temp directory instead of inheriting
+  UnimplementedError (which left every tile failing: a grey map on macOS).
 
   win32 / linux / web are UNAFFECTED: there path_provider federates to
   path_provider_windows / path_provider_linux / the web impl respectively — this

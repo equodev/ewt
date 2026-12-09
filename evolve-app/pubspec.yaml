@@ -37,8 +37,8 @@ dependencies:
 # Override foundation with a pure-Dart stub (dartPluginClass only, no native
 # pluginClass) so it is excluded from the macOS native plugin registrant — no native
 # pod to link → macOS builds without CocoaPods. win32/linux/web never use foundation
-# (they federate to _windows/_linux/web), so this override is inert there; EwtMapView
-# uses NetworkTileProvider and never calls path_provider at runtime.
+# (they federate to _windows/_linux/web), so this override is inert there. The stub
+# answers the cache directory flutter_map 8's tile cache asks for at runtime.
 # NOTE: the macOS/windows CI jobs generate a pubspec_overrides.yaml here for the
 # `swtflutter` path; Flutter merges that file ON TOP of these keys (different key),
 # so both coexist.

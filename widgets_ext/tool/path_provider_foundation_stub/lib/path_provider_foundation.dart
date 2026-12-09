@@ -2,9 +2,11 @@
 // in this directory for the full rationale. In short: it registers itself as the
 // PathProviderPlatform instance via `registerWith()` (invoked by the Dart plugin
 // registrant Flutter generates from `dartPluginClass`), but ships NO native Swift
-// plugin — so the macOS build links without CocoaPods/SPM. EwtMapView never calls
-// path_provider at runtime, so the inherited UnimplementedError defaults from
-// PathProviderPlatform are never reached.
+// plugin — so the macOS build links without CocoaPods/SPM. EwtMapView's tile layer
+// DOES call it at runtime: flutter_map 8's built-in tile cache asks for the
+// application cache directory, so the paths it needs are answered below.
+import 'dart:io';
+
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
 /// Dart-only implementation of [PathProviderPlatform] for macOS/iOS.
@@ -20,5 +22,19 @@ class PathProviderFoundation extends PathProviderPlatform {
   /// the pubspec declares `dartPluginClass: PathProviderFoundation`.
   static void registerWith() {
     PathProviderPlatform.instance = PathProviderFoundation();
+  }
+
+  /// flutter_map 8's `NetworkTileProvider` caches tiles on disk by default and asks for this
+  /// folder; left unimplemented, every tile failed and the map stayed a grey grid on macOS.
+  @override
+  Future<String?> getApplicationCachePath() async => _under('cache');
+
+  @override
+  Future<String?> getTemporaryPath() async => Directory.systemTemp.path;
+
+  static String _under(String name) {
+    final dir = Directory('${Directory.systemTemp.path}/ewt_$name');
+    if (!dir.existsSync()) dir.createSync(recursive: true);
+    return dir.path;
   }
 }
