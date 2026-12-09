@@ -328,6 +328,43 @@ Future<void> main() async {
     });
   });
 
+  group('Web decoder — Animation params', () {
+    late List<ClassElement> animWidgets;
+    late Types animTypes;
+    String webDecoders(String name) {
+      final cls = animWidgets.firstWhere((w) => w.name == name);
+      return (WidgetGen(animTypes, cls)..gen()).ctx.dartWebDecoders.toString();
+    }
+
+    setUpAll(() async {
+      final (classes, _) = await widgetsToGenerate('test/fixtures/index_web_animation.dart');
+      animWidgets = classes.toList();
+      animTypes = Types(animWidgets);
+    });
+
+    test('an optional Animation param leaves the widget web-decodable', () {
+      // CircularProgressIndicator.valueColor (Animation<Color?>?) used to keep the
+      // whole widget off the web: its client logged "no decoder for factory
+      // circularProgressIndicatorCircularProgressIndicator" and drew nothing.
+      final web = webDecoders('CircularProgressIndicator');
+      expect(web, contains("'circularProgressIndicatorCircularProgressIndicator': (p) => CircularProgressIndicator("));
+      expect(web, contains("'circularProgressIndicatorAdaptive': (p) => CircularProgressIndicator.adaptive("));
+    });
+
+    test('the optional Animation is cast to its own type arguments', () {
+      // `as Animation` would be Animation<dynamic>, which the valueColor param does not accept.
+      expect(webDecoders('CircularProgressIndicator'),
+          contains("valueColor: p['valueColor'] == null ? null : "
+              "decodeEwtNode(p['valueColor'] as Map<String,dynamic>) as Animation<Color?>,"));
+    });
+
+    test('a required Animation still has no generated decoder', () {
+      // FadeTransition's decoder is hand-maintained in gen.dart; a generated one would be a
+      // duplicate key in webFactories.
+      expect(webDecoders('FadeTransition'), isNot(contains("'fadeTransitionFadeTransition'")));
+    });
+  });
+
   // No top-level Generation.gen() smoke test: gen() calls WidgetGen.write()
   // via processWidget, which writes directly to ../ewt.api/src/main/java/…
   // regardless of which fixture drives it. Running it here rewrote the real
