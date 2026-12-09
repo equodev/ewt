@@ -44,4 +44,30 @@ class SerializingWidgetConstructorsTest {
     assertEquals("textText", child.type());
     assertEquals("inner", child.params().get("data"));
   }
+
+  @Test
+  void mouseRegionKeepsAHandlerForEachPointerCallback() {
+    var region = EWT.MouseRegion()
+        .onEnter(e -> {})
+        .onExit(e -> {})
+        .onHover(e -> {})
+        .child(EWT.SizedBox().width(10.0))
+        .build();
+    var node = serializing.rootNode(region.getId());
+    assertEquals("mouseRegionMouseRegion", node.type());
+    for (String key : new String[] {"onEnter", "onExit", "onHover"}) {
+      Object id = node.params().get(key);
+      assertInstanceOf(Integer.class, id, key);
+      assertTrue(serializing.callbacks().containsKey(id), key + " has no handler under id " + id);
+    }
+  }
+
+  @Test
+  void mouseRegionWithoutCallbacksSendsNoCallbackIds() {
+    var region = EWT.MouseRegion().child(EWT.SizedBox().width(10.0)).build();
+    var node = serializing.rootNode(region.getId());
+    for (String key : new String[] {"onEnter", "onExit", "onHover"}) {
+      assertFalse(node.params().containsKey(key), key);
+    }
+  }
 }
