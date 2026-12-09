@@ -20,12 +20,13 @@ dependencies:
   # flutter-lib/pubspec.yaml). This ref is only the default: `:ewt.api:prepareSwingEvolveApp`
   # writes a (gitignored) pubspec_overrides.yaml naming the ref that matches the swing-evolve Java
   # artifact being packaged (-PswingEvolveRef, else v<swingEvolveVersion>), so the client's Dart and
-  # the -javaagent jar are always the same swing-evolve. Until swing-evolve releases ForeignRegion
-  # (its MR !104), the default is that MR's branch; switch it to the release tag then.
+  # the -javaagent jar are always the same swing-evolve. CI packages the version pinned in
+  # ../swing-evolve.properties (moved by swing-evolve's release, `pin-ewt`); this default only serves
+  # a plain `flutter pub get`.
   swingflutter:
     git:
       url: git@gitlab.com:maketechnology/equo/swing-evolve.git
-      ref: feat/foreign-region-mount
+      ref: main
       path: flutter-lib
 
   # Pure-Dart web/comm decoders (no ffi) — the EWT subtree is rebuilt from EwtNode JSON.
@@ -39,3 +40,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # Swift Package Manager, never CocoaPods, for the macOS client (swing-evolve's nsurface plugin
+  # ships a Package.swift). Project-level config wins over the runner's global flutter config, so the
+  # build cannot fall back to a Podfile; ewt_swing_evolve_build:macos also fails if one appears.
+  config:
+    enable-swift-package-manager: true

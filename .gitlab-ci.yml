@@ -91,6 +91,12 @@ variables:
   # Public GitHub repo that publishes swt-evolve releases — cloned anonymously over HTTPS (no
   # token, no allowlist). Also a full source mirror (flutter-lib + swt_native), so it builds.
   EVOLVE_PROJECT_PATH: "equodev/swt-evolve"
+  # --- EWT ↔ Swing-Evolve integration (ewt-swing-evolve jar + p2) ---
+  # swing-evolve is a private GitLab project, read with CI_JOB_TOKEN (ewt is on its job token
+  # allowlist): its Maven registry (the project id; ewt.api's swingEvolveRegistry names the same) and
+  # its git repository. The version is swing-evolve.properties' (see resolve_swing_evolve_ref).
+  SWING_EVOLVE_PROJECT_PATH: "maketechnology/equo/swing-evolve"
+  SWING_EVOLVE_PROJECT_ID: "84343573"
   # --- Enterprise host (optional) ---
   # Left unset, the combined bundle runs Evolve's open-source app, which draws the neutral `standard`
   # theme only. A project CI/CD variable EVOLVE_EE_SOURCE_URL (masked: a git URL carrying its
@@ -1052,6 +1058,261 @@ ewt_evolve_smoke:
       - smoke.log
     expire_in: 1 week
 
+# --- EWT ↔ Swing-Evolve integration (dev.equo:ewt-swing-evolve + its p2; #59, ADR-0012) ---
+# The combined client embeds swing-evolve's Dart, so the artifact is tied to ONE swing-evolve: the
+# release pinned in swing-evolve.properties, which swing-evolve's own release moves (`pin-ewt`, ewt#83).
+# swing-evolve is a private GitLab project: its Maven registry and its git repository (the client's
+# swingflutter is a pub git dependency on the release tag) are read with this pipeline's CI_JOB_TOKEN,
+# ewt being on swing-evolve's job token allowlist. Never on an Evolve-release rebuild (source
+# "pipeline"): that one republishes ewt-evolve, and nothing of swing-evolve moved.
+.swing_evolve_rules:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+      allow_failure: true
+    - when: on_success
+
+# The git URL the jobs hand Gradle (ORG_GRADLE_PROJECT_swingEvolveGitUrl, so it is not on a command
+# line). The job token dies with the job, so a copy pub leaves in pubspec.lock is worth nothing; the
+# ewtSwingEvolveJar task still refuses a client.properties that carries it.
+.swing_evolve_git:
+  script:
+    - export ORG_GRADLE_PROJECT_swingEvolveGitUrl="https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${SWING_EVOLVE_PROJECT_PATH}.git"
+
+# Resolves the swing-evolve version and Dart ref ONCE per pipeline (dotenv), so the four platform
+# jars embed the same swing-evolve. Default: swing-evolve.properties `version` and its tag v<version>.
+# Overrides, as pipeline variables: SWING_EVOLVE_VERSION (another released version) and
+# SWING_EVOLVE_REF (the Dart ref: a tag, branch or SHA). The Java artifact always comes from the
+# registry, so the version must be released; an override only builds and smokes —
+# SWING_EVOLVE_PUBLISHABLE is true only for the pinned version at its own tag.
+resolve_swing_evolve_ref:
+  stage: check
+  image: alpine:3.20
+  needs: []
+  variables:
+    GIT_DEPTH: "1"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
+      when: never
+    - when: on_success
+  script:
+    - apk add --no-cache git curl >/dev/null
+    - PINNED=$(sed -n 's/^version=//p' swing-evolve.properties | tr -d '[:space:]')
+    - test -n "$PINNED" || { echo "swing-evolve.properties has no version="; exit 1; }
+    - V="${SWING_EVOLVE_VERSION:-$PINNED}"
+    - REF="${SWING_EVOLVE_REF:-v$V}"
+    - echo "swing-evolve $V (pinned $PINNED), Dart ref $REF"
+    # The Java artifact (dev.equo.swing:swing-evolve:<v>, the plain -javaagent jar) is in the registry.
+    - >-
+      curl -fsS -o /dev/null -H "JOB-TOKEN: $CI_JOB_TOKEN"
+      "$CI_API_V4_URL/projects/$SWING_EVOLVE_PROJECT_ID/packages/maven/dev/equo/swing/swing-evolve/$V/swing-evolve-$V.pom"
+      || { echo "dev.equo.swing:swing-evolve:$V is not in swing-evolve's registry (or ewt is off its job token allowlist)"; exit 1; }
+    # The Dart ref exists (a SHA cannot be listed; pub reports a bad one).
+    - |
+      if ! echo "$REF" | grep -qE '^[0-9a-f]{7,40}$'; then
+        git ls-remote --exit-code "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${SWING_EVOLVE_PROJECT_PATH}.git" "$REF" >/dev/null \
+          || { echo "No ref $REF in $SWING_EVOLVE_PROJECT_PATH"; exit 1; }
+      fi
+    - PUBLISHABLE=false
+    - if [ "$V" = "$PINNED" ] && [ "$REF" = "v$V" ]; then PUBLISHABLE=true; fi
+    - printf 'SWING_EVOLVE_VERSION=%s\nSWING_EVOLVE_REF=%s\nSWING_EVOLVE_PUBLISHABLE=%s\n' "$V" "$REF" "$PUBLISHABLE" > swing-evolve.env
+    - cat swing-evolve.env
+  artifacts:
+    reports:
+      dotenv: swing-evolve.env
+
+# Linux: the ewt-swing-evolve jar (core over comm + swingevolve layer + combined desktop and web
+# clients), the samples jar the smoke runs, and the plain swing-evolve jar the build resolved.
+ewt_swing_evolve_build:
+  stage: build
+  image: $FLUTTER_IMAGE_TAG
+  cache: *gradle_cache
+  # Two release flutter builds (linux + web/dart2js) beside the Gradle JVM, as ewt_evolve_build.
+  variables:
+    KUBERNETES_CPU_REQUEST: "2"
+    KUBERNETES_MEMORY_REQUEST: 7Gi
+  needs:
+    - resolve_swing_evolve_ref
+    - generate
+    - generator_tests
+    - ewt_api_tests:linux
+    - job: build_docker_image
+      optional: true
+    - job: release_gate
+      optional: true
+  rules: !reference [.swing_evolve_rules, rules]
+  script:
+    - !reference [.swing_evolve_git, script]
+    - >-
+      ./gradlew :ewt.api:stageSwingEvolveJar :ewt.api:ewtSwingEvolveJar :ewt.api:swingEvolveSamplesJar
+      -PswingEvolveVersion="$SWING_EVOLVE_VERSION" -PswingEvolveRef="$SWING_EVOLVE_REF"
+      -PswingEvolvePlatform=linux-x86_64 -DskipFlutterBuild --build-cache --no-daemon
+    - unzip -p ewt.api/build/libs/ewt-swing-evolve-*-linux-x86_64.jar dev/equo/swing/client/client.properties
+  artifacts:
+    paths:
+      - ewt.api/build/libs/ewt-swing-evolve-*-linux-x86_64.jar
+      - ewt.api/build/libs/ewt-swing-evolve-samples-*.jar
+      - ewt.api/build/libs/swing-evolve-*.jar
+    expire_in: 1 week
+
+# macOS: ONE universal client (swing-evolve's runner builds both arches, as its own standalone jars),
+# packed twice — macos-aarch64 and macos-x86_64 — the second pack reusing the client. Swift Package
+# Manager only, NEVER CocoaPods: swing-evolve-app's pubspec forces it per project (its nsurface
+# plugin ships a Package.swift), the global config below says it again, and the job fails if a
+# Podfile or Pods/ shows up anyway.
+ewt_swing_evolve_build:macos:
+  extends: .flutter:macos
+  stage: build
+  variables:
+    # The job calls Gradle four times (resolve, clients + Java, two packs): one daemon for all of
+    # them instead of four cold starts (the VM is thrown away after the job; `--stop` ends it anyway).
+    GRADLE_OPTS: "-Dorg.gradle.console=plain -Dorg.gradle.vfs.watch=false"
+  # generate is required, not optional: the release-11 core's processCustom pass compiles the
+  # whole main source set, which imports the generated dev.equo.ewt.ffm bindings.
+  needs:
+    - resolve_swing_evolve_ref
+    - generate
+    - job: release_gate
+      optional: true
+  rules: !reference [.swing_evolve_rules, rules]
+  before_script:
+    - !reference [.flutter:macos, before_script]
+    - flutter config --enable-swift-package-manager
+    # annotation-processor compiles at release 22; the runner's JDK is 21.
+    - JDK_ARCH=$([ "$(uname -m)" = "arm64" ] && echo aarch64 || echo x64)
+    - curl -L "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22.0.2%2B9/OpenJDK22U-jdk_${JDK_ARCH}_mac_hotspot_22.0.2_9.tar.gz" | tar xz
+    - export JAVA_HOME="$PWD/jdk-22.0.2+9/Contents/Home"
+    - export PATH="$JAVA_HOME/bin:$PATH"
+  script:
+    - !reference [.swing_evolve_git, script]
+    - export ORG_GRADLE_PROJECT_swingEvolveVersion="$SWING_EVOLVE_VERSION" ORG_GRADLE_PROJECT_swingEvolveRef="$SWING_EVOLVE_REF"
+    # Registry access first (fails in seconds), and the client project resolved against the pinned
+    # swingflutter (runner + web template copied from it).
+    - ./gradlew :ewt.api:stageSwingEvolveJar :ewt.api:prepareSwingEvolveApp -PswingEvolvePlatform=macos-aarch64 -DskipFlutterBuild
+    # The web client builds BESIDE the desktop one, as swing-evolve's .ci/standalone-jar.sh does: in a
+    # sibling copy (two `flutter build`s in one project share .dart_tool), at the same depth so the
+    # ../widgets_web path dependency still resolves.
+    - rm -rf swing-evolve-app-web && rsync -a --exclude build --exclude .dart_tool swing-evolve-app/ swing-evolve-app-web/
+    - |
+      ( cd swing-evolve-app-web && flutter pub get >/dev/null \
+          && flutter build web --release --no-tree-shake-icons --no-web-resources-cdn ) > web.log 2>&1 &
+      WEB_PID=$!
+      ./gradlew :ewt.api:buildSwingEvolveClient :ewt.api:compileSwingevolveJava -PswingEvolvePlatform=macos-aarch64 \
+        -DskipFlutterBuild -x prepareSwingEvolveApp
+      WEB_RC=0; wait "$WEB_PID" || WEB_RC=$?
+      echo "--- web client"; cat web.log
+      test "$WEB_RC" = 0 || { echo "web client build failed ($WEB_RC)"; exit 1; }
+    - rm -rf swing-evolve-app/build/web && mv swing-evolve-app-web/build/web swing-evolve-app/build/web
+    # The universal client packed under both labels; nothing is rebuilt.
+    - |
+      for A in aarch64 x86_64; do
+        ./gradlew :ewt.api:ewtSwingEvolveJar -PswingEvolvePlatform=macos-$A -DskipFlutterBuild \
+          -x prepareSwingEvolveApp -x buildSwingEvolveClient -x buildSwingEvolveWebClient
+      done
+    - ./gradlew --stop
+    - |
+      if [ -e swing-evolve-app/macos/Podfile ] || [ -d swing-evolve-app/macos/Pods ]; then
+        echo "CocoaPods showed up in swing-evolve-app/macos: the client must link its plugins through SPM only"; exit 1
+      fi
+    - ARCHS=$(lipo -archs swing-evolve-app/build/macos/Build/Products/Release/swingflutter.app/Contents/MacOS/swingflutter)
+    - echo "client archs - $ARCHS"
+    - echo "$ARCHS" | grep -q arm64 && echo "$ARCHS" | grep -q x86_64 || { echo "the macOS client is not universal"; exit 1; }
+    - |
+      for A in aarch64 x86_64; do
+        unzip -p ewt.api/build/libs/ewt-swing-evolve-*-macos-$A.jar dev/equo/swing/client/client.properties | grep -qx "platform=macos-$A" \
+          || { echo "the macos-$A jar's client.properties names another platform"; exit 1; }
+      done
+  artifacts:
+    paths:
+      - ewt.api/build/libs/ewt-swing-evolve-*-macos-aarch64.jar
+      - ewt.api/build/libs/ewt-swing-evolve-*-macos-x86_64.jar
+    expire_in: 1 week
+
+# Windows: same build through powershell (the job shell is WSL), as ewt_evolve_build:windows — Temurin
+# 22 for Gradle, Flutter at c:\flutter. A long job on spot VMs: resource_group + retry on VM loss.
+ewt_swing_evolve_build:windows:
+  extends: .flutter:windows
+  stage: build
+  resource_group: windows-ewt-swing-evolve
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+      - unknown_failure
+      - api_failure
+      - scheduler_failure
+  # generate is required, not optional: the release-11 core's processCustom pass compiles the
+  # whole main source set, which imports the generated dev.equo.ewt.ffm bindings.
+  needs:
+    - resolve_swing_evolve_ref
+    - generate
+    - job: release_gate
+      optional: true
+  rules: !reference [.swing_evolve_rules, rules]
+  before_script:
+    - !reference [.flutter:windows, before_script]
+    - curl -L -o jdk.zip "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22.0.2%2B9/OpenJDK22U-jdk_x64_windows_hotspot_22.0.2_9.zip"
+    - powershell.exe -C "Expand-Archive -Force jdk.zip -DestinationPath C:\\jdk"
+  script:
+    - SE_GIT_URL="https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${SWING_EVOLVE_PROJECT_PATH}.git"
+    # JAVA_HOME + PATH per powershell call (each -C is a fresh shell); gradle piped through Out-Host
+    # (its console probe fails under powershell from this shell) and its exit code propagated.
+    # The job shell is WSL, and its environment does not reach powershell.exe (no WSLENV): every
+    # value Gradle reads is set inside the call, CI_JOB_TOKEN included — without it the private
+    # registry answers 401. stageSwingEvolveJar first, so that fails in seconds, not after the clients.
+    - >-
+      powershell.exe -C "\$env:JAVA_HOME='C:\\jdk\\jdk-22.0.2+9'; \$env:PATH='c:\\flutter\\bin;'+\$env:JAVA_HOME+'\\bin;'+\$env:PATH;
+      \$env:ORG_GRADLE_PROJECT_swingEvolveGitUrl='$SE_GIT_URL';
+      \$env:ORG_GRADLE_PROJECT_swingEvolveVersion='$SWING_EVOLVE_VERSION';
+      \$env:ORG_GRADLE_PROJECT_swingEvolveRef='$SWING_EVOLVE_REF';
+      \$env:CI_JOB_TOKEN='$CI_JOB_TOKEN';
+      \$null | .\\gradlew.bat :ewt.api:stageSwingEvolveJar :ewt.api:ewtSwingEvolveJar -PswingEvolvePlatform=windows-x86_64 -DskipFlutterBuild --no-daemon 2>&1 | Out-Host; exit \$LASTEXITCODE"
+  artifacts:
+    paths:
+      - ewt.api/build/libs/ewt-swing-evolve-*-windows-x86_64.jar
+    expire_in: 1 week
+
+# Headless smoke of the PRODUCTION shape (RUNNING.md "Production consumption"): the plain
+# swing-evolve jar as -javaagent and the ewt-swing-evolve jar on the class path, nothing else — the
+# agent unpacks and starts the client the jar carries. Passes when the region driver logs the
+# client's subtree request: only the COMBINED client's mount sends it, so it proves the right client
+# started, connected over comm and mounted the ForeignRegion. A gate of both publishes.
+ewt_swing_evolve_smoke:
+  stage: build
+  image: $FLUTTER_IMAGE_TAG
+  needs:
+    - resolve_swing_evolve_ref
+    - ewt_swing_evolve_build
+  rules: !reference [.swing_evolve_rules, rules]
+  script:
+    - command -v xvfb-run >/dev/null || (apt-get update && apt-get install -y xvfb) || true
+    - AGENT="ewt.api/build/libs/swing-evolve-$SWING_EVOLVE_VERSION.jar"
+    - CP="$(ls ewt.api/build/libs/ewt-swing-evolve-*-linux-x86_64.jar):$(ls ewt.api/build/libs/ewt-swing-evolve-samples-*.jar)"
+    - |
+      xvfb-run -a java -javaagent:"$AGENT" -Ddev.equo.ewt.swingevolve.trace=true \
+        -cp "$CP" dev.equo.ewt.swingevolve.SwingEvolveSample > smoke.log 2>&1 &
+      PID=$!
+      for i in $(seq 1 120); do
+        grep -q "client requested the subtree" smoke.log && break
+        kill -0 "$PID" 2>/dev/null || break
+        sleep 1
+      done
+      kill "$PID" 2>/dev/null || true
+    - tail -n 40 smoke.log || true
+    - 'grep -q "client requested the subtree" smoke.log || { echo "SMOKE FAILED - no subtree request from the combined client"; exit 1; }'
+    - >-
+      grep -qE "subtree publish failed|rebuild failed|ServiceConfigurationError|UnsatisfiedLinkError|SIGSEGV|Aborted"
+      smoke.log && { echo "SMOKE FAILED - error marker in log"; exit 1; } || true
+    - 'echo "SMOKE OK - combined client started from the jar and mounted the EWT region."'
+  artifacts:
+    when: always
+    paths:
+      - smoke.log
+    expire_in: 1 week
+
 # =============================================================================
 # DEPLOY STAGE
 # =============================================================================
@@ -1233,6 +1494,83 @@ ewt_evolve_p2:
       dotenv: evolve-pin.env
     expire_in: 1 week
 
+# Assemble the ewt-swing-evolve p2 repository (ewt-swing-evolve-p2/, ADR-0012): the four platform
+# bundles + swing-evolve wrapped as dev.equo.swing.evolve at the exact version (there is no
+# swing-evolve p2 to require). Same Eclipse p2 publisher apps as ewt_evolve_p2, OS-agnostic, so one
+# Linux job assembles it from every platform's jar. All four platforms are required.
+ewt_swing_evolve_p2:
+  stage: deploy
+  image: $FLUTTER_IMAGE_TAG
+  needs:
+    - resolve_swing_evolve_ref
+    - ewt_swing_evolve_build
+    - ewt_swing_evolve_build:macos
+    - ewt_swing_evolve_build:windows
+    - ewt_swing_evolve_smoke
+  rules: !reference [.swing_evolve_rules, rules]
+  variables:
+    ECLIPSE_HOME: ""
+    ECLIPSE_PLATFORM_URL: "https://download.eclipse.org/eclipse/downloads/drops4/R-4.33-202409030240/eclipse-platform-4.33-linux-gtk-x86_64.tar.gz"
+  script:
+    - >-
+      if [ -z "$ECLIPSE_HOME" ]; then
+        curl -fsSL "$ECLIPSE_PLATFORM_URL" -o eclipse.tar.gz && tar xzf eclipse.tar.gz && export ECLIPSE_HOME="$PWD/eclipse";
+      fi
+    - |
+      for P in linux-x86_64 macos-aarch64 macos-x86_64 windows-x86_64; do
+        ls ewt.api/build/libs/ewt-swing-evolve-*-$P.jar >/dev/null 2>&1 || { echo "no $P jar"; exit 1; }
+      done
+    - >-
+      ./gradlew -p ewt-swing-evolve-p2 assembleP2
+      -PewtSwingEvolveJarsDir="$PWD/ewt.api/build/libs"
+      -PswingEvolveJar="$PWD/ewt.api/build/libs/swing-evolve-$SWING_EVOLVE_VERSION.jar"
+      -PeclipseHome="$ECLIPSE_HOME" --no-daemon
+  artifacts:
+    paths:
+      - ewt-swing-evolve-p2/build/p2-repo/
+    expire_in: 1 week
+
+# Publishes dev.equo:ewt-swing-evolve:<ewtVersion>:<platform> (four classifiers) to this project's
+# Maven registry from the jars the build jobs made (no rebuild; the publication takes the file). Its
+# POM pins the exact swing-evolve. Signed like ewt-evolve (JAR_SIGN_URL). The registry accepts a
+# second upload of a version, so a platform already there is skipped, never replaced: a retry after a
+# partial publish finishes it. Refuses a pipeline built against an overridden swing-evolve.
+publish_ewt_swing_evolve:
+  stage: deploy
+  image: $FLUTTER_IMAGE_TAG
+  needs:
+    - resolve_swing_evolve_ref
+    - ewt_swing_evolve_build
+    - ewt_swing_evolve_build:macos
+    - ewt_swing_evolve_build:windows
+    - ewt_swing_evolve_smoke
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: true
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
+  script:
+    - 'test "$SWING_EVOLVE_PUBLISHABLE" = true || { echo "Built against an overridden swing-evolve ($SWING_EVOLVE_VERSION @ $SWING_EVOLVE_REF): not publishing"; exit 1; }'
+    - EWT_VERSION=$(sed -n 's/^version=//p' gradle.properties | tr -d '[:space:]')
+    - >-
+      if [ -n "$JAR_SIGN_URL" ] && [ "$SKIP_SIGN" != "true" ]; then
+        for jar in ewt.api/build/libs/ewt-swing-evolve-$EWT_VERSION-*.jar; do
+          echo "Signing $jar via signing service...";
+          curl -fsS -F "file=@${jar}" "$JAR_SIGN_URL" -o "${jar}.signed" && mv "${jar}.signed" "$jar";
+        done;
+      else echo "Skipping JAR signing (JAR_SIGN_URL not set or SKIP_SIGN=true)"; fi
+    - |
+      for P in linux-x86_64 macos-aarch64 macos-x86_64 windows-x86_64; do
+        URL="$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/maven/dev/equo/ewt-swing-evolve/$EWT_VERSION/ewt-swing-evolve-$EWT_VERSION-$P.jar"
+        if curl -fsS -o /dev/null -H "JOB-TOKEN: $CI_JOB_TOKEN" "$URL"; then
+          echo "dev.equo:ewt-swing-evolve:$EWT_VERSION:$P is already published: skipped"; continue
+        fi
+        ./gradlew :ewt.api:publishEwtSwingEvolvePublicationToGitlabRepository \
+          -PswingEvolveVersion="$SWING_EVOLVE_VERSION" -PswingEvolvePlatform=$P --no-daemon
+      done
+
 # =============================================================================
 # RELEASE STAGE
 # =============================================================================
@@ -1325,6 +1663,33 @@ trigger_poc_refresh_without_ewt:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "pipeline" && $EVOLVE_RELEASE_VERSION && $PUBLISH_CHANNEL == null'
       when: on_failure
+
+# Publish the ewt-swing-evolve p2 to <bucket>/<swingEvolveVersion>/p2 and <bucket>/latest/p2, served
+# at https://dl.equo.dev/ewt/ewt-swing-evolve/{<version>,latest}/p2. A failed build never reaches
+# this job; a pipeline built against an overridden swing-evolve never moves latest/. Reuses
+# .gcs_upload's gcloud auth.
+publish_ewt_swing_evolve_p2:
+  extends: .gcs_upload
+  stage: release
+  needs:
+    - resolve_swing_evolve_ref
+    - ewt_swing_evolve_p2
+  variables:
+    P2_BUCKET: "gs://equo-ewt/ewt-swing-evolve"   # served at https://dl.equo.dev/ewt/ewt-swing-evolve
+  script:
+    - 'test "$SWING_EVOLVE_PUBLISHABLE" = true || { echo "Built against an overridden swing-evolve ($SWING_EVOLVE_VERSION @ $SWING_EVOLVE_REF): not publishing"; exit 1; }'
+    - REPO="ewt-swing-evolve-p2/build/p2-repo"
+    - test -d "$REPO" || { echo "no p2 repo (assembly skipped?)"; exit 1; }
+    - echo "== publishing → $P2_BUCKET/{$SWING_EVOLVE_VERSION,latest}/p2 =="
+    - gsutil -m -h "Cache-Control:no-cache" rsync -r -d "$REPO" "$P2_BUCKET/$SWING_EVOLVE_VERSION/p2"
+    - gsutil -m -h "Cache-Control:no-cache" rsync -r -d "$REPO" "$P2_BUCKET/latest/p2"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: true
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
 
 # =============================================================================
 # RELEASE STAGE (cont.)

@@ -626,6 +626,12 @@ if (swingEvolveVersion != null) {
         val archive = seStaging.map { it.file("client/client.tar.gz") }
         val out = seStaging.map { it.file("client/client.properties") }
         inputs.file(archive)
+        // What the file says beyond the archive: the universal macOS client is packed twice, once per
+        // arch label, and the second pack must not reuse the first one's platform= and id=.
+        inputs.property("platform", sePlatform)
+        inputs.property("swingEvolveVersion", seVersion)
+        inputs.property("ewtVersion", project.version.toString())
+        inputs.file(seStaging.map { it.file("provenance.properties") })
         outputs.file(out)
         doLast {
             val digest = MessageDigest.getInstance("SHA-256").digest(archive.get().asFile.readBytes())
@@ -699,6 +705,14 @@ if (swingEvolveVersion != null) {
                 for (need in listOf("dev/equo/swing/client/client.tar.gz", "dev/equo/swing/client/client.properties",
                         "dev/equo/swing/web/index.html", "dev/equo/ewt/swingevolve/EwtSwingRegion.class"))
                     if (jar.getEntry(need) == null) throw GradleException("ewt-swing-evolve is missing $need")
+                // CI passes the git URL with a job token in it (-PswingEvolveGitUrl): it must never
+                // reach what ships. client.properties is the one entry that records where pub resolved from.
+                val secret = Regex("""^https?://([^@/]+)@""").find(seGitUrl)?.groupValues?.get(1)
+                if (secret != null) {
+                    val props = jar.getInputStream(jar.getEntry("dev/equo/swing/client/client.properties"))
+                        .bufferedReader().readText()
+                    if (props.contains(secret)) throw GradleException("client.properties carries the git credentials")
+                }
             }
         }
     }
@@ -709,6 +723,17 @@ if (swingEvolveVersion != null) {
         group = "swing-evolve"
         archiveBaseName.set("ewt-swing-evolve-samples")
         from(sourceSets["swingevolve"].output.classesDirs) { include("**/*Sample.class", "**/*Sample$*.class") }
+    }
+
+    // The plain swing-evolve jar this build resolved (the -javaagent of the production recipe), next
+    // to ours as build/libs/swing-evolve-<v>.jar: CI's smoke launches with it and ewt-swing-evolve-p2
+    // wraps it (-PswingEvolveJar), so neither resolves the private registry again.
+    tasks.register<Copy>("stageSwingEvolveJar") {
+        group = "swing-evolve"
+        description = "Copy the resolved dev.equo.swing:swing-evolve:$seVersion jar into build/libs."
+        from(swingEvolveJars)
+        into(layout.buildDirectory.dir("libs"))
+        rename { "swing-evolve-$seVersion.jar" }
     }
 
     publishing {

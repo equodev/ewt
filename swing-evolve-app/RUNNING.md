@@ -46,6 +46,9 @@ those itself. JDK 21 or newer, including 22+. The jar has no FFM provider, so EW
 
 ### Building the artifact
 
+CI builds and publishes it (ADR-0012, *CI* and *Release pin*) against the swing-evolve release named
+in `../swing-evolve.properties`, which swing-evolve's release moves. Locally:
+
 ```bash
 # swing-evolve from its registry (private: -PswingEvolveToken=<PAT read_api> or SWING_EVOLVE_TOKEN),
 # or, for an unreleased swing-evolve branch, `./gradlew :dist:publishToMavenLocal` there first and
