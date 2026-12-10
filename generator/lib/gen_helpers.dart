@@ -93,6 +93,24 @@ String? _valueCallbackJavaType(DartType t) {
   return null;
 }
 
+// A pointer callback takes one PointerEvent subtype and returns void (PointerEnterEventListener,
+// PointerDownEventListener, ...). Returns the event's class name, which is also its Java class name,
+// else null. Resolves through a typedef alias when present.
+String? _pointerEventCallbackType(DartType t) {
+  FunctionType? ft;
+  if (t is FunctionType) {
+    ft = t;
+  } else if (t.alias != null && t.alias!.element.aliasedType is FunctionType) {
+    ft = t.alias!.element.aliasedType as FunctionType;
+  }
+  if (ft == null || ft.formalParameters.length != 1 || ft.returnType is! VoidType) return null;
+  final at = ft.formalParameters.first.type;
+  if (at is! InterfaceType) return null;
+  final isPointerEvent = at.element.name == 'PointerEvent' ||
+      at.element.allSupertypes.any((s) => s.element.name == 'PointerEvent');
+  return isPointerEvent ? at.element.name : null;
+}
+
 /// Coerces the browser-supplied callback arg (an Object read off the JSON payload) to the known
 /// Java value type. Bool/String arrive as their boxed type and cast directly; a JSON number can
 /// arrive as any Number subtype (Integer, Long, Double, BigDecimal depending on the parser), so

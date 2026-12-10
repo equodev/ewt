@@ -27,6 +27,7 @@ class JsonToDart extends SerializeStrategy {
       if (custom != null) return custom;
       if (_isZeroArgCallback(t)) return 'ewtWireCallback($read)';
       if (_valueCallbackJavaType(t) != null) return 'ewtWireValueCallback($read)';
+      if (_pointerEventCallbackType(t) != null) return 'ewtWirePointerCallback($read)';
       return '([Object? a, Object? b, Object? c]) {}';
     }
     if (t is InterfaceType && t.element.name == 'BuildContext') {

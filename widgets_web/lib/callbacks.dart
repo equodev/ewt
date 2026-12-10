@@ -23,6 +23,26 @@ void Function(dynamic) ewtWireValueCallback(Object? id) {
   return (v) => sink(id, [v]);
 }
 
+// Pointer callback: sends [id, fields], the fields Java's PointerEvent exposes. Typed on the
+// PointerEvent base so it is assignable to every PointerXxxEventListener. A no-op when there is no
+// id or sink.
+void Function(PointerEvent) ewtWirePointerCallback(Object? id) {
+  final sink = ewtActiveCallbackSink;
+  if (id is! int || sink == null) return (_) {};
+  return (e) => sink(id, [ewtPointerEventFields(e)]);
+}
+
+Map<String, Object> ewtPointerEventFields(PointerEvent e) => {
+      'position': [e.position.dx, e.position.dy],
+      'delta': [e.delta.dx, e.delta.dy],
+      'pointer': e.pointer,
+      'buttons': e.buttons,
+      'down': e.down,
+      'pressure': e.pressure,
+      'distance': e.distance,
+      'size': e.size,
+    };
+
 // The region's BuildContext, bound during the synchronous decode so context-resolving decoders
 // (e.g. themeOf -> Theme.of(context)) resolve against the real widget tree.
 BuildContext? ewtActiveBuildContext;

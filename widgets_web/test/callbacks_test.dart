@@ -1,4 +1,5 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart' show PointerHoverEventListener;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgets_web/widgets_web.dart';
 
@@ -30,9 +31,35 @@ void main() {
     expect(calls, [const [], ['hi']]);
   });
 
+  test('ewtWirePointerCallback sends the id with the event fields', () {
+    final calls = <List<Object?>>[];
+    ewtActiveCallbackSink = (id, args) => calls.add([id, args]);
+    final PointerHoverEventListener onHover = ewtWirePointerCallback(5);
+    onHover(const PointerHoverEvent(
+        position: Offset(12.5, 30), delta: Offset(1, -2), pointer: 3, buttons: 1, size: 0.25));
+    expect(calls, [
+      [
+        5,
+        [
+          {
+            'position': [12.5, 30.0],
+            'delta': [1.0, -2.0],
+            'pointer': 3,
+            'buttons': 1,
+            'down': false,
+            'pressure': 0.0,
+            'distance': 0.0,
+            'size': 0.25,
+          }
+        ]
+      ]
+    ]);
+  });
+
   test('non-int id yields inert no-ops (no throw)', () {
     ewtActiveCallbackSink = (_, __) => fail('must not fire');
     expect(() => ewtWireCallback(null)(), returnsNormally);
     expect(() => ewtWireValueCallback(null)('x'), returnsNormally);
+    expect(() => ewtWirePointerCallback(null)(const PointerEnterEvent()), returnsNormally);
   });
 }
