@@ -399,6 +399,21 @@ Future<void> main() async {
         expect(java, contains('callbacks.put(__cb_$key'));
       });
     }
+
+    test('every pointer factory a site calls is emitted, overriding each PointerEvent getter', () {
+      final java = genFor('MouseRegion').ctx.javaSerializer.toString();
+      final events = webPointerEventsJava(pointerTypes.webPointerEvents,
+          pointerWidgets.firstWhere((w) => w.name == 'PointerEventMethods'));
+      final called = RegExp(r'EwtWebPointerEvents\.(\w+)\(v\)').allMatches(java).map((m) => m[1]!).toSet();
+      expect(called, {'pointerEnterEvent', 'pointerExitEvent', 'pointerHoverEvent'});
+      for (final f in called) {
+        expect(events, contains(' $f(Object payload)'));
+      }
+      for (final g in ['position', 'delta', 'pointer', 'buttons', 'down', 'pressure', 'distance', 'size']) {
+        expect(RegExp('@Override public \\w+ $g\\(\\) \\{ return f\\.\\w+\\("$g"\\); \\}').allMatches(events).length,
+            called.length, reason: g);
+      }
+    });
   });
 
   // No top-level Generation.gen() smoke test: gen() calls WidgetGen.write()

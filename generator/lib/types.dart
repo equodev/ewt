@@ -14,6 +14,8 @@ class Types {
   Set<DartType> unsupportedTypes = {};
   Set<DartType> requiredTypes = {};
   Set<CallbackTypeDef> typeDefs = {};
+  /// PointerEvent subtypes a web-wired callback receives; each gets an EwtWebPointerEvents factory.
+  Set<String> webPointerEvents = {};
   Iterable<ClassElement> widgets;
   ClassElement? widgetElement;
   late List<TypeHandler> handlers;

@@ -111,6 +111,44 @@ String? _pointerEventCallbackType(DartType t) {
   return isPointerEvent ? at.element.name : null;
 }
 
+/// EwtWebPointerEvents.java: one factory per type in [events], whose event overrides every getter
+/// of [pointerEventMethods] (PointerEventMethods) to read the browser's field of the same name.
+String webPointerEventsJava(Set<String> events, ClassElement? pointerEventMethods) {
+  if (events.isNotEmpty && pointerEventMethods == null) {
+    throw StateError('web pointer callbacks need PointerEventMethods in the generation index');
+  }
+  final getters = StringBuffer();
+  for (final m in pointerEventMethods?.methods.where((m) => m.isStatic && m.isPublic) ?? const <MethodElement>[]) {
+    final t = m.returnType;
+    final (javaType, read) = switch (t) {
+      _ when t.isDartCoreInt => ('int', 'integer'),
+      _ when t.isDartCoreDouble => ('double', 'number'),
+      _ when t.isDartCoreBool => ('boolean', 'bool'),
+      InterfaceType(element: InterfaceElement(name: 'Offset')) => ('Offset', 'offset'),
+      _ => throw StateError('PointerEvent.${m.name}: no web field for ${t.getDisplayString()}'),
+    };
+    getters.writeln('      @Override public $javaType ${m.name}() { return f.$read("${m.name}"); }');
+  }
+  final buf = StringBuffer()
+    ..writeln('package dev.equo.ewt;')
+    ..writeln()
+    ..writeln('/** Pointer events for web-mode callbacks, built from the fields the browser sends. */')
+    ..writeln('public final class EwtWebPointerEvents {')
+    ..writeln('  private EwtWebPointerEvents() {}');
+  for (final e in events.toList()..sort()) {
+    buf
+      ..writeln()
+      ..writeln('  public static $e ${e[0].toLowerCase()}${e.substring(1)}(Object payload) {')
+      ..writeln('    EwtWebPointerFields f = new EwtWebPointerFields(payload);')
+      ..writeln('    return new $e() {')
+      ..write(getters)
+      ..writeln('    };')
+      ..writeln('  }');
+  }
+  buf.writeln('}');
+  return buf.toString();
+}
+
 /// Coerces the browser-supplied callback arg (an Object read off the JSON payload) to the known
 /// Java value type. Bool/String arrive as their boxed type and cast directly; a JSON number can
 /// arrive as any Number subtype (Integer, Long, Double, BigDecimal depending on the parser), so

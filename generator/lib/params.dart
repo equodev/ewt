@@ -228,6 +228,7 @@ class Params {
       if (pe != null) {
         // Pointer callback: the browser sends the event's fields; EwtWebPointerEvents rebuilds a
         // Java event of the declared type that carries them.
+        types.webPointerEvents.add(pe);
         final make = 'EwtWebPointerEvents.${pe[0].toLowerCase()}${pe.substring(1)}(v)';
         if (param.isOptional) {
           return 'if ($name.isPresent()) { int __cb_$key = nextCallbackId++; p.put("$key", __cb_$key); java.util.function.Consumer<$pe> __h_$key = $name.get(); callbacks.put(__cb_$key, (java.util.function.Consumer<Object>)(v -> __h_$key.accept($make))); }';
