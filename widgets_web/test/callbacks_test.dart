@@ -34,7 +34,7 @@ void main() {
   test('ewtWirePointerCallback sends the id with the event fields', () {
     final calls = <List<Object?>>[];
     ewtActiveCallbackSink = (id, args) => calls.add([id, args]);
-    final PointerHoverEventListener onHover = ewtWirePointerCallback(5);
+    final PointerHoverEventListener onHover = ewtWirePointerCallback(5)!;
     onHover(const PointerHoverEvent(
         position: Offset(12.5, 30), delta: Offset(1, -2), pointer: 3, buttons: 1, size: 0.25));
     expect(calls, [
@@ -60,6 +60,10 @@ void main() {
     ewtActiveCallbackSink = (_, __) => fail('must not fire');
     expect(() => ewtWireCallback(null)(), returnsNormally);
     expect(() => ewtWireValueCallback(null)('x'), returnsNormally);
-    expect(() => ewtWirePointerCallback(null)(const PointerEnterEvent()), returnsNormally);
+  });
+
+  test('an unset pointer callback (non-int id) decodes to null', () {
+    ewtActiveCallbackSink = (_, __) => fail('must not fire');
+    expect(ewtWirePointerCallback(null), isNull);
   });
 }

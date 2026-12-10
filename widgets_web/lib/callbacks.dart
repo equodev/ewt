@@ -24,11 +24,12 @@ void Function(dynamic) ewtWireValueCallback(Object? id) {
 }
 
 // Pointer callback: sends [id, fields], the fields Java's PointerEvent exposes. Typed on the
-// PointerEvent base so it is assignable to every PointerXxxEventListener. A no-op when there is no
-// id or sink.
-void Function(PointerEvent) ewtWirePointerCallback(Object? id) {
+// PointerEvent base so it is assignable to every PointerXxxEventListener. Null when Java sent no
+// id (the callback is unset), so the widget keeps its default as on desktop; a no-op with no sink.
+void Function(PointerEvent)? ewtWirePointerCallback(Object? id) {
+  if (id is! int) return null;
   final sink = ewtActiveCallbackSink;
-  if (id is! int || sink == null) return (_) {};
+  if (sink == null) return (_) {};
   return (e) => sink(id, [ewtPointerEventFields(e)]);
 }
 
