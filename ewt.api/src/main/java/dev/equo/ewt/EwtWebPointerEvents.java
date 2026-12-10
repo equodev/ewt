@@ -121,20 +121,20 @@ public final class EwtWebPointerEvents {
 
   /**
    * Offsets minted by their own serializer, so one kept and passed to a later build serializes as
-   * {@code Offset(dx, dy)} (see {@link SerializingWidgetConstructors#node}).
+   * {@code Offset(dx, dy)} (see {@link SerializingWidgetConstructors#node}). Thread-local: the
+   * JVM-wide {@code NativeObj.Base.factories} that other sessions read is never written.
    */
   private static Offset[] valueOffsets(double... xy) {
-    synchronized (EwtWebCapture.class) {
-      WidgetConstructors prev = NativeObj.Base.factories;
-      SerializingWidgetConstructors ser = new SerializingWidgetConstructors();
-      NativeObj.Base.factories = ser;
-      try {
-        Offset[] out = new Offset[xy.length / 2];
-        for (int i = 0; i < out.length; i++) out[i] = new ValueOffset(xy[2 * i], xy[2 * i + 1]);
-        return out;
-      } finally {
-        NativeObj.Base.factories = prev;
-      }
+    SerializingWidgetConstructors ser = new SerializingWidgetConstructors();
+    WidgetConstructors prev = NativeObj.Base.mintingOverride.get();
+    NativeObj.Base.mintingOverride.set(ser);
+    try {
+      Offset[] out = new Offset[xy.length / 2];
+      for (int i = 0; i < out.length; i++) out[i] = new ValueOffset(ser, xy[2 * i], xy[2 * i + 1]);
+      return out;
+    } finally {
+      if (prev == null) NativeObj.Base.mintingOverride.remove();
+      else NativeObj.Base.mintingOverride.set(prev);
     }
   }
 
@@ -142,10 +142,10 @@ public final class EwtWebPointerEvents {
     private final double dx;
     private final double dy;
 
-    ValueOffset(double dx, double dy) {
+    ValueOffset(SerializingWidgetConstructors ser, double dx, double dy) {
       this.dx = dx;
       this.dy = dy;
-      this.id = factories.offsetOffset(dx, dy);
+      this.id = ser.offsetOffset(dx, dy);
     }
 
     @Override public double dx() { return dx; }

@@ -86,17 +86,25 @@ public interface NativeObj {
         // java-11 split: resolve the active impl foreign-free — FFM on java>=22 (via ServiceLoader),
         // else the comm/serializing impl. The core never references the FFM class directly.
         static volatile WidgetConstructors factories = Bootstrap.resolve();
+        // This thread's minting factory, read before {@link #factories}: lets a thread mint value
+        // objects for itself without writing the JVM-wide field that other sessions read.
+        static final ThreadLocal<WidgetConstructors> mintingOverride = new ThreadLocal<>();
         int id;
         // The factory that minted {@link #id}: ids are only meaningful to the factory that issued
         // them. Every generated builder calls the factory and wraps the id in the same expression,
         // so the factory active while this object is constructed is that one. A serializing capture
         // reads it to find the node of an object built outside it (a static constant, a state field
         // kept across rebuilds) instead of reading the id against its own numbering.
-        final transient WidgetConstructors mintedBy = factories;
+        final transient WidgetConstructors mintedBy = minter();
         // java-11 split: the FFM-mode native struct for this widget (a java.lang.foreign.MemorySegment),
         // held as Object so the core stays foreign-free. Null on the comm path. Read-back getters hand it
         // to the FFM impl, which casts it back and reads the field. GC'd with the widget — no central map.
         Object nativeStruct;
+
+        private static WidgetConstructors minter() {
+            WidgetConstructors own = mintingOverride.get();
+            return own != null ? own : factories;
+        }
 
         public int getId() {
             return id;
