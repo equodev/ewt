@@ -3266,9 +3266,9 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (maxScale.isPresent()) { p.put("maxScale", maxScale.getAsDouble()); }
     if (minScale.isPresent()) { p.put("minScale", minScale.getAsDouble()); }
     if (interactionEndFrictionCoefficient.isPresent()) { p.put("interactionEndFrictionCoefficient", interactionEndFrictionCoefficient.getAsDouble()); }
-    if (onInteractionEnd != null) { p.put("onInteractionEnd", nextCallbackId++); }
-    if (onInteractionStart != null) { p.put("onInteractionStart", nextCallbackId++); }
-    if (onInteractionUpdate != null) { p.put("onInteractionUpdate", nextCallbackId++); }
+    if (onInteractionEnd.isPresent()) { p.put("onInteractionEnd", nextCallbackId++); }
+    if (onInteractionStart.isPresent()) { p.put("onInteractionStart", nextCallbackId++); }
+    if (onInteractionUpdate.isPresent()) { p.put("onInteractionUpdate", nextCallbackId++); }
     panEnabled.ifPresent(v -> p.put("panEnabled", v));
     scaleEnabled.ifPresent(v -> p.put("scaleEnabled", v));
     if (scaleFactor.isPresent()) { p.put("scaleFactor", scaleFactor.getAsDouble()); }
@@ -3289,19 +3289,19 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     axis.ifPresent(v -> p.put("axis", v.ordinal()));
     childWhenDragging.ifPresent(v -> p.put("childWhenDragging", node(v)));
     feedbackOffset.ifPresent(v -> p.put("feedbackOffset", node(v)));
-    if (dragAnchorStrategy != null) { p.put("dragAnchorStrategy", nextCallbackId++); }
+    if (dragAnchorStrategy.isPresent()) { p.put("dragAnchorStrategy", nextCallbackId++); }
     affinity.ifPresent(v -> p.put("affinity", v.ordinal()));
     if (maxSimultaneousDrags.isPresent()) { p.put("maxSimultaneousDrags", maxSimultaneousDrags.getAsInt()); }
     if (onDragStarted.isPresent()) { int __cb_onDragStarted = nextCallbackId++; p.put("onDragStarted", __cb_onDragStarted); callbacks.put(__cb_onDragStarted, onDragStarted.get()); }
-    if (onDragUpdate != null) { p.put("onDragUpdate", nextCallbackId++); }
-    if (onDraggableCanceled != null) { p.put("onDraggableCanceled", nextCallbackId++); }
-    if (onDragEnd != null) { p.put("onDragEnd", nextCallbackId++); }
+    if (onDragUpdate.isPresent()) { p.put("onDragUpdate", nextCallbackId++); }
+    if (onDraggableCanceled.isPresent()) { p.put("onDraggableCanceled", nextCallbackId++); }
+    if (onDragEnd.isPresent()) { p.put("onDragEnd", nextCallbackId++); }
     if (onDragCompleted.isPresent()) { int __cb_onDragCompleted = nextCallbackId++; p.put("onDragCompleted", __cb_onDragCompleted); callbacks.put(__cb_onDragCompleted, onDragCompleted.get()); }
     ignoringFeedbackSemantics.ifPresent(v -> p.put("ignoringFeedbackSemantics", v));
     ignoringFeedbackPointer.ifPresent(v -> p.put("ignoringFeedbackPointer", v));
     rootOverlay.ifPresent(v -> p.put("rootOverlay", v));
     hitTestBehavior.ifPresent(v -> p.put("hitTestBehavior", v.ordinal()));
-    if (allowedButtonsFilter != null) { p.put("allowedButtonsFilter", nextCallbackId++); }
+    if (allowedButtonsFilter.isPresent()) { p.put("allowedButtonsFilter", nextCallbackId++); }
     record(id, "draggableDraggable", p);
     return id;
   }
@@ -3312,12 +3312,12 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     Widget __child = builder.apply(EwtWebCapture.stubContext(), java.util.List.of(), java.util.List.of());
     p.put("child", node(__child));
-    if (onWillAccept != null) { p.put("onWillAccept", nextCallbackId++); }
-    if (onWillAcceptWithDetails != null) { p.put("onWillAcceptWithDetails", nextCallbackId++); }
-    if (onAccept != null) { p.put("onAccept", nextCallbackId++); }
-    if (onAcceptWithDetails != null) { p.put("onAcceptWithDetails", nextCallbackId++); }
-    if (onLeave != null) { p.put("onLeave", nextCallbackId++); }
-    if (onMove != null) { p.put("onMove", nextCallbackId++); }
+    if (onWillAccept.isPresent()) { p.put("onWillAccept", nextCallbackId++); }
+    if (onWillAcceptWithDetails.isPresent()) { p.put("onWillAcceptWithDetails", nextCallbackId++); }
+    if (onAccept.isPresent()) { p.put("onAccept", nextCallbackId++); }
+    if (onAcceptWithDetails.isPresent()) { p.put("onAcceptWithDetails", nextCallbackId++); }
+    if (onLeave.isPresent()) { p.put("onLeave", nextCallbackId++); }
+    if (onMove.isPresent()) { p.put("onMove", nextCallbackId++); }
     hitTestBehavior.ifPresent(v -> p.put("hitTestBehavior", v.ordinal()));
     record(id, "dragTargetDragTarget", p);
     return id;
@@ -3328,7 +3328,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("tag", node(tag));
-    if (flightShuttleBuilder != null) { p.put("flightShuttleBuilder", nextCallbackId++); }
+    if (flightShuttleBuilder.isPresent()) { p.put("flightShuttleBuilder", nextCallbackId++); }
     transitionOnUserGestures.ifPresent(v -> p.put("transitionOnUserGestures", v));
     curve.ifPresent(v -> p.put("curve", node(v)));
     reverseCurve.ifPresent(v -> p.put("reverseCurve", node(v)));
@@ -3346,8 +3346,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     reverseDuration.ifPresent(v -> p.put("reverseDuration", node(v)));
     switchInCurve.ifPresent(v -> p.put("switchInCurve", node(v)));
     switchOutCurve.ifPresent(v -> p.put("switchOutCurve", node(v)));
-    if (transitionBuilder != null) { p.put("transitionBuilder", nextCallbackId++); }
-    if (layoutBuilder != null) { p.put("layoutBuilder", nextCallbackId++); }
+    if (transitionBuilder.isPresent()) { p.put("transitionBuilder", nextCallbackId++); }
+    if (layoutBuilder.isPresent()) { p.put("layoutBuilder", nextCallbackId++); }
     record(id, "animatedSwitcherAnimatedSwitcher", p);
     return id;
   }
@@ -5743,10 +5743,10 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public int actionIconThemeDataActionIconThemeData(Optional<Function<BuildContext, Widget>> backButtonIconBuilder, Optional<Function<BuildContext, Widget>> closeButtonIconBuilder, Optional<Function<BuildContext, Widget>> drawerButtonIconBuilder, Optional<Function<BuildContext, Widget>> endDrawerButtonIconBuilder) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    if (backButtonIconBuilder != null) { p.put("backButtonIconBuilder", nextCallbackId++); }
-    if (closeButtonIconBuilder != null) { p.put("closeButtonIconBuilder", nextCallbackId++); }
-    if (drawerButtonIconBuilder != null) { p.put("drawerButtonIconBuilder", nextCallbackId++); }
-    if (endDrawerButtonIconBuilder != null) { p.put("endDrawerButtonIconBuilder", nextCallbackId++); }
+    if (backButtonIconBuilder.isPresent()) { p.put("backButtonIconBuilder", nextCallbackId++); }
+    if (closeButtonIconBuilder.isPresent()) { p.put("closeButtonIconBuilder", nextCallbackId++); }
+    if (drawerButtonIconBuilder.isPresent()) { p.put("drawerButtonIconBuilder", nextCallbackId++); }
+    if (endDrawerButtonIconBuilder.isPresent()) { p.put("endDrawerButtonIconBuilder", nextCallbackId++); }
     record(id, "actionIconThemeDataActionIconThemeData", p);
     return id;
   }
@@ -7220,7 +7220,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     drawerBarrierDismissible.ifPresent(v -> p.put("drawerBarrierDismissible", v));
     extendBodyBehindAppBar.ifPresent(v -> p.put("extendBodyBehindAppBar", v));
     drawerScrimColor.ifPresent(v -> p.put("drawerScrimColor", node(v)));
-    if (bottomSheetScrimBuilder != null) { p.put("bottomSheetScrimBuilder", nextCallbackId++); }
+    if (bottomSheetScrimBuilder.isPresent()) { p.put("bottomSheetScrimBuilder", nextCallbackId++); }
     if (drawerEdgeDragWidth.isPresent()) { p.put("drawerEdgeDragWidth", drawerEdgeDragWidth.getAsDouble()); }
     drawerEnableOpenDragGesture.ifPresent(v -> p.put("drawerEnableOpenDragGesture", v));
     endDrawerEnableOpenDragGesture.ifPresent(v -> p.put("endDrawerEnableOpenDragGesture", v));
@@ -7252,9 +7252,9 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     home.ifPresent(v -> p.put("home", node(v)));
     initialRoute.ifPresent(v -> p.put("initialRoute", v));
-    if (builder != null) { p.put("builder", nextCallbackId++); }
+    if (builder.isPresent()) { p.put("builder", nextCallbackId++); }
     title.ifPresent(v -> p.put("title", v));
-    if (onGenerateTitle != null) { p.put("onGenerateTitle", nextCallbackId++); }
+    if (onGenerateTitle.isPresent()) { p.put("onGenerateTitle", nextCallbackId++); }
     color.ifPresent(v -> p.put("color", node(v)));
     theme.ifPresent(v -> p.put("theme", node(v)));
     darkTheme.ifPresent(v -> p.put("darkTheme", node(v)));
@@ -7278,9 +7278,9 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public int materialAppRouter(Optional<BiFunction<BuildContext, Widget, Widget>> builder, Optional<String> title, Optional<Function<BuildContext, String>> onGenerateTitle, Optional<Color> color, Optional<ThemeData> theme, Optional<ThemeData> darkTheme, Optional<ThemeData> highContrastTheme, Optional<ThemeData> highContrastDarkTheme, Optional<ThemeMode> themeMode, Optional<Duration> themeAnimationDuration, Optional<Curve> themeAnimationCurve, Optional<Boolean> debugShowMaterialGrid, Optional<Boolean> showPerformanceOverlay, Optional<Boolean> checkerboardRasterCacheImages, Optional<Boolean> checkerboardOffscreenLayers, Optional<Boolean> showSemanticsDebugger, Optional<Boolean> debugShowCheckedModeBanner, Optional<String> restorationScopeId, Optional<Boolean> useInheritedMediaQuery) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    if (builder != null) { p.put("builder", nextCallbackId++); }
+    if (builder.isPresent()) { p.put("builder", nextCallbackId++); }
     title.ifPresent(v -> p.put("title", v));
-    if (onGenerateTitle != null) { p.put("onGenerateTitle", nextCallbackId++); }
+    if (onGenerateTitle.isPresent()) { p.put("onGenerateTitle", nextCallbackId++); }
     color.ifPresent(v -> p.put("color", node(v)));
     theme.ifPresent(v -> p.put("theme", node(v)));
     darkTheme.ifPresent(v -> p.put("darkTheme", node(v)));
@@ -7749,7 +7749,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     onTapAlwaysCalled.ifPresent(v -> p.put("onTapAlwaysCalled", v));
     if (onTapOutside.isPresent()) { int __cb_onTapOutside = nextCallbackId++; p.put("onTapOutside", __cb_onTapOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapOutside = onTapOutside.get(); callbacks.put(__cb_onTapOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
     if (onTapUpOutside.isPresent()) { int __cb_onTapUpOutside = nextCallbackId++; p.put("onTapUpOutside", __cb_onTapUpOutside); java.util.function.Consumer<PointerUpEvent> __h_onTapUpOutside = onTapUpOutside.get(); callbacks.put(__cb_onTapUpOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpOutside.accept(EwtWebPointerEvents.pointerUpEvent(v)))); }
-    if (buildCounter != null) { p.put("buildCounter", nextCallbackId++); }
+    if (buildCounter.isPresent()) { p.put("buildCounter", nextCallbackId++); }
     autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList())));
     clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
     restorationId.ifPresent(v -> p.put("restorationId", v));
@@ -8006,64 +8006,64 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     child.ifPresent(v -> p.put("child", node(v)));
-    if (onTapDown != null) { p.put("onTapDown", nextCallbackId++); }
-    if (onTapUp != null) { p.put("onTapUp", nextCallbackId++); }
+    if (onTapDown.isPresent()) { p.put("onTapDown", nextCallbackId++); }
+    if (onTapUp.isPresent()) { p.put("onTapUp", nextCallbackId++); }
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
-    if (onTapMove != null) { p.put("onTapMove", nextCallbackId++); }
+    if (onTapMove.isPresent()) { p.put("onTapMove", nextCallbackId++); }
     if (onTapCancel.isPresent()) { int __cb_onTapCancel = nextCallbackId++; p.put("onTapCancel", __cb_onTapCancel); callbacks.put(__cb_onTapCancel, onTapCancel.get()); }
     if (onSecondaryTap.isPresent()) { int __cb_onSecondaryTap = nextCallbackId++; p.put("onSecondaryTap", __cb_onSecondaryTap); callbacks.put(__cb_onSecondaryTap, onSecondaryTap.get()); }
-    if (onSecondaryTapDown != null) { p.put("onSecondaryTapDown", nextCallbackId++); }
-    if (onSecondaryTapUp != null) { p.put("onSecondaryTapUp", nextCallbackId++); }
+    if (onSecondaryTapDown.isPresent()) { p.put("onSecondaryTapDown", nextCallbackId++); }
+    if (onSecondaryTapUp.isPresent()) { p.put("onSecondaryTapUp", nextCallbackId++); }
     if (onSecondaryTapCancel.isPresent()) { int __cb_onSecondaryTapCancel = nextCallbackId++; p.put("onSecondaryTapCancel", __cb_onSecondaryTapCancel); callbacks.put(__cb_onSecondaryTapCancel, onSecondaryTapCancel.get()); }
-    if (onTertiaryTapDown != null) { p.put("onTertiaryTapDown", nextCallbackId++); }
-    if (onTertiaryTapUp != null) { p.put("onTertiaryTapUp", nextCallbackId++); }
+    if (onTertiaryTapDown.isPresent()) { p.put("onTertiaryTapDown", nextCallbackId++); }
+    if (onTertiaryTapUp.isPresent()) { p.put("onTertiaryTapUp", nextCallbackId++); }
     if (onTertiaryTapCancel.isPresent()) { int __cb_onTertiaryTapCancel = nextCallbackId++; p.put("onTertiaryTapCancel", __cb_onTertiaryTapCancel); callbacks.put(__cb_onTertiaryTapCancel, onTertiaryTapCancel.get()); }
-    if (onDoubleTapDown != null) { p.put("onDoubleTapDown", nextCallbackId++); }
+    if (onDoubleTapDown.isPresent()) { p.put("onDoubleTapDown", nextCallbackId++); }
     if (onDoubleTap.isPresent()) { int __cb_onDoubleTap = nextCallbackId++; p.put("onDoubleTap", __cb_onDoubleTap); callbacks.put(__cb_onDoubleTap, onDoubleTap.get()); }
     if (onDoubleTapCancel.isPresent()) { int __cb_onDoubleTapCancel = nextCallbackId++; p.put("onDoubleTapCancel", __cb_onDoubleTapCancel); callbacks.put(__cb_onDoubleTapCancel, onDoubleTapCancel.get()); }
-    if (onLongPressDown != null) { p.put("onLongPressDown", nextCallbackId++); }
+    if (onLongPressDown.isPresent()) { p.put("onLongPressDown", nextCallbackId++); }
     if (onLongPressCancel.isPresent()) { int __cb_onLongPressCancel = nextCallbackId++; p.put("onLongPressCancel", __cb_onLongPressCancel); callbacks.put(__cb_onLongPressCancel, onLongPressCancel.get()); }
     if (onLongPress.isPresent()) { int __cb_onLongPress = nextCallbackId++; p.put("onLongPress", __cb_onLongPress); callbacks.put(__cb_onLongPress, onLongPress.get()); }
-    if (onLongPressStart != null) { p.put("onLongPressStart", nextCallbackId++); }
-    if (onLongPressMoveUpdate != null) { p.put("onLongPressMoveUpdate", nextCallbackId++); }
+    if (onLongPressStart.isPresent()) { p.put("onLongPressStart", nextCallbackId++); }
+    if (onLongPressMoveUpdate.isPresent()) { p.put("onLongPressMoveUpdate", nextCallbackId++); }
     if (onLongPressUp.isPresent()) { int __cb_onLongPressUp = nextCallbackId++; p.put("onLongPressUp", __cb_onLongPressUp); callbacks.put(__cb_onLongPressUp, onLongPressUp.get()); }
-    if (onLongPressEnd != null) { p.put("onLongPressEnd", nextCallbackId++); }
-    if (onSecondaryLongPressDown != null) { p.put("onSecondaryLongPressDown", nextCallbackId++); }
+    if (onLongPressEnd.isPresent()) { p.put("onLongPressEnd", nextCallbackId++); }
+    if (onSecondaryLongPressDown.isPresent()) { p.put("onSecondaryLongPressDown", nextCallbackId++); }
     if (onSecondaryLongPressCancel.isPresent()) { int __cb_onSecondaryLongPressCancel = nextCallbackId++; p.put("onSecondaryLongPressCancel", __cb_onSecondaryLongPressCancel); callbacks.put(__cb_onSecondaryLongPressCancel, onSecondaryLongPressCancel.get()); }
     if (onSecondaryLongPress.isPresent()) { int __cb_onSecondaryLongPress = nextCallbackId++; p.put("onSecondaryLongPress", __cb_onSecondaryLongPress); callbacks.put(__cb_onSecondaryLongPress, onSecondaryLongPress.get()); }
-    if (onSecondaryLongPressStart != null) { p.put("onSecondaryLongPressStart", nextCallbackId++); }
-    if (onSecondaryLongPressMoveUpdate != null) { p.put("onSecondaryLongPressMoveUpdate", nextCallbackId++); }
+    if (onSecondaryLongPressStart.isPresent()) { p.put("onSecondaryLongPressStart", nextCallbackId++); }
+    if (onSecondaryLongPressMoveUpdate.isPresent()) { p.put("onSecondaryLongPressMoveUpdate", nextCallbackId++); }
     if (onSecondaryLongPressUp.isPresent()) { int __cb_onSecondaryLongPressUp = nextCallbackId++; p.put("onSecondaryLongPressUp", __cb_onSecondaryLongPressUp); callbacks.put(__cb_onSecondaryLongPressUp, onSecondaryLongPressUp.get()); }
-    if (onSecondaryLongPressEnd != null) { p.put("onSecondaryLongPressEnd", nextCallbackId++); }
-    if (onTertiaryLongPressDown != null) { p.put("onTertiaryLongPressDown", nextCallbackId++); }
+    if (onSecondaryLongPressEnd.isPresent()) { p.put("onSecondaryLongPressEnd", nextCallbackId++); }
+    if (onTertiaryLongPressDown.isPresent()) { p.put("onTertiaryLongPressDown", nextCallbackId++); }
     if (onTertiaryLongPressCancel.isPresent()) { int __cb_onTertiaryLongPressCancel = nextCallbackId++; p.put("onTertiaryLongPressCancel", __cb_onTertiaryLongPressCancel); callbacks.put(__cb_onTertiaryLongPressCancel, onTertiaryLongPressCancel.get()); }
     if (onTertiaryLongPress.isPresent()) { int __cb_onTertiaryLongPress = nextCallbackId++; p.put("onTertiaryLongPress", __cb_onTertiaryLongPress); callbacks.put(__cb_onTertiaryLongPress, onTertiaryLongPress.get()); }
-    if (onTertiaryLongPressStart != null) { p.put("onTertiaryLongPressStart", nextCallbackId++); }
-    if (onTertiaryLongPressMoveUpdate != null) { p.put("onTertiaryLongPressMoveUpdate", nextCallbackId++); }
+    if (onTertiaryLongPressStart.isPresent()) { p.put("onTertiaryLongPressStart", nextCallbackId++); }
+    if (onTertiaryLongPressMoveUpdate.isPresent()) { p.put("onTertiaryLongPressMoveUpdate", nextCallbackId++); }
     if (onTertiaryLongPressUp.isPresent()) { int __cb_onTertiaryLongPressUp = nextCallbackId++; p.put("onTertiaryLongPressUp", __cb_onTertiaryLongPressUp); callbacks.put(__cb_onTertiaryLongPressUp, onTertiaryLongPressUp.get()); }
-    if (onTertiaryLongPressEnd != null) { p.put("onTertiaryLongPressEnd", nextCallbackId++); }
-    if (onVerticalDragDown != null) { p.put("onVerticalDragDown", nextCallbackId++); }
-    if (onVerticalDragStart != null) { p.put("onVerticalDragStart", nextCallbackId++); }
-    if (onVerticalDragUpdate != null) { p.put("onVerticalDragUpdate", nextCallbackId++); }
-    if (onVerticalDragEnd != null) { p.put("onVerticalDragEnd", nextCallbackId++); }
+    if (onTertiaryLongPressEnd.isPresent()) { p.put("onTertiaryLongPressEnd", nextCallbackId++); }
+    if (onVerticalDragDown.isPresent()) { p.put("onVerticalDragDown", nextCallbackId++); }
+    if (onVerticalDragStart.isPresent()) { p.put("onVerticalDragStart", nextCallbackId++); }
+    if (onVerticalDragUpdate.isPresent()) { p.put("onVerticalDragUpdate", nextCallbackId++); }
+    if (onVerticalDragEnd.isPresent()) { p.put("onVerticalDragEnd", nextCallbackId++); }
     if (onVerticalDragCancel.isPresent()) { int __cb_onVerticalDragCancel = nextCallbackId++; p.put("onVerticalDragCancel", __cb_onVerticalDragCancel); callbacks.put(__cb_onVerticalDragCancel, onVerticalDragCancel.get()); }
-    if (onHorizontalDragDown != null) { p.put("onHorizontalDragDown", nextCallbackId++); }
-    if (onHorizontalDragStart != null) { p.put("onHorizontalDragStart", nextCallbackId++); }
-    if (onHorizontalDragUpdate != null) { p.put("onHorizontalDragUpdate", nextCallbackId++); }
-    if (onHorizontalDragEnd != null) { p.put("onHorizontalDragEnd", nextCallbackId++); }
+    if (onHorizontalDragDown.isPresent()) { p.put("onHorizontalDragDown", nextCallbackId++); }
+    if (onHorizontalDragStart.isPresent()) { p.put("onHorizontalDragStart", nextCallbackId++); }
+    if (onHorizontalDragUpdate.isPresent()) { p.put("onHorizontalDragUpdate", nextCallbackId++); }
+    if (onHorizontalDragEnd.isPresent()) { p.put("onHorizontalDragEnd", nextCallbackId++); }
     if (onHorizontalDragCancel.isPresent()) { int __cb_onHorizontalDragCancel = nextCallbackId++; p.put("onHorizontalDragCancel", __cb_onHorizontalDragCancel); callbacks.put(__cb_onHorizontalDragCancel, onHorizontalDragCancel.get()); }
-    if (onForcePressStart != null) { p.put("onForcePressStart", nextCallbackId++); }
-    if (onForcePressPeak != null) { p.put("onForcePressPeak", nextCallbackId++); }
-    if (onForcePressUpdate != null) { p.put("onForcePressUpdate", nextCallbackId++); }
-    if (onForcePressEnd != null) { p.put("onForcePressEnd", nextCallbackId++); }
-    if (onPanDown != null) { p.put("onPanDown", nextCallbackId++); }
-    if (onPanStart != null) { p.put("onPanStart", nextCallbackId++); }
-    if (onPanUpdate != null) { p.put("onPanUpdate", nextCallbackId++); }
-    if (onPanEnd != null) { p.put("onPanEnd", nextCallbackId++); }
+    if (onForcePressStart.isPresent()) { p.put("onForcePressStart", nextCallbackId++); }
+    if (onForcePressPeak.isPresent()) { p.put("onForcePressPeak", nextCallbackId++); }
+    if (onForcePressUpdate.isPresent()) { p.put("onForcePressUpdate", nextCallbackId++); }
+    if (onForcePressEnd.isPresent()) { p.put("onForcePressEnd", nextCallbackId++); }
+    if (onPanDown.isPresent()) { p.put("onPanDown", nextCallbackId++); }
+    if (onPanStart.isPresent()) { p.put("onPanStart", nextCallbackId++); }
+    if (onPanUpdate.isPresent()) { p.put("onPanUpdate", nextCallbackId++); }
+    if (onPanEnd.isPresent()) { p.put("onPanEnd", nextCallbackId++); }
     if (onPanCancel.isPresent()) { int __cb_onPanCancel = nextCallbackId++; p.put("onPanCancel", __cb_onPanCancel); callbacks.put(__cb_onPanCancel, onPanCancel.get()); }
-    if (onScaleStart != null) { p.put("onScaleStart", nextCallbackId++); }
-    if (onScaleUpdate != null) { p.put("onScaleUpdate", nextCallbackId++); }
-    if (onScaleEnd != null) { p.put("onScaleEnd", nextCallbackId++); }
+    if (onScaleStart.isPresent()) { p.put("onScaleStart", nextCallbackId++); }
+    if (onScaleUpdate.isPresent()) { p.put("onScaleUpdate", nextCallbackId++); }
+    if (onScaleEnd.isPresent()) { p.put("onScaleEnd", nextCallbackId++); }
     behavior.ifPresent(v -> p.put("behavior", v.ordinal()));
     excludeFromSemantics.ifPresent(v -> p.put("excludeFromSemantics", v));
     dragStartBehavior.ifPresent(v -> p.put("dragStartBehavior", v.ordinal()));
@@ -8297,7 +8297,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     secondaryActiveColor.ifPresent(v -> p.put("secondaryActiveColor", node(v)));
     thumbColor.ifPresent(v -> p.put("thumbColor", node(v)));
     overlayColor.ifPresent(v -> p.put("overlayColor", node(v)));
-    if (semanticFormatterCallback != null) { p.put("semanticFormatterCallback", nextCallbackId++); }
+    if (semanticFormatterCallback.isPresent()) { p.put("semanticFormatterCallback", nextCallbackId++); }
     autofocus.ifPresent(v -> p.put("autofocus", v));
     allowedInteraction.ifPresent(v -> p.put("allowedInteraction", v.ordinal()));
     padding.ifPresent(v -> p.put("padding", node(v)));
@@ -8324,7 +8324,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     secondaryActiveColor.ifPresent(v -> p.put("secondaryActiveColor", node(v)));
     thumbColor.ifPresent(v -> p.put("thumbColor", node(v)));
     overlayColor.ifPresent(v -> p.put("overlayColor", node(v)));
-    if (semanticFormatterCallback != null) { p.put("semanticFormatterCallback", nextCallbackId++); }
+    if (semanticFormatterCallback.isPresent()) { p.put("semanticFormatterCallback", nextCallbackId++); }
     autofocus.ifPresent(v -> p.put("autofocus", v));
     allowedInteraction.ifPresent(v -> p.put("allowedInteraction", v.ordinal()));
     showValueIndicator.ifPresent(v -> p.put("showValueIndicator", v.ordinal()));
@@ -8423,8 +8423,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     overlayColor.ifPresent(v -> p.put("overlayColor", node(v)));
     enableFeedback.ifPresent(v -> p.put("enableFeedback", v));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); java.util.function.Consumer<Integer> __h_onTap = onTap.get(); callbacks.put(__cb_onTap, (java.util.function.Consumer<Object>)(v -> __h_onTap.accept(((Number) v).intValue()))); }
-    if (onHover != null) { p.put("onHover", nextCallbackId++); }
-    if (onFocusChange != null) { p.put("onFocusChange", nextCallbackId++); }
+    if (onHover.isPresent()) { p.put("onHover", nextCallbackId++); }
+    if (onFocusChange.isPresent()) { p.put("onFocusChange", nextCallbackId++); }
     splashBorderRadius.ifPresent(v -> p.put("splashBorderRadius", node(v)));
     tabAlignment.ifPresent(v -> p.put("tabAlignment", v.ordinal()));
     indicatorAnimation.ifPresent(v -> p.put("indicatorAnimation", v.ordinal()));
@@ -8455,8 +8455,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     overlayColor.ifPresent(v -> p.put("overlayColor", node(v)));
     enableFeedback.ifPresent(v -> p.put("enableFeedback", v));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); java.util.function.Consumer<Integer> __h_onTap = onTap.get(); callbacks.put(__cb_onTap, (java.util.function.Consumer<Object>)(v -> __h_onTap.accept(((Number) v).intValue()))); }
-    if (onHover != null) { p.put("onHover", nextCallbackId++); }
-    if (onFocusChange != null) { p.put("onFocusChange", nextCallbackId++); }
+    if (onHover.isPresent()) { p.put("onHover", nextCallbackId++); }
+    if (onFocusChange.isPresent()) { p.put("onFocusChange", nextCallbackId++); }
     splashBorderRadius.ifPresent(v -> p.put("splashBorderRadius", node(v)));
     tabAlignment.ifPresent(v -> p.put("tabAlignment", v.ordinal()));
     indicatorAnimation.ifPresent(v -> p.put("indicatorAnimation", v.ordinal()));
@@ -8769,12 +8769,12 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onDoubleTap.isPresent()) { int __cb_onDoubleTap = nextCallbackId++; p.put("onDoubleTap", __cb_onDoubleTap); callbacks.put(__cb_onDoubleTap, onDoubleTap.get()); }
     if (onLongPress.isPresent()) { int __cb_onLongPress = nextCallbackId++; p.put("onLongPress", __cb_onLongPress); callbacks.put(__cb_onLongPress, onLongPress.get()); }
     if (onLongPressUp.isPresent()) { int __cb_onLongPressUp = nextCallbackId++; p.put("onLongPressUp", __cb_onLongPressUp); callbacks.put(__cb_onLongPressUp, onLongPressUp.get()); }
-    if (onTapDown != null) { p.put("onTapDown", nextCallbackId++); }
-    if (onTapUp != null) { p.put("onTapUp", nextCallbackId++); }
+    if (onTapDown.isPresent()) { p.put("onTapDown", nextCallbackId++); }
+    if (onTapUp.isPresent()) { p.put("onTapUp", nextCallbackId++); }
     if (onTapCancel.isPresent()) { int __cb_onTapCancel = nextCallbackId++; p.put("onTapCancel", __cb_onTapCancel); callbacks.put(__cb_onTapCancel, onTapCancel.get()); }
     if (onSecondaryTap.isPresent()) { int __cb_onSecondaryTap = nextCallbackId++; p.put("onSecondaryTap", __cb_onSecondaryTap); callbacks.put(__cb_onSecondaryTap, onSecondaryTap.get()); }
-    if (onSecondaryTapUp != null) { p.put("onSecondaryTapUp", nextCallbackId++); }
-    if (onSecondaryTapDown != null) { p.put("onSecondaryTapDown", nextCallbackId++); }
+    if (onSecondaryTapUp.isPresent()) { p.put("onSecondaryTapUp", nextCallbackId++); }
+    if (onSecondaryTapDown.isPresent()) { p.put("onSecondaryTapDown", nextCallbackId++); }
     if (onSecondaryTapCancel.isPresent()) { int __cb_onSecondaryTapCancel = nextCallbackId++; p.put("onSecondaryTapCancel", __cb_onSecondaryTapCancel); callbacks.put(__cb_onSecondaryTapCancel, onSecondaryTapCancel.get()); }
     if (onHighlightChanged.isPresent()) { int __cb_onHighlightChanged = nextCallbackId++; p.put("onHighlightChanged", __cb_onHighlightChanged); java.util.function.Consumer<Boolean> __h_onHighlightChanged = onHighlightChanged.get(); callbacks.put(__cb_onHighlightChanged, (java.util.function.Consumer<Object>)(v -> __h_onHighlightChanged.accept((Boolean) v))); }
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
@@ -8802,15 +8802,15 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     child.ifPresent(v -> p.put("child", node(v)));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
-    if (onTapDown != null) { p.put("onTapDown", nextCallbackId++); }
-    if (onTapUp != null) { p.put("onTapUp", nextCallbackId++); }
+    if (onTapDown.isPresent()) { p.put("onTapDown", nextCallbackId++); }
+    if (onTapUp.isPresent()) { p.put("onTapUp", nextCallbackId++); }
     if (onTapCancel.isPresent()) { int __cb_onTapCancel = nextCallbackId++; p.put("onTapCancel", __cb_onTapCancel); callbacks.put(__cb_onTapCancel, onTapCancel.get()); }
     if (onDoubleTap.isPresent()) { int __cb_onDoubleTap = nextCallbackId++; p.put("onDoubleTap", __cb_onDoubleTap); callbacks.put(__cb_onDoubleTap, onDoubleTap.get()); }
     if (onLongPress.isPresent()) { int __cb_onLongPress = nextCallbackId++; p.put("onLongPress", __cb_onLongPress); callbacks.put(__cb_onLongPress, onLongPress.get()); }
     if (onLongPressUp.isPresent()) { int __cb_onLongPressUp = nextCallbackId++; p.put("onLongPressUp", __cb_onLongPressUp); callbacks.put(__cb_onLongPressUp, onLongPressUp.get()); }
     if (onSecondaryTap.isPresent()) { int __cb_onSecondaryTap = nextCallbackId++; p.put("onSecondaryTap", __cb_onSecondaryTap); callbacks.put(__cb_onSecondaryTap, onSecondaryTap.get()); }
-    if (onSecondaryTapUp != null) { p.put("onSecondaryTapUp", nextCallbackId++); }
-    if (onSecondaryTapDown != null) { p.put("onSecondaryTapDown", nextCallbackId++); }
+    if (onSecondaryTapUp.isPresent()) { p.put("onSecondaryTapUp", nextCallbackId++); }
+    if (onSecondaryTapDown.isPresent()) { p.put("onSecondaryTapDown", nextCallbackId++); }
     if (onSecondaryTapCancel.isPresent()) { int __cb_onSecondaryTapCancel = nextCallbackId++; p.put("onSecondaryTapCancel", __cb_onSecondaryTapCancel); callbacks.put(__cb_onSecondaryTapCancel, onSecondaryTapCancel.get()); }
     if (onHighlightChanged.isPresent()) { int __cb_onHighlightChanged = nextCallbackId++; p.put("onHighlightChanged", __cb_onHighlightChanged); java.util.function.Consumer<Boolean> __h_onHighlightChanged = onHighlightChanged.get(); callbacks.put(__cb_onHighlightChanged, (java.util.function.Consumer<Object>)(v -> __h_onHighlightChanged.accept((Boolean) v))); }
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
@@ -8870,7 +8870,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     p.put("label", node(label));
     tooltip.ifPresent(v -> p.put("tooltip", v));
     numeric.ifPresent(v -> p.put("numeric", v));
-    if (onSort != null) { p.put("onSort", nextCallbackId++); }
+    if (onSort.isPresent()) { p.put("onSort", nextCallbackId++); }
     headingRowAlignment.ifPresent(v -> p.put("headingRowAlignment", v.ordinal()));
     record(id, "dataColumnDataColumn", p);
     return id;
@@ -8913,7 +8913,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     showEditIcon.ifPresent(v -> p.put("showEditIcon", v));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
     if (onLongPress.isPresent()) { int __cb_onLongPress = nextCallbackId++; p.put("onLongPress", __cb_onLongPress); callbacks.put(__cb_onLongPress, onLongPress.get()); }
-    if (onTapDown != null) { p.put("onTapDown", nextCallbackId++); }
+    if (onTapDown.isPresent()) { p.put("onTapDown", nextCallbackId++); }
     if (onDoubleTap.isPresent()) { int __cb_onDoubleTap = nextCallbackId++; p.put("onDoubleTap", __cb_onDoubleTap); callbacks.put(__cb_onDoubleTap, onDoubleTap.get()); }
     if (onTapCancel.isPresent()) { int __cb_onTapCancel = nextCallbackId++; p.put("onTapCancel", __cb_onTapCancel); callbacks.put(__cb_onTapCancel, onTapCancel.get()); }
     record(id, "dataCellDataCell", p);
@@ -8952,11 +8952,11 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     items.ifPresent(v -> p.put("items", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
-    if (selectedItemBuilder != null) { p.put("selectedItemBuilder", nextCallbackId++); }
+    if (selectedItemBuilder.isPresent()) { p.put("selectedItemBuilder", nextCallbackId++); }
     p.put("value", value);
     hint.ifPresent(v -> p.put("hint", node(v)));
     disabledHint.ifPresent(v -> p.put("disabledHint", node(v)));
-    if (onChanged != null) { p.put("onChanged", nextCallbackId++); }
+    if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
     if (elevation.isPresent()) { p.put("elevation", elevation.getAsInt()); }
     style.ifPresent(v -> p.put("style", node(v)));
@@ -8988,7 +8988,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("value", value);
     p.put("groupValue", groupValue);
-    if (onChanged != null) { p.put("onChanged", nextCallbackId++); }
+    if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
     fillColor.ifPresent(v -> p.put("fillColor", node(v)));
@@ -9012,7 +9012,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("value", value);
     p.put("groupValue", groupValue);
-    if (onChanged != null) { p.put("onChanged", nextCallbackId++); }
+    if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
     fillColor.ifPresent(v -> p.put("fillColor", node(v)));
@@ -9038,7 +9038,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("value", value);
     p.put("groupValue", groupValue);
-    if (onChanged != null) { p.put("onChanged", nextCallbackId++); }
+    if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
     fillColor.ifPresent(v -> p.put("fillColor", node(v)));
@@ -9081,7 +9081,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("value", value);
     p.put("groupValue", groupValue);
-    if (onChanged != null) { p.put("onChanged", nextCallbackId++); }
+    if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
     fillColor.ifPresent(v -> p.put("fillColor", node(v)));
@@ -9178,7 +9178,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     children.ifPresent(v -> p.put("children", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
-    if (expansionCallback != null) { p.put("expansionCallback", nextCallbackId++); }
+    if (expansionCallback.isPresent()) { p.put("expansionCallback", nextCallbackId++); }
     animationDuration.ifPresent(v -> p.put("animationDuration", node(v)));
     dividerColor.ifPresent(v -> p.put("dividerColor", node(v)));
     if (elevation.isPresent()) { p.put("elevation", elevation.getAsDouble()); }
@@ -9192,7 +9192,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     children.ifPresent(v -> p.put("children", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
-    if (expansionCallback != null) { p.put("expansionCallback", nextCallbackId++); }
+    if (expansionCallback.isPresent()) { p.put("expansionCallback", nextCallbackId++); }
     animationDuration.ifPresent(v -> p.put("animationDuration", node(v)));
     initialOpenPanelValue.ifPresent(v -> p.put("initialOpenPanelValue", node(v)));
     dividerColor.ifPresent(v -> p.put("dividerColor", node(v)));
@@ -9349,7 +9349,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     p.put("itemBuilder", nextCallbackId++);
     p.put("initialValue", initialValue);
     if (onOpened.isPresent()) { int __cb_onOpened = nextCallbackId++; p.put("onOpened", __cb_onOpened); callbacks.put(__cb_onOpened, onOpened.get()); }
-    if (onSelected != null) { p.put("onSelected", nextCallbackId++); }
+    if (onSelected.isPresent()) { p.put("onSelected", nextCallbackId++); }
     if (onCanceled.isPresent()) { int __cb_onCanceled = nextCallbackId++; p.put("onCanceled", __cb_onCanceled); callbacks.put(__cb_onCanceled, onCanceled.get()); }
     tooltip.ifPresent(v -> p.put("tooltip", v));
     if (elevation.isPresent()) { p.put("elevation", elevation.getAsDouble()); }
@@ -9476,7 +9476,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     crossAxisUnconstrained.ifPresent(v -> p.put("crossAxisUnconstrained", v));
     useRootOverlay.ifPresent(v -> p.put("useRootOverlay", v));
     animated.ifPresent(v -> p.put("animated", v));
-    if (onAnimationStatusChanged != null) { p.put("onAnimationStatusChanged", nextCallbackId++); }
+    if (onAnimationStatusChanged.isPresent()) { p.put("onAnimationStatusChanged", nextCallbackId++); }
     p.put("menuChildren", menuChildren.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
     child.ifPresent(v -> p.put("child", node(v)));
     record(id, "menuAnchorMenuAnchor", p);
@@ -9499,7 +9499,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     useRootOverlay.ifPresent(v -> p.put("useRootOverlay", v));
     hoverOpenDelay.ifPresent(v -> p.put("hoverOpenDelay", node(v)));
     animated.ifPresent(v -> p.put("animated", v));
-    if (onAnimationStatusChanged != null) { p.put("onAnimationStatusChanged", nextCallbackId++); }
+    if (onAnimationStatusChanged.isPresent()) { p.put("onAnimationStatusChanged", nextCallbackId++); }
     p.put("menuChildren", menuChildren.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
     child.ifPresent(v -> p.put("child", node(v)));
     record(id, "submenuButtonSubmenuButton", p);
@@ -9550,7 +9550,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("value", value);
     p.put("groupValue", groupValue);
-    if (onChanged != null) { p.put("onChanged", nextCallbackId++); }
+    if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
     if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
@@ -9571,7 +9571,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     p.put("lastDate", node(lastDate));
     currentDate.ifPresent(v -> p.put("currentDate", node(v)));
     initialEntryMode.ifPresent(v -> p.put("initialEntryMode", v.ordinal()));
-    if (selectableDayPredicate != null) { p.put("selectableDayPredicate", nextCallbackId++); }
+    if (selectableDayPredicate.isPresent()) { p.put("selectableDayPredicate", nextCallbackId++); }
     cancelText.ifPresent(v -> p.put("cancelText", v));
     confirmText.ifPresent(v -> p.put("confirmText", v));
     helpText.ifPresent(v -> p.put("helpText", v));
@@ -9581,7 +9581,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     fieldHintText.ifPresent(v -> p.put("fieldHintText", v));
     fieldLabelText.ifPresent(v -> p.put("fieldLabelText", v));
     restorationId.ifPresent(v -> p.put("restorationId", v));
-    if (onDatePickerModeChange != null) { p.put("onDatePickerModeChange", nextCallbackId++); }
+    if (onDatePickerModeChange.isPresent()) { p.put("onDatePickerModeChange", nextCallbackId++); }
     switchToInputEntryModeIcon.ifPresent(v -> p.put("switchToInputEntryModeIcon", node(v)));
     switchToCalendarEntryModeIcon.ifPresent(v -> p.put("switchToCalendarEntryModeIcon", node(v)));
     insetPadding.ifPresent(v -> p.put("insetPadding", node(v)));
@@ -9598,9 +9598,9 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     p.put("lastDate", node(lastDate));
     currentDate.ifPresent(v -> p.put("currentDate", node(v)));
     p.put("onDateChanged", nextCallbackId++);
-    if (onDisplayedMonthChanged != null) { p.put("onDisplayedMonthChanged", nextCallbackId++); }
+    if (onDisplayedMonthChanged.isPresent()) { p.put("onDisplayedMonthChanged", nextCallbackId++); }
     initialCalendarMode.ifPresent(v -> p.put("initialCalendarMode", v.ordinal()));
-    if (selectableDayPredicate != null) { p.put("selectableDayPredicate", nextCallbackId++); }
+    if (selectableDayPredicate.isPresent()) { p.put("selectableDayPredicate", nextCallbackId++); }
     record(id, "calendarDatePickerCalendarDatePicker", p);
     return id;
   }
@@ -9619,7 +9619,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     restorationId.ifPresent(v -> p.put("restorationId", v));
     initialEntryMode.ifPresent(v -> p.put("initialEntryMode", v.ordinal()));
     orientation.ifPresent(v -> p.put("orientation", v.ordinal()));
-    if (onEntryModeChanged != null) { p.put("onEntryModeChanged", nextCallbackId++); }
+    if (onEntryModeChanged.isPresent()) { p.put("onEntryModeChanged", nextCallbackId++); }
     switchToInputEntryModeIcon.ifPresent(v -> p.put("switchToInputEntryModeIcon", node(v)));
     switchToTimerEntryModeIcon.ifPresent(v -> p.put("switchToTimerEntryModeIcon", node(v)));
     emptyInitialInput.ifPresent(v -> p.put("emptyInitialInput", v));
@@ -9649,7 +9649,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     restorationId.ifPresent(v -> p.put("restorationId", v));
     switchToInputEntryModeIcon.ifPresent(v -> p.put("switchToInputEntryModeIcon", node(v)));
     switchToCalendarEntryModeIcon.ifPresent(v -> p.put("switchToCalendarEntryModeIcon", node(v)));
-    if (selectableDayPredicate != null) { p.put("selectableDayPredicate", nextCallbackId++); }
+    if (selectableDayPredicate.isPresent()) { p.put("selectableDayPredicate", nextCallbackId++); }
     record(id, "dateRangePickerDialogDateRangePickerDialog", p);
     return id;
   }
@@ -9676,9 +9676,9 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     initialDate.ifPresent(v -> p.put("initialDate", node(v)));
     p.put("firstDate", node(firstDate));
     p.put("lastDate", node(lastDate));
-    if (onDateSubmitted != null) { p.put("onDateSubmitted", nextCallbackId++); }
-    if (onDateSaved != null) { p.put("onDateSaved", nextCallbackId++); }
-    if (selectableDayPredicate != null) { p.put("selectableDayPredicate", nextCallbackId++); }
+    if (onDateSubmitted.isPresent()) { p.put("onDateSubmitted", nextCallbackId++); }
+    if (onDateSaved.isPresent()) { p.put("onDateSaved", nextCallbackId++); }
+    if (selectableDayPredicate.isPresent()) { p.put("selectableDayPredicate", nextCallbackId++); }
     errorFormatText.ifPresent(v -> p.put("errorFormatText", v));
     errorInvalidText.ifPresent(v -> p.put("errorInvalidText", v));
     fieldHintText.ifPresent(v -> p.put("fieldHintText", v));
@@ -9730,9 +9730,9 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     home.ifPresent(v -> p.put("home", node(v)));
     theme.ifPresent(v -> p.put("theme", node(v)));
     initialRoute.ifPresent(v -> p.put("initialRoute", v));
-    if (builder != null) { p.put("builder", nextCallbackId++); }
+    if (builder.isPresent()) { p.put("builder", nextCallbackId++); }
     title.ifPresent(v -> p.put("title", v));
-    if (onGenerateTitle != null) { p.put("onGenerateTitle", nextCallbackId++); }
+    if (onGenerateTitle.isPresent()) { p.put("onGenerateTitle", nextCallbackId++); }
     color.ifPresent(v -> p.put("color", node(v)));
     showPerformanceOverlay.ifPresent(v -> p.put("showPerformanceOverlay", v));
     checkerboardRasterCacheImages.ifPresent(v -> p.put("checkerboardRasterCacheImages", v));
@@ -9749,9 +9749,9 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     theme.ifPresent(v -> p.put("theme", node(v)));
-    if (builder != null) { p.put("builder", nextCallbackId++); }
+    if (builder.isPresent()) { p.put("builder", nextCallbackId++); }
     title.ifPresent(v -> p.put("title", v));
-    if (onGenerateTitle != null) { p.put("onGenerateTitle", nextCallbackId++); }
+    if (onGenerateTitle.isPresent()) { p.put("onGenerateTitle", nextCallbackId++); }
     color.ifPresent(v -> p.put("color", node(v)));
     showPerformanceOverlay.ifPresent(v -> p.put("showPerformanceOverlay", v));
     checkerboardRasterCacheImages.ifPresent(v -> p.put("checkerboardRasterCacheImages", v));
@@ -9902,7 +9902,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public int cupertinoTabViewCupertinoTabView(Optional<Function<BuildContext, Widget>> builder, Optional<String> defaultTitle, Optional<String> restorationScopeId) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    if (builder != null) { p.put("builder", nextCallbackId++); }
+    if (builder.isPresent()) { p.put("builder", nextCallbackId++); }
     defaultTitle.ifPresent(v -> p.put("defaultTitle", v));
     restorationScopeId.ifPresent(v -> p.put("restorationScopeId", v));
     record(id, "cupertinoTabViewCupertinoTabView", p);
@@ -10474,7 +10474,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (itemExtent.isPresent()) { p.put("itemExtent", itemExtent.getAsDouble()); }
     p.put("onTimerDurationChanged", nextCallbackId++);
     changeReportingBehavior.ifPresent(v -> p.put("changeReportingBehavior", v.ordinal()));
-    if (selectionOverlayBuilder != null) { p.put("selectionOverlayBuilder", nextCallbackId++); }
+    if (selectionOverlayBuilder.isPresent()) { p.put("selectionOverlayBuilder", nextCallbackId++); }
     record(id, "cupertinoTimerPickerCupertinoTimerPicker", p);
     return id;
   }
@@ -10772,7 +10772,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     p.put("child", node(child));
     canPop.ifPresent(v -> p.put("canPop", v));
     if (onPopInvoked.isPresent()) { int __cb_onPopInvoked = nextCallbackId++; p.put("onPopInvoked", __cb_onPopInvoked); java.util.function.Consumer<Boolean> __h_onPopInvoked = onPopInvoked.get(); callbacks.put(__cb_onPopInvoked, (java.util.function.Consumer<Object>)(v -> __h_onPopInvoked.accept((Boolean) v))); }
-    if (onPopInvokedWithResult != null) { p.put("onPopInvokedWithResult", nextCallbackId++); }
+    if (onPopInvokedWithResult.isPresent()) { p.put("onPopInvokedWithResult", nextCallbackId++); }
     if (onWillPop.isPresent()) { int __cb_onWillPop = nextCallbackId++; p.put("onWillPop", __cb_onWillPop); callbacks.put(__cb_onWillPop, onWillPop.get()); }
     if (onChanged.isPresent()) { int __cb_onChanged = nextCallbackId++; p.put("onChanged", __cb_onChanged); callbacks.put(__cb_onChanged, onChanged.get()); }
     autovalidateMode.ifPresent(v -> p.put("autovalidateMode", v.ordinal()));
@@ -10823,7 +10823,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("src", src);
     if (scale.isPresent()) { p.put("scale", scale.getAsDouble()); }
-    if (frameBuilder != null) { p.put("frameBuilder", nextCallbackId++); }
+    if (frameBuilder.isPresent()) { p.put("frameBuilder", nextCallbackId++); }
     semanticLabel.ifPresent(v -> p.put("semanticLabel", v));
     excludeFromSemantics.ifPresent(v -> p.put("excludeFromSemantics", v));
     if (width.isPresent()) { p.put("width", width.getAsDouble()); }
@@ -10850,7 +10850,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("name", name);
-    if (frameBuilder != null) { p.put("frameBuilder", nextCallbackId++); }
+    if (frameBuilder.isPresent()) { p.put("frameBuilder", nextCallbackId++); }
     semanticLabel.ifPresent(v -> p.put("semanticLabel", v));
     excludeFromSemantics.ifPresent(v -> p.put("excludeFromSemantics", v));
     if (scale.isPresent()) { p.put("scale", scale.getAsDouble()); }
@@ -10901,8 +10901,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     enableDrag.ifPresent(v -> p.put("enableDrag", v));
     showDragHandle.ifPresent(v -> p.put("showDragHandle", v));
     dragHandleColor.ifPresent(v -> p.put("dragHandleColor", node(v)));
-    if (onDragStart != null) { p.put("onDragStart", nextCallbackId++); }
-    if (onDragEnd != null) { p.put("onDragEnd", nextCallbackId++); }
+    if (onDragStart.isPresent()) { p.put("onDragStart", nextCallbackId++); }
+    if (onDragEnd.isPresent()) { p.put("onDragEnd", nextCallbackId++); }
     backgroundColor.ifPresent(v -> p.put("backgroundColor", node(v)));
     shadowColor.ifPresent(v -> p.put("shadowColor", node(v)));
     if (elevation.isPresent()) { p.put("elevation", elevation.getAsDouble()); }
@@ -12470,7 +12470,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     if (onPop.isPresent()) { int __cb_onPop = nextCallbackId++; p.put("onPop", __cb_onPop); callbacks.put(__cb_onPop, onPop.get()); }
-    if (onPopWithResult != null) { p.put("onPopWithResult", nextCallbackId++); }
+    if (onPopWithResult.isPresent()) { p.put("onPopWithResult", nextCallbackId++); }
     enabled.ifPresent(v -> p.put("enabled", v));
     p.put("child", node(child));
     record(id, "navigatorPopHandlerNavigatorPopHandler", p);
@@ -12514,7 +12514,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     margin.ifPresent(v -> p.put("margin", node(v)));
     connectorColor.ifPresent(v -> p.put("connectorColor", node(v)));
     if (connectorThickness.isPresent()) { p.put("connectorThickness", connectorThickness.getAsDouble()); }
-    if (stepIconBuilder != null) { p.put("stepIconBuilder", nextCallbackId++); }
+    if (stepIconBuilder.isPresent()) { p.put("stepIconBuilder", nextCallbackId++); }
     if (stepIconHeight.isPresent()) { p.put("stepIconHeight", stepIconHeight.getAsDouble()); }
     if (stepIconWidth.isPresent()) { p.put("stepIconWidth", stepIconWidth.getAsDouble()); }
     stepIconMargin.ifPresent(v -> p.put("stepIconMargin", node(v)));
@@ -12591,7 +12591,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); java.util.function.Consumer<Integer> __h_onTap = onTap.get(); callbacks.put(__cb_onTap, (java.util.function.Consumer<Object>)(v -> __h_onTap.accept(((Number) v).intValue()))); }
     enableSplash.ifPresent(v -> p.put("enableSplash", v));
     p.put("itemExtent", itemExtent);
-    if (itemBuilder != null) { p.put("itemBuilder", nextCallbackId++); }
+    if (itemBuilder.isPresent()) { p.put("itemBuilder", nextCallbackId++); }
     if (itemCount.isPresent()) { p.put("itemCount", itemCount.getAsInt()); }
     if (onIndexChanged.isPresent()) { int __cb_onIndexChanged = nextCallbackId++; p.put("onIndexChanged", __cb_onIndexChanged); java.util.function.Consumer<Integer> __h_onIndexChanged = onIndexChanged.get(); callbacks.put(__cb_onIndexChanged, (java.util.function.Consumer<Object>)(v -> __h_onIndexChanged.accept(((Number) v).intValue()))); }
     infinite.ifPresent(v -> p.put("infinite", v));
@@ -12704,7 +12704,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     int __cb_onRefresh = nextCallbackId++; p.put("onRefresh", __cb_onRefresh); callbacks.put(__cb_onRefresh, onRefresh);
-    if (onStatusChange != null) { p.put("onStatusChange", nextCallbackId++); }
+    if (onStatusChange.isPresent()) { p.put("onStatusChange", nextCallbackId++); }
     semanticsLabel.ifPresent(v -> p.put("semanticsLabel", v));
     semanticsValue.ifPresent(v -> p.put("semanticsValue", v));
     triggerMode.ifPresent(v -> p.put("triggerMode", v.ordinal()));
@@ -12830,7 +12830,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("value", value);
     p.put("groupValue", groupValue);
-    if (onChanged != null) { p.put("onChanged", nextCallbackId++); }
+    if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
     inactiveColor.ifPresent(v -> p.put("inactiveColor", node(v)));
@@ -12874,7 +12874,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onEditingComplete.isPresent()) { int __cb_onEditingComplete = nextCallbackId++; p.put("onEditingComplete", __cb_onEditingComplete); callbacks.put(__cb_onEditingComplete, onEditingComplete.get()); }
     if (onFieldSubmitted.isPresent()) { int __cb_onFieldSubmitted = nextCallbackId++; p.put("onFieldSubmitted", __cb_onFieldSubmitted); java.util.function.Consumer<String> __h_onFieldSubmitted = onFieldSubmitted.get(); callbacks.put(__cb_onFieldSubmitted, (java.util.function.Consumer<Object>)(v -> __h_onFieldSubmitted.accept((String) v))); }
     if (onSaved.isPresent()) { int __cb_onSaved = nextCallbackId++; p.put("onSaved", __cb_onSaved); java.util.function.Consumer<String> __h_onSaved = onSaved.get(); callbacks.put(__cb_onSaved, (java.util.function.Consumer<Object>)(v -> __h_onSaved.accept((String) v))); }
-    if (validator != null) { p.put("validator", nextCallbackId++); }
+    if (validator.isPresent()) { p.put("validator", nextCallbackId++); }
     enabled.ifPresent(v -> p.put("enabled", v));
     if (cursorWidth.isPresent()) { p.put("cursorWidth", cursorWidth.getAsDouble()); }
     if (cursorHeight.isPresent()) { p.put("cursorHeight", cursorHeight.getAsDouble()); }

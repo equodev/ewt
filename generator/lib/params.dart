@@ -236,7 +236,7 @@ class Params {
       }
       // Remaining arg-carrying callbacks stay inert: reserve the id only (future phase).
       if (param.isOptional) {
-        return 'if ($name != null) { p.put("$key", nextCallbackId++); }';
+        return 'if ($name.isPresent()) { p.put("$key", nextCallbackId++); }';
       }
       return 'p.put("$key", nextCallbackId++);';
     }
