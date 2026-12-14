@@ -141,6 +141,28 @@ Needs ewt's `SubAnimatedState.widget()` on the comm path (the inspector reads it
 widget). The client window keeps its own size: a frame the host already showed is not resized by
 a later `setSize`, so the sample scrolls its column instead.
 
+## Drag and drop between Swing and an EWT region
+
+A `ForeignRegion` is a `JComponent`, so it takes a Swing `TransferHandler` like any other
+component, and swing-evolve's drag session treats it as one: the transfer data is resolved in Java,
+and no EWT-specific DnD code is involved. `SwingEvolveDndSample` shows both directions:
+
+- **Swing → EWT:** the region's `TransferHandler.importData` receives the drop and calls
+  `setState` on the EWT state.
+- **EWT → Swing:** a `mouseDragged` on the region calls `exportAsDrag`, and a Swing drop target
+  receives what `createTransferable` returns.
+
+```bash
+# as "Run" above, with dev.equo.ewt.swingevolve.SwingEvolveDndSample as the SwingMain argument
+```
+
+While a drag started on the region is in flight, its picture is what the client drew of the
+region, asked from the client at the drag's start (swing-evolve transport.md §6
+`ForeignRegionPicture`, needs a swing-evolve with it). A `TransferHandler.setDragImage` still wins
+when the application wants a smaller picture. The press reaches Swing even when it lands on an
+interactive EWT widget (a button, a slider), so an application decides itself where a drag may start
+inside the region.
+
 ## Run on the web
 
 The same app runs in a browser: Swing-Evolve serves a web build from the classpath
