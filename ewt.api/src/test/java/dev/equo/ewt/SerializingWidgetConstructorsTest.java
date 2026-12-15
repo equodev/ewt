@@ -44,4 +44,23 @@ class SerializingWidgetConstructorsTest {
     assertEquals("textText", child.type());
     assertEquals("inner", child.params().get("data"));
   }
+
+  @Test
+  void unsetCallbacksSendNoId() {
+    var detector = EWT.GestureDetector().onTap(() -> {}).child(EWT.Text("tap")).build();
+    var params = serializing.rootNode(detector.getId()).params();
+    assertTrue(params.containsKey("onTap"));
+    assertFalse(params.containsKey("onDoubleTap"));
+    assertFalse(params.containsKey("onDoubleTapDown"));
+    assertFalse(params.containsKey("onTapDown"));
+    assertFalse(params.containsKey("onPanUpdate"));
+  }
+
+  @Test
+  void setArgCarryingCallbackSendsItsId() {
+    var detector = EWT.GestureDetector().onTapDown(d -> {}).child(EWT.Text("tap")).build();
+    var params = serializing.rootNode(detector.getId()).params();
+    assertTrue(params.containsKey("onTapDown"));
+    assertFalse(params.containsKey("onTap"));
+  }
 }

@@ -8,18 +8,22 @@ typedef EwtCallbackSink = void Function(int callbackId, List<Object?> args);
 // synchronous, so each wired closure captures its own region's sink.
 EwtCallbackSink? ewtActiveCallbackSink;
 
-// Zero-arg callback: sends [id] (no args). Always non-null; a no-op when there is no id or sink.
-VoidCallback ewtWireCallback(Object? id) {
+// Zero-arg callback: sends [id] (no args). Null when Java sent no id (the callback is unset), so
+// the widget sees the same null it gets on desktop; a no-op when there is an id but no sink.
+VoidCallback? ewtWireCallback(Object? id) {
+  if (id is! int) return null;
   final sink = ewtActiveCallbackSink;
-  if (id is! int || sink == null) return () {};
+  if (sink == null) return () {};
   return () => sink(id, const []);
 }
 
-// Value callback (bool/String): sends [id, value]. Typed as void Function(dynamic) so it is
-// assignable to ValueChanged<bool> and ValueChanged<String>. A no-op when there is no id or sink.
-void Function(dynamic) ewtWireValueCallback(Object? id) {
+// Value callback (bool/String/num): sends [id, value]. Typed as void Function(dynamic) so it is
+// assignable to ValueChanged<bool> and ValueChanged<String>. Null when Java sent no id; a no-op
+// when there is an id but no sink.
+void Function(dynamic)? ewtWireValueCallback(Object? id) {
+  if (id is! int) return null;
   final sink = ewtActiveCallbackSink;
-  if (id is! int || sink == null) return (_) {};
+  if (sink == null) return (_) {};
   return (v) => sink(id, [v]);
 }
 
