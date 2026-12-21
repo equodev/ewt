@@ -694,6 +694,7 @@ w.SliverClipRRect? sliverClipRRect;
 w.SliverClipRect? sliverClipRect;
 m.TableRowInkWell? tableRowInkWell;
 w.UnmanagedRestorationScope? unmanagedRestorationScope;
+c.CupertinoMenuDivider? cupertinoMenuDivider;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;

@@ -26,6 +26,22 @@ class Params {
     requiredNames = mandatory.map((p) => paramValue(types, p)).join(', ');
   }
 
+  /// Names of the params a Java factory takes positionally: the leading run
+  /// of required ones, after the unsupported and private-default params are
+  /// taken out. A required param that follows an optional one is a mandatory
+  /// builder setter instead (`CupertinoDynamicColor.withBrightness({String?
+  /// debugLabel, required Color color, ...})` takes no arguments).
+  ///
+  /// Same rule as `mandatory` in the constructor above, for callers that
+  /// write a call to a factory rather than the factory itself.
+  static List<String> positionalNames(Types types, List<FormalParameterElement> rawParameters) =>
+      relaxFactoryParams(rawParameters)
+          .where((p) => types.supportedType(p.type))
+          .where((p) => !hasPrivateDefault(p))
+          .takeWhile((p) => p.isRequired)
+          .map((p) => p.name!)
+          .toList();
+
   static String paramDef4J(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) {
     // Value handlers that mirror an inner type (WidgetStatePropertyHandler)
     // must select the primitive-optional wrapper based on the INNER type,

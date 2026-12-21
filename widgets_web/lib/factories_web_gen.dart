@@ -6941,6 +6941,8 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
 
   'unmanagedRestorationScopeUnmanagedRestorationScope': (p) => UnmanagedRestorationScope(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
 
+  'cupertinoMenuDividerCupertinoMenuDivider': (p) => CupertinoMenuDivider(color: p['color'] == null ? CupertinoMenuDivider.kDefaultColor : decodeEwtNode(p['color'] as Map<String,dynamic>) as Color),
+
 
   // SubmenuButton and PopupMenuButton are excluded from auto web decoding
   // (MenuController + itemBuilder returns a value); hand-maintained here.

@@ -2606,6 +2606,10 @@ typedef struct {
     UnmanagedRestorationScopeObjSt (*unmanagedRestorationScope)(DartObj child);
   } unmanagedRestorationScope;
 
+  struct CupertinoMenuDividerSt {
+    CupertinoMenuDividerObjSt (*cupertinoMenuDivider)(DartObj* color);
+  } cupertinoMenuDivider;
+
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);
   } subState;

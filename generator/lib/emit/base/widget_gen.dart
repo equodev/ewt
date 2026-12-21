@@ -895,24 +895,22 @@ class WidgetGen implements AGen {
   String dartExptrToJava(Expression e) {
     if (e is InstanceCreationExpression) {
       var nodeList = e.argumentList.arguments;
-      // The emitted static factory's @Builder.Parameter slots are the leading
-      // required params in constructor-declaration order (see Params.mandatory
-      // in params.dart, `takeWhile((p) => p.isRequired)`). Both required
-      // positional and required-named args land there and must be forwarded
-      // positionally; only optional named args become builder chain calls.
-      var requiredPositional = nodeList
-          .where((a) => a.correspondingParameter?.isRequiredPositional == true)
+      // The emitted static factory takes positionally only the leading run of
+      // required params, in declaration order (Params.positionalNames). A
+      // required param declared after an optional one is a builder setter,
+      // like every other named arg.
+      final ctor = e.constructorName.element;
+      final positional =
+          ctor == null ? const <String>[] : Params.positionalNames(types, ctor.formalParameters);
+      int slot(dynamic a) => positional.indexOf(a.correspondingParameter?.name ?? '');
+      final leading = nodeList.where((a) => slot(a) >= 0).toList()
+        ..sort((a, b) => slot(a).compareTo(slot(b)));
+      var requiredArgs = leading
           .map((a) => dartExptrToJava(a.argumentExpression.unParenthesized))
-          .toList();
-      var requiredNamed = nodeList
-          .whereType<NamedArgument>()
-          .where((a) => a.correspondingParameter?.isRequiredNamed == true)
-          .map((a) => dartExptrToJava(a.argumentExpression.unParenthesized))
-          .toList();
-      var requiredArgs = [...requiredPositional, ...requiredNamed].join(', ');
+          .join(', ');
       var otherArgs = nodeList
           .whereType<NamedArgument>()
-          .where((a) => a.correspondingParameter?.isRequiredNamed != true)
+          .where((a) => slot(a) < 0)
           .map((a) => '.${a.name.lexeme}(${dartExptrToJava(a.argumentExpression)})')
           .join('');
 

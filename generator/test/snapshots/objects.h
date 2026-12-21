@@ -4887,6 +4887,10 @@ typedef struct {
 } UnmanagedRestorationScopeObjSt;
 typedef struct {
   int id;
+  DartObj color;
+} CupertinoMenuDividerObjSt;
+typedef struct {
+  int id;
   DartObj (*context)(void);
   int (*mounted)(void);
   void (*setState)(VoidCallbackFFI fn);

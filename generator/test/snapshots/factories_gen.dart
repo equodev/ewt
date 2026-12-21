@@ -18302,6 +18302,21 @@ UnmanagedRestorationScopeObjSt _createUnmanagedRestorationScopeObjSt(UnmanagedRe
   return stObj;
 }
 
+void _setupCupertinoMenuDivider(WidgetFactories f) {
+  f.cupertinoMenuDivider.cupertinoMenuDivider = ffi.Pointer.fromFunction(cupertinoMenuDividerCupertinoMenuDivider);
+}
+CupertinoMenuDividerObjSt cupertinoMenuDividerCupertinoMenuDivider(ffi.Pointer<DartObj> color) {
+  final w = CupertinoMenuDivider(color: color.objOr(CupertinoMenuDivider.kDefaultColor));
+  return _createCupertinoMenuDividerObjSt(w);
+}
+CupertinoMenuDividerObjSt _createCupertinoMenuDividerObjSt(CupertinoMenuDivider? w) {
+  final CupertinoMenuDividerObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.color = _addWidget(w.color);
+  return stObj;
+}
+
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -18905,6 +18920,7 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupSliverClipRect(f);
   _setupTableRowInkWell(f);
   _setupUnmanagedRestorationScope(f);
+  _setupCupertinoMenuDivider(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);

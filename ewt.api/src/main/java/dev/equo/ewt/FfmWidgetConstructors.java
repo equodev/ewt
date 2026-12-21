@@ -23622,6 +23622,16 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return retain(WidgetFactories.UnmanagedRestorationScopeSt.unmanagedRestorationScope.invoke(fn, arena, child.build().getId()), UnmanagedRestorationScopeObjSt::id);
   }
 
+  public int cupertinoMenuDividerCupertinoMenuDivider(Optional<Color> color) {
+    var st = WidgetFactories.cupertinoMenuDivider(factories);
+    var fn = WidgetFactories.CupertinoMenuDividerSt.cupertinoMenuDivider(st);
+    return retain(WidgetFactories.CupertinoMenuDividerSt.cupertinoMenuDivider.invoke(fn, arena, ptrObj(color)), CupertinoMenuDividerObjSt::id);
+  }
+  public Color CupertinoMenuDivider_readBack_color(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(CupertinoMenuDividerObjSt.color(st));
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);

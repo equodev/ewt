@@ -13737,6 +13737,15 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int cupertinoMenuDividerCupertinoMenuDivider(Optional<Color> color) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    color.ifPresent(v -> p.put("color", node(v)));
+    record(id, "cupertinoMenuDividerCupertinoMenuDivider", p);
+    return id;
+  }
+
+  @Override
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();

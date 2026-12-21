@@ -493,6 +493,7 @@ public final class WidgetBuilderCatalog {
         w("stretchEffect", () -> StretchEffect().axis(Axis.vertical).child(SizedBox().build()).build()),
         w("tooltipVisibility", () -> TooltipVisibility(false, SizedBox().build()).build()),
         w("backdropGroup", () -> BackdropGroup(SizedBox().build()).build()),
+        w("cupertinoMenuDivider", () -> CupertinoMenuDivider().build()),
         w("clipPath_shape", () -> ClipPath.shape(CircleBorder().build())),
         w("overlay_wrap", () -> Overlay.wrap(SizedBox().build())),
         w("preferredSize", () -> PreferredSize(Size(10, 20).build(), SizedBox().build()).build()),

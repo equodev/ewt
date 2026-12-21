@@ -12994,6 +12994,13 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("unmanagedRestorationScopeUnmanagedRestorationScope has no default (FFM/comm impl required)");
   }
 
+  default int cupertinoMenuDividerCupertinoMenuDivider(Optional<Color> color) {
+    throw new UnsupportedOperationException("cupertinoMenuDividerCupertinoMenuDivider has no default (FFM/comm impl required)");
+  }
+  default Color CupertinoMenuDivider_readBack_color(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuDivider_readBack_color read-back requires FFM/java22");
+  }
+
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     throw new UnsupportedOperationException("subStateSubState has no default (FFM/comm impl required)");
   }

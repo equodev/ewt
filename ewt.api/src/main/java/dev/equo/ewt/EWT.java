@@ -2681,6 +2681,10 @@ public class EWT {
     return UnmanagedRestorationScopeUnmanagedRestorationScopeBuilder.unmanagedRestorationScopeUnmanagedRestorationScope(child);
   }
 
+  public static CupertinoMenuDividerCupertinoMenuDividerBuilder CupertinoMenuDivider() {
+    return CupertinoMenuDividerCupertinoMenuDividerBuilder.cupertinoMenuDividerCupertinoMenuDivider();
+  }
+
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}
    *  driven by {@code parent}. Web-only; see {@link OffsetAnimation}. */
   public static OffsetAnimation OffsetTween(OffsetI begin, OffsetI end, AnimationI parent) {

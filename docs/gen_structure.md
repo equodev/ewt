@@ -495,19 +495,6 @@ Issue #101.
 **Why / To enable:** same as `CupertinoTextSelectionToolbarButton` above
 (`.text` constructor against the `text` field).
 
-### `CupertinoMenuDivider`
-
-Issue #102.
-
-**Why:** the static const `baseColor` is inlined into Java as
-`CupertinoDynamicColor.withBrightness(Color.fromRGBO(...).build(), Color.fromRGBO(...).build())`,
-dropping the Dart named arguments (`color:`, `darkColor:`): the Java factory
-takes no positional arguments and javac rejects the call. Same inliner gap as
-`DefaultTextEditingShortcuts`.
-
-**To enable:** make the default-value inliner translate Dart named arguments
-into builder setters, or skip the static accessor when it cannot.
-
 ### `CupertinoTextSelectionToolbar`
 
 Issue #103.
