@@ -110,12 +110,14 @@ dependencies {
 }
 
 // Drop the integration-only sources when swt-evolve isn't available, so the rest of the
-// examples still compile (these two extend/import Evolve's org.eclipse.swt.* types).
+// examples still compile (these extend/import Evolve's org.eclipse.swt.* types).
 if (!evolveAvailable) {
     sourceSets["main"].java.exclude(
         "dev/equo/EvolveEwtButtons.java",
         "dev/equo/EvolveSamples.java",
-        "dev/equo/engagements/EngagementsWebSamples.java"
+        "dev/equo/engagements/EngagementsWebSamples.java",
+        "dev/equo/gallery/ChainedAnimationsWebLauncher.java",
+        "dev/equo/gallery/MapGalleryWebLauncher.java"
     )
 }
 
