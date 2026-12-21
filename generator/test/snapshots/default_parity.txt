@@ -1,4 +1,5 @@
 # Emitted factory params whose Flutter default is lost when Java leaves them unset.
+# Native factories (factories_gen.dart); the web decoders are not audited.
 # Written by the generator (lib/report/default_parity.dart); do not edit.
 # A line that disappears is a fix. A line that appears is a regression: see
 # `H10` in the review evidence.

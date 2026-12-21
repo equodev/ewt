@@ -797,7 +797,8 @@ class WidgetGen implements AGen {
 
 
   /// Names of the instance getters the emitted Java class has, its own and
-  /// inherited. None unless the shape emits field accessors.
+  /// inherited. None here; the shapes that write field accessors
+  /// (ImmutableGen, SubclassGen) answer with the fields they write them for.
   Set<String> javaGetterNames() => const {};
 
   bool isPrivateConst(FieldElement fld) {

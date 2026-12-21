@@ -100,8 +100,9 @@ final _extentParam = RegExp(r'^(width|height|size|extent|dimension)$|(Width|Heig
 // Key: `Widget.factory`. Every variant of that factory sets these.
 // ---------------------------------------------------------------------------
 const _runtimeRequiredParams = <String, Set<String>>{
-  // `required this.text` on a `String?` field: nullable in the signature,
-  // read with `text!` when the button builds.
+  // `required this.text` on a `String?` field: nullable in the signature, but
+  // with it null the button falls back to `buttonItem!`, which `.text` never
+  // sets.
   'CupertinoTextSelectionToolbarButton.text': {'text'},
   'CupertinoDesktopTextSelectionToolbarButton.text': {'text'},
   // _WidgetsAppState.build: with no home/routes/onGenerateRoute it takes the

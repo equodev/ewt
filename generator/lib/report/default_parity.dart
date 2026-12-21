@@ -13,6 +13,9 @@ import 'gen_trace.dart';
 /// same widget built in Flutter, and nothing fails: render variants only
 /// check that it builds.
 ///
+/// Native transport only: the web decoders are written by another emitter
+/// (`to_json.dart`) and are not read here. Today they lose the same params.
+///
 /// This reads the expression each emitted factory really writes for each
 /// optional param with a non-null default, and lists the ones that yield
 /// something other than that default when the pointer is unset. The list is
@@ -62,6 +65,7 @@ class DefaultParity {
 
   static String render(List<String> losses) => [
         '# Emitted factory params whose Flutter default is lost when Java leaves them unset.',
+        '# Native factories (factories_gen.dart); the web decoders are not audited.',
         '# Written by the generator (lib/report/default_parity.dart); do not edit.',
         '# A line that disappears is a fix. A line that appears is a regression: see',
         '# `H10` in the review evidence.',

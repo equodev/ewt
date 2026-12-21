@@ -41,6 +41,9 @@ class SubclassGen extends ObjStGen {
     return element is ClassElement ? getCallableFields(element) : [];
   }
 
+  @override
+  Set<String> javaGetterNames() => {for (final f in callableFields()) f.name!};
+
   Iterable<MethodElement> callableMethods() => dartClass.supertype!.element.methods
       .where((m) => !m.isAbstract && m.metadata.hasProtected && !m.metadata.hasMustCallSuper);
 
