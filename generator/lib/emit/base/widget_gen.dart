@@ -631,7 +631,7 @@ class WidgetGen implements AGen {
     } else if (retGen.objType().endsWith('ObjSt')) {
       ctx.dartFns.writeln('  return _create${retGen.objType()}(w);');
     } else {
-      ctx.dartFns.writeln('  return ${Params.paramValueDtoC(types, paramElement('w', ret))};');
+      ctx.dartFns.writeln('  return ${dartReturnValue(ret)};');
     }
     ctx.dartFns.writeln('}');
   }
@@ -658,7 +658,7 @@ class WidgetGen implements AGen {
       ctx.dartFns.writeln('  return _create${gen.objType()}(w);');
     }
     else {
-      ctx.dartFns.writeln('  return ${Params.paramValueDtoC(types, paramElement('w', node.returnType))};');
+      ctx.dartFns.writeln('  return ${dartReturnValue(node.returnType)};');
     }
     ctx.dartFns .writeln('}');
   }
@@ -738,6 +738,16 @@ class WidgetGen implements AGen {
 
 
 
+  /// The Dart expression that sends `w`, the result of a static or instance
+  /// method, to C. A nullable enum sends `nullValue` for null: index 0 is its
+  /// first constant, so [writeJavaInstanceBody] could not tell them apart.
+  String dartReturnValue(DartType ret) {
+    if (ret.element is EnumElement && ret.nullabilitySuffix == NullabilitySuffix.question) {
+      return '(w != null) ? w.index : nullValue';
+    }
+    return Params.paramValueDtoC(types, paramElement('w', ret));
+  }
+
   void writeJavaInstanceBody(String factoryName, Params jParams, FunctionTypedElement node) {
     final retType = types.type4FFMRet(node.returnType);
     if (node.returnType is VoidType) {
@@ -746,8 +756,26 @@ class WidgetGen implements AGen {
       ctx.javaFile.writeln('    var id = factories.$factoryName(${jParams.names});'); // java-11 split: int handle
     }
     if (retType == 'int') {
-      ctx.javaFile
-        .writeln('    if (id <= 0) throw new RuntimeException("Failed to created widget ${node.returnType}");');
+      final rt = node.returnType;
+      final nullable = rt.nullabilitySuffix == NullabilitySuffix.question;
+      final failed = 'throw new RuntimeException("Failed to created widget $rt");';
+      if (rt.isDartCoreInt) {
+        // Every int is an answer; there is no value left to signal a failure.
+      } else if (rt.isDartCoreBool || rt.element is EnumElement) {
+        // 0 is an answer (false, the first constant). A failed call returns
+        // `exception` (-1); a null enum returns `nullValue` (-2).
+        if (nullable && rt.element is EnumElement) {
+          ctx.javaFile.writeln('    if (id == -2) return null;');
+        }
+        ctx.javaFile.writeln('    if (id < 0) $failed');
+      } else if (nullable) {
+        // A handle: 0 is Dart's null.
+        ctx.javaFile
+          ..writeln('    if (id == 0) return null;')
+          ..writeln('    if (id < 0) $failed');
+      } else {
+        ctx.javaFile.writeln('    if (id <= 0) $failed');
+      }
     }
     if (node.returnType is! VoidType) {
       // java-11 split: String-returning factories already yield a Java String (id); skip getString.

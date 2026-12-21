@@ -21,7 +21,7 @@ public class DropdownButtonHideUnderline extends InheritedWidget implements Drop
   }
   public static boolean at(BuildContextI context) {
     var id = factories.dropdownButtonHideUnderlineAt(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget bool");
+    if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   @Override

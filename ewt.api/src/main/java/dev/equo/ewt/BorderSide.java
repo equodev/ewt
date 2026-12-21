@@ -31,7 +31,7 @@ public class BorderSide extends NativeObj.Base implements BorderSideI {
   public static boolean canMerge(BorderSideI a, BorderSideI b) {
     var id = factories.borderSideCanMerge(a.build(),
       b.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget bool");
+    if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public static BorderSide lerp(BorderSideI a, BorderSideI b, double t) {

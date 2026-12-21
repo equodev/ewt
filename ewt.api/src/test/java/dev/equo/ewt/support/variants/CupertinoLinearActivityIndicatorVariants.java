@@ -13,7 +13,7 @@ public final class CupertinoLinearActivityIndicatorVariants {
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
           Map.entry("cupertinoLinearActivityIndicator_allSet", List.of(PropExpectation.equalTo("height", 1.0), PropExpectation.notNull("color"))),
-          Map.entry("cupertinoLinearActivityIndicator_boundary", List.of(PropExpectation.equalTo("height", 0.0), PropExpectation.notNull("color")))
+          Map.entry("cupertinoLinearActivityIndicator_boundary", List.of(PropExpectation.equalTo("height", 1.0), PropExpectation.notNull("color")))
       );
 
   public static Widget cupertinoLinearActivityIndicator_required() {
@@ -25,7 +25,7 @@ public final class CupertinoLinearActivityIndicatorVariants {
   }
 
   public static Widget cupertinoLinearActivityIndicator_boundary() {
-    return CupertinoLinearActivityIndicator.cupertinoLinearActivityIndicator(1.0).height(0.0).color(Color(0xff0000ff).build()).build();
+    return CupertinoLinearActivityIndicator.cupertinoLinearActivityIndicator(1.0).height(1.0).color(Color(0xff0000ff).build()).build();
   }
 
 }

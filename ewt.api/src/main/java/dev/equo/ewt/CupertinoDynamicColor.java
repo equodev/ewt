@@ -60,7 +60,8 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   public static Color maybeResolve(ColorI resolvable, BuildContextI context) {
     var id = factories.cupertinoDynamicColorMaybeResolve(resolvable.build(),
       context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget Color?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget Color?");
     return new Color(id);
   }
   public Color color() {

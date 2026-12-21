@@ -22,12 +22,13 @@ public class CupertinoUserInterfaceLevel extends InheritedWidget implements Cupe
   }
   public static CupertinoUserInterfaceLevelData of(BuildContextI context) {
     var id = factories.cupertinoUserInterfaceLevelOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoUserInterfaceLevelData");
+    if (id < 0) throw new RuntimeException("Failed to created widget CupertinoUserInterfaceLevelData");
     return CupertinoUserInterfaceLevelData.values()[id];
   }
   public static CupertinoUserInterfaceLevelData maybeOf(BuildContextI context) {
     var id = factories.cupertinoUserInterfaceLevelMaybeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoUserInterfaceLevelData?");
+    if (id == -2) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget CupertinoUserInterfaceLevelData?");
     return CupertinoUserInterfaceLevelData.values()[id];
   }
   @Override

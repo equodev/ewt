@@ -60,7 +60,8 @@ public class Color extends NativeObj.Base implements ColorI {
     var id = factories.colorLerp(x.build(),
       y.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget Color?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget Color?");
     return new Color(id);
   }
   public static Color alphaBlend(ColorI foreground, ColorI background) {
@@ -71,7 +72,6 @@ public class Color extends NativeObj.Base implements ColorI {
   }
   public static int getAlphaFromOpacity(double opacity) {
     var id = factories.colorGetAlphaFromOpacity(opacity);
-    if (id <= 0) throw new RuntimeException("Failed to created widget int");
     return id;
   }
   @Override

@@ -365,6 +365,9 @@ const _boundaryParamOverrides = <String, String?>{
   'Slider.adaptive.divisions': '1',
   'CupertinoSlider.cupertinoSlider.divisions': '1',
 
+  // Asserts height > 0, which the release-mode native run does not check.
+  'CupertinoLinearActivityIndicator.cupertinoLinearActivityIndicator.height': '1.0',
+
   // SliverAppBar height fields: the type-level double boundary (0.0) collapses
   // the sliver's main-axis extent to 0 (also trips Flutter's
   // `collapsedHeight >= toolbarHeight` assert in debug), failing the size

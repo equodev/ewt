@@ -51,7 +51,7 @@ public class Scaffold extends StatefulWidget implements ScaffoldI {
   public static boolean hasDrawer(BuildContextI context) {
     var id = factories.scaffoldHasDrawer(context.build(),
       Optional.empty());
-    if (id <= 0) throw new RuntimeException("Failed to created widget bool");
+    if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public boolean extendBody() {

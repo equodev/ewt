@@ -22,7 +22,8 @@ public class CupertinoPageScaffoldBackgroundColor extends InheritedWidget implem
   }
   public static Color maybeOf(BuildContextI context) {
     var id = factories.cupertinoPageScaffoldBackgroundColorMaybeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget Color?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget Color?");
     return new Color(id);
   }
   public Color color() {

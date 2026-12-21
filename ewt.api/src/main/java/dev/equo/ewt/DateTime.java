@@ -88,7 +88,8 @@ public class DateTime extends NativeObj.Base implements DateTimeI {
   }
   public static DateTime tryParse(String formattedString) {
     var id = factories.dateTimeTryParse(formattedString);
-    if (id <= 0) throw new RuntimeException("Failed to created widget DateTime?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget DateTime?");
     return new DateTime(id);
   }
   public int year() {

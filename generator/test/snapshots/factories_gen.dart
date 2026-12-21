@@ -2907,7 +2907,7 @@ int directionalityOf(DartDartObj context) {
 }
 int directionalityMaybeOf(DartDartObj context) {
   final w = Directionality.maybeOf(_widgetsMap[context]! as BuildContext);
-  return (w != null) ? w!.index : 0;
+  return (w != null) ? w.index : nullValue;
 }
 DirectionalityObjSt _createDirectionalityObjSt(Directionality? w) {
   final DirectionalityObjSt stObj = ffi.Struct.create();
@@ -9397,7 +9397,7 @@ int themeBrightnessOf(DartDartObj context) {
 }
 int themeMaybeBrightnessOf(DartDartObj context) {
   final w = Theme.maybeBrightnessOf(_widgetsMap[context]! as BuildContext);
-  return (w != null) ? w!.index : 0;
+  return (w != null) ? w.index : nullValue;
 }
 ThemeObjSt _createThemeObjSt(Theme? w) {
   final ThemeObjSt stObj = ffi.Struct.create();
@@ -17441,7 +17441,7 @@ int cupertinoUserInterfaceLevelOf(DartDartObj context) {
 }
 int cupertinoUserInterfaceLevelMaybeOf(DartDartObj context) {
   final w = CupertinoUserInterfaceLevel.maybeOf(_widgetsMap[context]! as BuildContext);
-  return (w != null) ? w!.index : 0;
+  return (w != null) ? w.index : nullValue;
 }
 CupertinoUserInterfaceLevelObjSt _createCupertinoUserInterfaceLevelObjSt(CupertinoUserInterfaceLevel? w) {
   final CupertinoUserInterfaceLevelObjSt stObj = ffi.Struct.create();
