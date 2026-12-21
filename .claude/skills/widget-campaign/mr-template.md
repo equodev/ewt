@@ -17,7 +17,8 @@
 <!-- Widget, gap, §4 heading, issue. -->
 
 ## Evidence
-<!-- Gap report before → after (coverage, gaps closed, shells). Native variants run and passed. Suites run. -->
+<!-- Gap report before → after (coverage, gaps closed, shells). Native variants run and passed. Suites run.
+Demo: the gallery's class and how to run it, or why the batch has nothing to show. -->
 
 ## Not verified
 <!-- Always: callbacks wired but not invoked, Dart asserts (release build), macOS and Windows rendering. -->

@@ -123,7 +123,8 @@ glab issue create --title "gap(<Type>): <what it blocks>" --label needs-generato
   --description "<widget, generator or compiler output, suggested fix>"
 ```
 
-## Gallery demo
+## Demo
 
-Only when asked for one: `examples/src/main/java/dev/equo/gallery/` (CLAUDE.md
-lists which gallery covers what).
+Before the push, `widget-demo`: it decides whether the widgets are worth
+showing, and makes their gallery and video. In a campaign batch the campaign
+calls it, once for the whole batch.

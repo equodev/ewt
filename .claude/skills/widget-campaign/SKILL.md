@@ -85,9 +85,9 @@ when every add-widget check passed for it. Messages name the gain:
 At 10 to 15 complete widgets, or about 400 lines of generator diff, or no rows
 left that are index lines or handlers:
 
-1. Rebase on `origin/main`, regenerate, repeat the checks, the whole native
-   suite last. Conflicts in generated files or snapshots: take either side and
-   regenerate.
+1. Rebase on `origin/main`, regenerate, run `widget-demo` for the batch and
+   commit its gallery, then repeat the checks, the whole native suite last.
+   Conflicts in generated files or snapshots: take either side and regenerate.
 2. Write the description from [mr-template.md](mr-template.md), then
    `review-widget-mr --local`. On anything but `APPROVE`: fix, repeat the checks
    the fix touches, review again. Go on only with `APPROVE` on the commit that
@@ -97,7 +97,8 @@ left that are index lines or handlers:
    the local review's note (`glab mr note`), which carries the `ewt-code-review`
    marker.
 4. `python3 .claude/skills/widget-campaign/scripts/discord.py create-channel --mr <iid> --name "widgets batch <NN>"`,
-   then `post` the link and the list of widgets.
+   then `post` the link and the list of widgets, and `post --file` the demo's
+   video (`widget-demo`, step 5).
 5. `bash .claude/skills/widget-campaign/scripts/wait_pipeline.sh <iid>` in the background.
 
 When it ends, `review-widget-mr <iid>` only reads the pipeline's hard checks:

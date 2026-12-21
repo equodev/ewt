@@ -33,6 +33,13 @@ EWT_DISCORD_ALERTS_CHANNEL_ID=1578169923614543954
 
 Check it: `python3 .claude/skills/widget-campaign/scripts/discord.py alert --text "widget campaign: test"`.
 
+## Demo videos
+
+`widget-demo` records on Linux with GNOME, off screen. It needs `mutter`, `ffmpeg`,
+PyGObject and GStreamer's PipeWire and x264 plugins (Arch: `mutter ffmpeg
+python-gobject gst-plugin-pipewire gst-plugins-ugly gst-plugins-good`); its script
+names what is missing.
+
 ## Native render tests
 
 Linux only. They need an X display; `xvfb-run -a` in front makes them headless
