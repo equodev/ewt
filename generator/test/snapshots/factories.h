@@ -2618,10 +2618,6 @@ typedef struct {
     CupertinoTextSelectionToolbarObjSt (*cupertinoTextSelectionToolbar)(DartObj anchorAbove, DartObj anchorBelow, ArrayC children, CupertinoToolbarBuilderFFI* toolbarBuilder);
   } cupertinoTextSelectionToolbar;
 
-  struct RadioGroupSt {
-    RadioGroupObjSt (*radioGroup)(DartObj* groupValue, ValueChangedForTOptFFI onChanged, DartObj child);
-  } radioGroup;
-
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);
   } subState;

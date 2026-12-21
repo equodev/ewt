@@ -188,11 +188,15 @@ def owner(name, classes):
 def blast_radius(changed_files, added_files, dart, web, classes):
     """Existing classes whose emitted code changed, each with where: {class: ["java", "dart: fn", ...]}.
 
-    The generator is deterministic, so a class that is not here behaves as it did before."""
+    The generator is deterministic, so a class that is not here has the same per-class Java, Dart
+    factories, web factories and variants as before. The Java transport monoliths and the C headers
+    are not split: every method of theirs has a Dart factory block that is."""
     new = {os.path.basename(f)[:-5].removesuffix("I") for f in added_files}
     radius = collections.defaultdict(list)
     for f in changed_files:
-        if os.path.basename(f) not in MONOLITHS:
+        if f.endswith("Variants.java"):
+            radius[os.path.basename(f)[:-len("Variants.java")]].append("variants")
+        elif os.path.basename(f) not in MONOLITHS:
             radius[os.path.basename(f)[:-5].removesuffix("I")].append("java")
     for side, names in (("dart", dart), ("web", web)):
         for name in names:
@@ -435,7 +439,7 @@ def evidence(mr, description, base_pipeline, before, after, head_gap, jobs):
 
     def java_files(status):
         return sh("git", "diff", "--name-only", f"--diff-filter={status}", f"{base}...{head}", "--",
-                  f"{JAVA}/*.java").split("\n")[:-1]
+                  f"{JAVA}/*.java", f"{VARIANTS}/*Variants.java").split("\n")[:-1]
     merge_base = sh("git", "merge-base", base, head).strip()
     known = [os.path.basename(f)[:-5] for f in sh("git", "ls-tree", "--name-only", head, f"{JAVA}/").split("\n")
              if f.endswith(".java") and "/ffm/" not in f]
@@ -482,7 +486,9 @@ def markdown(e):
     out += [f"- {c['name']}: factory {c['factory']}, catalog {c['catalog']}, variants {c['variants'] or 'none'}"
             for c in e["new_classes"]] or ["none"]
     out += ["", "## Blast radius", "",
-            "Existing classes whose emitted Java, Dart or web code changed. Everything else is byte-identical.", ""]
+            "Existing classes whose per-class Java file, Dart factories, web factories or test variants changed.",
+            "Compared file by file and block by block; the Java transport monoliths and the C headers are not",
+            "split, their Dart counterparts are.", ""]
     out += [f"- {c}: {'; '.join(where[:6])}{' …' if len(where) > 6 else ''}"
             for c, where in e["blast_radius"].items()] or ["none"]
     out += ["", "## For judgement", "", f"- gap report diff: {e['gap_report'] or 'n/a (no report on one side)'}",

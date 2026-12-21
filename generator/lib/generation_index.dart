@@ -696,7 +696,6 @@ m.TableRowInkWell? tableRowInkWell;
 w.UnmanagedRestorationScope? unmanagedRestorationScope;
 c.CupertinoMenuDivider? cupertinoMenuDivider;
 c.CupertinoTextSelectionToolbar? cupertinoTextSelectionToolbar;
-w.RadioGroup? radioGroup;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;

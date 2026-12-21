@@ -259,6 +259,10 @@ class BlastRadius(unittest.TestCase):
                                  ["fooFoo", "barBar"], ["fooFoo"], ["Foo", "Bar"])
         self.assertEqual(radius, {"Foo": ["dart: fooFoo", "java", "web: fooFoo"]})
 
+    def test_a_changed_variants_file_puts_its_widget_in_the_radius(self):
+        radius = ce.blast_radius(["t/variants/FooVariants.java"], ["t/variants/BarVariants.java"], [], [], ["Foo"])
+        self.assertEqual(radius, {"Foo": ["variants"]})
+
     def test_h9_fails_on_a_changed_class_the_description_does_not_name(self):
         def h9(radius, description):
             checks = ce.hard_checks(Verdict.JOBS, Verdict.NATIVE, [], [], [], [], description, None, radius)

@@ -1030,11 +1030,25 @@ class FunctionHandler with TypeHandler {
       // a plain-Flutter user would see.
       //
       // A default we cannot name (private: `_defaultToolbarBuilder`) has no
-      // expression at all, so the factory leaves the argument out when it is
-      // unset (Params.hasNoDefaultToPass) and Flutter applies its own. This
-      // value is then only read when the pointer is set.
+      // expression at all, so a constructor leaves the argument out when it
+      // is unset (Params.hasNoDefaultToPass) and Flutter applies its own;
+      // this value is then only read when the pointer is set.
+      //
+      // The other emitters (methods, top-level functions, state dispatch)
+      // pass every argument, so the expression still has to stand on its own
+      // there: a builder that returns null where the callback may return
+      // null. Where it may not (`Widget`), no such expression exists and
+      // only the leave-out path is valid, so the value is asserted.
       final defaultCode = Params.callbackDefaultCode(param);
-      value = defaultCode != null ? '($value ?? $defaultCode)' : '$value!';
+      if (defaultCode != null) {
+        value = '($value ?? $defaultCode)';
+      } else if (t.returnType is VoidType ||
+          t.returnType.nullabilitySuffix == NullabilitySuffix.question) {
+        final lambdaParams = List.generate(t.formalParameters.length, (i) => 'p$i').join(', ');
+        value = '($value ?? ($lambdaParams) => null)';
+      } else {
+        value = '$value!';
+      }
     }
     return value;
   }

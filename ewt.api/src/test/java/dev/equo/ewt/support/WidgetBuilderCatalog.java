@@ -494,7 +494,6 @@ public final class WidgetBuilderCatalog {
         w("tooltipVisibility", () -> TooltipVisibility(false, SizedBox().build()).build()),
         w("backdropGroup", () -> BackdropGroup(SizedBox().build()).build()),
         w("cupertinoMenuDivider", () -> CupertinoMenuDivider().build()),
-        w("radioGroup", () -> RadioGroup().onChanged(v -> {}).child(SizedBox().build()).build()),
         w("cupertinoTextSelectionToolbar", () -> CupertinoTextSelectionToolbar(
             Offset.zero(), Offset.zero(), List.<WidgetI>of(SizedBox().build())).build()),
         w("textSelectionToolbar", () -> TextSelectionToolbar(Offset.zero(), Offset.zero())

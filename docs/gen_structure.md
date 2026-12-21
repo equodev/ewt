@@ -618,6 +618,18 @@ builds, so the native variant fails. Left out with the platform views.
 **To enable:** nothing to do in the generator; it would need a web-only
 variant suite.
 
+### `RadioGroup`
+
+Issue #115.
+
+**Why:** it generates, compiles and renders (the variant mismatch of #112 is
+fixed), but it cannot work: `groupValue` is a type-parameter value and reaches
+Flutter as the raw FFI pointer, so Dart infers `RadioGroup<Pointer<DartObj>>`,
+no `Radio` built from Java finds the group, and `onChanged` never fires.
+
+**To enable:** #115 (decode type-parameter values on both `RadioGroup` and
+`Radio`), with a test that taps a radio under a group.
+
 ### `ValueListenableBuilder`
 
 Issue #113.

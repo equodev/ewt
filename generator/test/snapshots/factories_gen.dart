@@ -9270,7 +9270,7 @@ ScaffoldObjSt scaffoldScaffold(ffi.Pointer<DartObj> appBar, ffi.Pointer<DartObj>
       drawerBarrierDismissible: drawerBarrierDismissible.boolOr(true),
       extendBodyBehindAppBar: extendBodyBehindAppBar.boolOr(false),
       drawerScrimColor: drawerScrimColor.objOrNul(),
-      bottomSheetScrimBuilder: bottomSheetScrimBuilder.toDartObjCallbackDartObjDartObjFn()!,
+      bottomSheetScrimBuilder: (bottomSheetScrimBuilder.toDartObjCallbackDartObjDartObjFn() ?? (p0, p1) => null),
       drawerEdgeDragWidth: drawerEdgeDragWidth.doubleOrNul(),
       drawerEnableOpenDragGesture: drawerEnableOpenDragGesture.boolOr(true),
       endDrawerEnableOpenDragGesture: endDrawerEnableOpenDragGesture.boolOr(true),
@@ -18388,23 +18388,6 @@ CupertinoTextSelectionToolbarObjSt _createCupertinoTextSelectionToolbarObjSt(Cup
   return stObj;
 }
 
-void _setupRadioGroup(WidgetFactories f) {
-  f.radioGroup.radioGroup = ffi.Pointer.fromFunction(radioGroupRadioGroup);
-}
-RadioGroupObjSt radioGroupRadioGroup(ffi.Pointer<DartObj> groupValue, ValueChangedForTOptFFI onChanged, DartDartObj child) {
-  final w = RadioGroup(groupValue: groupValue,
-      onChanged: onChanged.toValueChangedForTOptFn(),
-      child: _widgetsMap[child]! as Widget);
-  return _createRadioGroupObjSt(w);
-}
-RadioGroupObjSt _createRadioGroupObjSt(RadioGroup? w) {
-  final RadioGroupObjSt stObj = ffi.Struct.create();
-  stObj.id = _addWidget(w);
-  if (w == null) return stObj;
-  stObj.child = _addWidget(w.child);
-  return stObj;
-}
-
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -19011,7 +18994,6 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupUnmanagedRestorationScope(f);
   _setupCupertinoMenuDivider(f);
   _setupCupertinoTextSelectionToolbar(f);
-  _setupRadioGroup(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);
