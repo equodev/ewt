@@ -149,9 +149,12 @@ def removed_signatures(diff):
 
 
 def new_classes(index_diff):
+    """Classes the index gained. A `*Methods` companion (`om.OffsetMethods? offsetMethods;`) is not
+    one: it adds accessors to a class that has its own line, and never has a factory."""
     def declared(sign):
         return [m.group(1) for line in index_diff.splitlines()
-                if (m := re.match(rf"\{sign}\s*\w+\.(\w+)(?:<.*>)?\?\s+\w+;", line))]
+                if (m := re.match(rf"\{sign}\s*\w+\.(\w+)(?:<.*>)?\?\s+\w+;", line))
+                and not m.group(1).endswith("Methods")]
     removed = declared("-")
     return [c for c in declared("+") if c not in removed]
 

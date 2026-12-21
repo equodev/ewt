@@ -115,6 +115,8 @@ const Map<String, ScaffoldEntry> _scaffolds = {
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   'Ink':
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
+  // Ink highlights look up `Material.of` on hover.
+  'TableRowInkWell': ScaffoldEntry(_materialScaffold),
   'InkWell':
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   'SimpleDialogOption':
@@ -205,6 +207,8 @@ const Map<String, ScaffoldEntry> _scaffolds = {
   'SliverEnsureSemantics': ScaffoldEntry(_sliverScaffold),
   'SliverVisibility': ScaffoldEntry(_sliverScaffold),
   'SliverOpacity': ScaffoldEntry(_sliverScaffold),
+  'SliverClipRect': ScaffoldEntry(_sliverScaffold),
+  'SliverClipRRect': ScaffoldEntry(_sliverScaffold),
   'SliverOffstage': ScaffoldEntry(_sliverScaffold),
   'SliverSafeArea': ScaffoldEntry(_sliverScaffold),
   'SliverIgnorePointer': ScaffoldEntry(_sliverScaffold),

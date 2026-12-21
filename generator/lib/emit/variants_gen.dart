@@ -134,7 +134,7 @@ const _nonWidgetClasses = {
   'DragDownDetailsMethods', 'DragStartDetailsMethods', 'DragUpdateDetailsMethods',
   'DragEndDetailsMethods', 'ScaleStartDetailsMethods', 'ScaleUpdateDetailsMethods',
   'ScaleEndDetailsMethods', 'ForcePressDetailsMethods', 'DraggableDetailsMethods',
-  'PointerEventMethods', 'OffsetMethods',
+  'PointerEventMethods', 'OffsetMethods', 'SizeMethods',
   // abstract type hierarchies that have no concrete factory
   'Curve', 'Animation', 'Animatable', 'Listenable',
   'InlineSpan',
@@ -215,8 +215,7 @@ const _sampleOverrides = <String, String?>{
   // ValueKey does not exist in EWT; Key params just get skipped
   'Key': null,
 
-  // Size, Rect, AssetImage, TextInputType, ImageProvider do not exist in EWT
-  'Size': null,
+  // Rect, AssetImage, TextInputType, ImageProvider do not exist in EWT
   'Rect': null,
   'AssetImage': null,
   'ImageProvider': null,
@@ -250,6 +249,17 @@ const _sampleOverrides = <String, String?>{
 // leaves the param unset.
 // ---------------------------------------------------------------------------
 const _sampleParamOverrides = <String, String?>{
+  // Both bars need at least two items to lay out.
+  'BottomNavigationBar.bottomNavigationBar.items': 'List.<BottomNavigationBarItemI>of('
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("a").build(), '
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("b").build())',
+  'CupertinoTabBar.cupertinoTabBar.items': 'List.<BottomNavigationBarItemI>of('
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("a").build(), '
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("b").build())',
+
+  // An overlay with no entries has no child to take its size from.
+  'Overlay.overlay.alwaysSizeToContent': 'false',
+
   // The radio list casts every child to ExpansionPanelRadio.
   'ExpansionPanelList.radio.children': 'List.<ExpansionPanelI>of('
       'ExpansionPanelRadio.expansionPanelRadio(Color(0xff0000ff).build(), '
@@ -304,7 +314,6 @@ const _boundaryOverrides = <String, String?>{
   'Alignment': 'Alignment.center()',
   'Curve': 'Curves.linear()',
   'Key': null,
-  'Size': null,
   'Rect': null,
   'AssetImage': null,
   'ImageProvider': null,
@@ -521,7 +530,13 @@ class VariantsEmitter {
     final constructors = <ConstructorElement>[];
     for (final c in dartClass.constructors.where((c) => c.isPublic)) {
       final unsupported =
-          c.formalParameters.where((p) => p.isRequired && !_isSupported(p.type)).firstOrNull;
+          c.formalParameters
+              .where((p) =>
+                  p.isRequired &&
+                  !p.isOptionalOnSurface &&
+                  !_isSupported(p.type) &&
+                  !_hasSampleOverride(name, _factoryLabelOf(name, c), p))
+              .firstOrNull;
       if (unsupported == null) {
         constructors.add(c);
       } else {
@@ -564,8 +579,7 @@ class VariantsEmitter {
 
     // Process each factory
     for (final node in allFactories) {
-      final factoryLabel =
-          factoryElementName(node).isEmpty ? widgetField : factoryElementName(node);
+      final factoryLabel = _factoryLabelOf(name, node);
 
       // Skip factories on the deny-list (e.g. DefaultTextStyle.fallback —
       // sentinel-only, asserts on mount).
@@ -589,7 +603,7 @@ class VariantsEmitter {
           .toList();
       String? requiredSkipReason;
       for (final p in allRequiredRaw) {
-        if (_sampleCode(p.type, allowReturning: true) == null) {
+        if (_sampleCode(p.type, allowReturning: true) == null && !_hasSampleOverride(name, factoryLabel, p)) {
           requiredSkipReason = p.type.element?.name ?? p.type.toString();
           break;
         }
@@ -605,7 +619,7 @@ class VariantsEmitter {
       // positional args — nullable-required ones now flow through the Optional
       // chain like the analyzer-optional params.
       final supportedParams = node.formalParameters
-          .where((p) => _isSupported(p.type))
+          .where((p) => _isSupported(p.type) || _hasSampleOverride(name, factoryLabel, p))
           .where((p) => !hasPrivateDefault(p))
           .toList();
       final positionalRequired = supportedParams
@@ -905,6 +919,21 @@ class VariantsEmitter {
   // ---------------------------------------------------------------------------
   // Private helpers
   // ---------------------------------------------------------------------------
+
+  /// True when [_sampleParamOverrides] gives [p] a sample in this factory:
+  /// the type alone has none, but this param does. Same key as
+  /// [_sampleForParam].
+  bool _hasSampleOverride(String widgetName, String factoryLabel, FormalParameterElement p) =>
+      _sampleParamOverrides['$widgetName.$factoryLabel.${p.callName}'] != null;
+
+  /// The label a factory has in override keys and variant names: its own
+  /// name, or the widget's field name for the default constructor.
+  String _factoryLabelOf(String widgetName, FunctionTypedElement node) {
+    final own = factoryElementName(node);
+    return own.isEmpty
+        ? escapeReserved('${widgetName[0].toLowerCase()}${widgetName.substring(1)}')
+        : own;
+  }
 
   /// Apply contextual scaffold if needed.
   String _wrap(String widgetName, String inner) {

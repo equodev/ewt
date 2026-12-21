@@ -699,6 +699,38 @@ which needs a `FlutterView`: the `allSet` and `boundary` variants fail with
 
 **To enable:** the same as `RootWidget`.
 
+### `AnimatedModalBarrier`
+
+Issue #104.
+
+**Why:** `color` is a required `Animation<Color?>`, and there is no sample for
+an `Animation`: no native variant.
+
+**To enable:** the `Animation` sample of #104 (a stopped animation whose value
+Java can set).
+
+### `WillPopScope`
+
+Issue #118.
+
+**Why:** `onWillPop` returns a `Future<bool>`, and Java cannot build a
+completed `Future` (`Future.java` has only `then`): returning null crashes the
+upcall, any other Future fails the Dart cast. The widget renders, but its only
+functional param is unusable. `PopScope` covers the use.
+
+**To enable:** a Java-constructible `Future.value(T)` and a null check on the
+upcall's return; the same fixes `BackButtonListener` and `Form.onWillPop`.
+
+### `SliverAnimatedList`
+
+Issue #117.
+
+**Why:** the required `itemBuilder` takes an `Animation<double>`, and the
+variants emitter has no sample for that callback: no native variant. Items are
+inserted through `SliverAnimatedListState`, which Java cannot reach.
+
+**To enable:** the callback sample, and a `GlobalKey` shape to reach the state.
+
 ---
 
 ## 5. When to regenerate

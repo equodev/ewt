@@ -492,6 +492,28 @@ public final class WidgetBuilderCatalog {
         w("shortcutRegistrar", () -> ShortcutRegistrar(SizedBox().build()).build()),
         w("stretchEffect", () -> StretchEffect().axis(Axis.vertical).child(SizedBox().build()).build()),
         w("tooltipVisibility", () -> TooltipVisibility(false, SizedBox().build()).build()),
+        w("backdropGroup", () -> BackdropGroup(SizedBox().build()).build()),
+        w("clipPath_shape", () -> ClipPath.shape(CircleBorder().build())),
+        w("overlay_wrap", () -> Overlay.wrap(SizedBox().build())),
+        w("preferredSize", () -> PreferredSize(Size(10, 20).build(), SizedBox().build()).build()),
+        w("rawMagnifier", () -> RawMagnifier().size(Size(10, 10).build()).build()),
+        w("sizedOverflowBox", () -> SizedOverflowBox(Size(10, 10).build()).build()),
+        w("sizedBox_fromSize", () -> SizedBox_fromSize().size(Size(10, 10).build()).build()),
+        w("bottomNavigationBar", () -> BottomNavigationBar(List.<BottomNavigationBarItemI>of(
+            BottomNavigationBarItem(SizedBox().build()).label("a").build(),
+            BottomNavigationBarItem(SizedBox().build()).label("b").build())).build()),
+        w("clipPath", () -> ClipPath().child(SizedBox().build()).build()),
+        w("cupertinoMagnifier", () -> CupertinoMagnifier().size(Size(40, 20).build()).build()),
+        w("glowingOverscrollIndicator", () -> GlowingOverscrollIndicator()
+            .axisDirection(AxisDirection.down).color(Color(0xff0000ff).build()).build()),
+        w("magnifier", () -> Magnifier().size(Size_square(30).build()).build()),
+        w("materialBannerTheme", () -> MaterialBannerTheme().child(SizedBox().build())
+            .data(MaterialBannerThemeData().build()).build()),
+        w("overlay", () -> Overlay().build()),
+        w("sliverClipRRect", () -> SliverClipRRect(SliverToBoxAdapter().build()).build()),
+        w("sliverClipRect", () -> SliverClipRect(SliverToBoxAdapter().build()).build()),
+        w("tableRowInkWell", () -> TableRowInkWell().build()),
+        w("unmanagedRestorationScope", () -> UnmanagedRestorationScope(SizedBox().build()).build()),
         w("performanceOverlay_allEnabled", () -> PerformanceOverlay_allEnabled().build())
     );
   }
@@ -549,7 +571,16 @@ public final class WidgetBuilderCatalog {
         v("elasticInOutCurve", () -> ElasticInOutCurve().build()),
         v("duration", () -> Duration().build()),
         v("dateTime", () -> DateTime(2024).build()),
-        v("timeOfDay", () -> TimeOfDay(9, 30).build())
+        v("timeOfDay", () -> TimeOfDay(9, 30).build()),
+        v("size", () -> Size(10, 20).build()),
+        v("size_square", () -> Size_square(10).build()),
+        v("boxConstraints_tight", () -> BoxConstraints.tight(Size(10, 20).build()).build()),
+        v("boxConstraints_loose", () -> BoxConstraints.loose(Size(10, 20).build()).build()),
+        v("size_fromWidth", () -> Size_fromWidth(10).build()),
+        v("size_fromHeight", () -> Size_fromHeight(10).build()),
+        v("size_fromRadius", () -> Size_fromRadius(10).build()),
+        v("size_copy", () -> Size_copy(Size(10, 20).build()).build()),
+        v("materialBannerThemeData", () -> MaterialBannerThemeData().build())
     );
   }
 

@@ -11,7 +11,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static CupertinoButton cupertinoButtonCupertinoButton(@Builder.Parameter WidgetI child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometryI> padding, Optional<ColorI> color, Optional<ColorI> foregroundColor, Optional<ColorI> disabledColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadiusI> borderRadius, Optional<AlignmentGeometryI> alignment, Optional<ColorI> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
+  static CupertinoButton cupertinoButtonCupertinoButton(@Builder.Parameter WidgetI child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometryI> padding, Optional<ColorI> color, Optional<ColorI> foregroundColor, Optional<ColorI> disabledColor, OptionalDouble minSize, Optional<SizeI> minimumSize, OptionalDouble pressedOpacity, Optional<BorderRadiusI> borderRadius, Optional<AlignmentGeometryI> alignment, Optional<ColorI> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
     int id = factories.cupertinoButtonCupertinoButton(child.build(),
       sizeStyle,
       padding.map(EdgeInsetsGeometryI::build),
@@ -19,6 +19,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
       foregroundColor.map(ColorI::build),
       disabledColor.map(ColorI::build),
       minSize,
+      minimumSize.map(SizeI::build),
       pressedOpacity,
       borderRadius.map(BorderRadiusI::build),
       alignment.map(AlignmentGeometryI::build),
@@ -34,7 +35,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
     return CupertinoButtonCupertinoButtonBuilder.cupertinoButtonCupertinoButton(child);
   }
   @Builder.Factory
-  static CupertinoButton cupertinoButtonTinted(@Builder.Parameter WidgetI child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometryI> padding, Optional<ColorI> color, Optional<ColorI> foregroundColor, Optional<ColorI> disabledColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadiusI> borderRadius, Optional<AlignmentGeometryI> alignment, Optional<ColorI> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
+  static CupertinoButton cupertinoButtonTinted(@Builder.Parameter WidgetI child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometryI> padding, Optional<ColorI> color, Optional<ColorI> foregroundColor, Optional<ColorI> disabledColor, OptionalDouble minSize, Optional<SizeI> minimumSize, OptionalDouble pressedOpacity, Optional<BorderRadiusI> borderRadius, Optional<AlignmentGeometryI> alignment, Optional<ColorI> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
     int id = factories.cupertinoButtonTinted(child.build(),
       sizeStyle,
       padding.map(EdgeInsetsGeometryI::build),
@@ -42,6 +43,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
       foregroundColor.map(ColorI::build),
       disabledColor.map(ColorI::build),
       minSize,
+      minimumSize.map(SizeI::build),
       pressedOpacity,
       borderRadius.map(BorderRadiusI::build),
       alignment.map(AlignmentGeometryI::build),
@@ -57,7 +59,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
     return CupertinoButtonTintedBuilder.cupertinoButtonTinted(child);
   }
   @Builder.Factory
-  static CupertinoButton cupertinoButtonFilled(@Builder.Parameter WidgetI child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometryI> padding, Optional<ColorI> color, Optional<ColorI> disabledColor, Optional<ColorI> foregroundColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadiusI> borderRadius, Optional<AlignmentGeometryI> alignment, Optional<ColorI> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
+  static CupertinoButton cupertinoButtonFilled(@Builder.Parameter WidgetI child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometryI> padding, Optional<ColorI> color, Optional<ColorI> disabledColor, Optional<ColorI> foregroundColor, OptionalDouble minSize, Optional<SizeI> minimumSize, OptionalDouble pressedOpacity, Optional<BorderRadiusI> borderRadius, Optional<AlignmentGeometryI> alignment, Optional<ColorI> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
     int id = factories.cupertinoButtonFilled(child.build(),
       sizeStyle,
       padding.map(EdgeInsetsGeometryI::build),
@@ -65,6 +67,7 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
       disabledColor.map(ColorI::build),
       foregroundColor.map(ColorI::build),
       minSize,
+      minimumSize.map(SizeI::build),
       pressedOpacity,
       borderRadius.map(BorderRadiusI::build),
       alignment.map(AlignmentGeometryI::build),
@@ -118,6 +121,14 @@ public class CupertinoButton extends StatefulWidget implements CupertinoButtonI 
   public double minSize() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoButtonMinSize not supported on web");
     return factories.CupertinoButton_readBack_minSize(nativeStruct);
+  }
+  public Size minimumSize() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      int __nid = __s.recordAccessor("cupertinoButtonMinimumSize", this);
+      return new Size(__nid);
+    }
+    return factories.CupertinoButton_readBack_minimumSize(nativeStruct);
   }
   public double pressedOpacity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoButtonPressedOpacity not supported on web");

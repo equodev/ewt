@@ -273,8 +273,32 @@ class Params {
   }
 
   static String? defaultEnumCode(FormalParameterElement param) {
-    var defaultValue = param.defaultValueCode!;
+    var defaultValue = _qualifyDefault(param, param.defaultValueCode!);
     return defaultValue.replaceFirst('ui.', '');
+  }
+
+  /// A default is written for the scope of the class that declares it; the
+  /// generated factory is outside that scope. Names what the declaring class
+  /// could leave implicit:
+  ///
+  ///   * a dot shorthand (`.zero`, `const .all(...)`, `.antiAlias`) reads
+  ///     against the param's declared type;
+  ///   * a bare static of the declaring class (`kDefaultSize` inside
+  ///     `CupertinoMagnifier`) needs the class name.
+  ///
+  /// Shorthands nested inside the expression are left as they are.
+  static final _bareIdentifier = RegExp(r'^[A-Za-z]\w*$');
+  static String _qualifyDefault(FormalParameterElement param, String code) {
+    final type = param.type;
+    if (type is InterfaceType) {
+      if (code.startsWith('.')) return '${type.element.name}$code';
+      if (code.startsWith('const .')) return 'const ${type.element.name}${code.substring('const '.length)}';
+    }
+    if (_bareIdentifier.hasMatch(code)) {
+      final owner = param.thisOrAncestorOfType<ClassElement>();
+      if (owner?.getField(code)?.isStatic ?? false) return '${owner!.name}.$code';
+    }
+    return code;
   }
 
   /// Replaces private identifiers (`_kFoo`) in [defaultValue] with the source
@@ -405,20 +429,23 @@ class Params {
     if (param.defaultValueCode == null) {
       return null;
     }
-    var defaultValue = param.defaultValueCode!;
-    if (defaultValue.contains('.')) {
-      return defaultValue;
-    }
-    if (defaultValue.contains('_')) {
-      final inlined = _inlinePrivateRefs(param, defaultValue);
-      if (inlined != null) return inlined;
-      // Unresolved private ref — bail rather than paste `_foo` into Dart.
-      return null;
-    }
-    if (!defaultValue.startsWith('const')) {
-      // return '${param.thisOrAncestorOfType<ClassElement>()!.name}.$defaultValue';
-    }
-    return defaultValue;
+    // Private refs are inlined whatever else the expression holds:
+    // `const BorderRadius.all(Radius.circular(_borderRadius))` has both a dot
+    // and a private name. An unresolved one returns null rather than pasting
+    // `_foo` into Dart.
+    return _inlinePrivateRefs(param, _qualifyDefault(param, param.defaultValueCode!));
+  }
+
+  /// The default of an optional non-nullable list, when it is not empty.
+  ///
+  /// An unset list used to arrive as `[]` whatever Flutter declared, which
+  /// is right for `children` and wrong for `Magnifier.shadows` (one shadow by
+  /// default). Null means "empty or none": the caller keeps passing `[]`.
+  static final _emptyList = RegExp(r'^(const\s+)?(<[^>]*>\s*)?\[\s*\]$');
+  static String? defaultListCode(FormalParameterElement param) {
+    final code = defaultObjCode(param)?.trim();
+    if (code == null || _emptyList.hasMatch(code)) return null;
+    return code;
   }
 
   static String paramValue4JCallback(Types types, FormalParameterElement param) {

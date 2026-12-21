@@ -29,6 +29,7 @@ typedef void (*DragTargetAcceptWithDetailsForTFFI)(DartObj details);
 typedef void (*DragTargetLeaveForTFFI)(DartObj data);
 typedef void (*DragTargetMoveForTFFI)(DartObj details);
 typedef DartObj (*HeroFlightShuttleBuilderFFI)(DartObj flightContext, DartObj animation, int flightDirection, DartObj fromHeroContext, DartObj toHeroContext);
+typedef DartObj (*HeroPlaceholderBuilderFFI)(DartObj context, DartObj heroSize, DartObj child);
 typedef DartObj (*AnimatedSwitcherTransitionBuilderFFI)(DartObj child, DartObj animation);
 typedef DartObj (*AnimatedSwitcherLayoutBuilderFFI)(DartObj currentChild, ArrayC previousChildren);
 typedef void (*ValueChangedForBoolFFI)(int value);

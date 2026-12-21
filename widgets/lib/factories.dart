@@ -43,6 +43,7 @@ part 'force_press_details_methods.dart';
 part 'draggable_details_methods.dart';
 part 'pointer_event_methods.dart';
 part 'offset_methods.dart';
+part 'size_methods.dart';
 part 'date_time_methods.dart';
 part 'future_methods.dart';
 part 'type_registry_helpers.dart';
@@ -225,6 +226,7 @@ extension on ArrayC {
 extension on ffi.Pointer<ArrayC> {
   List<T>? listOrNul<T>() => this == ffi.nullptr ? null : ref.listOrEmpty();
   List<T> listOrEmpty<T>() => this == ffi.nullptr ? [] : ref.listOrEmpty();
+  List<T> listOr<T>(List<T> def) => this == ffi.nullptr ? def : ref.listOrEmpty();
 }
 extension on MapC {
   Map<int, Color> toMap() {

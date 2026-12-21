@@ -1176,6 +1176,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptr(minHeight),
       ptr(maxHeight)), BoxConstraintsObjSt::id);
   }
+  public int boxConstraintsTight(Size size) {
+    var st = WidgetFactories.boxConstraints(factories);
+    var fn = WidgetFactories.BoxConstraintsSt.tight(st);
+    return retain(WidgetFactories.BoxConstraintsSt.tight.invoke(fn, arena, size.build().getId()), BoxConstraintsObjSt::id);
+  }
   public int boxConstraintsTightFor(OptionalDouble width, OptionalDouble height) {
     var st = WidgetFactories.boxConstraints(factories);
     var fn = WidgetFactories.BoxConstraintsSt.tightFor(st);
@@ -1187,6 +1192,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     var fn = WidgetFactories.BoxConstraintsSt.tightForFinite(st);
     return retain(WidgetFactories.BoxConstraintsSt.tightForFinite.invoke(fn, arena, ptr(width),
       ptr(height)), BoxConstraintsObjSt::id);
+  }
+  public int boxConstraintsLoose(Size size) {
+    var st = WidgetFactories.boxConstraints(factories);
+    var fn = WidgetFactories.BoxConstraintsSt.loose(st);
+    return retain(WidgetFactories.BoxConstraintsSt.loose.invoke(fn, arena, size.build().getId()), BoxConstraintsObjSt::id);
   }
   public int boxConstraintsExpand(OptionalDouble width, OptionalDouble height) {
     var st = WidgetFactories.boxConstraints(factories);
@@ -1217,6 +1227,14 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return BoxConstraintsObjSt.maxHeight(st);
   }
+  public Size BoxConstraints_readBack_biggest(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(BoxConstraintsObjSt.biggest(st));
+  }
+  public Size BoxConstraints_readBack_smallest(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(BoxConstraintsObjSt.smallest(st));
+  }
   public boolean BoxConstraints_readBack_hasTightWidth(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return intToBool(BoxConstraintsObjSt.hasTightWidth(st));
@@ -1240,6 +1258,55 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public boolean BoxConstraints_readBack_hasInfiniteHeight(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return intToBool(BoxConstraintsObjSt.hasInfiniteHeight(st));
+  }
+
+  public int sizeSize(double width, double height) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.size(st);
+    return WidgetFactories.SizeSt.size.invoke(fn, width,
+      height);
+  }
+  public int sizeCopy(Size source) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.copy(st);
+    return WidgetFactories.SizeSt.copy.invoke(fn, source.build().getId());
+  }
+  public int sizeSquare(double dimension) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.square(st);
+    return WidgetFactories.SizeSt.square.invoke(fn, dimension);
+  }
+  public int sizeFromWidth(double width) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.fromWidth(st);
+    return WidgetFactories.SizeSt.fromWidth.invoke(fn, width);
+  }
+  public int sizeFromHeight(double height) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.fromHeight(st);
+    return WidgetFactories.SizeSt.fromHeight.invoke(fn, height);
+  }
+  public int sizeFromRadius(double radius) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.fromRadius(st);
+    return WidgetFactories.SizeSt.fromRadius.invoke(fn, radius);
+  }
+  public int sizeLerp(Size a, Size b, double t) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.lerp(st);
+    return WidgetFactories.SizeSt.lerp.invoke(fn, a != null ? a.build().getId() : null,
+      b != null ? b.build().getId() : null,
+      t);
+  }
+  public double sizeWidth(Size self) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.width(st);
+    return WidgetFactories.SizeSt.width.invoke(fn, self.build().getId());
+  }
+  public double sizeHeight(Size self) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.height(st);
+    return WidgetFactories.SizeSt.height.invoke(fn, self.build().getId());
   }
 
   public int containerContainer(Optional<AlignmentGeometry> alignment, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Boolean> isAntiAlias, Optional<Decoration> decoration, Optional<Decoration> foregroundDecoration, OptionalDouble width, OptionalDouble height, Optional<BoxConstraints> constraints, Optional<EdgeInsetsGeometry> margin, Optional<AlignmentGeometry> transformAlignment, Optional<Widget> child, Optional<Clip> clipBehavior) {
@@ -2450,10 +2517,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     var fn = WidgetFactories.SizedBoxSt.shrink(st);
     return retain(WidgetFactories.SizedBoxSt.shrink.invoke(fn, arena, ptrObj(child)), SizedBoxObjSt::id);
   }
-  public int sizedBoxFromSize(Optional<Widget> child) {
+  public int sizedBoxFromSize(Optional<Widget> child, Optional<Size> size) {
     var st = WidgetFactories.sizedBox(factories);
     var fn = WidgetFactories.SizedBoxSt.fromSize(st);
-    return retain(WidgetFactories.SizedBoxSt.fromSize.invoke(fn, arena, ptrObj(child)), SizedBoxObjSt::id);
+    return retain(WidgetFactories.SizedBoxSt.fromSize.invoke(fn, arena, ptrObj(child),
+      ptrObj(size)), SizedBoxObjSt::id);
   }
   public int sizedBoxSquare(Optional<Widget> child, OptionalDouble dimension) {
     var st = WidgetFactories.sizedBox(factories);
@@ -4091,11 +4159,12 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return HitTestBehavior.values()[DragTargetObjSt.hitTestBehavior(st)];
   }
 
-  public int heroHero(NativeObj tag, Optional<PentaFunction<BuildContext, Animation, HeroFlightDirection, BuildContext, BuildContext, Widget>> flightShuttleBuilder, Optional<Boolean> transitionOnUserGestures, Optional<Curve> curve, Optional<Curve> reverseCurve, Widget child) {
+  public int heroHero(NativeObj tag, Optional<PentaFunction<BuildContext, Animation, HeroFlightDirection, BuildContext, BuildContext, Widget>> flightShuttleBuilder, Optional<TriFunction<BuildContext, Size, Widget, Widget>> placeholderBuilder, Optional<Boolean> transitionOnUserGestures, Optional<Curve> curve, Optional<Curve> reverseCurve, Widget child) {
     var st = WidgetFactories.hero(factories);
     var fn = WidgetFactories.HeroSt.hero(st);
     return retain(WidgetFactories.HeroSt.hero.invoke(fn, arena, tag.build().getId(),
       flightShuttleBuilder.isPresent() ? ptrHolder(ptrHeroFlightShuttleBuilderFn(flightShuttleBuilder.get())) : MemorySegment.NULL,
+      placeholderBuilder.isPresent() ? ptrHolder(ptrHeroPlaceholderBuilderFn(placeholderBuilder.get())) : MemorySegment.NULL,
       ptrBool(transitionOnUserGestures),
       ptrObj(curve),
       ptrObj(reverseCurve),
@@ -6767,13 +6836,15 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return WidgetFactories.InputBorderSt.none(st);
   }
 
-  public int userAccountsDrawerHeaderUserAccountsDrawerHeader(Optional<Decoration> decoration, Optional<EdgeInsetsGeometry> margin, Optional<Widget> currentAccountPicture, Optional<List<Widget>> otherAccountsPictures, Optional<Widget> accountName, Optional<Widget> accountEmail, Optional<Runnable> onDetailsPressed, Optional<Color> arrowColor) {
+  public int userAccountsDrawerHeaderUserAccountsDrawerHeader(Optional<Decoration> decoration, Optional<EdgeInsetsGeometry> margin, Optional<Widget> currentAccountPicture, Optional<List<Widget>> otherAccountsPictures, Optional<Size> currentAccountPictureSize, Optional<Size> otherAccountsPicturesSize, Optional<Widget> accountName, Optional<Widget> accountEmail, Optional<Runnable> onDetailsPressed, Optional<Color> arrowColor) {
     var st = WidgetFactories.userAccountsDrawerHeader(factories);
     var fn = WidgetFactories.UserAccountsDrawerHeaderSt.userAccountsDrawerHeader(st);
     return retain(WidgetFactories.UserAccountsDrawerHeaderSt.userAccountsDrawerHeader.invoke(fn, arena, ptrObj(decoration),
       ptrObj(margin),
       ptrObj(currentAccountPicture),
       ptrList(otherAccountsPictures),
+      ptrObj(currentAccountPictureSize),
+      ptrObj(otherAccountsPicturesSize),
       ptrObj(accountName),
       ptrObj(accountEmail),
       onDetailsPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onDetailsPressed.get())) : MemorySegment.NULL,
@@ -6790,6 +6861,14 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public Widget UserAccountsDrawerHeader_readBack_currentAccountPicture(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Widget(UserAccountsDrawerHeaderObjSt.currentAccountPicture(st)) {};
+  }
+  public Size UserAccountsDrawerHeader_readBack_currentAccountPictureSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(UserAccountsDrawerHeaderObjSt.currentAccountPictureSize(st));
+  }
+  public Size UserAccountsDrawerHeader_readBack_otherAccountsPicturesSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(UserAccountsDrawerHeaderObjSt.otherAccountsPicturesSize(st));
   }
   public Widget UserAccountsDrawerHeader_readBack_accountName(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -7981,7 +8060,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new TextStyle(retain(TextThemeObjSt.labelSmall(st), TextStyleObjSt::id));
   }
 
-  public int themeDataThemeData(Optional<Boolean> applyElevationOverlayColor, Optional<NoDefaultCupertinoThemeData> cupertinoOverrideTheme, Optional<NativeObj> inputDecorationTheme, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<TargetPlatform> platform, Optional<Boolean> useMaterial3, Optional<Boolean> useSystemColors, Optional<VisualDensity> visualDensity, Optional<ColorScheme> colorScheme, Optional<Brightness> brightness, Optional<Color> colorSchemeSeed, Optional<Color> canvasColor, Optional<Color> cardColor, Optional<Color> disabledColor, Optional<Color> dividerColor, Optional<Color> focusColor, Optional<Color> highlightColor, Optional<Color> hintColor, Optional<Color> hoverColor, Optional<Color> primaryColor, Optional<Color> primaryColorDark, Optional<Color> primaryColorLight, Optional<MaterialColor> primarySwatch, Optional<Color> scaffoldBackgroundColor, Optional<Color> secondaryHeaderColor, Optional<Color> shadowColor, Optional<Color> splashColor, Optional<Color> unselectedWidgetColor, Optional<String> fontFamily, Optional<List<String>> fontFamilyFallback, Optional<String> _package, Optional<IconThemeData> iconTheme, Optional<IconThemeData> primaryIconTheme, Optional<TextTheme> primaryTextTheme, Optional<TextTheme> textTheme, Optional<ActionIconThemeData> actionIconTheme, Optional<NativeObj> appBarTheme, Optional<BadgeThemeData> badgeTheme, Optional<BottomAppBarThemeData> bottomAppBarTheme, Optional<BottomNavigationBarThemeData> bottomNavigationBarTheme, Optional<BottomSheetThemeData> bottomSheetTheme, Optional<ButtonThemeData> buttonTheme, Optional<CardThemeData> cardTheme, Optional<CarouselViewThemeData> carouselViewTheme, Optional<CheckboxThemeData> checkboxTheme, Optional<ChipThemeData> chipTheme, Optional<DataTableThemeData> dataTableTheme, Optional<DatePickerThemeData> datePickerTheme, Optional<DialogThemeData> dialogTheme, Optional<DividerThemeData> dividerTheme, Optional<DrawerThemeData> drawerTheme, Optional<DropdownMenuThemeData> dropdownMenuTheme, Optional<ElevatedButtonThemeData> elevatedButtonTheme, Optional<ExpansionTileThemeData> expansionTileTheme, Optional<FilledButtonThemeData> filledButtonTheme, Optional<FloatingActionButtonThemeData> floatingActionButtonTheme, Optional<IconButtonThemeData> iconButtonTheme, Optional<MenuBarThemeData> menuBarTheme, Optional<MenuButtonThemeData> menuButtonTheme, Optional<MenuThemeData> menuTheme, Optional<NavigationBarThemeData> navigationBarTheme, Optional<NavigationDrawerThemeData> navigationDrawerTheme, Optional<NavigationRailThemeData> navigationRailTheme, Optional<OutlinedButtonThemeData> outlinedButtonTheme, Optional<PopupMenuThemeData> popupMenuTheme, Optional<ProgressIndicatorThemeData> progressIndicatorTheme, Optional<RadioThemeData> radioTheme, Optional<SearchBarThemeData> searchBarTheme, Optional<SearchViewThemeData> searchViewTheme, Optional<SegmentedButtonThemeData> segmentedButtonTheme, Optional<SliderThemeData> sliderTheme, Optional<SnackBarThemeData> snackBarTheme, Optional<SwitchThemeData> switchTheme, Optional<TabBarThemeData> tabBarTheme, Optional<TextButtonThemeData> textButtonTheme, Optional<TextSelectionThemeData> textSelectionTheme, Optional<TimePickerThemeData> timePickerTheme, Optional<ToggleButtonsThemeData> toggleButtonsTheme, Optional<TooltipThemeData> tooltipTheme, Optional<Color> dialogBackgroundColor, Optional<Color> indicatorColor) {
+  public int themeDataThemeData(Optional<Boolean> applyElevationOverlayColor, Optional<NoDefaultCupertinoThemeData> cupertinoOverrideTheme, Optional<NativeObj> inputDecorationTheme, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<TargetPlatform> platform, Optional<Boolean> useMaterial3, Optional<Boolean> useSystemColors, Optional<VisualDensity> visualDensity, Optional<ColorScheme> colorScheme, Optional<Brightness> brightness, Optional<Color> colorSchemeSeed, Optional<Color> canvasColor, Optional<Color> cardColor, Optional<Color> disabledColor, Optional<Color> dividerColor, Optional<Color> focusColor, Optional<Color> highlightColor, Optional<Color> hintColor, Optional<Color> hoverColor, Optional<Color> primaryColor, Optional<Color> primaryColorDark, Optional<Color> primaryColorLight, Optional<MaterialColor> primarySwatch, Optional<Color> scaffoldBackgroundColor, Optional<Color> secondaryHeaderColor, Optional<Color> shadowColor, Optional<Color> splashColor, Optional<Color> unselectedWidgetColor, Optional<String> fontFamily, Optional<List<String>> fontFamilyFallback, Optional<String> _package, Optional<IconThemeData> iconTheme, Optional<IconThemeData> primaryIconTheme, Optional<TextTheme> primaryTextTheme, Optional<TextTheme> textTheme, Optional<ActionIconThemeData> actionIconTheme, Optional<NativeObj> appBarTheme, Optional<BadgeThemeData> badgeTheme, Optional<MaterialBannerThemeData> bannerTheme, Optional<BottomAppBarThemeData> bottomAppBarTheme, Optional<BottomNavigationBarThemeData> bottomNavigationBarTheme, Optional<BottomSheetThemeData> bottomSheetTheme, Optional<ButtonThemeData> buttonTheme, Optional<CardThemeData> cardTheme, Optional<CarouselViewThemeData> carouselViewTheme, Optional<CheckboxThemeData> checkboxTheme, Optional<ChipThemeData> chipTheme, Optional<DataTableThemeData> dataTableTheme, Optional<DatePickerThemeData> datePickerTheme, Optional<DialogThemeData> dialogTheme, Optional<DividerThemeData> dividerTheme, Optional<DrawerThemeData> drawerTheme, Optional<DropdownMenuThemeData> dropdownMenuTheme, Optional<ElevatedButtonThemeData> elevatedButtonTheme, Optional<ExpansionTileThemeData> expansionTileTheme, Optional<FilledButtonThemeData> filledButtonTheme, Optional<FloatingActionButtonThemeData> floatingActionButtonTheme, Optional<IconButtonThemeData> iconButtonTheme, Optional<MenuBarThemeData> menuBarTheme, Optional<MenuButtonThemeData> menuButtonTheme, Optional<MenuThemeData> menuTheme, Optional<NavigationBarThemeData> navigationBarTheme, Optional<NavigationDrawerThemeData> navigationDrawerTheme, Optional<NavigationRailThemeData> navigationRailTheme, Optional<OutlinedButtonThemeData> outlinedButtonTheme, Optional<PopupMenuThemeData> popupMenuTheme, Optional<ProgressIndicatorThemeData> progressIndicatorTheme, Optional<RadioThemeData> radioTheme, Optional<SearchBarThemeData> searchBarTheme, Optional<SearchViewThemeData> searchViewTheme, Optional<SegmentedButtonThemeData> segmentedButtonTheme, Optional<SliderThemeData> sliderTheme, Optional<SnackBarThemeData> snackBarTheme, Optional<SwitchThemeData> switchTheme, Optional<TabBarThemeData> tabBarTheme, Optional<TextButtonThemeData> textButtonTheme, Optional<TextSelectionThemeData> textSelectionTheme, Optional<TimePickerThemeData> timePickerTheme, Optional<ToggleButtonsThemeData> toggleButtonsTheme, Optional<TooltipThemeData> tooltipTheme, Optional<Color> dialogBackgroundColor, Optional<Color> indicatorColor) {
     var st = WidgetFactories.themeData(factories);
     var fn = WidgetFactories.ThemeDataSt.themeData(st);
     return retain(WidgetFactories.ThemeDataSt.themeData.invoke(fn, arena, ptrBool(applyElevationOverlayColor),
@@ -8022,6 +8101,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(actionIconTheme),
       ptrObj(appBarTheme),
       ptrObj(badgeTheme),
+      ptrObj(bannerTheme),
       ptrObj(bottomAppBarTheme),
       ptrObj(bottomNavigationBarTheme),
       ptrObj(bottomSheetTheme),
@@ -8225,6 +8305,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public BadgeThemeData ThemeData_readBack_badgeTheme(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new BadgeThemeData(retain(ThemeDataObjSt.badgeTheme(st), BadgeThemeDataObjSt::id));
+  }
+  public MaterialBannerThemeData ThemeData_readBack_bannerTheme(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new MaterialBannerThemeData(retain(ThemeDataObjSt.bannerTheme(st), MaterialBannerThemeDataObjSt::id));
   }
   public BottomAppBarThemeData ThemeData_readBack_bottomAppBarTheme(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -8516,6 +8600,58 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Offset(BadgeThemeDataObjSt.offset(st));
   }
 
+  public int materialBannerThemeDataMaterialBannerThemeData(Optional<Color> backgroundColor, Optional<Color> surfaceTintColor, Optional<Color> shadowColor, Optional<Color> dividerColor, Optional<TextStyle> contentTextStyle, OptionalDouble elevation, Optional<EdgeInsetsGeometry> padding, Optional<EdgeInsetsGeometry> leadingPadding) {
+    var st = WidgetFactories.materialBannerThemeData(factories);
+    var fn = WidgetFactories.MaterialBannerThemeDataSt.materialBannerThemeData(st);
+    return retain(WidgetFactories.MaterialBannerThemeDataSt.materialBannerThemeData.invoke(fn, arena, ptrObj(backgroundColor),
+      ptrObj(surfaceTintColor),
+      ptrObj(shadowColor),
+      ptrObj(dividerColor),
+      ptrObj(contentTextStyle),
+      ptr(elevation),
+      ptrObj(padding),
+      ptrObj(leadingPadding)), MaterialBannerThemeDataObjSt::id);
+  }
+  public int materialBannerThemeDataLerp(MaterialBannerThemeData a, MaterialBannerThemeData b, double t) {
+    var st = WidgetFactories.materialBannerThemeData(factories);
+    var fn = WidgetFactories.MaterialBannerThemeDataSt.lerp(st);
+    return retain(WidgetFactories.MaterialBannerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
+      b != null ? b.build().getId() : null,
+      t), MaterialBannerThemeDataObjSt::id);
+  }
+  public Color MaterialBannerThemeData_readBack_backgroundColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(MaterialBannerThemeDataObjSt.backgroundColor(st));
+  }
+  public Color MaterialBannerThemeData_readBack_surfaceTintColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(MaterialBannerThemeDataObjSt.surfaceTintColor(st));
+  }
+  public Color MaterialBannerThemeData_readBack_shadowColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(MaterialBannerThemeDataObjSt.shadowColor(st));
+  }
+  public Color MaterialBannerThemeData_readBack_dividerColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(MaterialBannerThemeDataObjSt.dividerColor(st));
+  }
+  public TextStyle MaterialBannerThemeData_readBack_contentTextStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(MaterialBannerThemeDataObjSt.contentTextStyle(st), TextStyleObjSt::id));
+  }
+  public double MaterialBannerThemeData_readBack_elevation(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return MaterialBannerThemeDataObjSt.elevation(st);
+  }
+  public EdgeInsetsGeometry MaterialBannerThemeData_readBack_padding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new EdgeInsetsGeometry(MaterialBannerThemeDataObjSt.padding(st)) {};
+  }
+  public EdgeInsetsGeometry MaterialBannerThemeData_readBack_leadingPadding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new EdgeInsetsGeometry(MaterialBannerThemeDataObjSt.leadingPadding(st)) {};
+  }
+
   public int bottomAppBarThemeDataBottomAppBarThemeData(Optional<Color> color, OptionalDouble elevation, OptionalDouble height, Optional<Color> surfaceTintColor, Optional<Color> shadowColor, Optional<EdgeInsetsGeometry> padding) {
     var st = WidgetFactories.bottomAppBarThemeData(factories);
     var fn = WidgetFactories.BottomAppBarThemeDataSt.bottomAppBarThemeData(st);
@@ -8635,7 +8771,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return BottomNavigationBarLandscapeLayout.values()[BottomNavigationBarThemeDataObjSt.landscapeLayout(st)];
   }
 
-  public int bottomSheetThemeDataBottomSheetThemeData(Optional<Color> backgroundColor, Optional<Color> surfaceTintColor, OptionalDouble elevation, Optional<Color> modalBackgroundColor, Optional<Color> modalBarrierColor, Optional<Color> shadowColor, OptionalDouble modalElevation, Optional<ShapeBorder> shape, Optional<Boolean> showDragHandle, Optional<Color> dragHandleColor, Optional<Clip> clipBehavior, Optional<BoxConstraints> constraints) {
+  public int bottomSheetThemeDataBottomSheetThemeData(Optional<Color> backgroundColor, Optional<Color> surfaceTintColor, OptionalDouble elevation, Optional<Color> modalBackgroundColor, Optional<Color> modalBarrierColor, Optional<Color> shadowColor, OptionalDouble modalElevation, Optional<ShapeBorder> shape, Optional<Boolean> showDragHandle, Optional<Color> dragHandleColor, Optional<Size> dragHandleSize, Optional<Clip> clipBehavior, Optional<BoxConstraints> constraints) {
     var st = WidgetFactories.bottomSheetThemeData(factories);
     var fn = WidgetFactories.BottomSheetThemeDataSt.bottomSheetThemeData(st);
     return retain(WidgetFactories.BottomSheetThemeDataSt.bottomSheetThemeData.invoke(fn, arena, ptrObj(backgroundColor),
@@ -8648,6 +8784,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(shape),
       ptrBool(showDragHandle),
       ptrObj(dragHandleColor),
+      ptrObj(dragHandleSize),
       ptrEnum(clipBehavior),
       ptrObj(constraints)), BottomSheetThemeDataObjSt::id);
   }
@@ -8697,6 +8834,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public Color BottomSheetThemeData_readBack_dragHandleColor(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Color(BottomSheetThemeDataObjSt.dragHandleColor(st));
+  }
+  public Size BottomSheetThemeData_readBack_dragHandleSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(BottomSheetThemeDataObjSt.dragHandleSize(st));
   }
   public Clip BottomSheetThemeData_readBack_clipBehavior(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -9773,7 +9914,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new EdgeInsetsGeometry(NavigationBarThemeDataObjSt.labelPadding(st)) {};
   }
 
-  public int navigationDrawerThemeDataNavigationDrawerThemeData(OptionalDouble tileHeight, Optional<Color> backgroundColor, OptionalDouble elevation, Optional<Color> shadowColor, Optional<Color> surfaceTintColor, Optional<Color> indicatorColor, Optional<ShapeBorder> indicatorShape, Optional<TextStyle> labelTextStyle, Optional<IconThemeData> iconTheme) {
+  public int navigationDrawerThemeDataNavigationDrawerThemeData(OptionalDouble tileHeight, Optional<Color> backgroundColor, OptionalDouble elevation, Optional<Color> shadowColor, Optional<Color> surfaceTintColor, Optional<Color> indicatorColor, Optional<ShapeBorder> indicatorShape, Optional<Size> indicatorSize, Optional<TextStyle> labelTextStyle, Optional<IconThemeData> iconTheme) {
     var st = WidgetFactories.navigationDrawerThemeData(factories);
     var fn = WidgetFactories.NavigationDrawerThemeDataSt.navigationDrawerThemeData(st);
     return retain(WidgetFactories.NavigationDrawerThemeDataSt.navigationDrawerThemeData.invoke(fn, arena, ptr(tileHeight),
@@ -9783,6 +9924,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(surfaceTintColor),
       ptrObj(indicatorColor),
       ptrObj(indicatorShape),
+      ptrObj(indicatorSize),
       ptrObj(labelTextStyle),
       ptrObj(iconTheme)), NavigationDrawerThemeDataObjSt::id);
   }
@@ -9820,6 +9962,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public ShapeBorder NavigationDrawerThemeData_readBack_indicatorShape(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new ShapeBorder(NavigationDrawerThemeDataObjSt.indicatorShape(st)) {};
+  }
+  public Size NavigationDrawerThemeData_readBack_indicatorSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(NavigationDrawerThemeDataObjSt.indicatorSize(st));
   }
 
   public int navigationRailThemeDataNavigationRailThemeData(Optional<Color> backgroundColor, OptionalDouble elevation, Optional<TextStyle> unselectedLabelTextStyle, Optional<TextStyle> selectedLabelTextStyle, Optional<IconThemeData> unselectedIconTheme, Optional<IconThemeData> selectedIconTheme, OptionalDouble groupAlignment, Optional<NavigationRailLabelType> labelType, Optional<Boolean> useIndicator, Optional<Color> indicatorColor, Optional<ShapeBorder> indicatorShape, OptionalDouble minWidth, OptionalDouble minExtendedWidth) {
@@ -10234,7 +10380,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Widget(SegmentedButtonThemeDataObjSt.selectedIcon(st)) {};
   }
 
-  public int sliderThemeDataSliderThemeData(OptionalDouble trackHeight, Optional<Color> activeTrackColor, Optional<Color> inactiveTrackColor, Optional<Color> secondaryActiveTrackColor, Optional<Color> disabledActiveTrackColor, Optional<Color> disabledInactiveTrackColor, Optional<Color> disabledSecondaryActiveTrackColor, Optional<Color> activeTickMarkColor, Optional<Color> inactiveTickMarkColor, Optional<Color> disabledActiveTickMarkColor, Optional<Color> disabledInactiveTickMarkColor, Optional<Color> thumbColor, Optional<Color> overlappingShapeStrokeColor, Optional<Color> disabledThumbColor, Optional<Color> overlayColor, Optional<Color> valueIndicatorColor, Optional<Color> valueIndicatorStrokeColor, Optional<SliderComponentShape> overlayShape, Optional<SliderComponentShape> thumbShape, Optional<SliderComponentShape> valueIndicatorShape, Optional<ShowValueIndicator> showValueIndicator, Optional<TextStyle> valueIndicatorTextStyle, OptionalDouble minThumbSeparation, Optional<SliderInteraction> allowedInteraction, Optional<EdgeInsetsGeometry> padding, OptionalDouble trackGap, Optional<Boolean> year2023) {
+  public int sliderThemeDataSliderThemeData(OptionalDouble trackHeight, Optional<Color> activeTrackColor, Optional<Color> inactiveTrackColor, Optional<Color> secondaryActiveTrackColor, Optional<Color> disabledActiveTrackColor, Optional<Color> disabledInactiveTrackColor, Optional<Color> disabledSecondaryActiveTrackColor, Optional<Color> activeTickMarkColor, Optional<Color> inactiveTickMarkColor, Optional<Color> disabledActiveTickMarkColor, Optional<Color> disabledInactiveTickMarkColor, Optional<Color> thumbColor, Optional<Color> overlappingShapeStrokeColor, Optional<Color> disabledThumbColor, Optional<Color> overlayColor, Optional<Color> valueIndicatorColor, Optional<Color> valueIndicatorStrokeColor, Optional<SliderComponentShape> overlayShape, Optional<SliderComponentShape> thumbShape, Optional<SliderComponentShape> valueIndicatorShape, Optional<ShowValueIndicator> showValueIndicator, Optional<TextStyle> valueIndicatorTextStyle, OptionalDouble minThumbSeparation, Optional<SliderInteraction> allowedInteraction, Optional<EdgeInsetsGeometry> padding, Optional<Size> thumbSize, OptionalDouble trackGap, Optional<Boolean> year2023) {
     var st = WidgetFactories.sliderThemeData(factories);
     var fn = WidgetFactories.SliderThemeDataSt.sliderThemeData(st);
     return retain(WidgetFactories.SliderThemeDataSt.sliderThemeData.invoke(fn, arena, ptr(trackHeight),
@@ -10262,6 +10408,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptr(minThumbSeparation),
       ptrEnum(allowedInteraction),
       ptrObj(padding),
+      ptrObj(thumbSize),
       ptr(trackGap),
       ptrBool(year2023)), SliderThemeDataObjSt::id);
   }
@@ -11356,6 +11503,12 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(actionsPadding),
       ptrBool(animateColor)), AppBarObjSt::id);
   }
+  public double appBarPreferredHeightFor(BuildContext context, Size preferredSize) {
+    var st = WidgetFactories.appBar(factories);
+    var fn = WidgetFactories.AppBarSt.preferredHeightFor(st);
+    return WidgetFactories.AppBarSt.preferredHeightFor.invoke(fn, context.build().getId(),
+      preferredSize.build().getId());
+  }
   public Widget AppBar_readBack_leading(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Widget(AppBarObjSt.leading(st)) {};
@@ -11439,6 +11592,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public double AppBar_readBack_bottomOpacity(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return AppBarObjSt.bottomOpacity(st);
+  }
+  public Size AppBar_readBack_preferredSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(AppBarObjSt.preferredSize(st));
   }
   public double AppBar_readBack_toolbarHeight(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -17373,7 +17530,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return memToStr(CupertinoTabViewObjSt.restorationScopeId(st));
   }
 
-  public int cupertinoButtonCupertinoButton(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> foregroundColor, Optional<Color> disabledColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
+  public int cupertinoButtonCupertinoButton(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> foregroundColor, Optional<Color> disabledColor, OptionalDouble minSize, Optional<Size> minimumSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
     var st = WidgetFactories.cupertinoButton(factories);
     var fn = WidgetFactories.CupertinoButtonSt.cupertinoButton(st);
     return retain(WidgetFactories.CupertinoButtonSt.cupertinoButton.invoke(fn, arena, child.build().getId(),
@@ -17383,6 +17540,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(foregroundColor),
       ptrObj(disabledColor),
       ptr(minSize),
+      ptrObj(minimumSize),
       ptr(pressedOpacity),
       ptrObj(borderRadius),
       ptrObj(alignment),
@@ -17392,7 +17550,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onLongPress.isPresent() ? ptrHolder(ptrVoidCallbackFn(onLongPress.get())) : MemorySegment.NULL,
       onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL), CupertinoButtonObjSt::id);
   }
-  public int cupertinoButtonTinted(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> foregroundColor, Optional<Color> disabledColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
+  public int cupertinoButtonTinted(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> foregroundColor, Optional<Color> disabledColor, OptionalDouble minSize, Optional<Size> minimumSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
     var st = WidgetFactories.cupertinoButton(factories);
     var fn = WidgetFactories.CupertinoButtonSt.tinted(st);
     return retain(WidgetFactories.CupertinoButtonSt.tinted.invoke(fn, arena, child.build().getId(),
@@ -17402,6 +17560,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(foregroundColor),
       ptrObj(disabledColor),
       ptr(minSize),
+      ptrObj(minimumSize),
       ptr(pressedOpacity),
       ptrObj(borderRadius),
       ptrObj(alignment),
@@ -17411,7 +17570,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onLongPress.isPresent() ? ptrHolder(ptrVoidCallbackFn(onLongPress.get())) : MemorySegment.NULL,
       onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL), CupertinoButtonObjSt::id);
   }
-  public int cupertinoButtonFilled(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> disabledColor, Optional<Color> foregroundColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
+  public int cupertinoButtonFilled(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> disabledColor, Optional<Color> foregroundColor, OptionalDouble minSize, Optional<Size> minimumSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
     var st = WidgetFactories.cupertinoButton(factories);
     var fn = WidgetFactories.CupertinoButtonSt.filled(st);
     return retain(WidgetFactories.CupertinoButtonSt.filled.invoke(fn, arena, child.build().getId(),
@@ -17421,6 +17580,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(disabledColor),
       ptrObj(foregroundColor),
       ptr(minSize),
+      ptrObj(minimumSize),
       ptr(pressedOpacity),
       ptrObj(borderRadius),
       ptrObj(alignment),
@@ -17458,6 +17618,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public double CupertinoButton_readBack_minSize(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return CupertinoButtonObjSt.minSize(st);
+  }
+  public Size CupertinoButton_readBack_minimumSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(CupertinoButtonObjSt.minimumSize(st));
   }
   public double CupertinoButton_readBack_pressedOpacity(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -18493,7 +18657,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return intToBool(CupertinoTextFieldObjSt.selectionEnabled(st));
   }
 
-  public int cupertinoCheckboxCupertinoCheckbox(Optional<Boolean> value, Optional<Boolean> tristate, Optional<Consumer<Boolean>> onChanged, Optional<Color> activeColor, Optional<Color> inactiveColor, Optional<Color> fillColor, Optional<Color> checkColor, Optional<Color> focusColor, Optional<Boolean> autofocus, Optional<BorderSide> side, Optional<OutlinedBorder> shape, Optional<String> semanticLabel) {
+  public int cupertinoCheckboxCupertinoCheckbox(Optional<Boolean> value, Optional<Boolean> tristate, Optional<Consumer<Boolean>> onChanged, Optional<Color> activeColor, Optional<Color> inactiveColor, Optional<Color> fillColor, Optional<Color> checkColor, Optional<Color> focusColor, Optional<Boolean> autofocus, Optional<BorderSide> side, Optional<OutlinedBorder> shape, Optional<Size> tapTargetSize, Optional<String> semanticLabel) {
     var st = WidgetFactories.cupertinoCheckbox(factories);
     var fn = WidgetFactories.CupertinoCheckboxSt.cupertinoCheckbox(st);
     return retain(WidgetFactories.CupertinoCheckboxSt.cupertinoCheckbox.invoke(fn, arena, ptrBool(value),
@@ -18507,6 +18671,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(autofocus),
       ptrObj(side),
       ptrObj(shape),
+      ptrObj(tapTargetSize),
       ptrStr(semanticLabel)), CupertinoCheckboxObjSt::id);
   }
   public boolean CupertinoCheckbox_readBack_value(Object __stObj) {
@@ -18544,6 +18709,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public OutlinedBorder CupertinoCheckbox_readBack_shape(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new OutlinedBorder(CupertinoCheckboxObjSt.shape(st)) {};
+  }
+  public Size CupertinoCheckbox_readBack_tapTargetSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(CupertinoCheckboxObjSt.tapTargetSize(st));
   }
   public String CupertinoCheckbox_readBack_semanticLabel(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -18773,9 +18942,19 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return retain(WidgetFactories.OrientationBuilderSt.orientationBuilder.invoke(fn, arena, ptrOrientationWidgetBuilderFn(builder)), OrientationBuilderObjSt::id);
   }
 
+  public int preferredSizePreferredSize(Size preferredSize, Widget child) {
+    var st = WidgetFactories.preferredSize(factories);
+    var fn = WidgetFactories.PreferredSizeSt.preferredSize(st);
+    return retain(WidgetFactories.PreferredSizeSt.preferredSize.invoke(fn, arena, preferredSize.build().getId(),
+      child.build().getId()), PreferredSizeObjSt::id);
+  }
   public Widget PreferredSize_readBack_child(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Widget(PreferredSizeObjSt.child(st)) {};
+  }
+  public Size PreferredSize_readBack_preferredSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(PreferredSizeObjSt.preferredSize(st));
   }
 
   public int iconThemeIconTheme(IconThemeData data, Widget child) {
@@ -19211,13 +19390,14 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return ButtonBarObjSt.overflowButtonSpacing(st);
   }
 
-  public int bottomSheetBottomSheet(Optional<AnimationController> animationController, Optional<Boolean> enableDrag, Optional<Boolean> showDragHandle, Optional<Color> dragHandleColor, Optional<Consumer<DragStartDetails>> onDragStart, Optional<BiConsumer<DragEndDetails, Boolean>> onDragEnd, Optional<Color> backgroundColor, Optional<Color> shadowColor, OptionalDouble elevation, Optional<ShapeBorder> shape, Optional<Clip> clipBehavior, Optional<BoxConstraints> constraints, Runnable onClosing, Function<BuildContext, Widget> builder) {
+  public int bottomSheetBottomSheet(Optional<AnimationController> animationController, Optional<Boolean> enableDrag, Optional<Boolean> showDragHandle, Optional<Color> dragHandleColor, Optional<Size> dragHandleSize, Optional<Consumer<DragStartDetails>> onDragStart, Optional<BiConsumer<DragEndDetails, Boolean>> onDragEnd, Optional<Color> backgroundColor, Optional<Color> shadowColor, OptionalDouble elevation, Optional<ShapeBorder> shape, Optional<Clip> clipBehavior, Optional<BoxConstraints> constraints, Runnable onClosing, Function<BuildContext, Widget> builder) {
     var st = WidgetFactories.bottomSheet(factories);
     var fn = WidgetFactories.BottomSheetSt.bottomSheet(st);
     return retain(WidgetFactories.BottomSheetSt.bottomSheet.invoke(fn, arena, ptrObj(animationController),
       ptrBool(enableDrag),
       ptrBool(showDragHandle),
       ptrObj(dragHandleColor),
+      ptrObj(dragHandleSize),
       onDragStart.isPresent() ? ptrHolder(ptrBottomSheetDragStartHandlerFn(onDragStart.get())) : MemorySegment.NULL,
       onDragEnd.isPresent() ? ptrHolder(ptrBottomSheetDragEndHandlerFn(onDragEnd.get())) : MemorySegment.NULL,
       ptrObj(backgroundColor),
@@ -19249,6 +19429,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public Color BottomSheet_readBack_dragHandleColor(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Color(BottomSheetObjSt.dragHandleColor(st));
+  }
+  public Size BottomSheet_readBack_dragHandleSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(BottomSheetObjSt.dragHandleSize(st));
   }
   public Color BottomSheet_readBack_backgroundColor(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -20706,6 +20890,17 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Widget(DecoratedBoxTransitionObjSt.child(st)) {};
   }
 
+  public int relativePositionedTransitionRelativePositionedTransition(Animation rect, Size size, Widget child) {
+    var st = WidgetFactories.relativePositionedTransition(factories);
+    var fn = WidgetFactories.RelativePositionedTransitionSt.relativePositionedTransition(st);
+    return retain(WidgetFactories.RelativePositionedTransitionSt.relativePositionedTransition.invoke(fn, arena, rect.build().getId(),
+      size.build().getId(),
+      child.build().getId()), RelativePositionedTransitionObjSt::id);
+  }
+  public Size RelativePositionedTransition_readBack_size(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(RelativePositionedTransitionObjSt.size(st));
+  }
   public Widget RelativePositionedTransition_readBack_child(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Widget(RelativePositionedTransitionObjSt.child(st)) {};
@@ -21982,6 +22177,15 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Offset(CompositedTransformFollowerObjSt.offset(st));
   }
 
+  public int rawMagnifierRawMagnifier(Optional<Widget> child, Optional<Clip> clipBehavior, Optional<Offset> focalPointOffset, OptionalDouble magnificationScale, Size size) {
+    var st = WidgetFactories.rawMagnifier(factories);
+    var fn = WidgetFactories.RawMagnifierSt.rawMagnifier(st);
+    return retain(WidgetFactories.RawMagnifierSt.rawMagnifier.invoke(fn, arena, ptrObj(child),
+      ptrEnum(clipBehavior),
+      ptrObj(focalPointOffset),
+      ptr(magnificationScale),
+      size.build().getId()), RawMagnifierObjSt::id);
+  }
   public Widget RawMagnifier_readBack_child(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Widget(RawMagnifierObjSt.child(st)) {};
@@ -21997,6 +22201,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public double RawMagnifier_readBack_magnificationScale(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return RawMagnifierObjSt.magnificationScale(st);
+  }
+  public Size RawMagnifier_readBack_size(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(RawMagnifierObjSt.size(st));
   }
 
   public boolean KeyboardListener_readBack_autofocus(Object __stObj) {
@@ -22470,9 +22678,20 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return CacheExtentStyle.values()[ShrinkWrappingViewportObjSt.cacheExtentStyle(st)];
   }
 
+  public int sizedOverflowBoxSizedOverflowBox(Size size, Optional<AlignmentGeometry> alignment, Optional<Widget> child) {
+    var st = WidgetFactories.sizedOverflowBox(factories);
+    var fn = WidgetFactories.SizedOverflowBoxSt.sizedOverflowBox(st);
+    return retain(WidgetFactories.SizedOverflowBoxSt.sizedOverflowBox.invoke(fn, arena, size.build().getId(),
+      ptrObj(alignment),
+      ptrObj(child)), SizedOverflowBoxObjSt::id);
+  }
   public AlignmentGeometry SizedOverflowBox_readBack_alignment(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new AlignmentGeometry(SizedOverflowBoxObjSt.alignment(st)) {};
+  }
+  public Size SizedOverflowBox_readBack_size(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(SizedOverflowBoxObjSt.size(st));
   }
 
   public int cupertinoDynamicColorCupertinoDynamicColor(Optional<String> debugLabel, Color color, Color darkColor, Color highContrastColor, Color darkHighContrastColor, Color elevatedColor, Color darkElevatedColor, Color highContrastElevatedColor, Color darkHighContrastElevatedColor) {
@@ -23071,6 +23290,338 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return intToBool(TooltipVisibilityObjSt.visible(st));
   }
 
+  public int backdropGroupBackdropGroup(Widget child) {
+    var st = WidgetFactories.backdropGroup(factories);
+    var fn = WidgetFactories.BackdropGroupSt.backdropGroup(st);
+    return retain(WidgetFactories.BackdropGroupSt.backdropGroup.invoke(fn, arena, child.build().getId()), BackdropGroupObjSt::id);
+  }
+  public int backdropGroupOf(BuildContext context) {
+    var st = WidgetFactories.backdropGroup(factories);
+    var fn = WidgetFactories.BackdropGroupSt.of(st);
+    return retain(WidgetFactories.BackdropGroupSt.of.invoke(fn, arena, context.build().getId()), BackdropGroupObjSt::id);
+  }
+
+  public int bottomNavigationBarBottomNavigationBar(List<BottomNavigationBarItem> items, Optional<Consumer<Integer>> onTap, OptionalInt currentIndex, OptionalDouble elevation, Optional<BottomNavigationBarType> type, Optional<Color> fixedColor, Optional<Color> backgroundColor, OptionalDouble iconSize, Optional<Color> selectedItemColor, Optional<Color> unselectedItemColor, Optional<IconThemeData> selectedIconTheme, Optional<IconThemeData> unselectedIconTheme, OptionalDouble selectedFontSize, OptionalDouble unselectedFontSize, Optional<TextStyle> selectedLabelStyle, Optional<TextStyle> unselectedLabelStyle, Optional<Boolean> showSelectedLabels, Optional<Boolean> showUnselectedLabels, Optional<Boolean> enableFeedback, Optional<BottomNavigationBarLandscapeLayout> landscapeLayout, Optional<Boolean> useLegacyColorScheme) {
+    var st = WidgetFactories.bottomNavigationBar(factories);
+    var fn = WidgetFactories.BottomNavigationBarSt.bottomNavigationBar(st);
+    return retain(WidgetFactories.BottomNavigationBarSt.bottomNavigationBar.invoke(fn, arena, ptrList(items),
+      onTap.isPresent() ? ptrHolder(ptrValueChangedForIntFn(onTap.get())) : MemorySegment.NULL,
+      ptr(currentIndex),
+      ptr(elevation),
+      ptrEnum(type),
+      ptrObj(fixedColor),
+      ptrObj(backgroundColor),
+      ptr(iconSize),
+      ptrObj(selectedItemColor),
+      ptrObj(unselectedItemColor),
+      ptrObj(selectedIconTheme),
+      ptrObj(unselectedIconTheme),
+      ptr(selectedFontSize),
+      ptr(unselectedFontSize),
+      ptrObj(selectedLabelStyle),
+      ptrObj(unselectedLabelStyle),
+      ptrBool(showSelectedLabels),
+      ptrBool(showUnselectedLabels),
+      ptrBool(enableFeedback),
+      ptrEnum(landscapeLayout),
+      ptrBool(useLegacyColorScheme)), BottomNavigationBarObjSt::id);
+  }
+  public int BottomNavigationBar_readBack_currentIndex(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return BottomNavigationBarObjSt.currentIndex(st);
+  }
+  public double BottomNavigationBar_readBack_elevation(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return BottomNavigationBarObjSt.elevation(st);
+  }
+  public BottomNavigationBarType BottomNavigationBar_readBack_type(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return BottomNavigationBarType.values()[BottomNavigationBarObjSt.type(st)];
+  }
+  public Color BottomNavigationBar_readBack_backgroundColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(BottomNavigationBarObjSt.backgroundColor(st));
+  }
+  public double BottomNavigationBar_readBack_iconSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return BottomNavigationBarObjSt.iconSize(st);
+  }
+  public Color BottomNavigationBar_readBack_selectedItemColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(BottomNavigationBarObjSt.selectedItemColor(st));
+  }
+  public Color BottomNavigationBar_readBack_unselectedItemColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(BottomNavigationBarObjSt.unselectedItemColor(st));
+  }
+  public IconThemeData BottomNavigationBar_readBack_selectedIconTheme(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new IconThemeData(retain(BottomNavigationBarObjSt.selectedIconTheme(st), IconThemeDataObjSt::id));
+  }
+  public IconThemeData BottomNavigationBar_readBack_unselectedIconTheme(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new IconThemeData(retain(BottomNavigationBarObjSt.unselectedIconTheme(st), IconThemeDataObjSt::id));
+  }
+  public TextStyle BottomNavigationBar_readBack_selectedLabelStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(BottomNavigationBarObjSt.selectedLabelStyle(st), TextStyleObjSt::id));
+  }
+  public TextStyle BottomNavigationBar_readBack_unselectedLabelStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(BottomNavigationBarObjSt.unselectedLabelStyle(st), TextStyleObjSt::id));
+  }
+  public double BottomNavigationBar_readBack_selectedFontSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return BottomNavigationBarObjSt.selectedFontSize(st);
+  }
+  public double BottomNavigationBar_readBack_unselectedFontSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return BottomNavigationBarObjSt.unselectedFontSize(st);
+  }
+  public boolean BottomNavigationBar_readBack_showUnselectedLabels(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(BottomNavigationBarObjSt.showUnselectedLabels(st));
+  }
+  public boolean BottomNavigationBar_readBack_showSelectedLabels(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(BottomNavigationBarObjSt.showSelectedLabels(st));
+  }
+  public boolean BottomNavigationBar_readBack_enableFeedback(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(BottomNavigationBarObjSt.enableFeedback(st));
+  }
+  public BottomNavigationBarLandscapeLayout BottomNavigationBar_readBack_landscapeLayout(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return BottomNavigationBarLandscapeLayout.values()[BottomNavigationBarObjSt.landscapeLayout(st)];
+  }
+  public boolean BottomNavigationBar_readBack_useLegacyColorScheme(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(BottomNavigationBarObjSt.useLegacyColorScheme(st));
+  }
+  public Color BottomNavigationBar_readBack_fixedColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(BottomNavigationBarObjSt.fixedColor(st));
+  }
+
+  public int clipPathClipPath(Optional<Clip> clipBehavior, Optional<Widget> child) {
+    var st = WidgetFactories.clipPath(factories);
+    var fn = WidgetFactories.ClipPathSt.clipPath(st);
+    return retain(WidgetFactories.ClipPathSt.clipPath.invoke(fn, arena, ptrEnum(clipBehavior),
+      ptrObj(child)), ClipPathObjSt::id);
+  }
+  public int clipPathShape(ShapeBorder shape, Optional<Clip> clipBehavior, Optional<Widget> child) {
+    var st = WidgetFactories.clipPath(factories);
+    var fn = WidgetFactories.ClipPathSt.shape(st);
+    return WidgetFactories.ClipPathSt.shape.invoke(fn, shape.build().getId(),
+      ptrEnum(clipBehavior),
+      ptrObj(child));
+  }
+  public Clip ClipPath_readBack_clipBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Clip.values()[ClipPathObjSt.clipBehavior(st)];
+  }
+
+  public int cupertinoMagnifierCupertinoMagnifier(Optional<Size> size, Optional<BorderRadius> borderRadius, Optional<Offset> additionalFocalPointOffset, Optional<List<BoxShadow>> shadows, Optional<Clip> clipBehavior, Optional<BorderSide> borderSide, Optional<Animation> inOutAnimation, OptionalDouble magnificationScale) {
+    var st = WidgetFactories.cupertinoMagnifier(factories);
+    var fn = WidgetFactories.CupertinoMagnifierSt.cupertinoMagnifier(st);
+    return retain(WidgetFactories.CupertinoMagnifierSt.cupertinoMagnifier.invoke(fn, arena, ptrObj(size),
+      ptrObj(borderRadius),
+      ptrObj(additionalFocalPointOffset),
+      ptrList(shadows),
+      ptrEnum(clipBehavior),
+      ptrObj(borderSide),
+      ptrObj(inOutAnimation),
+      ptr(magnificationScale)), CupertinoMagnifierObjSt::id);
+  }
+  public Clip CupertinoMagnifier_readBack_clipBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Clip.values()[CupertinoMagnifierObjSt.clipBehavior(st)];
+  }
+  public BorderSide CupertinoMagnifier_readBack_borderSide(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BorderSide(retain(CupertinoMagnifierObjSt.borderSide(st), BorderSideObjSt::id));
+  }
+  public Size CupertinoMagnifier_readBack_size(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(CupertinoMagnifierObjSt.size(st));
+  }
+  public BorderRadius CupertinoMagnifier_readBack_borderRadius(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BorderRadius(retain(CupertinoMagnifierObjSt.borderRadius(st), BorderRadiusObjSt::id));
+  }
+  public Animation CupertinoMagnifier_readBack_inOutAnimation(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Animation() { public int getId() { return CupertinoMagnifierObjSt.inOutAnimation(st); } };
+  }
+  public Offset CupertinoMagnifier_readBack_additionalFocalPointOffset(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Offset(CupertinoMagnifierObjSt.additionalFocalPointOffset(st));
+  }
+  public double CupertinoMagnifier_readBack_magnificationScale(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return CupertinoMagnifierObjSt.magnificationScale(st);
+  }
+
+  public int glowingOverscrollIndicatorGlowingOverscrollIndicator(Optional<Boolean> showLeading, Optional<Boolean> showTrailing, AxisDirection axisDirection, Color color, Optional<Widget> child) {
+    var st = WidgetFactories.glowingOverscrollIndicator(factories);
+    var fn = WidgetFactories.GlowingOverscrollIndicatorSt.glowingOverscrollIndicator(st);
+    return retain(WidgetFactories.GlowingOverscrollIndicatorSt.glowingOverscrollIndicator.invoke(fn, arena, ptrBool(showLeading),
+      ptrBool(showTrailing),
+      axisDirection.ordinal(),
+      color.build().getId(),
+      ptrObj(child)), GlowingOverscrollIndicatorObjSt::id);
+  }
+  public boolean GlowingOverscrollIndicator_readBack_showLeading(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(GlowingOverscrollIndicatorObjSt.showLeading(st));
+  }
+  public boolean GlowingOverscrollIndicator_readBack_showTrailing(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(GlowingOverscrollIndicatorObjSt.showTrailing(st));
+  }
+  public AxisDirection GlowingOverscrollIndicator_readBack_axisDirection(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return AxisDirection.values()[GlowingOverscrollIndicatorObjSt.axisDirection(st)];
+  }
+  public Color GlowingOverscrollIndicator_readBack_color(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(GlowingOverscrollIndicatorObjSt.color(st));
+  }
+  public Widget GlowingOverscrollIndicator_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(GlowingOverscrollIndicatorObjSt.child(st)) {};
+  }
+  public Axis GlowingOverscrollIndicator_readBack_axis(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Axis.values()[GlowingOverscrollIndicatorObjSt.axis(st)];
+  }
+
+  public int magnifierMagnifier(Optional<Offset> additionalFocalPointOffset, Optional<BorderRadius> borderRadius, Optional<Color> filmColor, Optional<List<BoxShadow>> shadows, Optional<Clip> clipBehavior, Optional<Size> size) {
+    var st = WidgetFactories.magnifier(factories);
+    var fn = WidgetFactories.MagnifierSt.magnifier(st);
+    return retain(WidgetFactories.MagnifierSt.magnifier.invoke(fn, arena, ptrObj(additionalFocalPointOffset),
+      ptrObj(borderRadius),
+      ptrObj(filmColor),
+      ptrList(shadows),
+      ptrEnum(clipBehavior),
+      ptrObj(size)), MagnifierObjSt::id);
+  }
+  public Offset Magnifier_readBack_additionalFocalPointOffset(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Offset(MagnifierObjSt.additionalFocalPointOffset(st));
+  }
+  public BorderRadius Magnifier_readBack_borderRadius(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BorderRadius(retain(MagnifierObjSt.borderRadius(st), BorderRadiusObjSt::id));
+  }
+  public Color Magnifier_readBack_filmColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(MagnifierObjSt.filmColor(st));
+  }
+  public Clip Magnifier_readBack_clipBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Clip.values()[MagnifierObjSt.clipBehavior(st)];
+  }
+  public Size Magnifier_readBack_size(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(MagnifierObjSt.size(st));
+  }
+
+  public int materialBannerThemeMaterialBannerTheme(Optional<MaterialBannerThemeData> data, Widget child) {
+    var st = WidgetFactories.materialBannerTheme(factories);
+    var fn = WidgetFactories.MaterialBannerThemeSt.materialBannerTheme(st);
+    return retain(WidgetFactories.MaterialBannerThemeSt.materialBannerTheme.invoke(fn, arena, ptrObj(data),
+      child.build().getId()), MaterialBannerThemeObjSt::id);
+  }
+  public int materialBannerThemeOf(BuildContext context) {
+    var st = WidgetFactories.materialBannerTheme(factories);
+    var fn = WidgetFactories.MaterialBannerThemeSt.of(st);
+    return retain(WidgetFactories.MaterialBannerThemeSt.of.invoke(fn, arena, context.build().getId()), MaterialBannerThemeDataObjSt::id);
+  }
+  public MaterialBannerThemeData MaterialBannerTheme_readBack_data(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new MaterialBannerThemeData(retain(MaterialBannerThemeObjSt.data(st), MaterialBannerThemeDataObjSt::id));
+  }
+
+  public int overlayOverlay(Optional<Clip> clipBehavior, Optional<Boolean> alwaysSizeToContent) {
+    var st = WidgetFactories.overlay(factories);
+    var fn = WidgetFactories.OverlaySt.overlay(st);
+    return retain(WidgetFactories.OverlaySt.overlay.invoke(fn, arena, ptrEnum(clipBehavior),
+      ptrBool(alwaysSizeToContent)), OverlayObjSt::id);
+  }
+  public int overlayWrap(Optional<Clip> clipBehavior, Optional<Boolean> alwaysSizeToContent, Widget child) {
+    var st = WidgetFactories.overlay(factories);
+    var fn = WidgetFactories.OverlaySt.wrap(st);
+    return WidgetFactories.OverlaySt.wrap.invoke(fn, ptrEnum(clipBehavior),
+      ptrBool(alwaysSizeToContent),
+      child.build().getId());
+  }
+  public Clip Overlay_readBack_clipBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Clip.values()[OverlayObjSt.clipBehavior(st)];
+  }
+  public boolean Overlay_readBack_alwaysSizeToContent(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(OverlayObjSt.alwaysSizeToContent(st));
+  }
+
+  public int sliverClipRRectSliverClipRRect(Widget sliver, Optional<BorderRadiusGeometry> borderRadius, Optional<Clip> clipBehavior, Optional<ClipOverlapBehavior> clipOverlap) {
+    var st = WidgetFactories.sliverClipRRect(factories);
+    var fn = WidgetFactories.SliverClipRRectSt.sliverClipRRect(st);
+    return retain(WidgetFactories.SliverClipRRectSt.sliverClipRRect.invoke(fn, arena, sliver.build().getId(),
+      ptrObj(borderRadius),
+      ptrEnum(clipBehavior),
+      ptrEnum(clipOverlap)), SliverClipRRectObjSt::id);
+  }
+  public BorderRadiusGeometry SliverClipRRect_readBack_borderRadius(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BorderRadiusGeometry(SliverClipRRectObjSt.borderRadius(st)) {};
+  }
+  public Clip SliverClipRRect_readBack_clipBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Clip.values()[SliverClipRRectObjSt.clipBehavior(st)];
+  }
+  public ClipOverlapBehavior SliverClipRRect_readBack_clipOverlap(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ClipOverlapBehavior.values()[SliverClipRRectObjSt.clipOverlap(st)];
+  }
+
+  public int sliverClipRectSliverClipRect(Widget sliver, Optional<Clip> clipBehavior, Optional<ClipOverlapBehavior> clipOverlap) {
+    var st = WidgetFactories.sliverClipRect(factories);
+    var fn = WidgetFactories.SliverClipRectSt.sliverClipRect(st);
+    return retain(WidgetFactories.SliverClipRectSt.sliverClipRect.invoke(fn, arena, sliver.build().getId(),
+      ptrEnum(clipBehavior),
+      ptrEnum(clipOverlap)), SliverClipRectObjSt::id);
+  }
+  public Clip SliverClipRect_readBack_clipBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Clip.values()[SliverClipRectObjSt.clipBehavior(st)];
+  }
+  public ClipOverlapBehavior SliverClipRect_readBack_clipOverlap(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ClipOverlapBehavior.values()[SliverClipRectObjSt.clipOverlap(st)];
+  }
+
+  public int tableRowInkWellTableRowInkWell(Optional<Widget> child, Optional<Runnable> onTap, Optional<Runnable> onDoubleTap, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHighlightChanged, Optional<Consumer<Boolean>> onHover, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Color> overlayColor) {
+    var st = WidgetFactories.tableRowInkWell(factories);
+    var fn = WidgetFactories.TableRowInkWellSt.tableRowInkWell(st);
+    return retain(WidgetFactories.TableRowInkWellSt.tableRowInkWell.invoke(fn, arena, ptrObj(child),
+      onTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onTap.get())) : MemorySegment.NULL,
+      onDoubleTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onDoubleTap.get())) : MemorySegment.NULL,
+      onLongPress.isPresent() ? ptrHolder(ptrGestureLongPressCallbackFn(onLongPress.get())) : MemorySegment.NULL,
+      onHighlightChanged.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onHighlightChanged.get())) : MemorySegment.NULL,
+      onHover.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onHover.get())) : MemorySegment.NULL,
+      onSecondaryTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onSecondaryTap.get())) : MemorySegment.NULL,
+      onSecondaryTapDown.isPresent() ? ptrHolder(ptrGestureTapDownCallbackFn(onSecondaryTapDown.get())) : MemorySegment.NULL,
+      ptrObj(overlayColor)), TableRowInkWellObjSt::id);
+  }
+
+  public int unmanagedRestorationScopeUnmanagedRestorationScope(Widget child) {
+    var st = WidgetFactories.unmanagedRestorationScope(factories);
+    var fn = WidgetFactories.UnmanagedRestorationScopeSt.unmanagedRestorationScope(st);
+    return retain(WidgetFactories.UnmanagedRestorationScopeSt.unmanagedRestorationScope.invoke(fn, arena, child.build().getId()), UnmanagedRestorationScopeObjSt::id);
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);
@@ -23314,6 +23865,12 @@ MemorySegment ptrAllowedButtonsFilterFn(Function<Integer, Boolean> jFn) {
 MemorySegment ptrHeroFlightShuttleBuilderFn(PentaFunction<BuildContext, Animation, HeroFlightDirection, BuildContext, BuildContext, Widget> jFn) {
   return HeroFlightShuttleBuilderFFI.allocate((flightContext, animation, flightDirection, fromHeroContext, toHeroContext) -> {
     final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return flightContext; } }, new Animation() { public int getId() { return animation; } }, HeroFlightDirection.values()[flightDirection], new BuildContext() { public int getId() { return fromHeroContext; } }, new BuildContext() { public int getId() { return toHeroContext; } });
+    return jFnRet.build().getId();
+  }, arena);
+}
+MemorySegment ptrHeroPlaceholderBuilderFn(TriFunction<BuildContext, Size, Widget, Widget> jFn) {
+  return HeroPlaceholderBuilderFFI.allocate((context, heroSize, child) -> {
+    final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, new Size(heroSize), new Widget(child) {});
     return jFnRet.build().getId();
   }, arena);
 }

@@ -115,6 +115,10 @@ class NewWidgets(unittest.TestCase):
                 "-c.Old? old;\n+// Title skipped: collides\n-w.Moved? moved;\n+w.Moved? moved;\n")
         self.assertEqual(ce.new_classes(diff), ["Offstage", "Foo"])
 
+    def test_a_methods_companion_is_not_a_class(self):
+        diff = "+w.Size? size;\n+szm.SizeMethods? sizeMethods;\n"
+        self.assertEqual(ce.new_classes(diff), ["Size"])
+
     def test_a_shell_has_no_factory(self):
         ewt = "  public static CardCardBuilder Card() {\n  public static X GridView_count() {\n  Title Titles(int a) {\n"
         self.assertTrue(ce.has_factory("Card", ewt))
