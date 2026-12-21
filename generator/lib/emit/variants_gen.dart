@@ -250,6 +250,17 @@ const _sampleOverrides = <String, String?>{
 // leaves the param unset.
 // ---------------------------------------------------------------------------
 const _sampleParamOverrides = <String, String?>{
+  // Both bars need at least two items to lay out.
+  'BottomNavigationBar.bottomNavigationBar.items': 'List.<BottomNavigationBarItemI>of('
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("a").build(), '
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("b").build())',
+  'CupertinoTabBar.cupertinoTabBar.items': 'List.<BottomNavigationBarItemI>of('
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("a").build(), '
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("b").build())',
+
+  // An overlay with no entries has no child to take its size from.
+  'Overlay.overlay.alwaysSizeToContent': 'false',
+
   // The radio list casts every child to ExpansionPanelRadio.
   'ExpansionPanelList.radio.children': 'List.<ExpansionPanelI>of('
       'ExpansionPanelRadio.expansionPanelRadio(Color(0xff0000ff).build(), '
@@ -521,7 +532,13 @@ class VariantsEmitter {
     final constructors = <ConstructorElement>[];
     for (final c in dartClass.constructors.where((c) => c.isPublic)) {
       final unsupported =
-          c.formalParameters.where((p) => p.isRequired && !_isSupported(p.type)).firstOrNull;
+          c.formalParameters
+              .where((p) =>
+                  p.isRequired &&
+                  !p.isOptionalOnSurface &&
+                  !_isSupported(p.type) &&
+                  !_hasSampleOverride(name, p))
+              .firstOrNull;
       if (unsupported == null) {
         constructors.add(c);
       } else {
@@ -589,7 +606,7 @@ class VariantsEmitter {
           .toList();
       String? requiredSkipReason;
       for (final p in allRequiredRaw) {
-        if (_sampleCode(p.type, allowReturning: true) == null) {
+        if (_sampleCode(p.type, allowReturning: true) == null && !_hasSampleOverride(name, p)) {
           requiredSkipReason = p.type.element?.name ?? p.type.toString();
           break;
         }
@@ -605,7 +622,7 @@ class VariantsEmitter {
       // positional args — nullable-required ones now flow through the Optional
       // chain like the analyzer-optional params.
       final supportedParams = node.formalParameters
-          .where((p) => _isSupported(p.type))
+          .where((p) => _isSupported(p.type) || _hasSampleOverride(name, p))
           .where((p) => !hasPrivateDefault(p))
           .toList();
       final positionalRequired = supportedParams
@@ -905,6 +922,14 @@ class VariantsEmitter {
   // ---------------------------------------------------------------------------
   // Private helpers
   // ---------------------------------------------------------------------------
+
+  /// True when [_sampleParamOverrides] gives [p] a sample in some factory of
+  /// [widgetName]: the type alone has none, but this param does.
+  bool _hasSampleOverride(String widgetName, FormalParameterElement p) =>
+      _sampleParamOverrides.entries.any((e) =>
+          e.value != null &&
+          e.key.startsWith('$widgetName.') &&
+          e.key.endsWith('.${p.callName}'));
 
   /// Apply contextual scaffold if needed.
   String _wrap(String widgetName, String inner) {
