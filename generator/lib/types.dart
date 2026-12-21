@@ -1026,27 +1026,15 @@ class FunctionHandler with TypeHandler {
       // Flutter treats these callbacks as non-nullable — it INVOKES them itself
       // (e.g. AnimatedSwitcher.layoutBuilder is called every rebuild, Draggable
       // .dragAnchorStrategy every drag start). If the Java caller didn't supply
-      // one, fall back to Flutter's declared default (`param.defaultValueCode`)
-      // so behaviour matches what a plain-Flutter user would see. Only if
-      // there's no default (rare) do we synthesize a lambda that returns null —
-      // acceptable for Widget?-returning builders but wrong for value-returning
-      // ones. `throw` would compile as Never but bombs at first invocation.
-      final defaultCode = param.defaultValueCode;
-      // Skip defaults that reference private identifiers (Flutter's
-      // `_defaultBottomSheetScrimBuilder`, etc.) — they aren't visible from our
-      // widgets library, so we can't emit them. Fall back to a null-returning
-      // lambda; that's safe for Widget?-returning builders (Flutter usually
-      // treats null as "use the framework default").
-      final usableDefault = defaultCode != null &&
-          defaultCode.isNotEmpty &&
-          defaultCode != 'null' &&
-          !RegExp(r'\b_[A-Za-z]').hasMatch(defaultCode);
-      if (usableDefault) {
-        value = '($value ?? $defaultCode)';
-      } else {
-        final lambdaParams = List.generate(t.formalParameters.length, (i) => 'p$i').join(', ');
-        value = '($value ?? ($lambdaParams) => null)';
-      }
+      // one, fall back to Flutter's declared default so behaviour matches what
+      // a plain-Flutter user would see.
+      //
+      // A default we cannot name (private: `_defaultToolbarBuilder`) has no
+      // expression at all, so the factory leaves the argument out when it is
+      // unset (Params.hasNoDefaultToPass) and Flutter applies its own. This
+      // value is then only read when the pointer is set.
+      final defaultCode = Params.callbackDefaultCode(param);
+      value = defaultCode != null ? '($value ?? $defaultCode)' : '$value!';
     }
     return value;
   }

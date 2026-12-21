@@ -495,18 +495,6 @@ Issue #101.
 **Why / To enable:** same as `CupertinoTextSelectionToolbarButton` above
 (`.text` constructor against the `text` field).
 
-### `CupertinoTextSelectionToolbar`
-
-Issue #103.
-
-**Why:** optional `toolbarBuilder` returns a non-nullable `Widget`; the
-Dart-side fallback for an unset callback is `(p0, p1, p2, p3) => null`, which
-`factories_gen.dart` fails to compile. Same gap as Material's
-`TextSelectionToolbar`.
-
-**To enable:** fall back to Flutter's own default for a non-nullable
-`Widget`-returning callback instead of a `null` lambda.
-
 ### `AnnotatedRegion`
 
 Issue #105.

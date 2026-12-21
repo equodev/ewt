@@ -12804,6 +12804,18 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int textSelectionToolbarTextSelectionToolbar(Offset anchorAbove, Offset anchorBelow, Optional<BiFunction<BuildContext, Widget, Widget>> toolbarBuilder, List<Widget> children) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("anchorAbove", node(anchorAbove));
+    p.put("anchorBelow", node(anchorBelow));
+    if (toolbarBuilder.isPresent()) { p.put("toolbarBuilder", nextCallbackId++); }
+    p.put("children", children.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
+    record(id, "textSelectionToolbarTextSelectionToolbar", p);
+    return id;
+  }
+
+  @Override
   public int textSelectionToolbarTextButtonTextSelectionToolbarTextButton(Widget child, EdgeInsetsGeometry padding, Optional<Runnable> onPressed, Optional<AlignmentGeometry> alignment) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
@@ -13742,6 +13754,18 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     color.ifPresent(v -> p.put("color", node(v)));
     record(id, "cupertinoMenuDividerCupertinoMenuDivider", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(Offset anchorAbove, Offset anchorBelow, List<Widget> children, Optional<QuadFunction<BuildContext, Offset, Offset, Widget, Widget>> toolbarBuilder) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("anchorAbove", node(anchorAbove));
+    p.put("anchorBelow", node(anchorBelow));
+    p.put("children", children.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
+    if (toolbarBuilder.isPresent()) { p.put("toolbarBuilder", nextCallbackId++); }
+    record(id, "cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar", p);
     return id;
   }
 

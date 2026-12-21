@@ -21982,6 +21982,23 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Widget(DesktopTextSelectionToolbarButtonObjSt.child(st)) {};
   }
 
+  public int textSelectionToolbarTextSelectionToolbar(Offset anchorAbove, Offset anchorBelow, Optional<BiFunction<BuildContext, Widget, Widget>> toolbarBuilder, List<Widget> children) {
+    var st = WidgetFactories.textSelectionToolbar(factories);
+    var fn = WidgetFactories.TextSelectionToolbarSt.textSelectionToolbar(st);
+    return retain(WidgetFactories.TextSelectionToolbarSt.textSelectionToolbar.invoke(fn, arena, anchorAbove.build().getId(),
+      anchorBelow.build().getId(),
+      toolbarBuilder.isPresent() ? ptrHolder(ptrToolbarBuilderFn(toolbarBuilder.get())) : MemorySegment.NULL,
+      ptrList(children)), TextSelectionToolbarObjSt::id);
+  }
+  public Offset TextSelectionToolbar_readBack_anchorAbove(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Offset(TextSelectionToolbarObjSt.anchorAbove(st));
+  }
+  public Offset TextSelectionToolbar_readBack_anchorBelow(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Offset(TextSelectionToolbarObjSt.anchorBelow(st));
+  }
+
   public int textSelectionToolbarTextButtonTextSelectionToolbarTextButton(Widget child, EdgeInsetsGeometry padding, Optional<Runnable> onPressed, Optional<AlignmentGeometry> alignment) {
     var st = WidgetFactories.textSelectionToolbarTextButton(factories);
     var fn = WidgetFactories.TextSelectionToolbarTextButtonSt.textSelectionToolbarTextButton(st);
@@ -23632,6 +23649,23 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Color(CupertinoMenuDividerObjSt.color(st));
   }
 
+  public int cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(Offset anchorAbove, Offset anchorBelow, List<Widget> children, Optional<QuadFunction<BuildContext, Offset, Offset, Widget, Widget>> toolbarBuilder) {
+    var st = WidgetFactories.cupertinoTextSelectionToolbar(factories);
+    var fn = WidgetFactories.CupertinoTextSelectionToolbarSt.cupertinoTextSelectionToolbar(st);
+    return retain(WidgetFactories.CupertinoTextSelectionToolbarSt.cupertinoTextSelectionToolbar.invoke(fn, arena, anchorAbove.build().getId(),
+      anchorBelow.build().getId(),
+      ptrList(children),
+      toolbarBuilder.isPresent() ? ptrHolder(ptrCupertinoToolbarBuilderFn(toolbarBuilder.get())) : MemorySegment.NULL), CupertinoTextSelectionToolbarObjSt::id);
+  }
+  public Offset CupertinoTextSelectionToolbar_readBack_anchorAbove(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Offset(CupertinoTextSelectionToolbarObjSt.anchorAbove(st));
+  }
+  public Offset CupertinoTextSelectionToolbar_readBack_anchorBelow(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Offset(CupertinoTextSelectionToolbarObjSt.anchorBelow(st));
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);
@@ -24237,6 +24271,12 @@ MemorySegment ptrStepIconBuilderFn(BiFunction<Integer, StepState, Widget> jFn) {
     return jFnRet != null ? jFnRet.build().getId() : null;
   }, arena);
 }
+MemorySegment ptrToolbarBuilderFn(BiFunction<BuildContext, Widget, Widget> jFn) {
+  return ToolbarBuilderFFI.allocate((context, child) -> {
+    final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, new Widget(child) {});
+    return jFnRet.build().getId();
+  }, arena);
+}
 MemorySegment ptrRefreshCallbackFn(Supplier<Future<Void>> jFn) {
   return RefreshCallbackFFI.allocate(() -> {
     final var jFnRet = jFn.get();
@@ -24274,6 +24314,12 @@ MemorySegment ptrNestedScrollViewHeaderSliversBuilderFn(BiFunction<BuildContext,
 <T> MemorySegment ptrPopInvokedWithResultCallbackForTFn(BiConsumer<Boolean, NativeObj> jFn) {
   return PopInvokedWithResultCallbackForTFFI.allocate((didPop, result) -> {
     jFn.accept(intToBool(didPop), NativeObj.byIdAndType(result, dev.equo.ewt.EWT.widgetTypeOf(result)));
+  }, arena);
+}
+MemorySegment ptrCupertinoToolbarBuilderFn(QuadFunction<BuildContext, Offset, Offset, Widget, Widget> jFn) {
+  return CupertinoToolbarBuilderFFI.allocate((context, anchorAbove, anchorBelow, child) -> {
+    final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, new Offset(anchorAbove), new Offset(anchorBelow), new Widget(child) {});
+    return jFnRet.build().getId();
   }, arena);
 }
 <T extends StatefulWidget> MemorySegment ptrVoidCallbackDartObjFn(Consumer<NativeObj> jFn) {

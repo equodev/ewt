@@ -2380,6 +2380,10 @@ typedef struct {
     DesktopTextSelectionToolbarButtonObjSt (*text)(DartObj context, VoidCallbackFFI* onPressed, char* text);
   } desktopTextSelectionToolbarButton;
 
+  struct TextSelectionToolbarSt {
+    TextSelectionToolbarObjSt (*textSelectionToolbar)(DartObj anchorAbove, DartObj anchorBelow, ToolbarBuilderFFI* toolbarBuilder, ArrayC children);
+  } textSelectionToolbar;
+
   struct TextSelectionToolbarTextButtonSt {
     TextSelectionToolbarTextButtonObjSt (*textSelectionToolbarTextButton)(DartObj child, DartObj padding, VoidCallbackFFI* onPressed, DartObj* alignment);
     DartObj (*getPadding)(int index, int total);
@@ -2609,6 +2613,10 @@ typedef struct {
   struct CupertinoMenuDividerSt {
     CupertinoMenuDividerObjSt (*cupertinoMenuDivider)(DartObj* color);
   } cupertinoMenuDivider;
+
+  struct CupertinoTextSelectionToolbarSt {
+    CupertinoTextSelectionToolbarObjSt (*cupertinoTextSelectionToolbar)(DartObj anchorAbove, DartObj anchorBelow, ArrayC children, CupertinoToolbarBuilderFFI* toolbarBuilder);
+  } cupertinoTextSelectionToolbar;
 
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);

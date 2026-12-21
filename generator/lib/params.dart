@@ -429,6 +429,12 @@ class Params {
   /// against the theme. There is no expression to pass that means "unset".
   static bool hasNoDefaultToPass(Types types, FormalParameterElement param) {
     final t = param.type;
+    if (t is FunctionType) {
+      return param.isNamed &&
+          param.isOptional &&
+          t.nullabilitySuffix == NullabilitySuffix.none &&
+          callbackDefaultCode(param) == null;
+    }
     return param.isNamed &&
         param.isOptional &&
         t is InterfaceType &&
@@ -438,6 +444,16 @@ class Params {
         t.element is! EnumElement &&
         types.getHandler(t) == null &&
         defaultObjCode(param) == null;
+  }
+
+  /// The default of an optional callback, when the generated factory can
+  /// name it. Null when there is none, or when it is private to Flutter
+  /// (`_defaultBottomSheetScrimBuilder`).
+  static final _privateName = RegExp(r'\b_[A-Za-z]');
+  static String? callbackDefaultCode(FormalParameterElement param) {
+    final code = param.defaultValueCode;
+    if (code == null || code.isEmpty || code == 'null' || _privateName.hasMatch(code)) return null;
+    return code;
   }
 
   static String? defaultObjCode(FormalParameterElement param) {

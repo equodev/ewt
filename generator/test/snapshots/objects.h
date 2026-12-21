@@ -4436,6 +4436,11 @@ typedef struct {
 } DesktopTextSelectionToolbarButtonObjSt;
 typedef struct {
   int id;
+  DartObj anchorAbove;
+  DartObj anchorBelow;
+} TextSelectionToolbarObjSt;
+typedef struct {
+  int id;
   DartObj child;
   DartObj padding;
   DartObj alignment;
@@ -4889,6 +4894,11 @@ typedef struct {
   int id;
   DartObj color;
 } CupertinoMenuDividerObjSt;
+typedef struct {
+  int id;
+  DartObj anchorAbove;
+  DartObj anchorBelow;
+} CupertinoTextSelectionToolbarObjSt;
 typedef struct {
   int id;
   DartObj (*context)(void);
