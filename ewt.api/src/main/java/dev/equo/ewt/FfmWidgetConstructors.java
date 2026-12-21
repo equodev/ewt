@@ -1298,6 +1298,16 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       b != null ? b.build().getId() : null,
       t);
   }
+  public double sizeWidth(Size self) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.width(st);
+    return WidgetFactories.SizeSt.width.invoke(fn, self.build().getId());
+  }
+  public double sizeHeight(Size self) {
+    var st = WidgetFactories.size(factories);
+    var fn = WidgetFactories.SizeSt.height(st);
+    return WidgetFactories.SizeSt.height.invoke(fn, self.build().getId());
+  }
 
   public int containerContainer(Optional<AlignmentGeometry> alignment, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Boolean> isAntiAlias, Optional<Decoration> decoration, Optional<Decoration> foregroundDecoration, OptionalDouble width, OptionalDouble height, Optional<BoxConstraints> constraints, Optional<EdgeInsetsGeometry> margin, Optional<AlignmentGeometry> transformAlignment, Optional<Widget> child, Optional<Clip> clipBehavior) {
     var st = WidgetFactories.container(factories);
@@ -23278,17 +23288,6 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public boolean TooltipVisibility_readBack_visible(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return intToBool(TooltipVisibilityObjSt.visible(st));
-  }
-
-  public int willPopScopeWillPopScope(Widget child, Optional<Supplier<Future<Boolean>>> onWillPop) {
-    var st = WidgetFactories.willPopScope(factories);
-    var fn = WidgetFactories.WillPopScopeSt.willPopScope(st);
-    return retain(WidgetFactories.WillPopScopeSt.willPopScope.invoke(fn, arena, child.build().getId(),
-      onWillPop.isPresent() ? ptrHolder(ptrWillPopCallbackFn(onWillPop.get())) : MemorySegment.NULL), WillPopScopeObjSt::id);
-  }
-  public Widget WillPopScope_readBack_child(Object __stObj) {
-    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
-    return new Widget(WillPopScopeObjSt.child(st)) {};
   }
 
   public int backdropGroupBackdropGroup(Widget child) {

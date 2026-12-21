@@ -1076,6 +1076,22 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     record(id, "sizeLerp", p);
     return id;
   }
+  @Override
+  public double sizeWidth(Size self) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("self", node(self));
+    record(id, "sizeWidth", p);
+    return id;
+  }
+  @Override
+  public double sizeHeight(Size self) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("self", node(self));
+    record(id, "sizeHeight", p);
+    return id;
+  }
 
   @Override
   public int containerContainer(Optional<AlignmentGeometry> alignment, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Boolean> isAntiAlias, Optional<Decoration> decoration, Optional<Decoration> foregroundDecoration, OptionalDouble width, OptionalDouble height, Optional<BoxConstraints> constraints, Optional<EdgeInsetsGeometry> margin, Optional<AlignmentGeometry> transformAlignment, Optional<Widget> child, Optional<Clip> clipBehavior) {
@@ -13521,16 +13537,6 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("context", node(context));
     record(id, "tooltipVisibilityOf", p);
-    return id;
-  }
-
-  @Override
-  public int willPopScopeWillPopScope(Widget child, Optional<Supplier<Future<Boolean>>> onWillPop) {
-    int id = nextId++;
-    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("child", node(child));
-    if (onWillPop.isPresent()) { int __cb_onWillPop = nextCallbackId++; p.put("onWillPop", __cb_onWillPop); callbacks.put(__cb_onWillPop, onWillPop.get()); }
-    record(id, "willPopScopeWillPopScope", p);
     return id;
   }
 

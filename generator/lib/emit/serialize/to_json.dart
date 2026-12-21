@@ -89,8 +89,11 @@ class JsonToDart extends SerializeStrategy {
   }
 
   @override
-  String onList(Types types, FormalParameterElement param, InterfaceType t) =>
-      _jsonListDecode(_read(param), t);
+  String onList(Types types, FormalParameterElement param, InterfaceType t) {
+    final decode = _jsonListDecode(_read(param), t);
+    final def = _nonNullableOptional(t, param) ? Params.defaultListCode(param) : null;
+    return def == null ? decode : '(${_read(param)} == null) ? $def : $decode';
+  }
 
   @override
   String onMap(Types types, FormalParameterElement param, InterfaceType t) =>

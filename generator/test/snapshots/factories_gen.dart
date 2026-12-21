@@ -1095,6 +1095,8 @@ void _setupSize(WidgetFactories f) {
   f.size.fromHeight = ffi.Pointer.fromFunction(sizeFromHeight, exception);
   f.size.fromRadius = ffi.Pointer.fromFunction(sizeFromRadius, exception);
   f.size.lerp = ffi.Pointer.fromFunction(sizeLerp, exception);
+  f.size.width = ffi.Pointer.fromFunction(sizeWidth, exceptionDouble);
+  f.size.height = ffi.Pointer.fromFunction(sizeHeight, exceptionDouble);
 }
 int sizeSize(double width, double height) {
   final w = Size(width,
@@ -1126,6 +1128,14 @@ int sizeLerp(DartDartObj a, DartDartObj b, double t) {
       _widgetsMap[b]! as Size?,
       t);
   return _addWidget(w);
+}
+double sizeWidth(DartDartObj self) {
+  final w = SizeMethods.width(_widgetsMap[self]! as Size);
+  return w;
+}
+double sizeHeight(DartDartObj self) {
+  final w = SizeMethods.height(_widgetsMap[self]! as Size);
+  return w;
 }
 
 void _setupContainer(WidgetFactories f) {
@@ -17987,22 +17997,6 @@ TooltipVisibilityObjSt _createTooltipVisibilityObjSt(TooltipVisibility? w) {
   return stObj;
 }
 
-void _setupWillPopScope(WidgetFactories f) {
-  f.willPopScope.willPopScope = ffi.Pointer.fromFunction(willPopScopeWillPopScope);
-}
-WillPopScopeObjSt willPopScopeWillPopScope(DartDartObj child, ffi.Pointer<WillPopCallbackFFI> onWillPop) {
-  final w = WillPopScope(child: _widgetsMap[child]! as Widget,
-      onWillPop: onWillPop.toWillPopCallbackFn());
-  return _createWillPopScopeObjSt(w);
-}
-WillPopScopeObjSt _createWillPopScopeObjSt(WillPopScope? w) {
-  final WillPopScopeObjSt stObj = ffi.Struct.create();
-  stObj.id = _addWidget(w);
-  if (w == null) return stObj;
-  stObj.child = _addWidget(w.child);
-  return stObj;
-}
-
 void _setupBackdropGroup(WidgetFactories f) {
   f.backdropGroup.backdropGroup = ffi.Pointer.fromFunction(backdropGroupBackdropGroup);
   f.backdropGroup.of = ffi.Pointer.fromFunction(backdropGroupOf);
@@ -18105,7 +18099,7 @@ CupertinoMagnifierObjSt cupertinoMagnifierCupertinoMagnifier(ffi.Pointer<DartObj
   final w = CupertinoMagnifier(size: size.objOr(CupertinoMagnifier.kDefaultSize),
       borderRadius: borderRadius.objOr(const BorderRadius.all(Radius.elliptical(60, 50))),
       additionalFocalPointOffset: additionalFocalPointOffset.objOr(Offset.zero),
-      shadows: shadows.listOrEmpty(),
+      shadows: shadows.listOr(const <BoxShadow>[BoxShadow(color: Color.fromARGB(25, 0, 0, 0), blurRadius: 11, spreadRadius: 0.2, blurStyle: BlurStyle.outer)]),
       clipBehavior: clipBehavior.enumOr(Clip.values, Clip.none),
       borderSide: borderSide.objOr(const BorderSide(color: Color.fromARGB(255, 0, 124, 255), width: 2.0)),
       inOutAnimation: inOutAnimation.objOrNul(),
@@ -18157,7 +18151,7 @@ MagnifierObjSt magnifierMagnifier(ffi.Pointer<DartObj> additionalFocalPointOffse
   final w = Magnifier(additionalFocalPointOffset: additionalFocalPointOffset.objOr(Offset.zero),
       borderRadius: borderRadius.objOr(const BorderRadius.all(Radius.circular(40))),
       filmColor: filmColor.objOr(const Color.fromARGB(8, 158, 158, 158)),
-      shadows: shadows.listOrEmpty(),
+      shadows: shadows.listOr(const <BoxShadow>[BoxShadow(blurRadius: 1.5, offset: Offset(0.0, 2.0), spreadRadius: 0.75, color: Color.fromARGB(25, 0, 0, 0))]),
       clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
       size: size.objOr(Magnifier.kDefaultMagnifierSize));
   return _createMagnifierObjSt(w);
@@ -18898,7 +18892,6 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupStretchEffect(f);
   _setupTooltipVisibility(f);
   _setupSize(f);
-  _setupWillPopScope(f);
   _setupBackdropGroup(f);
   _setupBottomNavigationBar(f);
   _setupClipPath(f);

@@ -661,6 +661,12 @@ public interface WidgetConstructors {
   default int sizeLerp(Size a, Size b, double t) {
     throw new UnsupportedOperationException("sizeLerp has no default (FFM/comm impl required)");
   }
+  default double sizeWidth(Size self) {
+    throw new UnsupportedOperationException("sizeWidth has no default (FFM/comm impl required)");
+  }
+  default double sizeHeight(Size self) {
+    throw new UnsupportedOperationException("sizeHeight has no default (FFM/comm impl required)");
+  }
 
   default int containerContainer(Optional<AlignmentGeometry> alignment, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Boolean> isAntiAlias, Optional<Decoration> decoration, Optional<Decoration> foregroundDecoration, OptionalDouble width, OptionalDouble height, Optional<BoxConstraints> constraints, Optional<EdgeInsetsGeometry> margin, Optional<AlignmentGeometry> transformAlignment, Optional<Widget> child, Optional<Clip> clipBehavior) {
     throw new UnsupportedOperationException("containerContainer has no default (FFM/comm impl required)");
@@ -12788,13 +12794,6 @@ public interface WidgetConstructors {
   }
   default boolean TooltipVisibility_readBack_visible(Object st) {
     throw new UnsupportedOperationException("TooltipVisibility_readBack_visible read-back requires FFM/java22");
-  }
-
-  default int willPopScopeWillPopScope(Widget child, Optional<Supplier<Future<Boolean>>> onWillPop) {
-    throw new UnsupportedOperationException("willPopScopeWillPopScope has no default (FFM/comm impl required)");
-  }
-  default Widget WillPopScope_readBack_child(Object st) {
-    throw new UnsupportedOperationException("WillPopScope_readBack_child read-back requires FFM/java22");
   }
 
   default int backdropGroupBackdropGroup(Widget child) {

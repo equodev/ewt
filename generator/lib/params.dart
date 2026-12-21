@@ -436,6 +436,18 @@ class Params {
     return _inlinePrivateRefs(param, _qualifyDefault(param, param.defaultValueCode!));
   }
 
+  /// The default of an optional non-nullable list, when it is not empty.
+  ///
+  /// An unset list used to arrive as `[]` whatever Flutter declared, which
+  /// is right for `children` and wrong for `Magnifier.shadows` (one shadow by
+  /// default). Null means "empty or none": the caller keeps passing `[]`.
+  static final _emptyList = RegExp(r'^(const\s+)?(<[^>]*>\s*)?\[\s*\]$');
+  static String? defaultListCode(FormalParameterElement param) {
+    final code = defaultObjCode(param)?.trim();
+    if (code == null || _emptyList.hasMatch(code)) return null;
+    return code;
+  }
+
   static String paramValue4JCallback(Types types, FormalParameterElement param) {
     final t = param.type;
     var value = escape4J(types, param);

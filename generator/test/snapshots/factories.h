@@ -181,6 +181,8 @@ typedef struct {
     DartObj (*fromHeight)(double height);
     DartObj (*fromRadius)(double radius);
     DartObj (*lerp)(DartObj a, DartObj b, double t);
+    double (*width)(DartObj self);
+    double (*height)(DartObj self);
   } size;
 
   struct ContainerSt {
@@ -2551,10 +2553,6 @@ typedef struct {
     TooltipVisibilityObjSt (*tooltipVisibility)(int visible, DartObj child);
     int (*of)(DartObj context);
   } tooltipVisibility;
-
-  struct WillPopScopeSt {
-    WillPopScopeObjSt (*willPopScope)(DartObj child, WillPopCallbackFFI* onWillPop);
-  } willPopScope;
 
   struct BackdropGroupSt {
     BackdropGroupObjSt (*backdropGroup)(DartObj child);

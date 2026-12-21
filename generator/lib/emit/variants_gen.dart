@@ -134,7 +134,7 @@ const _nonWidgetClasses = {
   'DragDownDetailsMethods', 'DragStartDetailsMethods', 'DragUpdateDetailsMethods',
   'DragEndDetailsMethods', 'ScaleStartDetailsMethods', 'ScaleUpdateDetailsMethods',
   'ScaleEndDetailsMethods', 'ForcePressDetailsMethods', 'DraggableDetailsMethods',
-  'PointerEventMethods', 'OffsetMethods',
+  'PointerEventMethods', 'OffsetMethods', 'SizeMethods',
   // abstract type hierarchies that have no concrete factory
   'Curve', 'Animation', 'Animatable', 'Listenable',
   'InlineSpan',
@@ -535,7 +535,7 @@ class VariantsEmitter {
                   p.isRequired &&
                   !p.isOptionalOnSurface &&
                   !_isSupported(p.type) &&
-                  !_hasSampleOverride(name, p))
+                  !_hasSampleOverride(name, _factoryLabelOf(name, c), p))
               .firstOrNull;
       if (unsupported == null) {
         constructors.add(c);
@@ -579,8 +579,7 @@ class VariantsEmitter {
 
     // Process each factory
     for (final node in allFactories) {
-      final factoryLabel =
-          factoryElementName(node).isEmpty ? widgetField : factoryElementName(node);
+      final factoryLabel = _factoryLabelOf(name, node);
 
       // Skip factories on the deny-list (e.g. DefaultTextStyle.fallback —
       // sentinel-only, asserts on mount).
@@ -604,7 +603,7 @@ class VariantsEmitter {
           .toList();
       String? requiredSkipReason;
       for (final p in allRequiredRaw) {
-        if (_sampleCode(p.type, allowReturning: true) == null && !_hasSampleOverride(name, p)) {
+        if (_sampleCode(p.type, allowReturning: true) == null && !_hasSampleOverride(name, factoryLabel, p)) {
           requiredSkipReason = p.type.element?.name ?? p.type.toString();
           break;
         }
@@ -620,7 +619,7 @@ class VariantsEmitter {
       // positional args — nullable-required ones now flow through the Optional
       // chain like the analyzer-optional params.
       final supportedParams = node.formalParameters
-          .where((p) => _isSupported(p.type) || _hasSampleOverride(name, p))
+          .where((p) => _isSupported(p.type) || _hasSampleOverride(name, factoryLabel, p))
           .where((p) => !hasPrivateDefault(p))
           .toList();
       final positionalRequired = supportedParams
@@ -921,13 +920,20 @@ class VariantsEmitter {
   // Private helpers
   // ---------------------------------------------------------------------------
 
-  /// True when [_sampleParamOverrides] gives [p] a sample in some factory of
-  /// [widgetName]: the type alone has none, but this param does.
-  bool _hasSampleOverride(String widgetName, FormalParameterElement p) =>
-      _sampleParamOverrides.entries.any((e) =>
-          e.value != null &&
-          e.key.startsWith('$widgetName.') &&
-          e.key.endsWith('.${p.callName}'));
+  /// True when [_sampleParamOverrides] gives [p] a sample in this factory:
+  /// the type alone has none, but this param does. Same key as
+  /// [_sampleForParam].
+  bool _hasSampleOverride(String widgetName, String factoryLabel, FormalParameterElement p) =>
+      _sampleParamOverrides['$widgetName.$factoryLabel.${p.callName}'] != null;
+
+  /// The label a factory has in override keys and variant names: its own
+  /// name, or the widget's field name for the default constructor.
+  String _factoryLabelOf(String widgetName, FunctionTypedElement node) {
+    final own = factoryElementName(node);
+    return own.isEmpty
+        ? escapeReserved('${widgetName[0].toLowerCase()}${widgetName.substring(1)}')
+        : own;
+  }
 
   /// Apply contextual scaffold if needed.
   String _wrap(String widgetName, String inner) {

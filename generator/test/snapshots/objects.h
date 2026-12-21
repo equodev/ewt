@@ -4790,10 +4790,6 @@ typedef struct {
 } TooltipVisibilityObjSt;
 typedef struct {
   int id;
-  DartObj child;
-} WillPopScopeObjSt;
-typedef struct {
-  int id;
 } BackdropGroupObjSt;
 typedef struct {
   int id;

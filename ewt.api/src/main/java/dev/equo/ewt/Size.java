@@ -3,6 +3,7 @@ import java.util.*;
 import java.util.function.*;
 import dev.equo.ewt.util.*;
 import org.immutables.builder.Builder;
+import static dev.equo.ewt.NativeObj.Base.intToBool;
 public class Size extends OffsetBase implements SizeI {
   protected Size() {}
   Size(int id) {
@@ -72,6 +73,14 @@ public class Size extends OffsetBase implements SizeI {
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget Size?");
     return new Size(id);
+  }
+  public double width() {
+    var id = factories.sizeWidth(this);
+    return id;
+  }
+  public double height() {
+    var id = factories.sizeHeight(this);
+    return id;
   }
   public static Size zero() {
     return Size.size(0.0, 0.0).build();

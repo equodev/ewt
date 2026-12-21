@@ -709,6 +709,18 @@ an `Animation`: no native variant.
 **To enable:** the `Animation` sample of #104 (a stopped animation whose value
 Java can set).
 
+### `WillPopScope`
+
+Issue #118.
+
+**Why:** `onWillPop` returns a `Future<bool>`, and Java cannot build a
+completed `Future` (`Future.java` has only `then`): returning null crashes the
+upcall, any other Future fails the Dart cast. The widget renders, but its only
+functional param is unusable. `PopScope` covers the use.
+
+**To enable:** a Java-constructible `Future.value(T)` and a null check on the
+upcall's return; the same fixes `BackButtonListener` and `Form.onWillPop`.
+
 ### `SliverAnimatedList`
 
 Issue #117.

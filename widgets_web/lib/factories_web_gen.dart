@@ -391,6 +391,8 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
   'sizeLerp': (p) => Size.lerp(decodeEwtNode(p['a'] as Map<String,dynamic>) as Size,
       decodeEwtNode(p['b'] as Map<String,dynamic>) as Size,
       (p['t'] as num).toDouble()),
+  'sizeWidth': (p) => (decodeEwtNode(p['self'] as Map<String,dynamic>) as Size).width,
+  'sizeHeight': (p) => (decodeEwtNode(p['self'] as Map<String,dynamic>) as Size).height,
 
   'containerContainer': (p) => Container(alignment: p['alignment'] == null ? null : decodeEwtNode(p['alignment'] as Map<String,dynamic>) as AlignmentGeometry,
       padding: p['padding'] == null ? null : decodeEwtNode(p['padding'] as Map<String,dynamic>) as EdgeInsetsGeometry,
@@ -6888,7 +6890,7 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
   'cupertinoMagnifierCupertinoMagnifier': (p) => CupertinoMagnifier(size: p['size'] == null ? CupertinoMagnifier.kDefaultSize : decodeEwtNode(p['size'] as Map<String,dynamic>) as Size,
       borderRadius: p['borderRadius'] == null ? const BorderRadius.all(Radius.elliptical(60, 50)) : decodeEwtNode(p['borderRadius'] as Map<String,dynamic>) as BorderRadius,
       additionalFocalPointOffset: p['additionalFocalPointOffset'] == null ? Offset.zero : decodeEwtNode(p['additionalFocalPointOffset'] as Map<String,dynamic>) as Offset,
-      shadows: ((p['shadows'] as List?) ?? const []).map((e) => decodeEwtNode(e as Map<String,dynamic>) as BoxShadow).toList(),
+      shadows: (p['shadows'] == null) ? const <BoxShadow>[BoxShadow(color: Color.fromARGB(25, 0, 0, 0), blurRadius: 11, spreadRadius: 0.2, blurStyle: BlurStyle.outer)] : ((p['shadows'] as List?) ?? const []).map((e) => decodeEwtNode(e as Map<String,dynamic>) as BoxShadow).toList(),
       clipBehavior: p['clipBehavior'] == null ? Clip.none : Clip.values[p['clipBehavior'] as int],
       borderSide: p['borderSide'] == null ? const BorderSide(color: Color.fromARGB(255, 0, 124, 255), width: 2.0) : decodeEwtNode(p['borderSide'] as Map<String,dynamic>) as BorderSide,
       inOutAnimation: p['inOutAnimation'] == null ? null : decodeEwtNode(p['inOutAnimation'] as Map<String,dynamic>) as Animation<double>,
@@ -6903,7 +6905,7 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
   'magnifierMagnifier': (p) => Magnifier(additionalFocalPointOffset: p['additionalFocalPointOffset'] == null ? Offset.zero : decodeEwtNode(p['additionalFocalPointOffset'] as Map<String,dynamic>) as Offset,
       borderRadius: p['borderRadius'] == null ? const BorderRadius.all(Radius.circular(40)) : decodeEwtNode(p['borderRadius'] as Map<String,dynamic>) as BorderRadius,
       filmColor: p['filmColor'] == null ? const Color.fromARGB(8, 158, 158, 158) : decodeEwtNode(p['filmColor'] as Map<String,dynamic>) as Color,
-      shadows: ((p['shadows'] as List?) ?? const []).map((e) => decodeEwtNode(e as Map<String,dynamic>) as BoxShadow).toList(),
+      shadows: (p['shadows'] == null) ? const <BoxShadow>[BoxShadow(blurRadius: 1.5, offset: Offset(0.0, 2.0), spreadRadius: 0.75, color: Color.fromARGB(25, 0, 0, 0))] : ((p['shadows'] as List?) ?? const []).map((e) => decodeEwtNode(e as Map<String,dynamic>) as BoxShadow).toList(),
       clipBehavior: p['clipBehavior'] == null ? Clip.hardEdge : Clip.values[p['clipBehavior'] as int],
       size: p['size'] == null ? Magnifier.kDefaultMagnifierSize : decodeEwtNode(p['size'] as Map<String,dynamic>) as Size),
 

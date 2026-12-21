@@ -2633,10 +2633,6 @@ public class EWT {
     return TooltipVisibilityTooltipVisibilityBuilder.tooltipVisibilityTooltipVisibility(visible, child);
   }
 
-  public static WillPopScopeWillPopScopeBuilder WillPopScope(WidgetI child) {
-    return WillPopScopeWillPopScopeBuilder.willPopScopeWillPopScope(child);
-  }
-
   public static BackdropGroupBackdropGroupBuilder BackdropGroup(WidgetI child) {
     return BackdropGroupBackdropGroupBuilder.backdropGroupBackdropGroup(child);
   }
