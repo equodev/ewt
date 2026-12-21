@@ -6,16 +6,16 @@ Flutter 3.50.1
 
 | Library | Supported | Total | % |
 |---|---:|---:|---:|
-| Basic widgets | 184 | 297 | 61% |
-| Material | 157 | 189 | 83% |
-| Cupertino | 31 | 58 | 53% |
-| **Total** | **372** | **544** | **68%** |
+| Basic widgets | 188 | 297 | 63% |
+| Material | 159 | 189 | 84% |
+| Cupertino | 37 | 58 | 63% |
+| **Total** | **384** | **544** | **70%** |
 
 ## Basic widgets
 
 _package:flutter/widgets.dart — raw building blocks, no default styling_
 
-**184 of 297 supported**
+**188 of 297 supported**
 
 - [x] AbsorbPointer
 - [x] Align
@@ -28,6 +28,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] AnimatedFractionallySizedBox
 - [x] AnimatedOpacity
 - [x] AnimatedPadding
+- [x] AnimatedPhysicalModel
 - [x] AnimatedPositioned
 - [x] AnimatedPositionedDirectional
 - [x] AnimatedRotation
@@ -65,10 +66,13 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] DefaultTextHeightBehavior
 - [x] DefaultTextStyle
 - [x] Directionality
+- [x] DisableWidgetInspectorScope
 - [x] DisplayFeatureSubScreen
+- [x] DragBoundary
 - [x] DragTarget
 - [x] Draggable
 - [x] DraggableScrollableActuator
+- [x] EnableWidgetInspectorScope
 - [x] ErrorWidget
 - [x] ExcludeFocus
 - [x] ExcludeFocusTraversal
@@ -208,7 +212,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] AnimatedGrid
 - [ ] AnimatedList
 - [ ] AnimatedModalBarrier
-- [ ] AnimatedPhysicalModel
 - [ ] AnnotatedRegion
 - [ ] AppKitView
 - [ ] AutocompleteHighlightedOption
@@ -223,13 +226,10 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] DefaultTextEditingShortcuts
 - [ ] DefaultTextStyleTransition
 - [ ] DeviceOrientationBuilder
-- [ ] DisableWidgetInspectorScope
 - [ ] Dismissible
-- [ ] DragBoundary
 - [ ] DraggableScrollableSheet
 - [ ] DualTransitionBuilder
 - [ ] EditableText
-- [ ] EnableWidgetInspectorScope
 - [ ] Expansible
 - [ ] Flow
 - [ ] FocusTraversalOrder
@@ -319,7 +319,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 
 _package:flutter/material.dart — Material Design components (Google)_
 
-**157 of 189 supported**
+**159 of 189 supported**
 
 - [x] AboutDialog
 - [x] AboutListTile
@@ -375,6 +375,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] DrawerHeader
 - [x] DrawerTheme
 - [x] DropdownButton
+- [x] DropdownButtonHideUnderline
 - [x] DropdownMenuItem
 - [x] DropdownMenuTheme
 - [x] ElevatedButton
@@ -388,6 +389,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] FilledButton
 - [x] FilledButtonTheme
 - [x] FilterChip
+- [x] FlexibleSpaceBarSettings
 - [x] FloatingActionButton
 - [x] FloatingActionButtonTheme
 - [x] GridTile
@@ -484,11 +486,9 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] BottomNavigationBar
 - [ ] ButtonBarTheme
 - [ ] DropdownButtonFormField
-- [ ] DropdownButtonHideUnderline
 - [ ] DropdownMenu
 - [ ] DropdownMenuFormField
 - [ ] FlexibleSpaceBar
-- [ ] FlexibleSpaceBarSettings
 - [ ] InkResponse
 - [ ] InputDecorationTheme
 - [ ] LicensePage
@@ -515,7 +515,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 
 _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 
-**31 of 58 supported**
+**37 of 58 supported**
 
 - [x] CupertinoActionSheet
 - [x] CupertinoActionSheetAction
@@ -526,17 +526,22 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoCheckbox
 - [x] CupertinoContextMenu
 - [x] CupertinoContextMenuAction
+- [x] CupertinoDesktopTextSelectionToolbar
 - [x] CupertinoDialogAction
 - [x] CupertinoExpansionTile
+- [x] CupertinoFocusHalo
 - [x] CupertinoFormRow
 - [x] CupertinoFormSection
+- [x] CupertinoLinearActivityIndicator
 - [x] CupertinoListSection
 - [x] CupertinoListTile
 - [x] CupertinoListTileChevron
 - [x] CupertinoNavigationBar
 - [x] CupertinoNavigationBarBackButton
 - [x] CupertinoPageScaffold
+- [x] CupertinoPageScaffoldBackgroundColor
 - [x] CupertinoPicker
+- [x] CupertinoPickerDefaultSelectionOverlay
 - [x] CupertinoRadio
 - [x] CupertinoSearchTextField
 - [x] CupertinoSlider
@@ -548,20 +553,16 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoTextField
 - [x] CupertinoTextFormFieldRow
 - [x] CupertinoTimerPicker
+- [x] CupertinoUserInterfaceLevel
 - [ ] CupertinoAdaptiveTextSelectionToolbar
 - [ ] CupertinoDatePicker
-- [ ] CupertinoDesktopTextSelectionToolbar
 - [ ] CupertinoDesktopTextSelectionToolbarButton
-- [ ] CupertinoFocusHalo
 - [ ] CupertinoFullscreenDialogTransition
-- [ ] CupertinoLinearActivityIndicator
 - [ ] CupertinoMagnifier
 - [ ] CupertinoMenuAnchor
 - [ ] CupertinoMenuDivider
 - [ ] CupertinoMenuItem
-- [ ] CupertinoPageScaffoldBackgroundColor
 - [ ] CupertinoPageTransition
-- [ ] CupertinoPickerDefaultSelectionOverlay
 - [ ] CupertinoPopupSurface
 - [ ] CupertinoScrollbar
 - [ ] CupertinoSegmentedControl
@@ -573,7 +574,6 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [ ] CupertinoTextSelectionToolbar
 - [ ] CupertinoTextSelectionToolbarButton
 - [ ] CupertinoTheme
-- [ ] CupertinoUserInterfaceLevel
 - [ ] InheritedCupertinoTheme
 
 ## Notes
