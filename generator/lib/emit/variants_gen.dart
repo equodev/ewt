@@ -644,8 +644,10 @@ class VariantsEmitter {
         final missing = positionalNames
             .where((n) => positionalRequired.every((p) => p.name != n))
             .join(', ');
-        skip('$factoryLabel: no sample for required $missing',
-            factory: factoryLabel, missingSample: missing);
+        // Not a missing sample (the check above passed): the factory takes
+        // positionally a param the variants leave out for another reason.
+        skip('$factoryLabel: factory takes $missing positionally, which the variants do not set',
+            factory: factoryLabel);
         continue;
       }
       // A trailing non-nullable required param (e.g. SnackBarAction.label,

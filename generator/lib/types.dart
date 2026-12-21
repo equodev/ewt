@@ -1043,6 +1043,8 @@ class FunctionHandler with TypeHandler {
       if (defaultCode != null) {
         value = '($value ?? $defaultCode)';
       } else if (t.returnType is VoidType ||
+          t.returnType is DynamicType ||
+          t.returnType.isDartAsyncFutureOr ||
           t.returnType.nullabilitySuffix == NullabilitySuffix.question) {
         final lambdaParams = List.generate(t.formalParameters.length, (i) => 'p$i').join(', ');
         value = '($value ?? ($lambdaParams) => null)';

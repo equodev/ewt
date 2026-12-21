@@ -903,6 +903,11 @@ class WidgetGen implements AGen {
       final positional =
           ctor == null ? const <String>[] : Params.positionalNames(types, ctor.formalParameters);
       int slot(dynamic a) => positional.indexOf(a.correspondingParameter?.name ?? '');
+      // A positional argument the factory has no slot for (its param is
+      // unsupported or has a private default) cannot be written as a setter
+      // either: leaving it out would build a different value from the Dart
+      // constant, so the constant is not emitted.
+      if (nodeList.any((a) => a is! NamedArgument && slot(a) < 0)) return _unresolvable;
       final leading = nodeList.where((a) => slot(a) >= 0).toList()
         ..sort((a, b) => slot(a).compareTo(slot(b)));
       var requiredArgs = leading
