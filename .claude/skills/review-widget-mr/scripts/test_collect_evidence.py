@@ -188,6 +188,37 @@ class Verdict(unittest.TestCase):
         self.assertEqual(self.checks(callbacks={"Foo/foo_callbackInvoked": "success"})["H8"], "pass")
         self.assertEqual(self.checks(callbacks={"Foo/foo_callbackInvoked": "missing"})["H8"], "fail")
 
+    def test_local_evidence_leaves_h1_pending(self):
+        checks = ce.hard_checks(None, self.NATIVE, [self.widget()], [], [], [], "", None)
+        self.assertEqual({c["id"]: c["status"] for c in checks}["H1"], "pending")
+
+
+class LocalResults(unittest.TestCase):
+    XML = """<testsuite name="dev.equo.ewt.WidgetNativeRenderTest">
+      <testcase name="A/a"/>
+      <testcase name="B/b"><failure message="timed out waiting for post-frame">trace</failure></testcase>
+      <testcase name="C/c"><error message="boom"/></testcase>
+      <testcase name="D/no variant"><skipped/></testcase>
+    </testsuite>"""
+
+    def test_statuses_use_the_names_of_the_pipeline_report(self):
+        cases = ce.junit_cases(self.XML)
+        self.assertEqual({n: ce.verdict(c) for n, c in cases.items()},
+                         {"A/a": "success", "B/b": "failed", "C/c": "error", "D/no variant": "skipped"})
+        self.assertEqual([n for n, c in cases.items() if c["timeout"]], ["B/b"])
+
+    def test_a_variant_that_passed_in_two_shards_is_no_regression_when_it_passes_once_here(self):
+        twice = ce.native_cases({"test_suites": [
+            {"name": f"ewt_native_render: [{i}]", "test_cases": [{"name": "A/a", "status": "success"}]}
+            for i in (0, 1)]})
+        local = ce.junit_cases('<testsuite><testcase name="A/a"/></testsuite>')
+        self.assertEqual(ce.native_diff(twice, local)["regressions"], ["A/a"])
+        self.assertEqual(ce.native_diff(ce.one_run(twice), local)["regressions"], [])
+
+    def test_a_local_failure_of_a_variant_that_passes_on_main_is_a_regression(self):
+        main = ce.one_run(ce.native_cases(report(("B/b", "success", None))))
+        self.assertEqual(ce.native_diff(main, ce.junit_cases(self.XML))["regressions"], ["B/b"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -72,3 +72,4 @@ evolve-app/linux/
 evolve-app/macos/
 evolve-app/windows//ewt.api/bin/
 .gradle-build-cache/
+__pycache__/
