@@ -655,6 +655,18 @@ m.ToggleButtonsThemeData? toggleButtonsThemeData;
 m.TextSelectionThemeData? textSelectionThemeData;
 m.ButtonThemeData? buttonThemeData;
 // MaterialInkController skipped: same ChangeNotifier landmine (`extends NativeObj, ChangeNotifierI`).
+w.AnimatedPhysicalModel? animatedPhysicalModel;
+c.CupertinoDesktopTextSelectionToolbar? cupertinoDesktopTextSelectionToolbar;
+c.CupertinoFocusHalo? cupertinoFocusHalo;
+c.CupertinoLinearActivityIndicator? cupertinoLinearActivityIndicator;
+c.CupertinoPageScaffoldBackgroundColor? cupertinoPageScaffoldBackgroundColor;
+c.CupertinoPickerDefaultSelectionOverlay? cupertinoPickerDefaultSelectionOverlay;
+c.CupertinoUserInterfaceLevel? cupertinoUserInterfaceLevel;
+w.DisableWidgetInspectorScope? disableWidgetInspectorScope;
+w.DragBoundary? dragBoundary;
+m.DropdownButtonHideUnderline? dropdownButtonHideUnderline;
+w.EnableWidgetInspectorScope? enableWidgetInspectorScope;
+m.FlexibleSpaceBarSettings? flexibleSpaceBarSettings;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;

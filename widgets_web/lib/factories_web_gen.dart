@@ -6678,6 +6678,63 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       shadows: ((p['shadows'] as List?) ?? const []).map((e) => decodeEwtNode(e as Map<String,dynamic>) as Shadow).toList(),
       applyTextScaling: p['applyTextScaling'] as bool?),
 
+  'animatedPhysicalModelAnimatedPhysicalModel': (p) => AnimatedPhysicalModel(child: decodeEwtWidget(p['child'] as Map<String,dynamic>),
+      shape: p['shape'] == null ? BoxShape.rectangle : BoxShape.values[p['shape'] as int],
+      clipBehavior: p['clipBehavior'] == null ? Clip.none : Clip.values[p['clipBehavior'] as int],
+      borderRadius: p['borderRadius'] == null ? null : decodeEwtNode(p['borderRadius'] as Map<String,dynamic>) as BorderRadius,
+      elevation: ((p['elevation'] as num?)?.toDouble()) ?? 0.0,
+      color: decodeEwtNode(p['color'] as Map<String,dynamic>) as Color,
+      animateColor: (p['animateColor'] as bool?) ?? true,
+      shadowColor: decodeEwtNode(p['shadowColor'] as Map<String,dynamic>) as Color,
+      animateShadowColor: (p['animateShadowColor'] as bool?) ?? true,
+      curve: p['curve'] == null ? Curves.linear : decodeEwtNode(p['curve'] as Map<String,dynamic>) as Curve,
+      duration: decodeEwtNode(p['duration'] as Map<String,dynamic>) as Duration,
+      onEnd: ewtWireCallback(p['onEnd'])),
+
+  'cupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbar': (p) => CupertinoDesktopTextSelectionToolbar(anchor: decodeEwtNode(p['anchor'] as Map<String,dynamic>) as Offset,
+      children: ((p['children'] as List?) ?? const []).map((e) => decodeEwtWidget(e as Map<String,dynamic>)).toList()),
+
+  'cupertinoFocusHaloWithRect': (p) => CupertinoFocusHalo.withRect(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+  'cupertinoFocusHaloWithRRect': (p) => CupertinoFocusHalo.withRRect(child: decodeEwtWidget(p['child'] as Map<String,dynamic>),
+      borderRadius: decodeEwtNode(p['borderRadius'] as Map<String,dynamic>) as BorderRadiusGeometry),
+  'cupertinoFocusHaloWithRoundedSuperellipse': (p) => CupertinoFocusHalo.withRoundedSuperellipse(child: decodeEwtWidget(p['child'] as Map<String,dynamic>),
+      borderRadius: decodeEwtNode(p['borderRadius'] as Map<String,dynamic>) as BorderRadiusGeometry),
+
+  'cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator': (p) => CupertinoLinearActivityIndicator(progress: (p['progress'] as num).toDouble(),
+      height: ((p['height'] as num?)?.toDouble()) ?? 4.5,
+      color: p['color'] == null ? null : decodeEwtNode(p['color'] as Map<String,dynamic>) as Color),
+
+  'cupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColor': (p) => CupertinoPageScaffoldBackgroundColor(child: decodeEwtWidget(p['child'] as Map<String,dynamic>),
+      color: decodeEwtNode(p['color'] as Map<String,dynamic>) as Color),
+  'cupertinoPageScaffoldBackgroundColorMaybeOf': (p) => CupertinoPageScaffoldBackgroundColor.maybeOf(ewtActiveBuildContext!),
+  'cupertinoPageScaffoldBackgroundColorColor': (p) => (decodeEwtNode(p['receiver'] as Map<String,dynamic>) as CupertinoPageScaffoldBackgroundColor).color,
+
+  'cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay': (p) => CupertinoPickerDefaultSelectionOverlay(background: p['background'] == null ? CupertinoColors.tertiarySystemFill : decodeEwtNode(p['background'] as Map<String,dynamic>) as Color,
+      capStartEdge: (p['capStartEdge'] as bool?) ?? true,
+      capEndEdge: (p['capEndEdge'] as bool?) ?? true),
+
+  'cupertinoUserInterfaceLevelCupertinoUserInterfaceLevel': (p) => CupertinoUserInterfaceLevel(data: CupertinoUserInterfaceLevelData.values[p['data'] as int],
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+  'cupertinoUserInterfaceLevelOf': (p) => CupertinoUserInterfaceLevel.of(ewtActiveBuildContext!),
+  'cupertinoUserInterfaceLevelMaybeOf': (p) => CupertinoUserInterfaceLevel.maybeOf(ewtActiveBuildContext!),
+
+  'disableWidgetInspectorScopeDisableWidgetInspectorScope': (p) => DisableWidgetInspectorScope(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
+  'dragBoundaryDragBoundary': (p) => DragBoundary(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
+  'dropdownButtonHideUnderlineDropdownButtonHideUnderline': (p) => DropdownButtonHideUnderline(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+  'dropdownButtonHideUnderlineAt': (p) => DropdownButtonHideUnderline.at(ewtActiveBuildContext!),
+
+  'enableWidgetInspectorScopeEnableWidgetInspectorScope': (p) => EnableWidgetInspectorScope(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
+  'flexibleSpaceBarSettingsFlexibleSpaceBarSettings': (p) => FlexibleSpaceBarSettings(toolbarOpacity: (p['toolbarOpacity'] as num).toDouble(),
+      minExtent: (p['minExtent'] as num).toDouble(),
+      maxExtent: (p['maxExtent'] as num).toDouble(),
+      currentExtent: (p['currentExtent'] as num).toDouble(),
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>),
+      isScrolledUnder: p['isScrolledUnder'] as bool?,
+      hasLeading: p['hasLeading'] as bool?),
+
 
   // SubmenuButton and PopupMenuButton are excluded from auto web decoding
   // (MenuController + itemBuilder returns a value); hand-maintained here.

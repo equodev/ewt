@@ -460,6 +460,121 @@ in `FunctionHandler`.
 matches the widest signature in the stable Flutter API (`Hero.flightShuttleBuilder`,
 5 args) — but note this shape is not extensible today.
 
+### `ConstraintsTransformBox`
+
+Issue #100.
+
+**Why:** required `constraintsTransform: BoxConstraints Function(BoxConstraints)`.
+The C emitter writes the callback typedef with the value class as its return
+type (`typedef BoxConstraintsObjSt (*BoxConstraintsTransformFFI)(DartObj constraints);`)
+in `typedefs.h`, which is included before `objects.h` declares the struct, so
+ffigen rejects the header and every later struct field of that type with it.
+
+**To enable:** a callback that returns a value class has to cross as a
+`DartObj` handle (as `Widget`-returning callbacks do) and be rebuilt on the
+Dart side, in `FunctionHandler` for both transports.
+
+### `CupertinoTextSelectionToolbarButton`
+
+Issue #101.
+
+**Why:** the `.text` constructor has no required argument, so the emitted
+class gets a static no-arg `text()` factory next to the `text()` getter of the
+`text` field: javac reports `method text() is already defined`. Same family as
+`Title` and `Offstage` (field or constructor name resolving to one no-arg
+method).
+
+**To enable:** one naming rule in `WidgetGen` for a no-arg static factory that
+collides with a field getter (for example suffixing the factory), applied to
+`EWT.java`, the class and the variants emitter alike.
+
+### `CupertinoDesktopTextSelectionToolbarButton`
+
+Issue #101.
+
+**Why / To enable:** same as `CupertinoTextSelectionToolbarButton` above
+(`.text` constructor against the `text` field).
+
+### `CupertinoMenuDivider`
+
+Issue #102.
+
+**Why:** the static const `baseColor` is inlined into Java as
+`CupertinoDynamicColor.withBrightness(Color.fromRGBO(...).build(), Color.fromRGBO(...).build())`,
+dropping the Dart named arguments (`color:`, `darkColor:`): the Java factory
+takes no positional arguments and javac rejects the call. Same inliner gap as
+`DefaultTextEditingShortcuts`.
+
+**To enable:** make the default-value inliner translate Dart named arguments
+into builder setters, or skip the static accessor when it cannot.
+
+### `CupertinoTextSelectionToolbar`
+
+Issue #103.
+
+**Why:** optional `toolbarBuilder` returns a non-nullable `Widget`; the
+Dart-side fallback for an unset callback is `(p0, p1, p2, p3) => null`, which
+`factories_gen.dart` fails to compile. Same gap as Material's
+`TextSelectionToolbar`.
+
+**To enable:** fall back to Flutter's own default for a non-nullable
+`Widget`-returning callback instead of a `null` lambda.
+
+### `AnnotatedRegion`
+
+Issue #105.
+
+**Why:** required `T value` with an unbounded type parameter. The factory is
+emitted (`AnnotatedRegion(WidgetI child, NativeObj value)`), but there is no
+sample for `T`, so it gets no native variant and has never rendered. Same gap
+as the `Radio` family.
+
+**To enable:** a sample for a bare type parameter in `type_samples.dart`,
+chosen per widget (for `AnnotatedRegion`, a `SystemUiOverlayStyle`).
+
+### `CupertinoFullscreenDialogTransition`
+
+Issue #104.
+
+**Why:** required `Animation<double>` arguments. The factory is emitted and
+compiles, but the variants emitter has no sample for `Animation` (it needs a
+live `AnimationController`, which needs a vsync from a `SubAnimatedState`
+host), so the widget gets no native variant.
+
+**To enable:** a variants scaffold that owns an `AnimationController` and
+passes it as the sample. That one sample also gives the eleven transition
+widgets already in the index their first variant.
+
+### `CupertinoPageTransition`
+
+Issue #104.
+
+**Why / To enable:** same as `CupertinoFullscreenDialogTransition` above.
+
+### `CupertinoSheetTransition`
+
+Issue #104.
+
+**Why / To enable:** required `Animation<double>` arguments; same as
+`CupertinoFullscreenDialogTransition` above. Not yet run through the
+generator.
+
+### `DefaultTextStyleTransition`
+
+Issue #104.
+
+**Why / To enable:** required `Animation<TextStyle> style`; same as
+`CupertinoFullscreenDialogTransition` above. Not yet run through the
+generator.
+
+### `DualTransitionBuilder`
+
+Issue #104.
+
+**Why / To enable:** required `Animation<double> animation`; same as
+`CupertinoFullscreenDialogTransition` above. Not yet run through the
+generator.
+
 ---
 
 ## 5. When to regenerate

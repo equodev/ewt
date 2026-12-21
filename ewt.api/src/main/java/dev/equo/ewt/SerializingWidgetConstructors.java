@@ -12995,6 +12995,188 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int animatedPhysicalModelAnimatedPhysicalModel(Widget child, Optional<BoxShape> shape, Optional<Clip> clipBehavior, Optional<BorderRadius> borderRadius, OptionalDouble elevation, Color color, Optional<Boolean> animateColor, Color shadowColor, Optional<Boolean> animateShadowColor, Optional<Curve> curve, Duration duration, Optional<Runnable> onEnd) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    shape.ifPresent(v -> p.put("shape", v.ordinal()));
+    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    borderRadius.ifPresent(v -> p.put("borderRadius", node(v)));
+    if (elevation.isPresent()) { p.put("elevation", elevation.getAsDouble()); }
+    p.put("color", node(color));
+    animateColor.ifPresent(v -> p.put("animateColor", v));
+    p.put("shadowColor", node(shadowColor));
+    animateShadowColor.ifPresent(v -> p.put("animateShadowColor", v));
+    curve.ifPresent(v -> p.put("curve", node(v)));
+    p.put("duration", node(duration));
+    if (onEnd.isPresent()) { int __cb_onEnd = nextCallbackId++; p.put("onEnd", __cb_onEnd); callbacks.put(__cb_onEnd, onEnd.get()); }
+    record(id, "animatedPhysicalModelAnimatedPhysicalModel", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbar(Offset anchor, List<Widget> children) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("anchor", node(anchor));
+    p.put("children", children.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
+    record(id, "cupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbar", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoFocusHaloWithRect(Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    record(id, "cupertinoFocusHaloWithRect", p);
+    return id;
+  }
+  @Override
+  public int cupertinoFocusHaloWithRRect(Widget child, BorderRadiusGeometry borderRadius) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    p.put("borderRadius", node(borderRadius));
+    record(id, "cupertinoFocusHaloWithRRect", p);
+    return id;
+  }
+  @Override
+  public int cupertinoFocusHaloWithRoundedSuperellipse(Widget child, BorderRadiusGeometry borderRadius) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    p.put("borderRadius", node(borderRadius));
+    record(id, "cupertinoFocusHaloWithRoundedSuperellipse", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator(double progress, OptionalDouble height, Optional<Color> color) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("progress", progress);
+    if (height.isPresent()) { p.put("height", height.getAsDouble()); }
+    color.ifPresent(v -> p.put("color", node(v)));
+    record(id, "cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColor(Widget child, Color color) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    p.put("color", node(color));
+    record(id, "cupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColor", p);
+    return id;
+  }
+  @Override
+  public int cupertinoPageScaffoldBackgroundColorMaybeOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "cupertinoPageScaffoldBackgroundColorMaybeOf", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay(Optional<Color> background, Optional<Boolean> capStartEdge, Optional<Boolean> capEndEdge) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    background.ifPresent(v -> p.put("background", node(v)));
+    capStartEdge.ifPresent(v -> p.put("capStartEdge", v));
+    capEndEdge.ifPresent(v -> p.put("capEndEdge", v));
+    record(id, "cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoUserInterfaceLevelCupertinoUserInterfaceLevel(CupertinoUserInterfaceLevelData data, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("data", data.ordinal());
+    p.put("child", node(child));
+    record(id, "cupertinoUserInterfaceLevelCupertinoUserInterfaceLevel", p);
+    return id;
+  }
+  @Override
+  public int cupertinoUserInterfaceLevelOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "cupertinoUserInterfaceLevelOf", p);
+    return id;
+  }
+  @Override
+  public int cupertinoUserInterfaceLevelMaybeOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "cupertinoUserInterfaceLevelMaybeOf", p);
+    return id;
+  }
+
+  @Override
+  public int disableWidgetInspectorScopeDisableWidgetInspectorScope(Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    record(id, "disableWidgetInspectorScopeDisableWidgetInspectorScope", p);
+    return id;
+  }
+
+  @Override
+  public int dragBoundaryDragBoundary(Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    record(id, "dragBoundaryDragBoundary", p);
+    return id;
+  }
+
+  @Override
+  public int dropdownButtonHideUnderlineDropdownButtonHideUnderline(Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    record(id, "dropdownButtonHideUnderlineDropdownButtonHideUnderline", p);
+    return id;
+  }
+  @Override
+  public int dropdownButtonHideUnderlineAt(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "dropdownButtonHideUnderlineAt", p);
+    return id;
+  }
+
+  @Override
+  public int enableWidgetInspectorScopeEnableWidgetInspectorScope(Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    record(id, "enableWidgetInspectorScopeEnableWidgetInspectorScope", p);
+    return id;
+  }
+
+  @Override
+  public int flexibleSpaceBarSettingsFlexibleSpaceBarSettings(double toolbarOpacity, double minExtent, double maxExtent, double currentExtent, Widget child, Optional<Boolean> isScrolledUnder, Optional<Boolean> hasLeading) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("toolbarOpacity", toolbarOpacity);
+    p.put("minExtent", minExtent);
+    p.put("maxExtent", maxExtent);
+    p.put("currentExtent", currentExtent);
+    p.put("child", node(child));
+    isScrolledUnder.ifPresent(v -> p.put("isScrolledUnder", v));
+    hasLeading.ifPresent(v -> p.put("hasLeading", v));
+    record(id, "flexibleSpaceBarSettingsFlexibleSpaceBarSettings", p);
+    return id;
+  }
+
+  @Override
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();

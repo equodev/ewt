@@ -4637,6 +4637,66 @@ typedef struct {
 } NestedScrollViewObjSt;
 typedef struct {
   int id;
+  DartObj child;
+  int shape;
+  int clipBehavior;
+  BorderRadiusObjSt borderRadius;
+  double elevation;
+  DartObj color;
+  int animateColor;
+  DartObj shadowColor;
+  int animateShadowColor;
+} AnimatedPhysicalModelObjSt;
+typedef struct {
+  int id;
+  DartObj anchor;
+} CupertinoDesktopTextSelectionToolbarObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+} CupertinoFocusHaloObjSt;
+typedef struct {
+  int id;
+  double progress;
+  double height;
+  DartObj color;
+} CupertinoLinearActivityIndicatorObjSt;
+typedef struct {
+  int id;
+  DartObj color;
+} CupertinoPageScaffoldBackgroundColorObjSt;
+typedef struct {
+  int id;
+  int capStartEdge;
+  int capEndEdge;
+  DartObj background;
+} CupertinoPickerDefaultSelectionOverlayObjSt;
+typedef struct {
+  int id;
+} CupertinoUserInterfaceLevelObjSt;
+typedef struct {
+  int id;
+} DisableWidgetInspectorScopeObjSt;
+typedef struct {
+  int id;
+} DragBoundaryObjSt;
+typedef struct {
+  int id;
+} DropdownButtonHideUnderlineObjSt;
+typedef struct {
+  int id;
+} EnableWidgetInspectorScopeObjSt;
+typedef struct {
+  int id;
+  double toolbarOpacity;
+  double minExtent;
+  double maxExtent;
+  double currentExtent;
+  int isScrolledUnder;
+  int hasLeading;
+} FlexibleSpaceBarSettingsObjSt;
+typedef struct {
+  int id;
   DartObj (*context)(void);
   int (*mounted)(void);
   void (*setState)(VoidCallbackFFI fn);

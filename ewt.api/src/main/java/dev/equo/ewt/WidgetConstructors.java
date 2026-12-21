@@ -12410,6 +12410,144 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("NestedScrollView_readBack_restorationId read-back requires FFM/java22");
   }
 
+  default int animatedPhysicalModelAnimatedPhysicalModel(Widget child, Optional<BoxShape> shape, Optional<Clip> clipBehavior, Optional<BorderRadius> borderRadius, OptionalDouble elevation, Color color, Optional<Boolean> animateColor, Color shadowColor, Optional<Boolean> animateShadowColor, Optional<Curve> curve, Duration duration, Optional<Runnable> onEnd) {
+    throw new UnsupportedOperationException("animatedPhysicalModelAnimatedPhysicalModel has no default (FFM/comm impl required)");
+  }
+  default Widget AnimatedPhysicalModel_readBack_child(Object st) {
+    throw new UnsupportedOperationException("AnimatedPhysicalModel_readBack_child read-back requires FFM/java22");
+  }
+  default BoxShape AnimatedPhysicalModel_readBack_shape(Object st) {
+    throw new UnsupportedOperationException("AnimatedPhysicalModel_readBack_shape read-back requires FFM/java22");
+  }
+  default Clip AnimatedPhysicalModel_readBack_clipBehavior(Object st) {
+    throw new UnsupportedOperationException("AnimatedPhysicalModel_readBack_clipBehavior read-back requires FFM/java22");
+  }
+  default BorderRadius AnimatedPhysicalModel_readBack_borderRadius(Object st) {
+    throw new UnsupportedOperationException("AnimatedPhysicalModel_readBack_borderRadius read-back requires FFM/java22");
+  }
+  default double AnimatedPhysicalModel_readBack_elevation(Object st) {
+    throw new UnsupportedOperationException("AnimatedPhysicalModel_readBack_elevation read-back requires FFM/java22");
+  }
+  default Color AnimatedPhysicalModel_readBack_color(Object st) {
+    throw new UnsupportedOperationException("AnimatedPhysicalModel_readBack_color read-back requires FFM/java22");
+  }
+  default boolean AnimatedPhysicalModel_readBack_animateColor(Object st) {
+    throw new UnsupportedOperationException("AnimatedPhysicalModel_readBack_animateColor read-back requires FFM/java22");
+  }
+  default Color AnimatedPhysicalModel_readBack_shadowColor(Object st) {
+    throw new UnsupportedOperationException("AnimatedPhysicalModel_readBack_shadowColor read-back requires FFM/java22");
+  }
+  default boolean AnimatedPhysicalModel_readBack_animateShadowColor(Object st) {
+    throw new UnsupportedOperationException("AnimatedPhysicalModel_readBack_animateShadowColor read-back requires FFM/java22");
+  }
+
+  default int cupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbar(Offset anchor, List<Widget> children) {
+    throw new UnsupportedOperationException("cupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbar has no default (FFM/comm impl required)");
+  }
+  default Offset CupertinoDesktopTextSelectionToolbar_readBack_anchor(Object st) {
+    throw new UnsupportedOperationException("CupertinoDesktopTextSelectionToolbar_readBack_anchor read-back requires FFM/java22");
+  }
+
+  default int cupertinoFocusHaloWithRect(Widget child) {
+    throw new UnsupportedOperationException("cupertinoFocusHaloWithRect has no default (FFM/comm impl required)");
+  }
+  default int cupertinoFocusHaloWithRRect(Widget child, BorderRadiusGeometry borderRadius) {
+    throw new UnsupportedOperationException("cupertinoFocusHaloWithRRect has no default (FFM/comm impl required)");
+  }
+  default int cupertinoFocusHaloWithRoundedSuperellipse(Widget child, BorderRadiusGeometry borderRadius) {
+    throw new UnsupportedOperationException("cupertinoFocusHaloWithRoundedSuperellipse has no default (FFM/comm impl required)");
+  }
+  default Widget CupertinoFocusHalo_readBack_child(Object st) {
+    throw new UnsupportedOperationException("CupertinoFocusHalo_readBack_child read-back requires FFM/java22");
+  }
+
+  default int cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator(double progress, OptionalDouble height, Optional<Color> color) {
+    throw new UnsupportedOperationException("cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator has no default (FFM/comm impl required)");
+  }
+  default double CupertinoLinearActivityIndicator_readBack_progress(Object st) {
+    throw new UnsupportedOperationException("CupertinoLinearActivityIndicator_readBack_progress read-back requires FFM/java22");
+  }
+  default double CupertinoLinearActivityIndicator_readBack_height(Object st) {
+    throw new UnsupportedOperationException("CupertinoLinearActivityIndicator_readBack_height read-back requires FFM/java22");
+  }
+  default Color CupertinoLinearActivityIndicator_readBack_color(Object st) {
+    throw new UnsupportedOperationException("CupertinoLinearActivityIndicator_readBack_color read-back requires FFM/java22");
+  }
+
+  default int cupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColor(Widget child, Color color) {
+    throw new UnsupportedOperationException("cupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColor has no default (FFM/comm impl required)");
+  }
+  default int cupertinoPageScaffoldBackgroundColorMaybeOf(BuildContext context) {
+    throw new UnsupportedOperationException("cupertinoPageScaffoldBackgroundColorMaybeOf has no default (FFM/comm impl required)");
+  }
+  default Color CupertinoPageScaffoldBackgroundColor_readBack_color(Object st) {
+    throw new UnsupportedOperationException("CupertinoPageScaffoldBackgroundColor_readBack_color read-back requires FFM/java22");
+  }
+
+  default int cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay(Optional<Color> background, Optional<Boolean> capStartEdge, Optional<Boolean> capEndEdge) {
+    throw new UnsupportedOperationException("cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay has no default (FFM/comm impl required)");
+  }
+  default boolean CupertinoPickerDefaultSelectionOverlay_readBack_capStartEdge(Object st) {
+    throw new UnsupportedOperationException("CupertinoPickerDefaultSelectionOverlay_readBack_capStartEdge read-back requires FFM/java22");
+  }
+  default boolean CupertinoPickerDefaultSelectionOverlay_readBack_capEndEdge(Object st) {
+    throw new UnsupportedOperationException("CupertinoPickerDefaultSelectionOverlay_readBack_capEndEdge read-back requires FFM/java22");
+  }
+  default Color CupertinoPickerDefaultSelectionOverlay_readBack_background(Object st) {
+    throw new UnsupportedOperationException("CupertinoPickerDefaultSelectionOverlay_readBack_background read-back requires FFM/java22");
+  }
+
+  default int cupertinoUserInterfaceLevelCupertinoUserInterfaceLevel(CupertinoUserInterfaceLevelData data, Widget child) {
+    throw new UnsupportedOperationException("cupertinoUserInterfaceLevelCupertinoUserInterfaceLevel has no default (FFM/comm impl required)");
+  }
+  default int cupertinoUserInterfaceLevelOf(BuildContext context) {
+    throw new UnsupportedOperationException("cupertinoUserInterfaceLevelOf has no default (FFM/comm impl required)");
+  }
+  default int cupertinoUserInterfaceLevelMaybeOf(BuildContext context) {
+    throw new UnsupportedOperationException("cupertinoUserInterfaceLevelMaybeOf has no default (FFM/comm impl required)");
+  }
+
+  default int disableWidgetInspectorScopeDisableWidgetInspectorScope(Widget child) {
+    throw new UnsupportedOperationException("disableWidgetInspectorScopeDisableWidgetInspectorScope has no default (FFM/comm impl required)");
+  }
+
+  default int dragBoundaryDragBoundary(Widget child) {
+    throw new UnsupportedOperationException("dragBoundaryDragBoundary has no default (FFM/comm impl required)");
+  }
+
+  default int dropdownButtonHideUnderlineDropdownButtonHideUnderline(Widget child) {
+    throw new UnsupportedOperationException("dropdownButtonHideUnderlineDropdownButtonHideUnderline has no default (FFM/comm impl required)");
+  }
+  default int dropdownButtonHideUnderlineAt(BuildContext context) {
+    throw new UnsupportedOperationException("dropdownButtonHideUnderlineAt has no default (FFM/comm impl required)");
+  }
+
+  default int enableWidgetInspectorScopeEnableWidgetInspectorScope(Widget child) {
+    throw new UnsupportedOperationException("enableWidgetInspectorScopeEnableWidgetInspectorScope has no default (FFM/comm impl required)");
+  }
+
+  default int flexibleSpaceBarSettingsFlexibleSpaceBarSettings(double toolbarOpacity, double minExtent, double maxExtent, double currentExtent, Widget child, Optional<Boolean> isScrolledUnder, Optional<Boolean> hasLeading) {
+    throw new UnsupportedOperationException("flexibleSpaceBarSettingsFlexibleSpaceBarSettings has no default (FFM/comm impl required)");
+  }
+  default double FlexibleSpaceBarSettings_readBack_toolbarOpacity(Object st) {
+    throw new UnsupportedOperationException("FlexibleSpaceBarSettings_readBack_toolbarOpacity read-back requires FFM/java22");
+  }
+  default double FlexibleSpaceBarSettings_readBack_minExtent(Object st) {
+    throw new UnsupportedOperationException("FlexibleSpaceBarSettings_readBack_minExtent read-back requires FFM/java22");
+  }
+  default double FlexibleSpaceBarSettings_readBack_maxExtent(Object st) {
+    throw new UnsupportedOperationException("FlexibleSpaceBarSettings_readBack_maxExtent read-back requires FFM/java22");
+  }
+  default double FlexibleSpaceBarSettings_readBack_currentExtent(Object st) {
+    throw new UnsupportedOperationException("FlexibleSpaceBarSettings_readBack_currentExtent read-back requires FFM/java22");
+  }
+  default boolean FlexibleSpaceBarSettings_readBack_isScrolledUnder(Object st) {
+    throw new UnsupportedOperationException("FlexibleSpaceBarSettings_readBack_isScrolledUnder read-back requires FFM/java22");
+  }
+  default boolean FlexibleSpaceBarSettings_readBack_hasLeading(Object st) {
+    throw new UnsupportedOperationException("FlexibleSpaceBarSettings_readBack_hasLeading read-back requires FFM/java22");
+  }
+
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     throw new UnsupportedOperationException("subStateSubState has no default (FFM/comm impl required)");
   }

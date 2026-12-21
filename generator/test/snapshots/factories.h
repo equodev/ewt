@@ -2411,6 +2411,60 @@ typedef struct {
     NestedScrollViewObjSt (*nestedScrollView)(int* scrollDirection, int* reverse, NestedScrollViewHeaderSliversBuilderFFI headerSliverBuilder, DartObj body, int* dragStartBehavior, int* floatHeaderSlivers, int* clipBehavior, int* hitTestBehavior, char* restorationId);
   } nestedScrollView;
 
+  struct AnimatedPhysicalModelSt {
+    AnimatedPhysicalModelObjSt (*animatedPhysicalModel)(DartObj child, int* shape, int* clipBehavior, DartObj* borderRadius, double* elevation, DartObj color, int* animateColor, DartObj shadowColor, int* animateShadowColor, DartObj* curve, DartObj duration, VoidCallbackFFI* onEnd);
+  } animatedPhysicalModel;
+
+  struct CupertinoDesktopTextSelectionToolbarSt {
+    CupertinoDesktopTextSelectionToolbarObjSt (*cupertinoDesktopTextSelectionToolbar)(DartObj anchor, ArrayC children);
+  } cupertinoDesktopTextSelectionToolbar;
+
+  struct CupertinoFocusHaloSt {
+    CupertinoFocusHaloObjSt (*withRect)(DartObj child);
+    CupertinoFocusHaloObjSt (*withRRect)(DartObj child, DartObj borderRadius);
+    CupertinoFocusHaloObjSt (*withRoundedSuperellipse)(DartObj child, DartObj borderRadius);
+  } cupertinoFocusHalo;
+
+  struct CupertinoLinearActivityIndicatorSt {
+    CupertinoLinearActivityIndicatorObjSt (*cupertinoLinearActivityIndicator)(double progress, double* height, DartObj* color);
+  } cupertinoLinearActivityIndicator;
+
+  struct CupertinoPageScaffoldBackgroundColorSt {
+    CupertinoPageScaffoldBackgroundColorObjSt (*cupertinoPageScaffoldBackgroundColor)(DartObj child, DartObj color);
+    DartObj (*maybeOf)(DartObj context);
+  } cupertinoPageScaffoldBackgroundColor;
+
+  struct CupertinoPickerDefaultSelectionOverlaySt {
+    CupertinoPickerDefaultSelectionOverlayObjSt (*cupertinoPickerDefaultSelectionOverlay)(DartObj* background, int* capStartEdge, int* capEndEdge);
+  } cupertinoPickerDefaultSelectionOverlay;
+
+  struct CupertinoUserInterfaceLevelSt {
+    CupertinoUserInterfaceLevelObjSt (*cupertinoUserInterfaceLevel)(int data, DartObj child);
+    int (*of)(DartObj context);
+    int (*maybeOf)(DartObj context);
+  } cupertinoUserInterfaceLevel;
+
+  struct DisableWidgetInspectorScopeSt {
+    DisableWidgetInspectorScopeObjSt (*disableWidgetInspectorScope)(DartObj child);
+  } disableWidgetInspectorScope;
+
+  struct DragBoundarySt {
+    DragBoundaryObjSt (*dragBoundary)(DartObj child);
+  } dragBoundary;
+
+  struct DropdownButtonHideUnderlineSt {
+    DropdownButtonHideUnderlineObjSt (*dropdownButtonHideUnderline)(DartObj child);
+    int (*at)(DartObj context);
+  } dropdownButtonHideUnderline;
+
+  struct EnableWidgetInspectorScopeSt {
+    EnableWidgetInspectorScopeObjSt (*enableWidgetInspectorScope)(DartObj child);
+  } enableWidgetInspectorScope;
+
+  struct FlexibleSpaceBarSettingsSt {
+    FlexibleSpaceBarSettingsObjSt (*flexibleSpaceBarSettings)(double toolbarOpacity, double minExtent, double maxExtent, double currentExtent, DartObj child, int* isScrolledUnder, int* hasLeading);
+  } flexibleSpaceBarSettings;
+
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);
   } subState;
