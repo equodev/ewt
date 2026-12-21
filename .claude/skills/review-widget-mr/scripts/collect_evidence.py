@@ -1,6 +1,11 @@
 """Deterministic evidence for a widget MR: hard checks, native render diff, gap report diff.
 
     python3 collect_evidence.py <mr-iid> --out <dir> [--baseline <pipeline-id>]
+    python3 collect_evidence.py --local --out <dir> [--description <file>] [--baseline <pipeline-id>]
+
+With an iid, the head side is the MR's pipeline. With --local it is the checked-out branch, before
+any push: the diff against origin/main, the native results Gradle left and the gap report the
+generator wrote. H1 stays `pending` there, since only the pipeline runs every job.
 
 Writes evidence.json and evidence.md. Read-only: it fetches from GitLab (glab) and git.
 """
@@ -13,6 +18,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 HARD_JOBS = ["generate", "generator_tests", "ewt_api_tests:linux", "flutter:linux", "flutter:windows",
              "flutter:test:web"]
@@ -21,6 +27,8 @@ JAVA = "ewt.api/src/main/java/dev/equo/ewt"
 VARIANTS = "ewt.api/src/test/java/dev/equo/ewt/support/variants"
 CATALOG = "ewt.api/src/test/java/dev/equo/ewt/support/WidgetBuilderCatalog.java"
 INDEX = "generator/lib/generation_index.dart"
+LOCAL_NATIVE = "ewt.api/build/test-results/test/TEST-dev.equo.ewt.WidgetNativeRenderTest.xml"
+LOCAL_GAP = "generator/build/gap_report.json"
 FORBIDDEN = ["docs/coverage.md", "*.claude/settings.local.json", "*.env", "widgets/src/factories.h",
              "widgets/src/objects.h", "widgets/src/typedefs.h", "widgets/lib/factories_gen.dart",
              "widgets/lib/subwidgets.dart", "widgets/lib/widgets_bindings_generated.dart",
@@ -47,6 +55,24 @@ def native_cases(report):
             if test["status"] != "success" and TIMEOUT.search(output if isinstance(output, str) else str(output)):
                 case["timeout"] = True
     return cases
+
+
+def junit_cases(xml_text):
+    """The cases of a Gradle result file, in the shape of native_cases."""
+    cases = {}
+    for test in ET.fromstring(xml_text).iter("testcase"):
+        problem = next((child for child in test if child.tag in ("failure", "error", "skipped")), None)
+        status = "success" if problem is None else "failed" if problem.tag == "failure" else problem.tag
+        output = "" if problem is None else f"{problem.get('message') or ''} {problem.text or ''}"
+        cases[test.get("name")] = {"status": collections.Counter({status: 1}),
+                                   "timeout": status not in ("success", "skipped") and bool(TIMEOUT.search(output))}
+    return cases
+
+
+def one_run(cases):
+    """Each case counted once, so a pipeline (names repeat across shards) compares with one local run."""
+    return {name: {"status": collections.Counter({verdict(case): 1}), "timeout": case["timeout"]}
+            for name, case in cases.items()}
 
 
 def missing_native_shards(report, jobs):
@@ -138,7 +164,11 @@ def hard_checks(jobs, native, classes, forbidden, secret, removed, description, 
     def check(check_id, title, status, evidence=""):
         return {"id": check_id, "title": title, "status": status, "evidence": evidence}
 
-    bad_jobs = [f"{n}: {jobs.get(n, 'missing')}" for n in HARD_JOBS if jobs.get(n) != "success"]
+    if jobs is None:
+        h1 = ("pending", "local evidence: the pipeline runs these jobs")
+    else:
+        bad_jobs = [f"{n}: {jobs.get(n, 'missing')}" for n in HARD_JOBS if jobs.get(n) != "success"]
+        h1 = ("fail" if bad_jobs else "pass", ", ".join(bad_jobs))
     if native is None:
         h2 = ("fail", "no native render results to compare")
     elif set(native["regressions"]) - set(native["timeouts"]):
@@ -167,8 +197,7 @@ def hard_checks(jobs, native, classes, forbidden, secret, removed, description, 
     announced = re.search(r"^#+\s*breaking", description or "", re.I | re.M)
     uncalled = [n for n, s in (callbacks or {}).items() if s != "success"]
     return [
-        check("H1", "Hard jobs green (generate includes the drift checks)", "fail" if bad_jobs else "pass",
-              ", ".join(bad_jobs)),
+        check("H1", "Hard jobs green (generate includes the drift checks)", *h1),
         check("H2", "No native render regression", *h2),
         check("H3", "Every variant of every new widget passes", *h3),
         check("H4", "Every new class has a factory and a catalog entry",
@@ -241,6 +270,16 @@ def widget_names(report):
     return {row["widget"] for section in ("candidates", "deferred", "knownIssues") for row in report[section]}
 
 
+def resolve_baseline(base, baseline):
+    if not baseline:
+        return find_baseline(base)
+    report = api(f"pipelines/{baseline}/test_report")
+    missing = missing_native_shards(report, pipeline_jobs(baseline))
+    if missing:
+        sys.exit(f"baseline {baseline} has no report for {', '.join(missing)}; pick another --baseline.")
+    return api(f"pipelines/{baseline}"), report
+
+
 def collect(iid, baseline):
     mr = api(f"merge_requests/{iid}")
     head_pipeline = mr.get("head_pipeline") or {}
@@ -252,24 +291,63 @@ def collect(iid, baseline):
     sh("git", "fetch", "-q", "origin", f"merge-requests/{iid}/head", check=False)  # old MRs lose the ref
     if sh("git", "cat-file", "-e", f"{head}^{{commit}}", check=False) is None:
         sys.exit(f"!{iid}: commit {head[:8]} is not available here.")
+    base_pipeline, base_report = resolve_baseline(base, baseline)
+    head_jobs = pipeline_jobs(head_pipeline["id"])
+    return evidence(
+        {"iid": mr["iid"], "title": mr["title"], "sha": head, "base": base, "source": mr["source_branch"],
+         "target": mr["target_branch"], "pipeline": head_pipeline["id"]},
+        mr["description"], base_pipeline, native_cases(base_report),
+        native_cases(api(f"pipelines/{head_pipeline['id']}/test_report") or {}),
+        job_artifact(head_jobs, "generator/build/gap_report.json"),
+        {j["name"]: j["status"] for j in head_jobs})
+
+
+def collect_local(description, baseline):
+    """The checked-out branch against origin/main, with the results of the last local runs."""
+    if sh("git", "status", "--porcelain", "--untracked-files=no").strip():
+        sys.exit("uncommitted changes to tracked files: the evidence is for a commit, so commit them first.")
+    sh("git", "fetch", "-q", "origin", "main")
+    head = sh("git", "rev-parse", "HEAD").strip()
+    base = sh("git", "merge-base", "origin/main", "HEAD").strip()
+    if base == head:
+        sys.exit("HEAD is on origin/main: nothing to review.")
+    if not os.path.exists(LOCAL_NATIVE):
+        sys.exit(f"no {LOCAL_NATIVE}: run WidgetNativeRenderTest without EWT_VARIANT_FILTER first.")
+    # A failed compileTestJava leaves the previous results in place, and so does a rebase.
+    results_at = os.path.getmtime(LOCAL_NATIVE)
+    newer = [n for n in sh("git", "ls-files", "-z").split("\0")
+             if n and os.path.lexists(n) and os.lstat(n).st_mtime > results_at]
+    if newer:
+        sys.exit(f"{len(newer)} tracked files changed after the native results were written "
+                 f"({', '.join(newer[:3])}…): run the whole suite again.")
+    with open(LOCAL_NATIVE, encoding="utf-8") as f:
+        after = junit_cases(f.read())
+    head_gap = None
+    if os.path.exists(LOCAL_GAP):
+        with open(LOCAL_GAP, encoding="utf-8") as f:
+            head_gap = json.load(f)
+    text = ""
+    if description:
+        with open(description, encoding="utf-8") as f:
+            text = f.read()
+    branch = sh("git", "branch", "--show-current").strip()
+    base_pipeline, base_report = resolve_baseline(base, baseline)
+    # The pipeline's native job runs other tests too (textRenders); the local file has the variants only.
+    before = {n: c for n, c in one_run(native_cases(base_report)).items() if "/" in n}
+    return evidence(
+        {"iid": None, "title": branch, "sha": head, "base": base, "source": branch, "target": "main",
+         "pipeline": None},
+        text, base_pipeline, before, after, head_gap, None)
+
+
+def evidence(mr, description, base_pipeline, before, after, head_gap, jobs):
+    """`jobs` is None for local evidence: no pipeline ran on this commit yet."""
+    base, head = mr["base"], mr["sha"]
     diff = sh("git", "diff", f"{base}...{head}")
     names = sh("git", "diff", "--name-only", f"{base}...{head}").split("\n")[:-1]
-
-    if baseline:
-        base_pipeline = api(f"pipelines/{baseline}")
-        base_report = api(f"pipelines/{baseline}/test_report")
-        missing = missing_native_shards(base_report, pipeline_jobs(baseline))
-        if missing:
-            sys.exit(f"baseline {baseline} has no report for {', '.join(missing)}; pick another --baseline.")
-    else:
-        base_pipeline, base_report = find_baseline(base)
-    head_jobs = pipeline_jobs(head_pipeline["id"])
     base_jobs = pipeline_jobs(base_pipeline["id"]) if base_pipeline else []
-    before = native_cases(base_report)
-    after = native_cases(api(f"pipelines/{head_pipeline['id']}/test_report") or {})
     native = native_diff(before, after) if before and after else None
     base_gap = job_artifact(base_jobs, "generator/build/gap_report.json")
-    head_gap = job_artifact(head_jobs, "generator/build/gap_report.json")
 
     ewt_java = sh("git", "show", f"{head}:{JAVA}/EWT.java")
     catalog = sh("git", "show", f"{head}:{CATALOG}")
@@ -288,15 +366,14 @@ def collect(iid, baseline):
                 invoked = wired.replace("_callbackWired", "_callbackInvoked")
                 callbacks[invoked] = c["variants"].get(invoked, "missing")
 
-    jobs = {j["name"]: j["status"] for j in head_jobs}
     removed = removed_signatures(sh("git", "diff", "--diff-filter=MDR", f"{base}...{head}", "--", JAVA))
     forbidden, secret = forbidden_files(names), secrets(diff)
     return {
-        "mr": {"iid": mr["iid"], "title": mr["title"], "sha": head, "base": base, "source": mr["source_branch"],
-               "target": mr["target_branch"], "pipeline": head_pipeline["id"]},
+        "mr": mr,
         "baseline": {"pipeline": base_pipeline["id"], "sha": base_pipeline["sha"]} if base_pipeline else None,
-        "hard_checks": hard_checks(jobs, native, classes, forbidden, secret, removed, mr["description"], callbacks),
-        "soft_jobs": {n: s for n, s in jobs.items() if n not in HARD_JOBS and s not in ("success", "manual", "skipped")},
+        "hard_checks": hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks),
+        "soft_jobs": {n: s for n, s in (jobs or {}).items()
+                      if n not in HARD_JOBS and s not in ("success", "manual", "skipped")},
         "native": native,
         "native_totals": {side: dict(collections.Counter(verdict(c) for c in cases.values()))
                           for side, cases in (("baseline", before), ("head", after))},
@@ -309,8 +386,10 @@ def collect(iid, baseline):
 
 
 def markdown(e):
-    out = [f"# !{e['mr']['iid']} {e['mr']['title']}", "",
-           f"head `{e['mr']['sha']}` · pipeline {e['mr']['pipeline']} · baseline "
+    local = e["mr"]["iid"] is None
+    out = [f"# local branch {e['mr']['title']}" if local else f"# !{e['mr']['iid']} {e['mr']['title']}", "",
+           f"head `{e['mr']['sha']}` · {'local runs, no pipeline' if local else 'pipeline ' + str(e['mr']['pipeline'])}"
+           f" · baseline "
            f"{e['baseline']['pipeline'] if e['baseline'] else 'none found'}", "",
            "| Check | What | Status | Evidence |", "|---|---|---|---|"]
     out += [f"| {c['id']} | {c['title']} | {c['status']} | {c['evidence'].replace('|', '/')} |" for c in e["hard_checks"]]
@@ -328,13 +407,18 @@ def markdown(e):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("iid")
+    parser.add_argument("iid", nargs="?")
+    parser.add_argument("--local", action="store_true", help="the checked-out branch, before any push")
+    parser.add_argument("--description", help="with --local: the MR description draft (H7 reads it)")
     parser.add_argument("--out", required=True)
     parser.add_argument("--baseline")
     args = parser.parse_args()
+    if bool(args.iid) == args.local:
+        parser.error("give an MR iid or --local, not both")
     args.out = os.path.abspath(args.out)
+    args.description = args.description and os.path.abspath(args.description)
     os.chdir(sh("git", "rev-parse", "--show-toplevel").strip())  # git pathspecs are relative to the cwd
-    evidence = collect(args.iid, args.baseline)
+    evidence = collect_local(args.description, args.baseline) if args.local else collect(args.iid, args.baseline)
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "evidence.json"), "w", encoding="utf-8") as f:
         json.dump(evidence, f, indent=1)
