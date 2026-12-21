@@ -618,18 +618,6 @@ builds, so the native variant fails. Left out with the platform views.
 **To enable:** nothing to do in the generator; it would need a web-only
 variant suite.
 
-### `RadioGroup`
-
-Issue #112.
-
-**Why:** the public entry point of this generic widget takes no arguments
-(`EWT.RadioGroup()`), although `onChanged` and `child` are required, and the
-variants call it with both: `RadioGroupVariants.java` does not compile
-(`method radioGroup ... required: no arguments`).
-
-**To enable:** the entry point of a generic widget takes its required params,
-as the non-generic ones do.
-
 ### `ValueListenableBuilder`
 
 Issue #113.

@@ -13021,6 +13021,13 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("CupertinoTextSelectionToolbar_readBack_anchorBelow read-back requires FFM/java22");
   }
 
+  default <T> int radioGroupRadioGroup(Optional<NativeObj> groupValue, Consumer<NativeObj> onChanged, Widget child) {
+    throw new UnsupportedOperationException("radioGroupRadioGroup has no default (FFM/comm impl required)");
+  }
+  default Widget RadioGroup_readBack_child(Object st) {
+    throw new UnsupportedOperationException("RadioGroup_readBack_child read-back requires FFM/java22");
+  }
+
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     throw new UnsupportedOperationException("subStateSubState has no default (FFM/comm impl required)");
   }

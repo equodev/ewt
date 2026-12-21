@@ -425,8 +425,19 @@ class VariantsEmitter {
   /// [generated] is every class EWT generates a Java builder for. A param
   /// typed as one of them can be sampled by calling that builder, so the
   /// hand-written sample tables only need the types this cannot build.
-  VariantsEmitter([Iterable<ClassElement> generated = const []])
-      : _generated = {for (final c in generated) c.name!: c};
+  ///
+  /// [positionalNames] answers which params the Java factory of a param list
+  /// takes positionally (`Params.positionalNames`). Variants call that
+  /// factory, so they must not decide it on their own: a param the factory
+  /// keeps and the samples lack (`RadioGroup.groupValue`, a `T?`) moves the
+  /// end of the required run.
+  VariantsEmitter(
+      [Iterable<ClassElement> generated = const [],
+      List<String> Function(List<FormalParameterElement>)? positionalNames])
+      : _generated = {for (final c in generated) c.name!: c},
+        _positionalNames = positionalNames;
+
+  final List<String> Function(List<FormalParameterElement>)? _positionalNames;
 
   final Map<String, ClassElement> _generated;
   final Map<String, String?> _generatedSamples = {};
@@ -622,20 +633,32 @@ class VariantsEmitter {
           .where((p) => _isSupported(p.type) || _hasSampleOverride(name, factoryLabel, p))
           .where((p) => !hasPrivateDefault(p))
           .toList();
-      final positionalRequired = supportedParams
-          .takeWhile((p) => p.isRequired && !p.isOptionalOnSurface)
-          .toList();
+      final positionalNames = _positionalNames?.call(node.formalParameters) ??
+          supportedParams
+              .takeWhile((p) => p.isRequired && !p.isOptionalOnSurface)
+              .map((p) => p.name!)
+              .toList();
+      final positionalRequired =
+          supportedParams.where((p) => positionalNames.contains(p.name)).toList();
+      if (positionalRequired.length != positionalNames.length) {
+        final missing = positionalNames
+            .where((n) => positionalRequired.every((p) => p.name != n))
+            .join(', ');
+        skip('$factoryLabel: no sample for required $missing',
+            factory: factoryLabel, missingSample: missing);
+        continue;
+      }
       // A trailing non-nullable required param (e.g. SnackBarAction.label,
       // PopupMenuItem.child) is emitted as a raw setter in Immutables, NOT as
       // a positional @Builder.Parameter, because the leading `takeWhile` chain
       // was broken by an earlier optional-on-surface param. Its setter must
       // still be called in every variant or `checkRequiredAttributes` throws.
-      final trailingRequired = supportedParams
-          .skip(positionalRequired.length)
+      final afterPositional =
+          supportedParams.where((p) => !positionalRequired.contains(p)).toList();
+      final trailingRequired = afterPositional
           .where((p) => p.isRequired && !p.isOptionalOnSurface)
           .toList();
-      final allOptionalParams = supportedParams
-          .skip(positionalRequired.length)
+      final allOptionalParams = afterPositional
           .where((p) => !(p.isRequired && !p.isOptionalOnSurface))
           .toList();
       // Sliver-host runtime-required slots are injected into baseCall (see

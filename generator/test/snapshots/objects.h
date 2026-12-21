@@ -4901,6 +4901,10 @@ typedef struct {
 } CupertinoTextSelectionToolbarObjSt;
 typedef struct {
   int id;
+  DartObj child;
+} RadioGroupObjSt;
+typedef struct {
+  int id;
   DartObj (*context)(void);
   int (*mounted)(void);
   void (*setState)(VoidCallbackFFI fn);

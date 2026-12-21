@@ -13770,6 +13770,17 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public <T> int radioGroupRadioGroup(Optional<NativeObj> groupValue, Consumer<NativeObj> onChanged, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("groupValue", groupValue);
+    p.put("onChanged", nextCallbackId++);
+    p.put("child", node(child));
+    record(id, "radioGroupRadioGroup", p);
+    return id;
+  }
+
+  @Override
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();

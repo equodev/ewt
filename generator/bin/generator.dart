@@ -53,9 +53,11 @@ Future<void> main(List<String> args) async {
   print('-- Generation ${sw.elapsedReset}');
 
   // Emit per-widget variant catalogs + registry for the native render test suite.
-  final variantsEmitter = VariantsEmitter(generation.processed
-      .whereType<ClassElement>()
-      .where((c) => !generation.droppedWidgets.contains(c)));
+  final variantsEmitter = VariantsEmitter(
+      generation.processed
+          .whereType<ClassElement>()
+          .where((c) => !generation.droppedWidgets.contains(c)),
+      (params) => Params.positionalNames(generation.types, params));
   for (final dartClass in widgets.$1) {
     variantsEmitter.emitForWidget(dartClass);
   }

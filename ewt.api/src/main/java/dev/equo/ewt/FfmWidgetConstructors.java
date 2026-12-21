@@ -23666,6 +23666,18 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Offset(CupertinoTextSelectionToolbarObjSt.anchorBelow(st));
   }
 
+  public <T> int radioGroupRadioGroup(Optional<NativeObj> groupValue, Consumer<NativeObj> onChanged, Widget child) {
+    var st = WidgetFactories.radioGroup(factories);
+    var fn = WidgetFactories.RadioGroupSt.radioGroup(st);
+    return retain(WidgetFactories.RadioGroupSt.radioGroup.invoke(fn, arena, ptrObj(groupValue),
+      ptrValueChangedForTOptFn(onChanged),
+      child.build().getId()), RadioGroupObjSt::id);
+  }
+  public Widget RadioGroup_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(RadioGroupObjSt.child(st)) {};
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);

@@ -6951,6 +6951,10 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       anchorBelow: decodeEwtNode(p['anchorBelow'] as Map<String,dynamic>) as Offset,
       children: ((p['children'] as List?) ?? const []).map((e) => decodeEwtWidget(e as Map<String,dynamic>)).toList()),
 
+  'radioGroupRadioGroup': (p) => RadioGroup(groupValue: p['groupValue'],
+      onChanged: ([Object? a, Object? b, Object? c]) {},
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
 
   // SubmenuButton and PopupMenuButton are excluded from auto web decoding
   // (MenuController + itemBuilder returns a value); hand-maintained here.
