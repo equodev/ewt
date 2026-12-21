@@ -55,6 +55,9 @@ class ImmutableGen extends ObjStGen {
 
   Iterable<FieldElement> callableFields() => getCallableFields(dartClass);
 
+  @override
+  Set<String> javaGetterNames() => {for (final f in structFields()) f.name!};
+
   /// The members of this class's C struct after `id`: the Java superclass's
   /// struct members first, then the fields this class declares.
   ///

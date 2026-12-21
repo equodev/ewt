@@ -788,6 +788,12 @@ typedef struct {
 } ListBodyObjSt;
 typedef struct {
   int id;
+  char* title;
+  DartObj color;
+  DartObj child;
+} TitleObjSt;
+typedef struct {
+  int id;
   DartObj color;
   double interval;
   int divisions;
@@ -4899,6 +4905,20 @@ typedef struct {
   DartObj anchorAbove;
   DartObj anchorBelow;
 } CupertinoTextSelectionToolbarObjSt;
+typedef struct {
+  int id;
+  int offstage;
+} OffstageObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+  char* text;
+} CupertinoTextSelectionToolbarButtonObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+  char* text;
+} CupertinoDesktopTextSelectionToolbarButtonObjSt;
 typedef struct {
   int id;
   DartObj (*context)(void);

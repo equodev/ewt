@@ -1,0 +1,71 @@
+# Emitted factory params whose Flutter default is lost when Java leaves them unset.
+# Native factories (factories_gen.dart); the web decoders are not audited.
+# Written by the generator (lib/report/default_parity.dart); do not edit.
+# A line that disappears is a fix. A line that appears is a regression: see
+# `H10` in the review evidence.
+# 65 params.
+ColorScheme.dark(background): default const Color(0xff121212), unset passes null
+ColorScheme.dark(onBackground): default Colors.white, unset passes null
+ColorScheme.highContrastDark(background): default const Color(0xff121212), unset passes null
+ColorScheme.highContrastDark(onBackground): default Colors.white, unset passes null
+ColorScheme.highContrastLight(background): default Colors.white, unset passes null
+ColorScheme.highContrastLight(onBackground): default Colors.black, unset passes null
+ColorScheme.light(background): default Colors.white, unset passes null
+ColorScheme.light(onBackground): default Colors.black, unset passes null
+CupertinoButton(pressedOpacity): default 0.4, unset passes null
+CupertinoButton.filled(pressedOpacity): default 0.4, unset passes null
+CupertinoButton.tinted(pressedOpacity): default 0.4, unset passes null
+CupertinoListSection(topMargin): default _kMarginTop, unset passes null
+CupertinoNavigationBar(border): default _kDefaultNavBarBorder, unset passes null
+CupertinoNavigationBar.large(border): default _kDefaultNavBarBorder, unset passes null
+CupertinoPicker(selectionOverlay): default const CupertinoPickerDefaultSelectionOverlay(), unset passes null
+CupertinoPicker.builder(selectionOverlay): default const CupertinoPickerDefaultSelectionOverlay(), unset passes null
+CupertinoSliverNavigationBar(border): default _kDefaultNavBarBorder, unset passes null
+CupertinoSliverNavigationBar.search(border): default _kDefaultNavBarBorder, unset passes null
+CupertinoSliverNavigationBar.search(bottomMode): default NavigationBarBottomMode.automatic, unset passes null
+CupertinoTabBar(border): default const Border(top: BorderSide(color: _kDefaultTabBarBorderColor, width: 0.0)), unset passes null
+CupertinoTextField(autocorrect): default true, unset passes null
+CupertinoTextField(autofillHints): default const <String>[], unset passes null
+CupertinoTextField(decoration): default _kDefaultRoundedBorderDecoration, unset passes null
+CupertinoTextField(maxLines): default 1, unset passes null
+CupertinoTextField(placeholderStyle): default const TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText), unset passes null
+CupertinoTextField.borderless(autofillHints): default const <String>[], unset passes null
+CupertinoTextField.borderless(maxLines): default 1, unset passes null
+CupertinoTextField.borderless(placeholderStyle): default _kDefaultPlaceholderStyle, unset passes null
+CupertinoTextFormFieldRow(maxLines): default 1, unset passes null
+CupertinoTextFormFieldRow(placeholderStyle): default const TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText), unset passes null
+DrawerHeader(margin): default const EdgeInsets.only(bottom: 8.0), unset passes null
+DropdownButton(itemHeight): default kMinInteractiveDimension, unset passes null
+ElevatedButton.icon(clipBehavior): default Clip.none, unset passes null
+ExpansionTile(enableFeedback): default true, unset passes null
+FilledButton(clipBehavior): default Clip.none, unset passes null
+FilledButton.icon(clipBehavior): default Clip.none, unset passes null
+FilledButton.tonal(clipBehavior): default Clip.none, unset passes null
+FilledButton.tonalIcon(clipBehavior): default Clip.none, unset passes null
+FloatingActionButton(heroTag): default const _DefaultHeroTag(), unset passes null
+FloatingActionButton.extended(heroTag): default const _DefaultHeroTag(), unset passes null
+FloatingActionButton.large(heroTag): default const _DefaultHeroTag(), unset passes null
+FloatingActionButton.small(heroTag): default const _DefaultHeroTag(), unset passes null
+IndexedStack(index): default 0, unset passes null
+InputDecoration.collapsed(border): default InputBorder.none, unset passes null
+InputDecoration.collapsed(filled): default false, unset passes null
+MaterialApp(themeMode): default ThemeMode.system, unset passes null
+MaterialApp(title): default '', unset passes null
+MaterialApp.router(themeMode): default ThemeMode.system, unset passes null
+MenuAnchor(alignmentOffset): default Offset.zero, unset passes null
+ModalBarrier(barrierSemanticsDismissible): default true, unset passes null
+NavigationDrawer(selectedIndex): default 0, unset passes null
+Positioned.fill(bottom): default 0.0, unset passes null
+Positioned.fill(left): default 0.0, unset passes null
+Positioned.fill(right): default 0.0, unset passes null
+Positioned.fill(top): default 0.0, unset passes null
+RefreshProgressIndicator(strokeWidth): default defaultStrokeWidth, unset passes null
+TextButton(isSemanticButton): default true, unset passes null
+TextButton.icon(clipBehavior): default Clip.none, unset passes null
+TextField(autofillHints): default const <String>[], unset passes null
+TextField(decoration): default const InputDecoration(), unset passes null
+TextField(maxLines): default 1, unset passes null
+TextFieldTapRegion(groupId): default EditableText, unset passes null
+Transform.rotate(alignment): default Alignment.center, unset passes null
+Transform.scale(alignment): default Alignment.center, unset passes null
+UserAccountsDrawerHeader(margin): default const EdgeInsets.only(bottom: 8.0), unset passes null

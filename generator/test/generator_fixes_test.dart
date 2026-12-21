@@ -67,6 +67,30 @@ Future<void> main() async {
     });
   });
 
+  group('a no-argument factory that shares its name with a getter (#101)', () {
+    test('is named create<Name>, and the getter keeps the Flutter name', () {
+      // Offstage({super.key, this.offstage = true, super.child})
+      final java = generated('Offstage').genJavaClass();
+      expect(java, contains('public static OffstageOffstageBuilder createOffstage() {'));
+      expect(java, contains('public boolean offstage() {'));
+      expect(java, isNot(contains('OffstageOffstageBuilder offstage()')));
+    });
+
+    test('keeps its name when the Java class has no such getter', () {
+      // SizedBox has no `sizedBox` member.
+      expect(generated('SizedBox').genJavaClass(), contains('SizedBoxSizedBoxBuilder sizedBox() {'));
+      // LinearBorder.start() next to a Dart field `start` that gets no Java
+      // getter: a Dart member of that name is not enough to rename.
+      expect(generated('LinearBorder').genJavaClass(), contains('LinearBorderStartBuilder start() {'));
+      expect(inClassFactoryName({'width'}, 'sizedBox', takesArguments: false), 'sizedBox');
+    });
+
+    test('keeps its name when it takes arguments: the signatures differ', () {
+      expect(inClassFactoryName({'text'}, 'text', takesArguments: true), 'text');
+      expect(inClassFactoryName({'text'}, 'text', takesArguments: false), 'createText');
+    });
+  });
+
   group('enum constants (#116)', () {
     test('a trailing private constant is not offered to Java', () {
       final sensitivity = cls('SensitiveContent')

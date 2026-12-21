@@ -100,6 +100,11 @@ final _extentParam = RegExp(r'^(width|height|size|extent|dimension)$|(Width|Heig
 // Key: `Widget.factory`. Every variant of that factory sets these.
 // ---------------------------------------------------------------------------
 const _runtimeRequiredParams = <String, Set<String>>{
+  // `required this.text` on a `String?` field: nullable in the signature, but
+  // with it null the button falls back to `buttonItem!`, which `.text` never
+  // sets.
+  'CupertinoTextSelectionToolbarButton.text': {'text'},
+  'CupertinoDesktopTextSelectionToolbarButton.text': {'text'},
   // _WidgetsAppState.build: with no home/routes/onGenerateRoute it takes the
   // builder-only path and dereferences `widget.builder!`.
   'CupertinoApp.cupertinoApp': {'home'},
@@ -433,9 +438,15 @@ class VariantsEmitter {
   /// end of the required run.
   VariantsEmitter(
       [Iterable<ClassElement> generated = const [],
-      List<String> Function(List<FormalParameterElement>)? positionalNames])
+      List<String> Function(List<FormalParameterElement>)? positionalNames,
+      Set<String> Function(ClassElement)? javaGetterNames])
       : _generated = {for (final c in generated) c.name!: c},
-        _positionalNames = positionalNames;
+        _positionalNames = positionalNames,
+        _javaGetterNames = javaGetterNames;
+
+  /// The getters the Java class of a widget has (`WidgetGen.javaGetterNames`),
+  /// which decide the name of a no-argument factory (`inClassFactoryName`).
+  final Set<String> Function(ClassElement)? _javaGetterNames;
 
   final List<String> Function(List<FormalParameterElement>)? _positionalNames;
 
@@ -704,8 +715,14 @@ class VariantsEmitter {
       final forcedChain = plan.forced.entries
           .map((e) => '.${_escapedName(e.key)}(${e.value})')
           .join('');
+      // The class's own factory for a constructor is renamed when it would
+      // collide with a getter (inClassFactoryName); statics keep their name.
+      final calledFactory = node is ConstructorElement
+          ? inClassFactoryName(_javaGetterNames?.call(dartClass) ?? const {}, publicFactory,
+              takesArguments: positionalRequired.isNotEmpty)
+          : publicFactory;
       final baseCall =
-          '$name.$publicFactory($reqArgs)$trailingReqChain$requiredInjections$forcedChain';
+          '$name.$calledFactory($reqArgs)$trailingReqChain$requiredInjections$forcedChain';
 
       // Collect optional params with samples (forOptionalChain=true to skip List<T>)
       final optsWithSamples = optionalParams
@@ -1214,7 +1231,9 @@ class VariantsEmitter {
       if (c.formalParameters.skip(leading.length).any(mandatory)) continue;
       final args = leading.map((p) => _sampleCode(p.type)).toList();
       if (args.contains(null)) continue;
-      final factory = factoryElementName(c).isEmpty ? field : factoryElementName(c);
+      final factory = inClassFactoryName(_javaGetterNames?.call(cls) ?? const {},
+          factoryElementName(c).isEmpty ? field : factoryElementName(c),
+          takesArguments: args.isNotEmpty);
       return _generatedSamples[name] = '$name.$factory(${args.join(', ')}).build()';
     }
     return null;

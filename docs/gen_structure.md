@@ -474,27 +474,6 @@ ffigen rejects the header and every later struct field of that type with it.
 `DartObj` handle (as `Widget`-returning callbacks do) and be rebuilt on the
 Dart side, in `FunctionHandler` for both transports.
 
-### `CupertinoTextSelectionToolbarButton`
-
-Issue #101.
-
-**Why:** the `.text` constructor has no required argument, so the emitted
-class gets a static no-arg `text()` factory next to the `text()` getter of the
-`text` field: javac reports `method text() is already defined`. Same family as
-`Title` and `Offstage` (field or constructor name resolving to one no-arg
-method).
-
-**To enable:** one naming rule in `WidgetGen` for a no-arg static factory that
-collides with a field getter (for example suffixing the factory), applied to
-`EWT.java`, the class and the variants emitter alike.
-
-### `CupertinoDesktopTextSelectionToolbarButton`
-
-Issue #101.
-
-**Why / To enable:** same as `CupertinoTextSelectionToolbarButton` above
-(`.text` constructor against the `text` field).
-
 ### `AnnotatedRegion`
 
 Issue #105.
@@ -557,14 +536,6 @@ Issue #104.
 **Why / To enable:** required `Animation<double> animation`; same as
 `CupertinoFullscreenDialogTransition` above. The factory is emitted and
 compiles.
-
-### `Offstage`
-
-Issue #101.
-
-**Why / To enable:** the no-arg factory `offstage()` collides with the
-`offstage()` getter of the `offstage` field (`method offstage() is already
-defined`); same as `CupertinoTextSelectionToolbarButton` above.
 
 ### `NotificationListener`
 

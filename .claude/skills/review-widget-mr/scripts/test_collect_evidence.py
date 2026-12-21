@@ -303,5 +303,25 @@ class BlastRadius(unittest.TestCase):
         self.assertEqual(h9({"Foo": ["java"], "Bar": ["java"]}, "changes FooBar and `Bar`"), ("fail", "Foo"))
 
 
+class DefaultParity(unittest.TestCase):
+    BASE = "# header\n# 2 params.\nFoo(a): default 1, unset passes null\nFoo(b): default x, unset passes null\n"
+
+    def h10(self, base, head):
+        checks = ce.hard_checks(Verdict.JOBS, Verdict.NATIVE, [], [], [], [], "", None, {},
+                                ce.new_default_losses(base, head))
+        return next((c["status"], c["evidence"]) for c in checks if c["id"] == "H10")
+
+    def test_no_baseline_is_not_applicable(self):
+        self.assertEqual(self.h10(None, self.BASE)[0], "n/a")
+
+    def test_a_shorter_or_equal_list_passes(self):
+        self.assertEqual(self.h10(self.BASE, self.BASE), ("pass", ""))
+        self.assertEqual(self.h10(self.BASE, "# header\n# 1 params.\nFoo(b): default x, unset passes null\n"), ("pass", ""))
+
+    def test_a_new_loss_fails_and_is_named(self):
+        head = self.BASE + "Bar(c): default Clip.none, unset passes null\n"
+        self.assertEqual(self.h10(self.BASE, head), ("fail", "Bar(c): default Clip.none, unset passes null"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -285,6 +285,9 @@ generate:
     # references under generator/test/snapshots/. Catches emitter regressions that
     # would silently change bytes for the fixed set of monolithic files. Update the
     # references with `dart run tool/update_snapshots.dart` when the change is intentional.
+    # The 7th pair is not emitted code: default_parity.txt lists the params that lose
+    # their Flutter default when left unset. Frozen so that a change which adds one has
+    # to commit the new line, where the review's H10 check sees it.
     - |
       diverged=0
       for pair in \
@@ -293,7 +296,8 @@ generate:
           "widgets/src/typedefs.h:typedefs.h" \
           "widgets/lib/factories_gen.dart:factories_gen.dart" \
           "widgets/lib/subwidgets.dart:subwidgets_widgets.dart" \
-          "generator/lib/subwidgets.dart:subwidgets_generator.dart"; do
+          "generator/lib/subwidgets.dart:subwidgets_generator.dart" \
+          "generator/build/default_parity.txt:default_parity.txt"; do
         actual="${pair%%:*}"
         snap="generator/test/snapshots/${pair##*:}"
         if ! diff -q "$actual" "$snap" > /dev/null 2>&1; then
@@ -341,6 +345,7 @@ generate:
     when: always
     paths:
       - generator/build/gap_report.json
+      - generator/build/default_parity.txt
       - generator/build/gap_report.md
       - generator/build/generated_files.txt
       - widgets/src/factories.h

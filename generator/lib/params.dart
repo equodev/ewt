@@ -454,6 +454,11 @@ class Params {
         defaultObjCode(param) == null;
   }
 
+  /// The default [param] has in Flutter, as declared: the source text on the
+  /// constructor that states it, or null when none does. What the factory
+  /// passes for an unset param is a different question (`defaultObjCode`).
+  static String? declaredDefault(FormalParameterElement param) => _defaultSource(param).defaultValueCode;
+
   /// The default of an optional callback, when the generated factory can
   /// name it. Null when there is none, or when it is private to Flutter
   /// (`_defaultBottomSheetScrimBuilder`).

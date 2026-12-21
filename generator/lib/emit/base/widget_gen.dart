@@ -723,7 +723,9 @@ class WidgetGen implements AGen {
         .writeln('  }');
     if (node is ConstructorElement) {
       ctx.javaFile
-        ..writeln('  public static $tpp$builderClass$retTpp $factory(${jParamsDecl.required}) {')
+        ..writeln('  public static $tpp$builderClass$retTpp '
+            '${inClassFactoryName(javaGetterNames(), factory, takesArguments: jParamsDecl.required.isNotEmpty)}'
+            '(${jParamsDecl.required}) {')
         ..writeln('    return $builderClass.$builderFactory(${jParams.requiredNames});')
         ..writeln('  }');
     }
@@ -793,6 +795,11 @@ class WidgetGen implements AGen {
   }
 
 
+
+  /// Names of the instance getters the emitted Java class has, its own and
+  /// inherited. None here; the shapes that write field accessors
+  /// (ImmutableGen, SubclassGen) answer with the fields they write them for.
+  Set<String> javaGetterNames() => const {};
 
   bool isPrivateConst(FieldElement fld) {
     var initializer = fld.constantInitializer;

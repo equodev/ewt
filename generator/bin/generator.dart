@@ -11,6 +11,7 @@ import 'package:generator/gen.dart';
 import 'package:generator/emit/variants_gen.dart';
 import 'package:generator/report/gen_trace.dart';
 import 'package:generator/report/gap_report.dart';
+import 'package:generator/report/default_parity.dart';
 import 'package:path/path.dart' as path;
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
 import 'package:analyzer/dart/analysis/results.dart';
@@ -57,7 +58,11 @@ Future<void> main(List<String> args) async {
       generation.processed
           .whereType<ClassElement>()
           .where((c) => !generation.droppedWidgets.contains(c)),
-      (params) => Params.positionalNames(generation.types, params));
+      (params) => Params.positionalNames(generation.types, params),
+      (cls) {
+        final gen = generation.types.getGen(cls);
+        return gen is WidgetGen ? gen.javaGetterNames() : const {};
+      });
   for (final dartClass in widgets.$1) {
     variantsEmitter.emitForWidget(dartClass);
   }
@@ -67,6 +72,9 @@ Future<void> main(List<String> args) async {
   // Everything below only reads what the run did; it writes under build/
   // and never touches the generated sources.
   writeManifest(trace, path.join('build', 'generated_files.txt'));
+  File(path.join('build', 'default_parity.txt'))
+      .writeAsStringSync(DefaultParity.render(DefaultParity.losses(generation.types, trace)));
+  print('-- DefaultParity ${sw.elapsedReset}');
   if (gapReport) {
     // Every generated file is on disk by now; a bug in the report must not
     // turn a good generation red. Not a warn(): --strict gates on generation.

@@ -2403,6 +2403,19 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("ListBody_readBack_reverse read-back requires FFM/java22");
   }
 
+  default int titleTitle(Optional<String> title, Color color, Widget child) {
+    throw new UnsupportedOperationException("titleTitle has no default (FFM/comm impl required)");
+  }
+  default String Title_readBack_title(Object st) {
+    throw new UnsupportedOperationException("Title_readBack_title read-back requires FFM/java22");
+  }
+  default Color Title_readBack_color(Object st) {
+    throw new UnsupportedOperationException("Title_readBack_color read-back requires FFM/java22");
+  }
+  default Widget Title_readBack_child(Object st) {
+    throw new UnsupportedOperationException("Title_readBack_child read-back requires FFM/java22");
+  }
+
   default int gridPaperGridPaper(Optional<Color> color, OptionalDouble interval, OptionalInt divisions, OptionalInt subdivisions, Optional<Widget> child) {
     throw new UnsupportedOperationException("gridPaperGridPaper has no default (FFM/comm impl required)");
   }
@@ -13019,6 +13032,39 @@ public interface WidgetConstructors {
   }
   default Offset CupertinoTextSelectionToolbar_readBack_anchorBelow(Object st) {
     throw new UnsupportedOperationException("CupertinoTextSelectionToolbar_readBack_anchorBelow read-back requires FFM/java22");
+  }
+
+  default int offstageOffstage(Optional<Boolean> offstage, Optional<Widget> child) {
+    throw new UnsupportedOperationException("offstageOffstage has no default (FFM/comm impl required)");
+  }
+  default boolean Offstage_readBack_offstage(Object st) {
+    throw new UnsupportedOperationException("Offstage_readBack_offstage read-back requires FFM/java22");
+  }
+
+  default int cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton(Optional<Runnable> onPressed, Widget child) {
+    throw new UnsupportedOperationException("cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton has no default (FFM/comm impl required)");
+  }
+  default int cupertinoTextSelectionToolbarButtonText(Optional<Runnable> onPressed, Optional<String> text) {
+    throw new UnsupportedOperationException("cupertinoTextSelectionToolbarButtonText has no default (FFM/comm impl required)");
+  }
+  default Widget CupertinoTextSelectionToolbarButton_readBack_child(Object st) {
+    throw new UnsupportedOperationException("CupertinoTextSelectionToolbarButton_readBack_child read-back requires FFM/java22");
+  }
+  default String CupertinoTextSelectionToolbarButton_readBack_text(Object st) {
+    throw new UnsupportedOperationException("CupertinoTextSelectionToolbarButton_readBack_text read-back requires FFM/java22");
+  }
+
+  default int cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(Optional<Runnable> onPressed, Widget child) {
+    throw new UnsupportedOperationException("cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton has no default (FFM/comm impl required)");
+  }
+  default int cupertinoDesktopTextSelectionToolbarButtonText(Optional<Runnable> onPressed, Optional<String> text) {
+    throw new UnsupportedOperationException("cupertinoDesktopTextSelectionToolbarButtonText has no default (FFM/comm impl required)");
+  }
+  default Widget CupertinoDesktopTextSelectionToolbarButton_readBack_child(Object st) {
+    throw new UnsupportedOperationException("CupertinoDesktopTextSelectionToolbarButton_readBack_child read-back requires FFM/java22");
+  }
+  default String CupertinoDesktopTextSelectionToolbarButton_readBack_text(Object st) {
+    throw new UnsupportedOperationException("CupertinoDesktopTextSelectionToolbarButton_readBack_text read-back requires FFM/java22");
   }
 
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
