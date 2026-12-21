@@ -6,16 +6,16 @@ Flutter 3.50.1
 
 | Library | Supported | Total | % |
 |---|---:|---:|---:|
-| Basic widgets | 204 | 297 | 68% |
+| Basic widgets | 206 | 297 | 69% |
 | Material | 167 | 189 | 88% |
-| Cupertino | 40 | 58 | 68% |
-| **Total** | **411** | **544** | **75%** |
+| Cupertino | 42 | 58 | 72% |
+| **Total** | **415** | **544** | **76%** |
 
 ## Basic widgets
 
 _package:flutter/widgets.dart — raw building blocks, no default styling_
 
-**204 of 297 supported**
+**206 of 297 supported**
 
 - [x] AbsorbPointer
 - [x] Align
@@ -131,6 +131,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] Navigator
 - [x] NavigatorPopHandler
 - [x] NestedScrollView
+- [x] Offstage
 - [x] Opacity
 - [x] OrientationBuilder
 - [x] OverflowBar
@@ -216,6 +217,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] Text
 - [x] TextFieldTapRegion
 - [x] TickerMode
+- [x] Title
 - [x] Transform
 - [x] UnconstrainedBox
 - [x] UnmanagedRestorationScope
@@ -258,7 +260,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] MetaData
 - [ ] NestedScrollViewViewport
 - [ ] NotificationListener
-- [ ] Offstage
 - [ ] PhysicalShape
 - [ ] PlatformMenuBar
 - [ ] PlatformSelectableRegionContextMenu
@@ -299,7 +300,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] Table
 - [ ] TextSelectionGestureDetector
 - [ ] Texture
-- [ ] Title
 - [ ] TreeSliver
 - [ ] TweenAnimationBuilder
 - [ ] TwoDimensionalScrollable
@@ -515,7 +515,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 
 _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 
-**40 of 58 supported**
+**42 of 58 supported**
 
 - [x] CupertinoActionSheet
 - [x] CupertinoActionSheetAction
@@ -527,6 +527,7 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoContextMenu
 - [x] CupertinoContextMenuAction
 - [x] CupertinoDesktopTextSelectionToolbar
+- [x] CupertinoDesktopTextSelectionToolbarButton
 - [x] CupertinoDialogAction
 - [x] CupertinoExpansionTile
 - [x] CupertinoFocusHalo
@@ -555,11 +556,11 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoTextField
 - [x] CupertinoTextFormFieldRow
 - [x] CupertinoTextSelectionToolbar
+- [x] CupertinoTextSelectionToolbarButton
 - [x] CupertinoTimerPicker
 - [x] CupertinoUserInterfaceLevel
 - [ ] CupertinoAdaptiveTextSelectionToolbar
 - [ ] CupertinoDatePicker
-- [ ] CupertinoDesktopTextSelectionToolbarButton
 - [ ] CupertinoFullscreenDialogTransition
 - [ ] CupertinoMenuAnchor
 - [ ] CupertinoMenuItem
@@ -572,7 +573,6 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [ ] CupertinoSliverRefreshControl
 - [ ] CupertinoSpellCheckSuggestionsToolbar
 - [ ] CupertinoTextMagnifier
-- [ ] CupertinoTextSelectionToolbarButton
 - [ ] CupertinoTheme
 - [ ] InheritedCupertinoTheme
 
