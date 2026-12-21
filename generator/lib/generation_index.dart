@@ -668,6 +668,11 @@ m.DropdownButtonHideUnderline? dropdownButtonHideUnderline;
 w.EnableWidgetInspectorScope? enableWidgetInspectorScope;
 m.FlexibleSpaceBarSettings? flexibleSpaceBarSettings;
 w.DeviceOrientationBuilder? deviceOrientationBuilder;
+w.KeyedSubtree? keyedSubtree;
+m.LicensePage? licensePage;
+w.LongPressDraggable? longPressDraggable;
+m.MenuAcceleratorCallbackBinding? menuAcceleratorCallbackBinding;
+w.PerformanceOverlay? performanceOverlay;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;

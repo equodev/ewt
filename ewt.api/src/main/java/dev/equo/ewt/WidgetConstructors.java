@@ -12552,6 +12552,65 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("deviceOrientationBuilderDeviceOrientationBuilder has no default (FFM/comm impl required)");
   }
 
+  default int keyedSubtreeKeyedSubtree(Widget child) {
+    throw new UnsupportedOperationException("keyedSubtreeKeyedSubtree has no default (FFM/comm impl required)");
+  }
+  default int keyedSubtreeWrap(Widget child, int childIndex) {
+    throw new UnsupportedOperationException("keyedSubtreeWrap has no default (FFM/comm impl required)");
+  }
+  default Widget KeyedSubtree_readBack_child(Object st) {
+    throw new UnsupportedOperationException("KeyedSubtree_readBack_child read-back requires FFM/java22");
+  }
+
+  default int licensePageLicensePage(Optional<String> applicationName, Optional<String> applicationVersion, Optional<Widget> applicationIcon, Optional<String> applicationLegalese) {
+    throw new UnsupportedOperationException("licensePageLicensePage has no default (FFM/comm impl required)");
+  }
+  default String LicensePage_readBack_applicationName(Object st) {
+    throw new UnsupportedOperationException("LicensePage_readBack_applicationName read-back requires FFM/java22");
+  }
+  default String LicensePage_readBack_applicationVersion(Object st) {
+    throw new UnsupportedOperationException("LicensePage_readBack_applicationVersion read-back requires FFM/java22");
+  }
+  default Widget LicensePage_readBack_applicationIcon(Object st) {
+    throw new UnsupportedOperationException("LicensePage_readBack_applicationIcon read-back requires FFM/java22");
+  }
+  default String LicensePage_readBack_applicationLegalese(Object st) {
+    throw new UnsupportedOperationException("LicensePage_readBack_applicationLegalese read-back requires FFM/java22");
+  }
+
+  default <T extends NativeObj> int longPressDraggableLongPressDraggable(Widget child, Widget feedback, Optional<NativeObj> data, Optional<Axis> axis, Optional<Widget> childWhenDragging, Optional<Offset> feedbackOffset, Optional<TriFunction<Draggable, BuildContext, Offset, Offset>> dragAnchorStrategy, OptionalInt maxSimultaneousDrags, Optional<Runnable> onDragStarted, Optional<Consumer<DragUpdateDetails>> onDragUpdate, Optional<BiConsumer<Velocity, Offset>> onDraggableCanceled, Optional<Consumer<DraggableDetails>> onDragEnd, Optional<Runnable> onDragCompleted, Optional<Boolean> hapticFeedbackOnStart, Optional<Boolean> ignoringFeedbackSemantics, Optional<Boolean> ignoringFeedbackPointer, Optional<Duration> delay, Optional<Function<Integer, Boolean>> allowedButtonsFilter, Optional<HitTestBehavior> hitTestBehavior, Optional<Boolean> rootOverlay) {
+    throw new UnsupportedOperationException("longPressDraggableLongPressDraggable has no default (FFM/comm impl required)");
+  }
+  default boolean LongPressDraggable_readBack_hapticFeedbackOnStart(Object st) {
+    throw new UnsupportedOperationException("LongPressDraggable_readBack_hapticFeedbackOnStart read-back requires FFM/java22");
+  }
+  default Duration LongPressDraggable_readBack_delay(Object st) {
+    throw new UnsupportedOperationException("LongPressDraggable_readBack_delay read-back requires FFM/java22");
+  }
+
+  default int menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding(Optional<Runnable> onInvoke, Optional<Boolean> hasSubmenu, Widget child) {
+    throw new UnsupportedOperationException("menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding has no default (FFM/comm impl required)");
+  }
+  default int menuAcceleratorCallbackBindingMaybeOf(BuildContext context) {
+    throw new UnsupportedOperationException("menuAcceleratorCallbackBindingMaybeOf has no default (FFM/comm impl required)");
+  }
+  default int menuAcceleratorCallbackBindingOf(BuildContext context) {
+    throw new UnsupportedOperationException("menuAcceleratorCallbackBindingOf has no default (FFM/comm impl required)");
+  }
+  default boolean MenuAcceleratorCallbackBinding_readBack_hasSubmenu(Object st) {
+    throw new UnsupportedOperationException("MenuAcceleratorCallbackBinding_readBack_hasSubmenu read-back requires FFM/java22");
+  }
+
+  default int performanceOverlayPerformanceOverlay(OptionalInt optionsMask) {
+    throw new UnsupportedOperationException("performanceOverlayPerformanceOverlay has no default (FFM/comm impl required)");
+  }
+  default int performanceOverlayAllEnabled() {
+    throw new UnsupportedOperationException("performanceOverlayAllEnabled has no default (FFM/comm impl required)");
+  }
+  default int PerformanceOverlay_readBack_optionsMask(Object st) {
+    throw new UnsupportedOperationException("PerformanceOverlay_readBack_optionsMask read-back requires FFM/java22");
+  }
+
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     throw new UnsupportedOperationException("subStateSubState has no default (FFM/comm impl required)");
   }

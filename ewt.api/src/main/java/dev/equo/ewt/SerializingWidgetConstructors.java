@@ -13186,6 +13186,107 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int keyedSubtreeKeyedSubtree(Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    record(id, "keyedSubtreeKeyedSubtree", p);
+    return id;
+  }
+  @Override
+  public int keyedSubtreeWrap(Widget child, int childIndex) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    p.put("childIndex", childIndex);
+    record(id, "keyedSubtreeWrap", p);
+    return id;
+  }
+
+  @Override
+  public int licensePageLicensePage(Optional<String> applicationName, Optional<String> applicationVersion, Optional<Widget> applicationIcon, Optional<String> applicationLegalese) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    applicationName.ifPresent(v -> p.put("applicationName", v));
+    applicationVersion.ifPresent(v -> p.put("applicationVersion", v));
+    applicationIcon.ifPresent(v -> p.put("applicationIcon", node(v)));
+    applicationLegalese.ifPresent(v -> p.put("applicationLegalese", v));
+    record(id, "licensePageLicensePage", p);
+    return id;
+  }
+
+  @Override
+  public <T extends NativeObj> int longPressDraggableLongPressDraggable(Widget child, Widget feedback, Optional<NativeObj> data, Optional<Axis> axis, Optional<Widget> childWhenDragging, Optional<Offset> feedbackOffset, Optional<TriFunction<Draggable, BuildContext, Offset, Offset>> dragAnchorStrategy, OptionalInt maxSimultaneousDrags, Optional<Runnable> onDragStarted, Optional<Consumer<DragUpdateDetails>> onDragUpdate, Optional<BiConsumer<Velocity, Offset>> onDraggableCanceled, Optional<Consumer<DraggableDetails>> onDragEnd, Optional<Runnable> onDragCompleted, Optional<Boolean> hapticFeedbackOnStart, Optional<Boolean> ignoringFeedbackSemantics, Optional<Boolean> ignoringFeedbackPointer, Optional<Duration> delay, Optional<Function<Integer, Boolean>> allowedButtonsFilter, Optional<HitTestBehavior> hitTestBehavior, Optional<Boolean> rootOverlay) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    p.put("feedback", node(feedback));
+    p.put("data", data);
+    axis.ifPresent(v -> p.put("axis", v.ordinal()));
+    childWhenDragging.ifPresent(v -> p.put("childWhenDragging", node(v)));
+    feedbackOffset.ifPresent(v -> p.put("feedbackOffset", node(v)));
+    if (dragAnchorStrategy.isPresent()) { p.put("dragAnchorStrategy", nextCallbackId++); }
+    if (maxSimultaneousDrags.isPresent()) { p.put("maxSimultaneousDrags", maxSimultaneousDrags.getAsInt()); }
+    if (onDragStarted.isPresent()) { int __cb_onDragStarted = nextCallbackId++; p.put("onDragStarted", __cb_onDragStarted); callbacks.put(__cb_onDragStarted, onDragStarted.get()); }
+    if (onDragUpdate.isPresent()) { p.put("onDragUpdate", nextCallbackId++); }
+    if (onDraggableCanceled.isPresent()) { p.put("onDraggableCanceled", nextCallbackId++); }
+    if (onDragEnd.isPresent()) { p.put("onDragEnd", nextCallbackId++); }
+    if (onDragCompleted.isPresent()) { int __cb_onDragCompleted = nextCallbackId++; p.put("onDragCompleted", __cb_onDragCompleted); callbacks.put(__cb_onDragCompleted, onDragCompleted.get()); }
+    hapticFeedbackOnStart.ifPresent(v -> p.put("hapticFeedbackOnStart", v));
+    ignoringFeedbackSemantics.ifPresent(v -> p.put("ignoringFeedbackSemantics", v));
+    ignoringFeedbackPointer.ifPresent(v -> p.put("ignoringFeedbackPointer", v));
+    delay.ifPresent(v -> p.put("delay", node(v)));
+    if (allowedButtonsFilter.isPresent()) { p.put("allowedButtonsFilter", nextCallbackId++); }
+    hitTestBehavior.ifPresent(v -> p.put("hitTestBehavior", v.ordinal()));
+    rootOverlay.ifPresent(v -> p.put("rootOverlay", v));
+    record(id, "longPressDraggableLongPressDraggable", p);
+    return id;
+  }
+
+  @Override
+  public int menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding(Optional<Runnable> onInvoke, Optional<Boolean> hasSubmenu, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (onInvoke.isPresent()) { int __cb_onInvoke = nextCallbackId++; p.put("onInvoke", __cb_onInvoke); callbacks.put(__cb_onInvoke, onInvoke.get()); }
+    hasSubmenu.ifPresent(v -> p.put("hasSubmenu", v));
+    p.put("child", node(child));
+    record(id, "menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding", p);
+    return id;
+  }
+  @Override
+  public int menuAcceleratorCallbackBindingMaybeOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "menuAcceleratorCallbackBindingMaybeOf", p);
+    return id;
+  }
+  @Override
+  public int menuAcceleratorCallbackBindingOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "menuAcceleratorCallbackBindingOf", p);
+    return id;
+  }
+
+  @Override
+  public int performanceOverlayPerformanceOverlay(OptionalInt optionsMask) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (optionsMask.isPresent()) { p.put("optionsMask", optionsMask.getAsInt()); }
+    record(id, "performanceOverlayPerformanceOverlay", p);
+    return id;
+  }
+  @Override
+  public int performanceOverlayAllEnabled() {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    record(id, "performanceOverlayAllEnabled", p);
+    return id;
+  }
+
+  @Override
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();

@@ -2538,6 +2538,32 @@ public class EWT {
     return DeviceOrientationBuilderDeviceOrientationBuilderBuilder.deviceOrientationBuilderDeviceOrientationBuilder(builder);
   }
 
+  public static KeyedSubtreeKeyedSubtreeBuilder KeyedSubtree(WidgetI child) {
+    return KeyedSubtreeKeyedSubtreeBuilder.keyedSubtreeKeyedSubtree(child);
+  }
+  public static KeyedSubtreeWrapBuilder KeyedSubtree_wrap(WidgetI child, int childIndex) {
+    return KeyedSubtreeWrapBuilder.keyedSubtreeWrap(child, childIndex);
+  }
+
+  public static LicensePageLicensePageBuilder LicensePage() {
+    return LicensePageLicensePageBuilder.licensePageLicensePage();
+  }
+
+  public static <T extends NativeObj> LongPressDraggableLongPressDraggableBuilder<T> LongPressDraggable(WidgetI child, WidgetI feedback) {
+    return LongPressDraggableLongPressDraggableBuilder.longPressDraggableLongPressDraggable(child, feedback);
+  }
+
+  public static MenuAcceleratorCallbackBindingMenuAcceleratorCallbackBindingBuilder MenuAcceleratorCallbackBinding() {
+    return MenuAcceleratorCallbackBindingMenuAcceleratorCallbackBindingBuilder.menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding();
+  }
+
+  public static PerformanceOverlayPerformanceOverlayBuilder PerformanceOverlay() {
+    return PerformanceOverlayPerformanceOverlayBuilder.performanceOverlayPerformanceOverlay();
+  }
+  public static PerformanceOverlayAllEnabledBuilder PerformanceOverlay_allEnabled() {
+    return PerformanceOverlayAllEnabledBuilder.performanceOverlayAllEnabled();
+  }
+
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}
    *  driven by {@code parent}. Web-only; see {@link OffsetAnimation}. */
   public static OffsetAnimation OffsetTween(OffsetI begin, OffsetI end, AnimationI parent) {

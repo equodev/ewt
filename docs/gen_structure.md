@@ -575,6 +575,74 @@ Issue #104.
 `CupertinoFullscreenDialogTransition` above. Not yet run through the
 generator.
 
+### `NavigationIndicator`
+
+Issue #104.
+
+**Why / To enable:** required `Animation<double> animation`; same as
+`CupertinoFullscreenDialogTransition` above. The factory is emitted and
+compiles.
+
+### `Offstage`
+
+Issue #101.
+
+**Why / To enable:** the no-arg factory `offstage()` collides with the
+`offstage()` getter of the `offstage` field (`method offstage() is already
+defined`); same as `CupertinoTextSelectionToolbarButton` above.
+
+### `NotificationListener`
+
+Issue #107.
+
+**Why:** `NotificationListener<T extends Notification>` is emitted with its
+bound, but no `Notification.java` is: javac reports `cannot find symbol: class
+Notification`. The callback is emitted as `Function<NativeObj, Boolean>`, so
+Java could not read the notification either.
+
+**To enable:** emit the bound of a class type parameter as a dependency, with
+the concrete notifications (`ScrollNotification`, ...) readable from Java.
+
+### `ListenableBuilder`
+
+Issue #108.
+
+**Why:** generated as a dependency and compiles, but there is no sample for
+the required `Listenable listenable`, so it has no native variant.
+
+**To enable:** a `Listenable` sample; the scaffold of issue #104 (an owned
+`AnimationController`) provides one.
+
+### `LayoutId`
+
+Issue #108.
+
+**Why:** required `Object id` has no sample (same as `Hero.tag`), and the
+widget only mounts inside a `CustomMultiChildLayout`, which is not generated.
+
+**To enable:** an `Object` sample, `CustomMultiChildLayout` with a delegate
+shape, and a scaffold that wraps the variant in one.
+
+### `MediaQuery`
+
+Issue #108.
+
+**Why:** the default constructor needs `MediaQueryData`, which is not in the
+index, so only the three `remove*` factories are emitted, and those need a
+`BuildContext` sample. No native variant.
+
+**To enable:** `MediaQueryData` in the index (with its sample) and a scaffold
+that supplies a `BuildContext`.
+
+### `PlatformSelectableRegionContextMenu`
+
+**Why:** web only. On every other platform Flutter's implementation throws
+(`UnimplementedError` from `_DeferringMouseCursor.createSession`) as soon as it
+builds, so the native variant fails. Left out with the platform views.
+
+**To enable:** nothing to do in the generator; it would need a web-only
+variant suite.
+
 ---
 
 ## 5. When to regenerate

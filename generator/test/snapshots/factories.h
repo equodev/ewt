@@ -2469,6 +2469,30 @@ typedef struct {
     DeviceOrientationBuilderObjSt (*deviceOrientationBuilder)(OrientationWidgetBuilderFFI builder);
   } deviceOrientationBuilder;
 
+  struct KeyedSubtreeSt {
+    KeyedSubtreeObjSt (*keyedSubtree)(DartObj child);
+    KeyedSubtreeObjSt (*wrap)(DartObj child, int childIndex);
+  } keyedSubtree;
+
+  struct LicensePageSt {
+    LicensePageObjSt (*licensePage)(char* applicationName, char* applicationVersion, DartObj* applicationIcon, char* applicationLegalese);
+  } licensePage;
+
+  struct LongPressDraggableSt {
+    LongPressDraggableObjSt (*longPressDraggable)(DartObj child, DartObj feedback, DartObj* data, int* axis, DartObj* childWhenDragging, DartObj* feedbackOffset, DragAnchorStrategyFFI* dragAnchorStrategy, int* maxSimultaneousDrags, VoidCallbackFFI* onDragStarted, DragUpdateCallbackFFI* onDragUpdate, DraggableCanceledCallbackFFI* onDraggableCanceled, DragEndCallbackFFI* onDragEnd, VoidCallbackFFI* onDragCompleted, int* hapticFeedbackOnStart, int* ignoringFeedbackSemantics, int* ignoringFeedbackPointer, DartObj* delay, AllowedButtonsFilterFFI* allowedButtonsFilter, int* hitTestBehavior, int* rootOverlay);
+  } longPressDraggable;
+
+  struct MenuAcceleratorCallbackBindingSt {
+    MenuAcceleratorCallbackBindingObjSt (*menuAcceleratorCallbackBinding)(VoidCallbackFFI* onInvoke, int* hasSubmenu, DartObj child);
+    MenuAcceleratorCallbackBindingObjSt (*maybeOf)(DartObj context);
+    MenuAcceleratorCallbackBindingObjSt (*of)(DartObj context);
+  } menuAcceleratorCallbackBinding;
+
+  struct PerformanceOverlaySt {
+    PerformanceOverlayObjSt (*performanceOverlay)(int* optionsMask);
+    PerformanceOverlayObjSt (*allEnabled)(void);
+  } performanceOverlay;
+
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);
   } subState;

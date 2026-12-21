@@ -6735,6 +6735,43 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       isScrolledUnder: p['isScrolledUnder'] as bool?,
       hasLeading: p['hasLeading'] as bool?),
 
+  'keyedSubtreeKeyedSubtree': (p) => KeyedSubtree(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+  'keyedSubtreeWrap': (p) => KeyedSubtree.wrap(decodeEwtWidget(p['child'] as Map<String,dynamic>),
+      p['childIndex'] as int),
+
+  'licensePageLicensePage': (p) => LicensePage(applicationName: p['applicationName'] as String?,
+      applicationVersion: p['applicationVersion'] as String?,
+      applicationIcon: p['applicationIcon'] == null ? null : decodeEwtWidget(p['applicationIcon'] as Map<String,dynamic>),
+      applicationLegalese: p['applicationLegalese'] as String?),
+
+  'longPressDraggableLongPressDraggable': (p) => LongPressDraggable(child: decodeEwtWidget(p['child'] as Map<String,dynamic>),
+      feedback: decodeEwtWidget(p['feedback'] as Map<String,dynamic>),
+      data: p['data'],
+      axis: p['axis'] == null ? null : Axis.values[p['axis'] as int],
+      childWhenDragging: p['childWhenDragging'] == null ? null : decodeEwtWidget(p['childWhenDragging'] as Map<String,dynamic>),
+      feedbackOffset: p['feedbackOffset'] == null ? Offset.zero : decodeEwtNode(p['feedbackOffset'] as Map<String,dynamic>) as Offset,
+      maxSimultaneousDrags: p['maxSimultaneousDrags'] as int?,
+      onDragStarted: ewtWireCallback(p['onDragStarted']),
+      onDragUpdate: p['onDragUpdate'] == null ? null : ([Object? a, Object? b, Object? c]) {},
+      onDraggableCanceled: p['onDraggableCanceled'] == null ? null : ([Object? a, Object? b, Object? c]) {},
+      onDragEnd: p['onDragEnd'] == null ? null : ([Object? a, Object? b, Object? c]) {},
+      onDragCompleted: ewtWireCallback(p['onDragCompleted']),
+      hapticFeedbackOnStart: (p['hapticFeedbackOnStart'] as bool?) ?? true,
+      ignoringFeedbackSemantics: (p['ignoringFeedbackSemantics'] as bool?) ?? true,
+      ignoringFeedbackPointer: (p['ignoringFeedbackPointer'] as bool?) ?? true,
+      delay: p['delay'] == null ? kLongPressTimeout : decodeEwtNode(p['delay'] as Map<String,dynamic>) as Duration,
+      hitTestBehavior: p['hitTestBehavior'] == null ? HitTestBehavior.deferToChild : HitTestBehavior.values[p['hitTestBehavior'] as int],
+      rootOverlay: (p['rootOverlay'] as bool?) ?? false),
+
+  'menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding': (p) => MenuAcceleratorCallbackBinding(onInvoke: ewtWireCallback(p['onInvoke']),
+      hasSubmenu: (p['hasSubmenu'] as bool?) ?? false,
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+  'menuAcceleratorCallbackBindingMaybeOf': (p) => MenuAcceleratorCallbackBinding.maybeOf(ewtActiveBuildContext!),
+  'menuAcceleratorCallbackBindingOf': (p) => MenuAcceleratorCallbackBinding.of(ewtActiveBuildContext!),
+
+  'performanceOverlayPerformanceOverlay': (p) => PerformanceOverlay(optionsMask: (p['optionsMask'] as int?) ?? 0),
+  'performanceOverlayAllEnabled': (p) => PerformanceOverlay.allEnabled(),
+
 
   // SubmenuButton and PopupMenuButton are excluded from auto web decoding
   // (MenuController + itemBuilder returns a value); hand-maintained here.

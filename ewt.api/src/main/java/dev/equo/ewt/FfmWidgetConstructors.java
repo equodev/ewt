@@ -22868,6 +22868,117 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return retain(WidgetFactories.DeviceOrientationBuilderSt.deviceOrientationBuilder.invoke(fn, arena, ptrOrientationWidgetBuilderFn(builder)), DeviceOrientationBuilderObjSt::id);
   }
 
+  public int keyedSubtreeKeyedSubtree(Widget child) {
+    var st = WidgetFactories.keyedSubtree(factories);
+    var fn = WidgetFactories.KeyedSubtreeSt.keyedSubtree(st);
+    return retain(WidgetFactories.KeyedSubtreeSt.keyedSubtree.invoke(fn, arena, child.build().getId()), KeyedSubtreeObjSt::id);
+  }
+  public int keyedSubtreeWrap(Widget child, int childIndex) {
+    var st = WidgetFactories.keyedSubtree(factories);
+    var fn = WidgetFactories.KeyedSubtreeSt.wrap(st);
+    return retain(WidgetFactories.KeyedSubtreeSt.wrap.invoke(fn, arena, child.build().getId(),
+      childIndex), KeyedSubtreeObjSt::id);
+  }
+  public Widget KeyedSubtree_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(KeyedSubtreeObjSt.child(st)) {};
+  }
+
+  public int licensePageLicensePage(Optional<String> applicationName, Optional<String> applicationVersion, Optional<Widget> applicationIcon, Optional<String> applicationLegalese) {
+    var st = WidgetFactories.licensePage(factories);
+    var fn = WidgetFactories.LicensePageSt.licensePage(st);
+    return retain(WidgetFactories.LicensePageSt.licensePage.invoke(fn, arena, ptrStr(applicationName),
+      ptrStr(applicationVersion),
+      ptrObj(applicationIcon),
+      ptrStr(applicationLegalese)), LicensePageObjSt::id);
+  }
+  public String LicensePage_readBack_applicationName(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(LicensePageObjSt.applicationName(st));
+  }
+  public String LicensePage_readBack_applicationVersion(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(LicensePageObjSt.applicationVersion(st));
+  }
+  public Widget LicensePage_readBack_applicationIcon(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(LicensePageObjSt.applicationIcon(st)) {};
+  }
+  public String LicensePage_readBack_applicationLegalese(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(LicensePageObjSt.applicationLegalese(st));
+  }
+
+  public <T extends NativeObj> int longPressDraggableLongPressDraggable(Widget child, Widget feedback, Optional<NativeObj> data, Optional<Axis> axis, Optional<Widget> childWhenDragging, Optional<Offset> feedbackOffset, Optional<TriFunction<Draggable, BuildContext, Offset, Offset>> dragAnchorStrategy, OptionalInt maxSimultaneousDrags, Optional<Runnable> onDragStarted, Optional<Consumer<DragUpdateDetails>> onDragUpdate, Optional<BiConsumer<Velocity, Offset>> onDraggableCanceled, Optional<Consumer<DraggableDetails>> onDragEnd, Optional<Runnable> onDragCompleted, Optional<Boolean> hapticFeedbackOnStart, Optional<Boolean> ignoringFeedbackSemantics, Optional<Boolean> ignoringFeedbackPointer, Optional<Duration> delay, Optional<Function<Integer, Boolean>> allowedButtonsFilter, Optional<HitTestBehavior> hitTestBehavior, Optional<Boolean> rootOverlay) {
+    var st = WidgetFactories.longPressDraggable(factories);
+    var fn = WidgetFactories.LongPressDraggableSt.longPressDraggable(st);
+    return retain(WidgetFactories.LongPressDraggableSt.longPressDraggable.invoke(fn, arena, child.build().getId(),
+      feedback.build().getId(),
+      ptrObj(data),
+      ptrEnum(axis),
+      ptrObj(childWhenDragging),
+      ptrObj(feedbackOffset),
+      dragAnchorStrategy.isPresent() ? ptrHolder(ptrDragAnchorStrategyFn(dragAnchorStrategy.get())) : MemorySegment.NULL,
+      ptr(maxSimultaneousDrags),
+      onDragStarted.isPresent() ? ptrHolder(ptrVoidCallbackFn(onDragStarted.get())) : MemorySegment.NULL,
+      onDragUpdate.isPresent() ? ptrHolder(ptrDragUpdateCallbackFn(onDragUpdate.get())) : MemorySegment.NULL,
+      onDraggableCanceled.isPresent() ? ptrHolder(ptrDraggableCanceledCallbackFn(onDraggableCanceled.get())) : MemorySegment.NULL,
+      onDragEnd.isPresent() ? ptrHolder(ptrDragEndCallbackFn(onDragEnd.get())) : MemorySegment.NULL,
+      onDragCompleted.isPresent() ? ptrHolder(ptrVoidCallbackFn(onDragCompleted.get())) : MemorySegment.NULL,
+      ptrBool(hapticFeedbackOnStart),
+      ptrBool(ignoringFeedbackSemantics),
+      ptrBool(ignoringFeedbackPointer),
+      ptrObj(delay),
+      allowedButtonsFilter.isPresent() ? ptrHolder(ptrAllowedButtonsFilterFn(allowedButtonsFilter.get())) : MemorySegment.NULL,
+      ptrEnum(hitTestBehavior),
+      ptrBool(rootOverlay)), LongPressDraggableObjSt::id);
+  }
+  public boolean LongPressDraggable_readBack_hapticFeedbackOnStart(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(LongPressDraggableObjSt.hapticFeedbackOnStart(st));
+  }
+  public Duration LongPressDraggable_readBack_delay(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Duration(LongPressDraggableObjSt.delay(st));
+  }
+
+  public int menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding(Optional<Runnable> onInvoke, Optional<Boolean> hasSubmenu, Widget child) {
+    var st = WidgetFactories.menuAcceleratorCallbackBinding(factories);
+    var fn = WidgetFactories.MenuAcceleratorCallbackBindingSt.menuAcceleratorCallbackBinding(st);
+    return retain(WidgetFactories.MenuAcceleratorCallbackBindingSt.menuAcceleratorCallbackBinding.invoke(fn, arena, onInvoke.isPresent() ? ptrHolder(ptrVoidCallbackFn(onInvoke.get())) : MemorySegment.NULL,
+      ptrBool(hasSubmenu),
+      child.build().getId()), MenuAcceleratorCallbackBindingObjSt::id);
+  }
+  public int menuAcceleratorCallbackBindingMaybeOf(BuildContext context) {
+    var st = WidgetFactories.menuAcceleratorCallbackBinding(factories);
+    var fn = WidgetFactories.MenuAcceleratorCallbackBindingSt.maybeOf(st);
+    return retain(WidgetFactories.MenuAcceleratorCallbackBindingSt.maybeOf.invoke(fn, arena, context.build().getId()), MenuAcceleratorCallbackBindingObjSt::id);
+  }
+  public int menuAcceleratorCallbackBindingOf(BuildContext context) {
+    var st = WidgetFactories.menuAcceleratorCallbackBinding(factories);
+    var fn = WidgetFactories.MenuAcceleratorCallbackBindingSt.of(st);
+    return retain(WidgetFactories.MenuAcceleratorCallbackBindingSt.of.invoke(fn, arena, context.build().getId()), MenuAcceleratorCallbackBindingObjSt::id);
+  }
+  public boolean MenuAcceleratorCallbackBinding_readBack_hasSubmenu(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(MenuAcceleratorCallbackBindingObjSt.hasSubmenu(st));
+  }
+
+  public int performanceOverlayPerformanceOverlay(OptionalInt optionsMask) {
+    var st = WidgetFactories.performanceOverlay(factories);
+    var fn = WidgetFactories.PerformanceOverlaySt.performanceOverlay(st);
+    return retain(WidgetFactories.PerformanceOverlaySt.performanceOverlay.invoke(fn, arena, ptr(optionsMask)), PerformanceOverlayObjSt::id);
+  }
+  public int performanceOverlayAllEnabled() {
+    var st = WidgetFactories.performanceOverlay(factories);
+    var fn = WidgetFactories.PerformanceOverlaySt.allEnabled(st);
+    return retain(WidgetFactories.PerformanceOverlaySt.allEnabled.invoke(fn, arena), PerformanceOverlayObjSt::id);
+  }
+  public int PerformanceOverlay_readBack_optionsMask(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return PerformanceOverlayObjSt.optionsMask(st);
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);

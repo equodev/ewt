@@ -477,7 +477,16 @@ public final class WidgetBuilderCatalog {
         w("flexibleSpaceBarSettings",
             () -> FlexibleSpaceBarSettings(1.0, 56.0, 200.0, 100.0, SizedBox().build()).build()),
         w("deviceOrientationBuilder",
-            () -> DeviceOrientationBuilder((ctx, o) -> SizedBox().build()).build())
+            () -> DeviceOrientationBuilder((ctx, o) -> SizedBox().build()).build()),
+        w("keyedSubtree", () -> KeyedSubtree(SizedBox().build()).build()),
+        w("keyedSubtree_wrap", () -> KeyedSubtree_wrap(SizedBox().build(), 0).build()),
+        w("licensePage", () -> LicensePage().build()),
+        w("longPressDraggable",
+            () -> LongPressDraggable(SizedBox().build(), SizedBox().build()).build()),
+        w("menuAcceleratorCallbackBinding",
+            () -> MenuAcceleratorCallbackBinding().child(SizedBox().build()).build()),
+        w("performanceOverlay", () -> PerformanceOverlay().build()),
+        w("performanceOverlay_allEnabled", () -> PerformanceOverlay_allEnabled().build())
     );
   }
 

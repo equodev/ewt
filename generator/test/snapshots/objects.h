@@ -4700,6 +4700,41 @@ typedef struct {
 } DeviceOrientationBuilderObjSt;
 typedef struct {
   int id;
+  DartObj child;
+} KeyedSubtreeObjSt;
+typedef struct {
+  int id;
+  char* applicationName;
+  char* applicationVersion;
+  DartObj applicationIcon;
+  char* applicationLegalese;
+} LicensePageObjSt;
+typedef struct {
+  int id;
+  int axis;
+  DartObj child;
+  DartObj childWhenDragging;
+  DartObj feedback;
+  DartObj feedbackOffset;
+  int ignoringFeedbackSemantics;
+  int ignoringFeedbackPointer;
+  int affinity;
+  int maxSimultaneousDrags;
+  int rootOverlay;
+  int hitTestBehavior;
+  int hapticFeedbackOnStart;
+  DartObj delay;
+} LongPressDraggableObjSt;
+typedef struct {
+  int id;
+  int hasSubmenu;
+} MenuAcceleratorCallbackBindingObjSt;
+typedef struct {
+  int id;
+  int optionsMask;
+} PerformanceOverlayObjSt;
+typedef struct {
+  int id;
   DartObj (*context)(void);
   int (*mounted)(void);
   void (*setState)(VoidCallbackFFI fn);
