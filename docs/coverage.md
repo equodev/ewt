@@ -7,9 +7,9 @@ Flutter 3.50.1
 | Library | Supported | Total | % |
 |---|---:|---:|---:|
 | Basic widgets | 204 | 297 | 68% |
-| Material | 166 | 189 | 87% |
-| Cupertino | 38 | 58 | 65% |
-| **Total** | **408** | **544** | **75%** |
+| Material | 167 | 189 | 88% |
+| Cupertino | 40 | 58 | 68% |
+| **Total** | **411** | **544** | **75%** |
 
 ## Basic widgets
 
@@ -319,7 +319,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 
 _package:flutter/material.dart — Material Design components (Google)_
 
-**166 of 189 supported**
+**167 of 189 supported**
 
 - [x] AboutDialog
 - [x] AboutListTile
@@ -476,6 +476,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] TextButtonTheme
 - [x] TextField
 - [x] TextSelectionTheme
+- [x] TextSelectionToolbar
 - [x] TextSelectionToolbarTextButton
 - [x] Theme
 - [x] TimePickerDialog
@@ -508,14 +509,13 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] SpellCheckSuggestionsToolbar
 - [ ] TextFormField
 - [ ] TextMagnifier
-- [ ] TextSelectionToolbar
 - [ ] ToggleButtons
 
 ## Cupertino
 
 _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 
-**38 of 58 supported**
+**40 of 58 supported**
 
 - [x] CupertinoActionSheet
 - [x] CupertinoActionSheetAction
@@ -537,6 +537,7 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoListTile
 - [x] CupertinoListTileChevron
 - [x] CupertinoMagnifier
+- [x] CupertinoMenuDivider
 - [x] CupertinoNavigationBar
 - [x] CupertinoNavigationBarBackButton
 - [x] CupertinoPageScaffold
@@ -553,6 +554,7 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoTabView
 - [x] CupertinoTextField
 - [x] CupertinoTextFormFieldRow
+- [x] CupertinoTextSelectionToolbar
 - [x] CupertinoTimerPicker
 - [x] CupertinoUserInterfaceLevel
 - [ ] CupertinoAdaptiveTextSelectionToolbar
@@ -560,7 +562,6 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [ ] CupertinoDesktopTextSelectionToolbarButton
 - [ ] CupertinoFullscreenDialogTransition
 - [ ] CupertinoMenuAnchor
-- [ ] CupertinoMenuDivider
 - [ ] CupertinoMenuItem
 - [ ] CupertinoPageTransition
 - [ ] CupertinoPopupSurface
@@ -571,7 +572,6 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [ ] CupertinoSliverRefreshControl
 - [ ] CupertinoSpellCheckSuggestionsToolbar
 - [ ] CupertinoTextMagnifier
-- [ ] CupertinoTextSelectionToolbar
 - [ ] CupertinoTextSelectionToolbarButton
 - [ ] CupertinoTheme
 - [ ] InheritedCupertinoTheme
