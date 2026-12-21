@@ -56,7 +56,8 @@ public class BoxConstraints extends Constraints implements BoxConstraintsI {
     int id = factories.boxConstraintsLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget BoxConstraints");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget BoxConstraints");
     return new BoxConstraints(id);
   }
   public double minWidth() {

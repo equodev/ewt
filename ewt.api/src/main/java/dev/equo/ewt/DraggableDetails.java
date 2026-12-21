@@ -24,7 +24,7 @@ public class DraggableDetails extends NativeObj.Base implements DraggableDetails
   }
   public boolean wasAccepted() {
     var id = factories.draggableDetailsWasAccepted(this);
-    if (id <= 0) throw new RuntimeException("Failed to call wasAccepted");
+    if (id < 0) throw new RuntimeException("Failed to call wasAccepted");
     return intToBool(id);
   }
   public Velocity velocity() {

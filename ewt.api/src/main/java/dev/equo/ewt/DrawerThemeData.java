@@ -31,7 +31,8 @@ public class DrawerThemeData extends NativeObj.Base implements DrawerThemeDataI 
     int id = factories.drawerThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget DrawerThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget DrawerThemeData");
     return new DrawerThemeData(id);
   }
   public Color backgroundColor() {

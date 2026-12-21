@@ -34,7 +34,8 @@ public class PopupMenuThemeData extends NativeObj.Base implements PopupMenuTheme
     int id = factories.popupMenuThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget PopupMenuThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget PopupMenuThemeData");
     return new PopupMenuThemeData(id);
   }
   public Color color() {

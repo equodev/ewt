@@ -29,7 +29,8 @@ public class DrawerController extends StatefulWidget implements DrawerController
   }
   public static DrawerController maybeOf(BuildContextI context) {
     int id = factories.drawerControllerMaybeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget DrawerController");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget DrawerController");
     return new DrawerController(id);
   }
   public static DrawerController of(BuildContextI context) {

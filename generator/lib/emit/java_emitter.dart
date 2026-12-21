@@ -49,7 +49,7 @@ extension _JavaEmit on WidgetGen {
       final retType = types.type4FFMRet(node.returnType);
       ctx.javaFile.writeln('    var id = $factoriesRef.$factoryName($callArgs);'); // java-11 split: int handle (or String for niche String-returns)
       if (retType == 'int') {
-        ctx.javaFile.writeln('    if (id <= 0) throw new RuntimeException("Failed to call $factory");');
+        writeJavaReturnCheck(node.returnType, 'Failed to call $factory');
       }
       if (!tryWriteCustomInstanceMethodReturn(factory, node.returnType)) {
         // java-11 split: String-returning factories already yield a Java String (id), so skip the
@@ -80,7 +80,7 @@ extension _JavaEmit on WidgetGen {
       final retType = types.type4FFMRet(node.returnType);
       ctx.javaFile.writeln('    var id = factories.$factoryName(${jParamsCall.names});'); // java-11 split: int handle (or String for niche String-returns)
       if (retType == 'int') {
-        ctx.javaFile.writeln('    if (id <= 0) throw new RuntimeException("Failed to call $factory");');
+        writeJavaReturnCheck(node.returnType, 'Failed to call $factory');
       }
       ctx.javaFile.writeln('    return ${retType == 'MemorySegment' ? 'id' : types.paramValueFFMtoJ(types, paramElement('id', node.returnType))};');
     }

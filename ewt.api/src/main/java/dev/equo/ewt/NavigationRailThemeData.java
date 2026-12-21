@@ -35,7 +35,8 @@ public class NavigationRailThemeData extends NativeObj.Base implements Navigatio
     int id = factories.navigationRailThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget NavigationRailThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget NavigationRailThemeData");
     return new NavigationRailThemeData(id);
   }
   public Color backgroundColor() {

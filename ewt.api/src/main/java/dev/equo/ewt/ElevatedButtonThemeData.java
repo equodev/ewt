@@ -23,7 +23,8 @@ public class ElevatedButtonThemeData extends NativeObj.Base implements ElevatedB
     int id = factories.elevatedButtonThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget ElevatedButtonThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget ElevatedButtonThemeData");
     return new ElevatedButtonThemeData(id);
   }
   @Override

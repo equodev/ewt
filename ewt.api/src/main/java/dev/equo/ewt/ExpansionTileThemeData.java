@@ -34,7 +34,8 @@ public class ExpansionTileThemeData extends NativeObj.Base implements ExpansionT
     int id = factories.expansionTileThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget ExpansionTileThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget ExpansionTileThemeData");
     return new ExpansionTileThemeData(id);
   }
   public Color backgroundColor() {

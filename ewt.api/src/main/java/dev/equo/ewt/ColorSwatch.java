@@ -14,7 +14,8 @@ public class ColorSwatch<T> extends Color implements ColorSwatchI {
     int id = factories.colorSwatchLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget ColorSwatch");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget ColorSwatch");
     return new ColorSwatch(id);
   }
   @Override

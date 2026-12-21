@@ -57,7 +57,8 @@ public class ChipThemeData extends NativeObj.Base implements ChipThemeDataI {
     int id = factories.chipThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget ChipThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget ChipThemeData");
     return new ChipThemeData(id);
   }
   public Color backgroundColor() {

@@ -585,7 +585,7 @@ class WidgetGen implements AGen {
       final retFFM = types.type4FFMRet(ret);
       ctx.javaFile.writeln('    var id = factories.$factoryName(${jParamsCall.names});'); // java-11 split: int handle (or String for niche String-returns)
       if (retFFM == 'int') {
-        ctx.javaFile.writeln('    if (id <= 0) throw new RuntimeException("Failed to call $factory");');
+        writeJavaReturnCheck(ret, 'Failed to call $factory');
       }
       // java-11 split: String-returning factories already yield a Java String (id); skip getString.
       ctx.javaFile.writeln('    return ${retFFM == 'MemorySegment' ? 'id' : types.paramValueFFMtoJ(types, paramElement('id', ret))};');
@@ -738,6 +738,33 @@ class WidgetGen implements AGen {
 
 
 
+  /// Emits the check on `id`, the int a factory, static or instance accessor
+  /// returned for a result of type [rt], before it is converted. Only a
+  /// non-nullable handle may reject 0:
+  ///
+  ///  * int: every value is an answer, nothing is left to signal a failure;
+  ///  * bool, enum: 0 is an answer (false, the first constant). A failed call
+  ///    returns `exception` (-1); a null enum returns `nullValue` (-2), sent
+  ///    by [dartReturnValue];
+  ///  * nullable handle: 0 is Dart's null.
+  void writeJavaReturnCheck(DartType rt, String message) {
+    final nullable = rt.nullabilitySuffix == NullabilitySuffix.question;
+    final failed = 'throw new RuntimeException("$message");';
+    if (rt.isDartCoreInt) return;
+    if (rt.isDartCoreBool || rt.element is EnumElement) {
+      if (nullable && rt.element is EnumElement) {
+        ctx.javaFile.writeln('    if (id == -2) return null;');
+      }
+      ctx.javaFile.writeln('    if (id < 0) $failed');
+    } else if (nullable) {
+      ctx.javaFile
+        ..writeln('    if (id == 0) return null;')
+        ..writeln('    if (id < 0) $failed');
+    } else {
+      ctx.javaFile.writeln('    if (id <= 0) $failed');
+    }
+  }
+
   /// The Dart expression that sends `w`, the result of a static or instance
   /// method, to C. A nullable enum sends `nullValue` for null: index 0 is its
   /// first constant, so [writeJavaInstanceBody] could not tell them apart.
@@ -756,26 +783,7 @@ class WidgetGen implements AGen {
       ctx.javaFile.writeln('    var id = factories.$factoryName(${jParams.names});'); // java-11 split: int handle
     }
     if (retType == 'int') {
-      final rt = node.returnType;
-      final nullable = rt.nullabilitySuffix == NullabilitySuffix.question;
-      final failed = 'throw new RuntimeException("Failed to created widget $rt");';
-      if (rt.isDartCoreInt) {
-        // Every int is an answer; there is no value left to signal a failure.
-      } else if (rt.isDartCoreBool || rt.element is EnumElement) {
-        // 0 is an answer (false, the first constant). A failed call returns
-        // `exception` (-1); a null enum returns `nullValue` (-2).
-        if (nullable && rt.element is EnumElement) {
-          ctx.javaFile.writeln('    if (id == -2) return null;');
-        }
-        ctx.javaFile.writeln('    if (id < 0) $failed');
-      } else if (nullable) {
-        // A handle: 0 is Dart's null.
-        ctx.javaFile
-          ..writeln('    if (id == 0) return null;')
-          ..writeln('    if (id < 0) $failed');
-      } else {
-        ctx.javaFile.writeln('    if (id <= 0) $failed');
-      }
+      writeJavaReturnCheck(node.returnType, 'Failed to created widget ${node.returnType}');
     }
     if (node.returnType is! VoidType) {
       // java-11 split: String-returning factories already yield a Java String (id); skip getString.

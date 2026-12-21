@@ -70,4 +70,9 @@ class StaticAccessorNativeTest extends FlutterRenderTestBase {
     void nullableObjectAccessorReturnsNull() throws Exception {
         assertNull(readUnder(w -> w, CupertinoPageScaffoldBackgroundColor::maybeOf));
     }
+
+    @Test
+    void nullableValueClassAccessorReturnsNull() throws Exception {
+        assertNull(readUnder(w -> w, DatePickerTheme::maybeOf));
+    }
 }

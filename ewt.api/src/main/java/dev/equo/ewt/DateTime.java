@@ -94,37 +94,30 @@ public class DateTime extends NativeObj.Base implements DateTimeI {
   }
   public int year() {
     var id = factories.dateTimeYear(this);
-    if (id <= 0) throw new RuntimeException("Failed to call year");
     return id;
   }
   public int month() {
     var id = factories.dateTimeMonth(this);
-    if (id <= 0) throw new RuntimeException("Failed to call month");
     return id;
   }
   public int day() {
     var id = factories.dateTimeDay(this);
-    if (id <= 0) throw new RuntimeException("Failed to call day");
     return id;
   }
   public int hour() {
     var id = factories.dateTimeHour(this);
-    if (id <= 0) throw new RuntimeException("Failed to call hour");
     return id;
   }
   public int minute() {
     var id = factories.dateTimeMinute(this);
-    if (id <= 0) throw new RuntimeException("Failed to call minute");
     return id;
   }
   public int second() {
     var id = factories.dateTimeSecond(this);
-    if (id <= 0) throw new RuntimeException("Failed to call second");
     return id;
   }
   public int millisecondsSinceEpoch() {
     var id = factories.dateTimeMillisecondsSinceEpoch(this);
-    if (id <= 0) throw new RuntimeException("Failed to call millisecondsSinceEpoch");
     return id;
   }
   public static int monday() {

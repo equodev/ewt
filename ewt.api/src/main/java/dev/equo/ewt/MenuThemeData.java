@@ -23,7 +23,8 @@ public class MenuThemeData extends NativeObj.Base implements MenuThemeDataI {
     int id = factories.menuThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget MenuThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget MenuThemeData");
     return new MenuThemeData(id);
   }
   @Override

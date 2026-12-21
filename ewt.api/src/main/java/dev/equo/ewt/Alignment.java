@@ -24,7 +24,8 @@ public class Alignment extends AlignmentGeometry implements AlignmentI {
     int id = factories.alignmentLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget Alignment");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget Alignment");
     return new Alignment(id);
   }
   public double x() {

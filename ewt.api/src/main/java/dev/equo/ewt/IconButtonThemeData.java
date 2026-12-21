@@ -23,7 +23,8 @@ public class IconButtonThemeData extends NativeObj.Base implements IconButtonThe
     int id = factories.iconButtonThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget IconButtonThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget IconButtonThemeData");
     return new IconButtonThemeData(id);
   }
   @Override

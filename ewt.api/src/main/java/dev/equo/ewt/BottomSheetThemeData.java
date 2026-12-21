@@ -34,7 +34,8 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
     int id = factories.bottomSheetThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget BottomSheetThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget BottomSheetThemeData");
     return new BottomSheetThemeData(id);
   }
   public Color backgroundColor() {

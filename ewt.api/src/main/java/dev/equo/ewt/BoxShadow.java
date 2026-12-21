@@ -27,7 +27,8 @@ public class BoxShadow extends Shadow implements BoxShadowI {
     int id = factories.boxShadowLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget BoxShadow");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget BoxShadow");
     return new BoxShadow(id);
   }
   public double spreadRadius() {

@@ -42,7 +42,8 @@ public class FloatingActionButtonThemeData extends NativeObj.Base implements Flo
     int id = factories.floatingActionButtonThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget FloatingActionButtonThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget FloatingActionButtonThemeData");
     return new FloatingActionButtonThemeData(id);
   }
   public Color foregroundColor() {

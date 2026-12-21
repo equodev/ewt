@@ -63,7 +63,8 @@ public class Border extends BoxBorder implements BorderI {
     int id = factories.borderLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget Border");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget Border");
     return new Border(id);
   }
   public BorderSide top() {
