@@ -270,6 +270,11 @@ const _sampleParamOverrides = <String, String?>{
   // which a sampled ChipThemeData with nothing set is not.
   'RawChip.rawChip.defaultProperties': null,
 
+  // The header builder's widgets are laid out as slivers of the outer scroll
+  // view; the type-level Widget sample is a box.
+  'NestedScrollView.nestedScrollView.headerSliverBuilder': '(_a0, _a1) -> List.of('
+      'SliverToBoxAdapter.sliverToBoxAdapter().child(SizedBox().width(1.0).height(1.0).build()).build())',
+
   // ListBody needs an unbounded main axis and a bounded cross axis; its
   // scaffold is a vertical scroll view, so only the default vertical axis
   // can be laid out.
@@ -367,6 +372,13 @@ const _boundaryParamOverrides = <String, String?>{
 
   // Asserts height > 0, which the release-mode native run does not check.
   'CupertinoLinearActivityIndicator.cupertinoLinearActivityIndicator.height': '1.0',
+
+  // A lazily built sliver with no items has no extent, and the harness
+  // requires the widget under test to have a size.
+  'SliverList.builder.itemCount': '1',
+  'SliverList.separated.itemCount': '1',
+  'SliverFixedExtentList.builder.itemCount': '1',
+  'SliverPrototypeExtentList.builder.itemCount': '1',
 
   // SliverAppBar height fields: the type-level double boundary (0.0) collapses
   // the sliver's main-axis extent to 0 (also trips Flutter's
@@ -577,7 +589,7 @@ class VariantsEmitter {
           .toList();
       String? requiredSkipReason;
       for (final p in allRequiredRaw) {
-        if (_sampleCode(p.type) == null) {
+        if (_sampleCode(p.type, allowReturning: true) == null) {
           requiredSkipReason = p.type.element?.name ?? p.type.toString();
           break;
         }
@@ -969,7 +981,10 @@ class VariantsEmitter {
       {String? factory, bool forOptionalChain = false}) {
     final key = '$widgetName.$factory.${p.callName}';
     if (_sampleParamOverrides.containsKey(key)) return _sampleParamOverrides[key];
-    final base = _sampleCode(p.type, forOptionalChain: forOptionalChain);
+    // A required callback has to be passed whatever it returns; in the
+    // optional chain a returning callback stays unset (see [_sampleCode]).
+    final base = _sampleCode(p.type,
+        forOptionalChain: forOptionalChain, allowReturning: !forOptionalChain);
     if (base == null) return null;
     if (!_isSliverHost(widgetName)) return base;
     return _sliverWrapSample(widgetName, p, base);
@@ -1224,7 +1239,16 @@ class VariantsEmitter {
 
   /// The Java expression a sampled callback returns for return type [t], or
   /// null when [t] has no sample.
-  String? sampleReturnFor(DartType t) => t is VoidType ? null : _sampleCode(t);
+  String? sampleReturnFor(DartType t) {
+    if (t is VoidType) return null;
+    // A returned list is typed by the callback's own signature (`List<Widget>`,
+    // not the `List<WidgetI>` a builder param takes), so leave it to inference.
+    if (t is InterfaceType && t.isDartCoreList && t.typeArguments.isNotEmpty) {
+      final inner = _sampleCode(t.typeArguments.first);
+      return inner == null ? null : 'List.of($inner)';
+    }
+    return _sampleCode(t);
+  }
 
   /// Works out which optional params every variant of [node] must set and
   /// which none may set, from the constraints its constructor asserts

@@ -10,6 +10,30 @@ public final class SliverListVariants {
 
   private SliverListVariants() {}
 
+  public static Widget builder_required() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverList.builder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).build())).build();
+  }
+
+  public static Widget builder_allSet() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverList.builder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).itemCount(1).addAutomaticKeepAlives(true).addRepaintBoundaries(true).addSemanticIndexes(true).semanticIndexOffset(1).build())).build();
+  }
+
+  public static Widget builder_boundary() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverList.builder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).itemCount(1).addAutomaticKeepAlives(false).addRepaintBoundaries(false).addSemanticIndexes(false).semanticIndexOffset(0).build())).build();
+  }
+
+  public static Widget separated_required() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverList.separated((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), (_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).build())).build();
+  }
+
+  public static Widget separated_allSet() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverList.separated((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), (_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).itemCount(1).addAutomaticKeepAlives(true).addRepaintBoundaries(true).addSemanticIndexes(true).build())).build();
+  }
+
+  public static Widget separated_boundary() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverList.separated((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), (_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).itemCount(1).addAutomaticKeepAlives(false).addRepaintBoundaries(false).addSemanticIndexes(false).build())).build();
+  }
+
   public static Widget list_required() {
     return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverList.list(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build())).build();
   }

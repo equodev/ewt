@@ -475,7 +475,24 @@ public final class WidgetBuilderCatalog {
         w("enableWidgetInspectorScope",
             () -> EnableWidgetInspectorScope(SizedBox().build()).build()),
         w("flexibleSpaceBarSettings",
-            () -> FlexibleSpaceBarSettings(1.0, 56.0, 200.0, 100.0, SizedBox().build()).build())
+            () -> FlexibleSpaceBarSettings(1.0, 56.0, 200.0, 100.0, SizedBox().build()).build()),
+        w("deviceOrientationBuilder",
+            () -> DeviceOrientationBuilder((ctx, o) -> SizedBox().build()).build()),
+        w("keyedSubtree", () -> KeyedSubtree(SizedBox().build()).build()),
+        w("keyedSubtree_wrap", () -> KeyedSubtree_wrap(SizedBox().build(), 0).build()),
+        w("licensePage", () -> LicensePage().build()),
+        w("longPressDraggable",
+            () -> LongPressDraggable(SizedBox().build(), SizedBox().build()).build()),
+        w("menuAcceleratorCallbackBinding",
+            () -> MenuAcceleratorCallbackBinding().child(SizedBox().build()).build()),
+        w("performanceOverlay", () -> PerformanceOverlay().build()),
+        w("popScope", () -> PopScope(SizedBox().build()).build()),
+        w("selectionContainer_disabled", () -> SelectionContainer_disabled(SizedBox().build()).build()),
+        w("sensitiveContent", () -> SensitiveContent(ContentSensitivity.sensitive, SizedBox().build()).build()),
+        w("shortcutRegistrar", () -> ShortcutRegistrar(SizedBox().build()).build()),
+        w("stretchEffect", () -> StretchEffect().axis(Axis.vertical).child(SizedBox().build()).build()),
+        w("tooltipVisibility", () -> TooltipVisibility(false, SizedBox().build()).build()),
+        w("performanceOverlay_allEnabled", () -> PerformanceOverlay_allEnabled().build())
     );
   }
 

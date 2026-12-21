@@ -13,7 +13,9 @@ public final class CupertinoPickerVariants {
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
           Map.entry("cupertinoPicker_allSet", List.of(PropExpectation.equalTo("diameterRatio", 1.0), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("offAxisFraction", 1.0), PropExpectation.equalTo("useMagnifier", true), PropExpectation.equalTo("magnification", 1.0), PropExpectation.equalTo("squeeze", 1.0), PropExpectation.equalTo("changeReportingBehavior", ChangeReportingBehavior.onScrollEnd), PropExpectation.notNull("selectionOverlay"))),
-          Map.entry("cupertinoPicker_boundary", List.of(PropExpectation.equalTo("diameterRatio", 0.0), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("offAxisFraction", 0.0), PropExpectation.equalTo("useMagnifier", false), PropExpectation.equalTo("magnification", 0.0), PropExpectation.equalTo("squeeze", 0.0), PropExpectation.equalTo("changeReportingBehavior", ChangeReportingBehavior.onScrollEnd), PropExpectation.notNull("selectionOverlay")))
+          Map.entry("cupertinoPicker_boundary", List.of(PropExpectation.equalTo("diameterRatio", 0.0), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("offAxisFraction", 0.0), PropExpectation.equalTo("useMagnifier", false), PropExpectation.equalTo("magnification", 0.0), PropExpectation.equalTo("squeeze", 0.0), PropExpectation.equalTo("changeReportingBehavior", ChangeReportingBehavior.onScrollEnd), PropExpectation.notNull("selectionOverlay"))),
+          Map.entry("builder_allSet", List.of(PropExpectation.equalTo("diameterRatio", 1.0), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("offAxisFraction", 1.0), PropExpectation.equalTo("useMagnifier", true), PropExpectation.equalTo("magnification", 1.0), PropExpectation.equalTo("squeeze", 1.0), PropExpectation.equalTo("changeReportingBehavior", ChangeReportingBehavior.onScrollEnd), PropExpectation.notNull("selectionOverlay"))),
+          Map.entry("builder_boundary", List.of(PropExpectation.equalTo("diameterRatio", 0.0), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("offAxisFraction", 0.0), PropExpectation.equalTo("useMagnifier", false), PropExpectation.equalTo("magnification", 0.0), PropExpectation.equalTo("squeeze", 0.0), PropExpectation.equalTo("changeReportingBehavior", ChangeReportingBehavior.onScrollEnd), PropExpectation.notNull("selectionOverlay")))
       );
 
   public static Widget cupertinoPicker_required() {
@@ -30,6 +32,22 @@ public final class CupertinoPickerVariants {
 
   public static Widget cupertinoPicker_callbackWired() {
     return CupertinoPicker.cupertinoPicker().itemExtent(1.0).addAllChildren(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).onSelectedItemChanged((_a0) -> {}).build();
+  }
+
+  public static Widget builder_required() {
+    return CupertinoPicker.builder().itemExtent(1.0).itemBuilder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget builder_allSet() {
+    return CupertinoPicker.builder().itemExtent(1.0).itemBuilder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).diameterRatio(1.0).backgroundColor(Color(0xff0000ff).build()).offAxisFraction(1.0).useMagnifier(true).magnification(1.0).squeeze(1.0).changeReportingBehavior(ChangeReportingBehavior.onScrollEnd).onSelectedItemChanged((_a0) -> {}).childCount(1).selectionOverlay(SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget builder_boundary() {
+    return CupertinoPicker.builder().itemExtent(1.0).itemBuilder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).diameterRatio(0.0).backgroundColor(Color(0xff0000ff).build()).offAxisFraction(0.0).useMagnifier(false).magnification(0.0).squeeze(0.0).changeReportingBehavior(ChangeReportingBehavior.onScrollEnd).onSelectedItemChanged((_a0) -> {}).childCount(0).selectionOverlay(SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget builder_callbackWired() {
+    return CupertinoPicker.builder().itemExtent(1.0).itemBuilder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).onSelectedItemChanged((_a0) -> {}).build();
   }
 
 }

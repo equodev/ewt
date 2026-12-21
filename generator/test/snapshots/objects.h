@@ -4697,6 +4697,73 @@ typedef struct {
 } FlexibleSpaceBarSettingsObjSt;
 typedef struct {
   int id;
+} DeviceOrientationBuilderObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+} KeyedSubtreeObjSt;
+typedef struct {
+  int id;
+  char* applicationName;
+  char* applicationVersion;
+  DartObj applicationIcon;
+  char* applicationLegalese;
+} LicensePageObjSt;
+typedef struct {
+  int id;
+  int axis;
+  DartObj child;
+  DartObj childWhenDragging;
+  DartObj feedback;
+  DartObj feedbackOffset;
+  int ignoringFeedbackSemantics;
+  int ignoringFeedbackPointer;
+  int affinity;
+  int maxSimultaneousDrags;
+  int rootOverlay;
+  int hitTestBehavior;
+  int hapticFeedbackOnStart;
+  DartObj delay;
+} LongPressDraggableObjSt;
+typedef struct {
+  int id;
+  int hasSubmenu;
+} MenuAcceleratorCallbackBindingObjSt;
+typedef struct {
+  int id;
+  int optionsMask;
+} PerformanceOverlayObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+  int canPop;
+} PopScopeObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+} SelectionContainerObjSt;
+typedef struct {
+  int id;
+  int sensitivity;
+  DartObj child;
+} SensitiveContentObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+} ShortcutRegistrarObjSt;
+typedef struct {
+  int id;
+  double stretchStrength;
+  int axis;
+  DartObj child;
+} StretchEffectObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+  int visible;
+} TooltipVisibilityObjSt;
+typedef struct {
+  int id;
   DartObj (*context)(void);
   int (*mounted)(void);
   void (*setState)(VoidCallbackFFI fn);

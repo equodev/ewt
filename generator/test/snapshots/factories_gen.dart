@@ -17537,6 +17537,262 @@ FlexibleSpaceBarSettingsObjSt _createFlexibleSpaceBarSettingsObjSt(FlexibleSpace
   return stObj;
 }
 
+void _setupDeviceOrientationBuilder(WidgetFactories f) {
+  f.deviceOrientationBuilder.deviceOrientationBuilder = ffi.Pointer.fromFunction(deviceOrientationBuilderDeviceOrientationBuilder);
+}
+DeviceOrientationBuilderObjSt deviceOrientationBuilderDeviceOrientationBuilder(OrientationWidgetBuilderFFI builder) {
+  final w = DeviceOrientationBuilder(builder: builder.toOrientationWidgetBuilderFn());
+  return _createDeviceOrientationBuilderObjSt(w);
+}
+DeviceOrientationBuilderObjSt _createDeviceOrientationBuilderObjSt(DeviceOrientationBuilder? w) {
+  final DeviceOrientationBuilderObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  return stObj;
+}
+
+void _setupKeyedSubtree(WidgetFactories f) {
+  f.keyedSubtree.keyedSubtree = ffi.Pointer.fromFunction(keyedSubtreeKeyedSubtree);
+  f.keyedSubtree.wrap = ffi.Pointer.fromFunction(keyedSubtreeWrap);
+}
+KeyedSubtreeObjSt keyedSubtreeKeyedSubtree(DartDartObj child) {
+  final w = KeyedSubtree(child: _widgetsMap[child]! as Widget);
+  return _createKeyedSubtreeObjSt(w);
+}
+KeyedSubtreeObjSt keyedSubtreeWrap(DartDartObj child, int childIndex) {
+  final w = KeyedSubtree.wrap(_widgetsMap[child]! as Widget,
+      childIndex);
+  return _createKeyedSubtreeObjSt(w);
+}
+KeyedSubtreeObjSt _createKeyedSubtreeObjSt(KeyedSubtree? w) {
+  final KeyedSubtreeObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupLicensePage(WidgetFactories f) {
+  f.licensePage.licensePage = ffi.Pointer.fromFunction(licensePageLicensePage);
+}
+LicensePageObjSt licensePageLicensePage(ffi.Pointer<ffi.Char> applicationName, ffi.Pointer<ffi.Char> applicationVersion, ffi.Pointer<DartObj> applicationIcon, ffi.Pointer<ffi.Char> applicationLegalese) {
+  final w = LicensePage(applicationName: applicationName.strOrNul(),
+      applicationVersion: applicationVersion.strOrNul(),
+      applicationIcon: applicationIcon.objOrNul(),
+      applicationLegalese: applicationLegalese.strOrNul());
+  return _createLicensePageObjSt(w);
+}
+LicensePageObjSt _createLicensePageObjSt(LicensePage? w) {
+  final LicensePageObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.applicationName = (w.applicationName != null) ? w.applicationName!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.applicationVersion = (w.applicationVersion != null) ? w.applicationVersion!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.applicationIcon = _addWidget(w.applicationIcon);
+  stObj.applicationLegalese = (w.applicationLegalese != null) ? w.applicationLegalese!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  return stObj;
+}
+
+void _setupLongPressDraggable(WidgetFactories f) {
+  f.longPressDraggable.longPressDraggable = ffi.Pointer.fromFunction(longPressDraggableLongPressDraggable);
+}
+LongPressDraggableObjSt longPressDraggableLongPressDraggable(DartDartObj child, DartDartObj feedback, ffi.Pointer<DartObj> data, ffi.Pointer<ffi.Int> axis, ffi.Pointer<DartObj> childWhenDragging, ffi.Pointer<DartObj> feedbackOffset, ffi.Pointer<DragAnchorStrategyFFI> dragAnchorStrategy, ffi.Pointer<ffi.Int> maxSimultaneousDrags, ffi.Pointer<VoidCallbackFFI> onDragStarted, ffi.Pointer<DragUpdateCallbackFFI> onDragUpdate, ffi.Pointer<DraggableCanceledCallbackFFI> onDraggableCanceled, ffi.Pointer<DragEndCallbackFFI> onDragEnd, ffi.Pointer<VoidCallbackFFI> onDragCompleted, ffi.Pointer<ffi.Int> hapticFeedbackOnStart, ffi.Pointer<ffi.Int> ignoringFeedbackSemantics, ffi.Pointer<ffi.Int> ignoringFeedbackPointer, ffi.Pointer<DartObj> delay, ffi.Pointer<AllowedButtonsFilterFFI> allowedButtonsFilter, ffi.Pointer<ffi.Int> hitTestBehavior, ffi.Pointer<ffi.Int> rootOverlay) {
+  final w = LongPressDraggable(child: _widgetsMap[child]! as Widget,
+      feedback: _widgetsMap[feedback]! as Widget,
+      data: data,
+      axis: axis.enumOrNul(Axis.values),
+      childWhenDragging: childWhenDragging.objOrNul(),
+      feedbackOffset: feedbackOffset.objOr(Offset.zero),
+      dragAnchorStrategy: (dragAnchorStrategy.toDragAnchorStrategyFn() ?? childDragAnchorStrategy),
+      maxSimultaneousDrags: maxSimultaneousDrags.intOrNul(),
+      onDragStarted: onDragStarted.toVoidCallbackFn(),
+      onDragUpdate: onDragUpdate.toDragUpdateCallbackFn(),
+      onDraggableCanceled: onDraggableCanceled.toDraggableCanceledCallbackFn(),
+      onDragEnd: onDragEnd.toDragEndCallbackFn(),
+      onDragCompleted: onDragCompleted.toVoidCallbackFn(),
+      hapticFeedbackOnStart: hapticFeedbackOnStart.boolOr(true),
+      ignoringFeedbackSemantics: ignoringFeedbackSemantics.boolOr(true),
+      ignoringFeedbackPointer: ignoringFeedbackPointer.boolOr(true),
+      delay: delay.objOr(kLongPressTimeout),
+      allowedButtonsFilter: allowedButtonsFilter.toAllowedButtonsFilterFn(),
+      hitTestBehavior: hitTestBehavior.enumOr(HitTestBehavior.values, HitTestBehavior.deferToChild),
+      rootOverlay: rootOverlay.boolOr(false));
+  return _createLongPressDraggableObjSt(w);
+}
+LongPressDraggableObjSt _createLongPressDraggableObjSt(LongPressDraggable? w) {
+  final LongPressDraggableObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.axis = (w.axis != null) ? w.axis!.index : 0;
+  stObj.child = _addWidget(w.child);
+  stObj.childWhenDragging = _addWidget(w.childWhenDragging);
+  stObj.feedback = _addWidget(w.feedback);
+  stObj.feedbackOffset = _addWidget(w.feedbackOffset);
+  stObj.ignoringFeedbackSemantics = w.ignoringFeedbackSemantics.toInt();
+  stObj.ignoringFeedbackPointer = w.ignoringFeedbackPointer.toInt();
+  stObj.affinity = (w.affinity != null) ? w.affinity!.index : 0;
+  stObj.maxSimultaneousDrags = (w.maxSimultaneousDrags != null) ? w.maxSimultaneousDrags! : 0;
+  stObj.rootOverlay = w.rootOverlay.toInt();
+  stObj.hitTestBehavior = w.hitTestBehavior.index;
+  stObj.hapticFeedbackOnStart = w.hapticFeedbackOnStart.toInt();
+  stObj.delay = _addWidget(w.delay);
+  return stObj;
+}
+
+void _setupMenuAcceleratorCallbackBinding(WidgetFactories f) {
+  f.menuAcceleratorCallbackBinding.menuAcceleratorCallbackBinding = ffi.Pointer.fromFunction(menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding);
+  f.menuAcceleratorCallbackBinding.maybeOf = ffi.Pointer.fromFunction(menuAcceleratorCallbackBindingMaybeOf);
+  f.menuAcceleratorCallbackBinding.of = ffi.Pointer.fromFunction(menuAcceleratorCallbackBindingOf);
+}
+MenuAcceleratorCallbackBindingObjSt menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding(ffi.Pointer<VoidCallbackFFI> onInvoke, ffi.Pointer<ffi.Int> hasSubmenu, DartDartObj child) {
+  final w = MenuAcceleratorCallbackBinding(onInvoke: onInvoke.toVoidCallbackFn(),
+      hasSubmenu: hasSubmenu.boolOr(false),
+      child: _widgetsMap[child]! as Widget);
+  return _createMenuAcceleratorCallbackBindingObjSt(w);
+}
+MenuAcceleratorCallbackBindingObjSt menuAcceleratorCallbackBindingMaybeOf(DartDartObj context) {
+  final w = MenuAcceleratorCallbackBinding.maybeOf(_widgetsMap[context]! as BuildContext);
+  return _createMenuAcceleratorCallbackBindingObjSt(w);
+}
+MenuAcceleratorCallbackBindingObjSt menuAcceleratorCallbackBindingOf(DartDartObj context) {
+  final w = MenuAcceleratorCallbackBinding.of(_widgetsMap[context]! as BuildContext);
+  return _createMenuAcceleratorCallbackBindingObjSt(w);
+}
+MenuAcceleratorCallbackBindingObjSt _createMenuAcceleratorCallbackBindingObjSt(MenuAcceleratorCallbackBinding? w) {
+  final MenuAcceleratorCallbackBindingObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.hasSubmenu = w.hasSubmenu.toInt();
+  return stObj;
+}
+
+void _setupPerformanceOverlay(WidgetFactories f) {
+  f.performanceOverlay.performanceOverlay = ffi.Pointer.fromFunction(performanceOverlayPerformanceOverlay);
+  f.performanceOverlay.allEnabled = ffi.Pointer.fromFunction(performanceOverlayAllEnabled);
+}
+PerformanceOverlayObjSt performanceOverlayPerformanceOverlay(ffi.Pointer<ffi.Int> optionsMask) {
+  final w = PerformanceOverlay(optionsMask: optionsMask.intOr(0));
+  return _createPerformanceOverlayObjSt(w);
+}
+PerformanceOverlayObjSt performanceOverlayAllEnabled() {
+  final w = PerformanceOverlay.allEnabled();
+  return _createPerformanceOverlayObjSt(w);
+}
+PerformanceOverlayObjSt _createPerformanceOverlayObjSt(PerformanceOverlay? w) {
+  final PerformanceOverlayObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.optionsMask = w.optionsMask;
+  return stObj;
+}
+
+void _setupPopScope(WidgetFactories f) {
+  f.popScope.popScope = ffi.Pointer.fromFunction(popScopePopScope);
+}
+PopScopeObjSt popScopePopScope(DartDartObj child, ffi.Pointer<ffi.Int> canPop, ffi.Pointer<PopInvokedWithResultCallbackForTFFI> onPopInvokedWithResult, ffi.Pointer<PopInvokedCallbackFFI> onPopInvoked) {
+  final w = PopScope(child: _widgetsMap[child]! as Widget,
+      canPop: canPop.boolOr(true),
+      onPopInvokedWithResult: onPopInvokedWithResult.toPopInvokedWithResultCallbackForTFn(),
+      onPopInvoked: onPopInvoked.toPopInvokedCallbackFn());
+  return _createPopScopeObjSt(w);
+}
+PopScopeObjSt _createPopScopeObjSt(PopScope? w) {
+  final PopScopeObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.canPop = w.canPop.toInt();
+  return stObj;
+}
+
+void _setupSelectionContainer(WidgetFactories f) {
+  f.selectionContainer.disabled = ffi.Pointer.fromFunction(selectionContainerDisabled);
+}
+SelectionContainerObjSt selectionContainerDisabled(DartDartObj child) {
+  final w = SelectionContainer.disabled(child: _widgetsMap[child]! as Widget);
+  return _createSelectionContainerObjSt(w);
+}
+SelectionContainerObjSt _createSelectionContainerObjSt(SelectionContainer? w) {
+  final SelectionContainerObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupSensitiveContent(WidgetFactories f) {
+  f.sensitiveContent.sensitiveContent = ffi.Pointer.fromFunction(sensitiveContentSensitiveContent);
+}
+SensitiveContentObjSt sensitiveContentSensitiveContent(int sensitivity, DartDartObj child) {
+  final w = SensitiveContent(sensitivity: ContentSensitivity.values[sensitivity],
+      child: _widgetsMap[child]! as Widget);
+  return _createSensitiveContentObjSt(w);
+}
+SensitiveContentObjSt _createSensitiveContentObjSt(SensitiveContent? w) {
+  final SensitiveContentObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.sensitivity = w.sensitivity.index;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupShortcutRegistrar(WidgetFactories f) {
+  f.shortcutRegistrar.shortcutRegistrar = ffi.Pointer.fromFunction(shortcutRegistrarShortcutRegistrar);
+}
+ShortcutRegistrarObjSt shortcutRegistrarShortcutRegistrar(DartDartObj child) {
+  final w = ShortcutRegistrar(child: _widgetsMap[child]! as Widget);
+  return _createShortcutRegistrarObjSt(w);
+}
+ShortcutRegistrarObjSt _createShortcutRegistrarObjSt(ShortcutRegistrar? w) {
+  final ShortcutRegistrarObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupStretchEffect(WidgetFactories f) {
+  f.stretchEffect.stretchEffect = ffi.Pointer.fromFunction(stretchEffectStretchEffect);
+}
+StretchEffectObjSt stretchEffectStretchEffect(ffi.Pointer<ffi.Double> stretchStrength, int axis, DartDartObj child) {
+  final w = StretchEffect(stretchStrength: stretchStrength.doubleOr(0.0),
+      axis: Axis.values[axis],
+      child: _widgetsMap[child]! as Widget);
+  return _createStretchEffectObjSt(w);
+}
+StretchEffectObjSt _createStretchEffectObjSt(StretchEffect? w) {
+  final StretchEffectObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.stretchStrength = w.stretchStrength;
+  stObj.axis = w.axis.index;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupTooltipVisibility(WidgetFactories f) {
+  f.tooltipVisibility.tooltipVisibility = ffi.Pointer.fromFunction(tooltipVisibilityTooltipVisibility);
+  f.tooltipVisibility.of = ffi.Pointer.fromFunction(tooltipVisibilityOf, exception);
+}
+TooltipVisibilityObjSt tooltipVisibilityTooltipVisibility(int visible, DartDartObj child) {
+  final w = TooltipVisibility(visible: visible.toBool(),
+      child: _widgetsMap[child]! as Widget);
+  return _createTooltipVisibilityObjSt(w);
+}
+int tooltipVisibilityOf(DartDartObj context) {
+  final w = TooltipVisibility.of(_widgetsMap[context]! as BuildContext);
+  return w.toInt();
+}
+TooltipVisibilityObjSt _createTooltipVisibilityObjSt(TooltipVisibility? w) {
+  final TooltipVisibilityObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.visible = w.visible.toInt();
+  return stObj;
+}
+
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -18110,6 +18366,18 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupDropdownButtonHideUnderline(f);
   _setupEnableWidgetInspectorScope(f);
   _setupFlexibleSpaceBarSettings(f);
+  _setupDeviceOrientationBuilder(f);
+  _setupKeyedSubtree(f);
+  _setupLicensePage(f);
+  _setupLongPressDraggable(f);
+  _setupMenuAcceleratorCallbackBinding(f);
+  _setupPerformanceOverlay(f);
+  _setupPopScope(f);
+  _setupSelectionContainer(f);
+  _setupSensitiveContent(f);
+  _setupShortcutRegistrar(f);
+  _setupStretchEffect(f);
+  _setupTooltipVisibility(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);
@@ -19420,6 +19688,18 @@ extension on NestedScrollViewHeaderSliversBuilderFFI {
 }
 extension on ffi.Pointer<NestedScrollViewHeaderSliversBuilderFFI> {
   NestedScrollViewHeaderSliversBuilder? toNestedScrollViewHeaderSliversBuilderFn() => (this != ffi.nullptr) ? this.value.toNestedScrollViewHeaderSliversBuilderFn() : null;
+}
+
+extension on PopInvokedWithResultCallbackForTFFI {
+  PopInvokedWithResultCallback<T> toPopInvokedWithResultCallbackForTFn<T>() {
+    return (bool didPop, T? result) {
+      DartPopInvokedWithResultCallbackForTFFIFunction dFn = asFunction();
+      dFn(didPop.toInt(), _addWidget(result));
+    };
+  }
+}
+extension on ffi.Pointer<PopInvokedWithResultCallbackForTFFI> {
+  PopInvokedWithResultCallback<T>? toPopInvokedWithResultCallbackForTFn<T>() => (this != ffi.nullptr) ? this.value.toPopInvokedWithResultCallbackForTFn() : null;
 }
 
 extension on VoidCallbackDartObjFFI {
