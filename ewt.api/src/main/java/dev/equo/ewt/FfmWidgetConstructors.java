@@ -4421,6 +4421,26 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return intToBool(ListBodyObjSt.reverse(st));
   }
 
+  public int titleTitle(Optional<String> title, Color color, Widget child) {
+    var st = WidgetFactories.title(factories);
+    var fn = WidgetFactories.TitleSt.title(st);
+    return retain(WidgetFactories.TitleSt.title.invoke(fn, arena, ptrStr(title),
+      color.build().getId(),
+      child.build().getId()), TitleObjSt::id);
+  }
+  public String Title_readBack_title(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(TitleObjSt.title(st));
+  }
+  public Color Title_readBack_color(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(TitleObjSt.color(st));
+  }
+  public Widget Title_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(TitleObjSt.child(st)) {};
+  }
+
   public int gridPaperGridPaper(Optional<Color> color, OptionalDouble interval, OptionalInt divisions, OptionalInt subdivisions, Optional<Widget> child) {
     var st = WidgetFactories.gridPaper(factories);
     var fn = WidgetFactories.GridPaperSt.gridPaper(st);
@@ -23664,6 +23684,59 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public Offset CupertinoTextSelectionToolbar_readBack_anchorBelow(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Offset(CupertinoTextSelectionToolbarObjSt.anchorBelow(st));
+  }
+
+  public int offstageOffstage(Optional<Boolean> offstage, Optional<Widget> child) {
+    var st = WidgetFactories.offstage(factories);
+    var fn = WidgetFactories.OffstageSt.offstage(st);
+    return retain(WidgetFactories.OffstageSt.offstage.invoke(fn, arena, ptrBool(offstage),
+      ptrObj(child)), OffstageObjSt::id);
+  }
+  public boolean Offstage_readBack_offstage(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(OffstageObjSt.offstage(st));
+  }
+
+  public int cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton(Optional<Runnable> onPressed, Widget child) {
+    var st = WidgetFactories.cupertinoTextSelectionToolbarButton(factories);
+    var fn = WidgetFactories.CupertinoTextSelectionToolbarButtonSt.cupertinoTextSelectionToolbarButton(st);
+    return retain(WidgetFactories.CupertinoTextSelectionToolbarButtonSt.cupertinoTextSelectionToolbarButton.invoke(fn, arena, onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL,
+      child.build().getId()), CupertinoTextSelectionToolbarButtonObjSt::id);
+  }
+  public int cupertinoTextSelectionToolbarButtonText(Optional<Runnable> onPressed, Optional<String> text) {
+    var st = WidgetFactories.cupertinoTextSelectionToolbarButton(factories);
+    var fn = WidgetFactories.CupertinoTextSelectionToolbarButtonSt.text(st);
+    return retain(WidgetFactories.CupertinoTextSelectionToolbarButtonSt.text.invoke(fn, arena, onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL,
+      ptrStr(text)), CupertinoTextSelectionToolbarButtonObjSt::id);
+  }
+  public Widget CupertinoTextSelectionToolbarButton_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(CupertinoTextSelectionToolbarButtonObjSt.child(st)) {};
+  }
+  public String CupertinoTextSelectionToolbarButton_readBack_text(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(CupertinoTextSelectionToolbarButtonObjSt.text(st));
+  }
+
+  public int cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(Optional<Runnable> onPressed, Widget child) {
+    var st = WidgetFactories.cupertinoDesktopTextSelectionToolbarButton(factories);
+    var fn = WidgetFactories.CupertinoDesktopTextSelectionToolbarButtonSt.cupertinoDesktopTextSelectionToolbarButton(st);
+    return retain(WidgetFactories.CupertinoDesktopTextSelectionToolbarButtonSt.cupertinoDesktopTextSelectionToolbarButton.invoke(fn, arena, onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL,
+      child.build().getId()), CupertinoDesktopTextSelectionToolbarButtonObjSt::id);
+  }
+  public int cupertinoDesktopTextSelectionToolbarButtonText(Optional<Runnable> onPressed, Optional<String> text) {
+    var st = WidgetFactories.cupertinoDesktopTextSelectionToolbarButton(factories);
+    var fn = WidgetFactories.CupertinoDesktopTextSelectionToolbarButtonSt.text(st);
+    return retain(WidgetFactories.CupertinoDesktopTextSelectionToolbarButtonSt.text.invoke(fn, arena, onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL,
+      ptrStr(text)), CupertinoDesktopTextSelectionToolbarButtonObjSt::id);
+  }
+  public Widget CupertinoDesktopTextSelectionToolbarButton_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(CupertinoDesktopTextSelectionToolbarButtonObjSt.child(st)) {};
+  }
+  public String CupertinoDesktopTextSelectionToolbarButton_readBack_text(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(CupertinoDesktopTextSelectionToolbarButtonObjSt.text(st));
   }
 
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {

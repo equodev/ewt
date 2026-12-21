@@ -17,3 +17,7 @@ m.TextSelectionToolbar? textSelectionToolbar;
 m.Scaffold? scaffold;
 w.RadioGroup? radioGroup;
 w.SensitiveContent? sensitiveContent;
+w.Offstage? offstage;
+w.SizedBox? sizedBox;
+m.LinearBorder? linearBorder;
+m.BorderSide? borderSide;

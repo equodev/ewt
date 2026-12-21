@@ -4116,6 +4116,25 @@ ListBodyObjSt _createListBodyObjSt(ListBody? w) {
   return stObj;
 }
 
+void _setupTitle(WidgetFactories f) {
+  f.title.title = ffi.Pointer.fromFunction(titleTitle);
+}
+TitleObjSt titleTitle(ffi.Pointer<ffi.Char> title, DartDartObj color, DartDartObj child) {
+  final w = Title(title: title.strOr(''),
+      color: _widgetsMap[color]! as Color,
+      child: _widgetsMap[child]! as Widget);
+  return _createTitleObjSt(w);
+}
+TitleObjSt _createTitleObjSt(Title? w) {
+  final TitleObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.title = w.title.toNativeUtf8().cast<ffi.Char>();
+  stObj.color = _addWidget(w.color);
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
 void _setupGridPaper(WidgetFactories f) {
   f.gridPaper.gridPaper = ffi.Pointer.fromFunction(gridPaperGridPaper);
 }
@@ -18388,6 +18407,68 @@ CupertinoTextSelectionToolbarObjSt _createCupertinoTextSelectionToolbarObjSt(Cup
   return stObj;
 }
 
+void _setupOffstage(WidgetFactories f) {
+  f.offstage.offstage = ffi.Pointer.fromFunction(offstageOffstage);
+}
+OffstageObjSt offstageOffstage(ffi.Pointer<ffi.Int> offstage, ffi.Pointer<DartObj> child) {
+  final w = Offstage(offstage: offstage.boolOr(true),
+      child: child.objOrNul());
+  return _createOffstageObjSt(w);
+}
+OffstageObjSt _createOffstageObjSt(Offstage? w) {
+  final OffstageObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.offstage = w.offstage.toInt();
+  return stObj;
+}
+
+void _setupCupertinoTextSelectionToolbarButton(WidgetFactories f) {
+  f.cupertinoTextSelectionToolbarButton.cupertinoTextSelectionToolbarButton = ffi.Pointer.fromFunction(cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton);
+  f.cupertinoTextSelectionToolbarButton.text = ffi.Pointer.fromFunction(cupertinoTextSelectionToolbarButtonText);
+}
+CupertinoTextSelectionToolbarButtonObjSt cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton(ffi.Pointer<VoidCallbackFFI> onPressed, DartDartObj child) {
+  final w = CupertinoTextSelectionToolbarButton(onPressed: onPressed.toVoidCallbackFn(),
+      child: _widgetsMap[child]! as Widget);
+  return _createCupertinoTextSelectionToolbarButtonObjSt(w);
+}
+CupertinoTextSelectionToolbarButtonObjSt cupertinoTextSelectionToolbarButtonText(ffi.Pointer<VoidCallbackFFI> onPressed, ffi.Pointer<ffi.Char> text) {
+  final w = CupertinoTextSelectionToolbarButton.text(onPressed: onPressed.toVoidCallbackFn(),
+      text: text.strOrNul());
+  return _createCupertinoTextSelectionToolbarButtonObjSt(w);
+}
+CupertinoTextSelectionToolbarButtonObjSt _createCupertinoTextSelectionToolbarButtonObjSt(CupertinoTextSelectionToolbarButton? w) {
+  final CupertinoTextSelectionToolbarButtonObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.text = (w.text != null) ? w.text!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  return stObj;
+}
+
+void _setupCupertinoDesktopTextSelectionToolbarButton(WidgetFactories f) {
+  f.cupertinoDesktopTextSelectionToolbarButton.cupertinoDesktopTextSelectionToolbarButton = ffi.Pointer.fromFunction(cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton);
+  f.cupertinoDesktopTextSelectionToolbarButton.text = ffi.Pointer.fromFunction(cupertinoDesktopTextSelectionToolbarButtonText);
+}
+CupertinoDesktopTextSelectionToolbarButtonObjSt cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(ffi.Pointer<VoidCallbackFFI> onPressed, DartDartObj child) {
+  final w = CupertinoDesktopTextSelectionToolbarButton(onPressed: onPressed.toVoidCallbackFn(),
+      child: _widgetsMap[child]! as Widget);
+  return _createCupertinoDesktopTextSelectionToolbarButtonObjSt(w);
+}
+CupertinoDesktopTextSelectionToolbarButtonObjSt cupertinoDesktopTextSelectionToolbarButtonText(ffi.Pointer<VoidCallbackFFI> onPressed, ffi.Pointer<ffi.Char> text) {
+  final w = CupertinoDesktopTextSelectionToolbarButton.text(onPressed: onPressed.toVoidCallbackFn(),
+      text: text.strOrNul());
+  return _createCupertinoDesktopTextSelectionToolbarButtonObjSt(w);
+}
+CupertinoDesktopTextSelectionToolbarButtonObjSt _createCupertinoDesktopTextSelectionToolbarButtonObjSt(CupertinoDesktopTextSelectionToolbarButton? w) {
+  final CupertinoDesktopTextSelectionToolbarButtonObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.text = (w.text != null) ? w.text!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  return stObj;
+}
+
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -18602,6 +18683,7 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupAutomaticKeepAlive(f);
   _setupSliverToBoxAdapter(f);
   _setupListBody(f);
+  _setupTitle(f);
   _setupGridPaper(f);
   _setupNavigationToolbar(f);
   _setupCheckedModeBanner(f);
@@ -18994,6 +19076,9 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupUnmanagedRestorationScope(f);
   _setupCupertinoMenuDivider(f);
   _setupCupertinoTextSelectionToolbar(f);
+  _setupOffstage(f);
+  _setupCupertinoTextSelectionToolbarButton(f);
+  _setupCupertinoDesktopTextSelectionToolbarButton(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);

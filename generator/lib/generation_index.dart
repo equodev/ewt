@@ -197,7 +197,7 @@ w.IndexedSemantics? indexedSemantics;
 w.AutomaticKeepAlive? automaticKeepAlive;
 w.SliverToBoxAdapter? sliverToBoxAdapter;
 w.ListBody? listBody;
-// Title skipped: field `title` collides with the widget's own class name (both resolve to `title()` no-arg method) — same shape as Offstage
+w.Title? title;
 w.GridPaper? gridPaper;
 w.NavigationToolbar? navigationToolbar;
 
@@ -696,6 +696,9 @@ m.TableRowInkWell? tableRowInkWell;
 w.UnmanagedRestorationScope? unmanagedRestorationScope;
 c.CupertinoMenuDivider? cupertinoMenuDivider;
 c.CupertinoTextSelectionToolbar? cupertinoTextSelectionToolbar;
+w.Offstage? offstage;
+c.CupertinoTextSelectionToolbarButton? cupertinoTextSelectionToolbarButton;
+c.CupertinoDesktopTextSelectionToolbarButton? cupertinoDesktopTextSelectionToolbarButton;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;

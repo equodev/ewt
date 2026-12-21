@@ -780,6 +780,10 @@ typedef struct {
     ListBodyObjSt (*listBody)(int* mainAxis, int* reverse, ArrayC* children);
   } listBody;
 
+  struct TitleSt {
+    TitleObjSt (*title)(char* title, DartObj color, DartObj child);
+  } title;
+
   struct GridPaperSt {
     GridPaperObjSt (*gridPaper)(DartObj* color, double* interval, int* divisions, int* subdivisions, DartObj* child);
   } gridPaper;
@@ -2617,6 +2621,20 @@ typedef struct {
   struct CupertinoTextSelectionToolbarSt {
     CupertinoTextSelectionToolbarObjSt (*cupertinoTextSelectionToolbar)(DartObj anchorAbove, DartObj anchorBelow, ArrayC children, CupertinoToolbarBuilderFFI* toolbarBuilder);
   } cupertinoTextSelectionToolbar;
+
+  struct OffstageSt {
+    OffstageObjSt (*offstage)(int* offstage, DartObj* child);
+  } offstage;
+
+  struct CupertinoTextSelectionToolbarButtonSt {
+    CupertinoTextSelectionToolbarButtonObjSt (*cupertinoTextSelectionToolbarButton)(VoidCallbackFFI* onPressed, DartObj child);
+    CupertinoTextSelectionToolbarButtonObjSt (*text)(VoidCallbackFFI* onPressed, char* text);
+  } cupertinoTextSelectionToolbarButton;
+
+  struct CupertinoDesktopTextSelectionToolbarButtonSt {
+    CupertinoDesktopTextSelectionToolbarButtonObjSt (*cupertinoDesktopTextSelectionToolbarButton)(VoidCallbackFFI* onPressed, DartObj child);
+    CupertinoDesktopTextSelectionToolbarButtonObjSt (*text)(VoidCallbackFFI* onPressed, char* text);
+  } cupertinoDesktopTextSelectionToolbarButton;
 
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);

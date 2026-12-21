@@ -494,6 +494,16 @@ public final class WidgetBuilderCatalog {
         w("tooltipVisibility", () -> TooltipVisibility(false, SizedBox().build()).build()),
         w("backdropGroup", () -> BackdropGroup(SizedBox().build()).build()),
         w("cupertinoMenuDivider", () -> CupertinoMenuDivider().build()),
+        w("offstage", () -> Offstage().child(SizedBox().build()).build()),
+        w("title", () -> Title().color(Color(0xff0000ff).build()).child(SizedBox().build()).build()),
+        w("cupertinoTextSelectionToolbarButton",
+            () -> CupertinoTextSelectionToolbarButton().child(SizedBox().build()).build()),
+        w("cupertinoTextSelectionToolbarButton_text",
+            () -> CupertinoTextSelectionToolbarButton_text().text("Copy").build()),
+        w("cupertinoDesktopTextSelectionToolbarButton",
+            () -> CupertinoDesktopTextSelectionToolbarButton().child(SizedBox().build()).build()),
+        w("cupertinoDesktopTextSelectionToolbarButton_text",
+            () -> CupertinoDesktopTextSelectionToolbarButton_text().text("Copy").build()),
         w("cupertinoTextSelectionToolbar", () -> CupertinoTextSelectionToolbar(
             Offset.zero(), Offset.zero(), List.<WidgetI>of(SizedBox().build())).build()),
         w("textSelectionToolbar", () -> TextSelectionToolbar(Offset.zero(), Offset.zero())

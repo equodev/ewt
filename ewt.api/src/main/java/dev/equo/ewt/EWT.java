@@ -865,6 +865,10 @@ public class EWT {
     return ListBodyListBodyBuilder.listBodyListBody();
   }
 
+  public static TitleTitleBuilder Title() {
+    return TitleTitleBuilder.titleTitle();
+  }
+
   public static GridPaperGridPaperBuilder GridPaper() {
     return GridPaperGridPaperBuilder.gridPaperGridPaper();
   }
@@ -2691,6 +2695,24 @@ public class EWT {
 
   public static CupertinoTextSelectionToolbarCupertinoTextSelectionToolbarBuilder CupertinoTextSelectionToolbar(OffsetI anchorAbove, OffsetI anchorBelow, List<WidgetI> children) {
     return CupertinoTextSelectionToolbarCupertinoTextSelectionToolbarBuilder.cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(anchorAbove, anchorBelow, children);
+  }
+
+  public static OffstageOffstageBuilder Offstage() {
+    return OffstageOffstageBuilder.offstageOffstage();
+  }
+
+  public static CupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButtonBuilder CupertinoTextSelectionToolbarButton() {
+    return CupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButtonBuilder.cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton();
+  }
+  public static CupertinoTextSelectionToolbarButtonTextBuilder CupertinoTextSelectionToolbarButton_text() {
+    return CupertinoTextSelectionToolbarButtonTextBuilder.cupertinoTextSelectionToolbarButtonText();
+  }
+
+  public static CupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButtonBuilder CupertinoDesktopTextSelectionToolbarButton() {
+    return CupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButtonBuilder.cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton();
+  }
+  public static CupertinoDesktopTextSelectionToolbarButtonTextBuilder CupertinoDesktopTextSelectionToolbarButton_text() {
+    return CupertinoDesktopTextSelectionToolbarButtonTextBuilder.cupertinoDesktopTextSelectionToolbarButtonText();
   }
 
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}

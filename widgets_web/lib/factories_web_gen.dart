@@ -1257,6 +1257,10 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       reverse: (p['reverse'] as bool?) ?? false,
       children: ((p['children'] as List?) ?? const []).map((e) => decodeEwtWidget(e as Map<String,dynamic>)).toList()),
 
+  'titleTitle': (p) => Title(title: (p['title'] as String?) ?? '',
+      color: decodeEwtNode(p['color'] as Map<String,dynamic>) as Color,
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
   'gridPaperGridPaper': (p) => GridPaper(color: p['color'] == null ? const Color(0x7FC3E8F3) : decodeEwtNode(p['color'] as Map<String,dynamic>) as Color,
       interval: ((p['interval'] as num?)?.toDouble()) ?? 100.0,
       divisions: (p['divisions'] as int?) ?? 2,
@@ -6950,6 +6954,19 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
   'cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar': (p) => CupertinoTextSelectionToolbar(anchorAbove: decodeEwtNode(p['anchorAbove'] as Map<String,dynamic>) as Offset,
       anchorBelow: decodeEwtNode(p['anchorBelow'] as Map<String,dynamic>) as Offset,
       children: ((p['children'] as List?) ?? const []).map((e) => decodeEwtWidget(e as Map<String,dynamic>)).toList()),
+
+  'offstageOffstage': (p) => Offstage(offstage: (p['offstage'] as bool?) ?? true,
+      child: p['child'] == null ? null : decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
+  'cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton': (p) => CupertinoTextSelectionToolbarButton(onPressed: ewtWireCallback(p['onPressed']),
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+  'cupertinoTextSelectionToolbarButtonText': (p) => CupertinoTextSelectionToolbarButton.text(onPressed: ewtWireCallback(p['onPressed']),
+      text: p['text'] as String?),
+
+  'cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton': (p) => CupertinoDesktopTextSelectionToolbarButton(onPressed: ewtWireCallback(p['onPressed']),
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+  'cupertinoDesktopTextSelectionToolbarButtonText': (p) => CupertinoDesktopTextSelectionToolbarButton.text(onPressed: ewtWireCallback(p['onPressed']),
+      text: p['text'] as String?),
 
 
   // SubmenuButton and PopupMenuButton are excluded from auto web decoding

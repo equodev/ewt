@@ -57,7 +57,11 @@ Future<void> main(List<String> args) async {
       generation.processed
           .whereType<ClassElement>()
           .where((c) => !generation.droppedWidgets.contains(c)),
-      (params) => Params.positionalNames(generation.types, params));
+      (params) => Params.positionalNames(generation.types, params),
+      (cls) {
+        final gen = generation.types.getGen(cls);
+        return gen is WidgetGen ? gen.javaGetterNames() : const {};
+      });
   for (final dartClass in widgets.$1) {
     variantsEmitter.emitForWidget(dartClass);
   }

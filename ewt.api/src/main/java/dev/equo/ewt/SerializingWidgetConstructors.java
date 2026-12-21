@@ -3657,6 +3657,17 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int titleTitle(Optional<String> title, Color color, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    title.ifPresent(v -> p.put("title", v));
+    p.put("color", node(color));
+    p.put("child", node(child));
+    record(id, "titleTitle", p);
+    return id;
+  }
+
+  @Override
   public int gridPaperGridPaper(Optional<Color> color, OptionalDouble interval, OptionalInt divisions, OptionalInt subdivisions, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
@@ -13766,6 +13777,54 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     p.put("children", children.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
     if (toolbarBuilder.isPresent()) { p.put("toolbarBuilder", nextCallbackId++); }
     record(id, "cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar", p);
+    return id;
+  }
+
+  @Override
+  public int offstageOffstage(Optional<Boolean> offstage, Optional<Widget> child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    offstage.ifPresent(v -> p.put("offstage", v));
+    child.ifPresent(v -> p.put("child", node(v)));
+    record(id, "offstageOffstage", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton(Optional<Runnable> onPressed, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (onPressed.isPresent()) { int __cb_onPressed = nextCallbackId++; p.put("onPressed", __cb_onPressed); callbacks.put(__cb_onPressed, onPressed.get()); }
+    p.put("child", node(child));
+    record(id, "cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton", p);
+    return id;
+  }
+  @Override
+  public int cupertinoTextSelectionToolbarButtonText(Optional<Runnable> onPressed, Optional<String> text) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (onPressed.isPresent()) { int __cb_onPressed = nextCallbackId++; p.put("onPressed", __cb_onPressed); callbacks.put(__cb_onPressed, onPressed.get()); }
+    text.ifPresent(v -> p.put("text", v));
+    record(id, "cupertinoTextSelectionToolbarButtonText", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(Optional<Runnable> onPressed, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (onPressed.isPresent()) { int __cb_onPressed = nextCallbackId++; p.put("onPressed", __cb_onPressed); callbacks.put(__cb_onPressed, onPressed.get()); }
+    p.put("child", node(child));
+    record(id, "cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton", p);
+    return id;
+  }
+  @Override
+  public int cupertinoDesktopTextSelectionToolbarButtonText(Optional<Runnable> onPressed, Optional<String> text) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (onPressed.isPresent()) { int __cb_onPressed = nextCallbackId++; p.put("onPressed", __cb_onPressed); callbacks.put(__cb_onPressed, onPressed.get()); }
+    text.ifPresent(v -> p.put("text", v));
+    record(id, "cupertinoDesktopTextSelectionToolbarButtonText", p);
     return id;
   }
 
