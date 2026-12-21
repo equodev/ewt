@@ -22,7 +22,10 @@ With `--dry-run`, print the note instead of posting it.
 
 **Local.** The branch is rebased on `origin/main`, committed, and the whole
 native suite ran after the last change (no `EWT_VARIANT_FILTER`; the script
-refuses results older than any tracked file). From the worktree's root:
+refuses results older than any tracked file). Pass `--rerun` to that Gradle
+call: after a commit that touches no test input (docs, snapshots) Gradle
+reports the task up to date and leaves the old results in place. From the
+worktree's root:
 
 ```bash
 python3 .claude/skills/review-widget-mr/scripts/collect_evidence.py --local \
