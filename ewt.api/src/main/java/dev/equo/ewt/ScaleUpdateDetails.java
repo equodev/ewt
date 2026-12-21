@@ -61,7 +61,6 @@ public class ScaleUpdateDetails extends NativeObj.Base implements ScaleUpdateDet
   }
   public int pointerCount() {
     var id = factories.scaleUpdateDetailsPointerCount(this);
-    if (id <= 0) throw new RuntimeException("Failed to call pointerCount");
     return id;
   }
   @Override

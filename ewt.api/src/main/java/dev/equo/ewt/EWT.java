@@ -2480,6 +2480,60 @@ public class EWT {
     return NestedScrollViewNestedScrollViewBuilder.nestedScrollViewNestedScrollView();
   }
 
+  public static AnimatedPhysicalModelAnimatedPhysicalModelBuilder AnimatedPhysicalModel(WidgetI child) {
+    return AnimatedPhysicalModelAnimatedPhysicalModelBuilder.animatedPhysicalModelAnimatedPhysicalModel(child);
+  }
+
+  public static CupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbarBuilder CupertinoDesktopTextSelectionToolbar(OffsetI anchor, List<WidgetI> children) {
+    return CupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbarBuilder.cupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbar(anchor, children);
+  }
+
+  public static CupertinoFocusHaloWithRectBuilder CupertinoFocusHalo_withRect(WidgetI child) {
+    return CupertinoFocusHaloWithRectBuilder.cupertinoFocusHaloWithRect(child);
+  }
+  public static CupertinoFocusHaloWithRRectBuilder CupertinoFocusHalo_withRRect(WidgetI child, BorderRadiusGeometryI borderRadius) {
+    return CupertinoFocusHaloWithRRectBuilder.cupertinoFocusHaloWithRRect(child, borderRadius);
+  }
+  public static CupertinoFocusHaloWithRoundedSuperellipseBuilder CupertinoFocusHalo_withRoundedSuperellipse(WidgetI child, BorderRadiusGeometryI borderRadius) {
+    return CupertinoFocusHaloWithRoundedSuperellipseBuilder.cupertinoFocusHaloWithRoundedSuperellipse(child, borderRadius);
+  }
+
+  public static CupertinoLinearActivityIndicatorCupertinoLinearActivityIndicatorBuilder CupertinoLinearActivityIndicator(double progress) {
+    return CupertinoLinearActivityIndicatorCupertinoLinearActivityIndicatorBuilder.cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator(progress);
+  }
+
+  public static CupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColorBuilder CupertinoPageScaffoldBackgroundColor(WidgetI child, ColorI color) {
+    return CupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColorBuilder.cupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColor(child, color);
+  }
+
+  public static CupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlayBuilder CupertinoPickerDefaultSelectionOverlay() {
+    return CupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlayBuilder.cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay();
+  }
+
+  public static CupertinoUserInterfaceLevelCupertinoUserInterfaceLevelBuilder CupertinoUserInterfaceLevel(CupertinoUserInterfaceLevelData data, WidgetI child) {
+    return CupertinoUserInterfaceLevelCupertinoUserInterfaceLevelBuilder.cupertinoUserInterfaceLevelCupertinoUserInterfaceLevel(data, child);
+  }
+
+  public static DisableWidgetInspectorScopeDisableWidgetInspectorScopeBuilder DisableWidgetInspectorScope(WidgetI child) {
+    return DisableWidgetInspectorScopeDisableWidgetInspectorScopeBuilder.disableWidgetInspectorScopeDisableWidgetInspectorScope(child);
+  }
+
+  public static DragBoundaryDragBoundaryBuilder DragBoundary(WidgetI child) {
+    return DragBoundaryDragBoundaryBuilder.dragBoundaryDragBoundary(child);
+  }
+
+  public static DropdownButtonHideUnderlineDropdownButtonHideUnderlineBuilder DropdownButtonHideUnderline(WidgetI child) {
+    return DropdownButtonHideUnderlineDropdownButtonHideUnderlineBuilder.dropdownButtonHideUnderlineDropdownButtonHideUnderline(child);
+  }
+
+  public static EnableWidgetInspectorScopeEnableWidgetInspectorScopeBuilder EnableWidgetInspectorScope(WidgetI child) {
+    return EnableWidgetInspectorScopeEnableWidgetInspectorScopeBuilder.enableWidgetInspectorScopeEnableWidgetInspectorScope(child);
+  }
+
+  public static FlexibleSpaceBarSettingsFlexibleSpaceBarSettingsBuilder FlexibleSpaceBarSettings(double toolbarOpacity, double minExtent, double maxExtent, double currentExtent, WidgetI child) {
+    return FlexibleSpaceBarSettingsFlexibleSpaceBarSettingsBuilder.flexibleSpaceBarSettingsFlexibleSpaceBarSettings(toolbarOpacity, minExtent, maxExtent, currentExtent, child);
+  }
+
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}
    *  driven by {@code parent}. Web-only; see {@link OffsetAnimation}. */
   public static OffsetAnimation OffsetTween(OffsetI begin, OffsetI end, AnimationI parent) {

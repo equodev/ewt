@@ -18,7 +18,7 @@ extension _DartEmit on WidgetGen {
     } else if (gen.objType().endsWith('ObjSt')) {
       ctx.dartFns.writeln('  return _create${gen.objType()}(w);');
     } else {
-      ctx.dartFns.writeln('  return ${Params.paramValueDtoC(types, paramElement('w', node.returnType))};');
+      ctx.dartFns.writeln('  return ${dartReturnValue(node.returnType)};');
     }
     ctx.dartFns.writeln('}');
   }

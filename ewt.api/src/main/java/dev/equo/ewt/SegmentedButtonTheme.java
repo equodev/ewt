@@ -27,7 +27,8 @@ public class SegmentedButtonTheme extends InheritedTheme implements SegmentedBut
   }
   public static SegmentedButtonThemeData maybeOf(BuildContextI context) {
     int id = factories.segmentedButtonThemeMaybeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget SegmentedButtonThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget SegmentedButtonThemeData");
     return new SegmentedButtonThemeData(id);
   }
   public SegmentedButtonThemeData data() {

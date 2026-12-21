@@ -585,7 +585,7 @@ class WidgetGen implements AGen {
       final retFFM = types.type4FFMRet(ret);
       ctx.javaFile.writeln('    var id = factories.$factoryName(${jParamsCall.names});'); // java-11 split: int handle (or String for niche String-returns)
       if (retFFM == 'int') {
-        ctx.javaFile.writeln('    if (id <= 0) throw new RuntimeException("Failed to call $factory");');
+        writeJavaReturnCheck(ret, 'Failed to call $factory');
       }
       // java-11 split: String-returning factories already yield a Java String (id); skip getString.
       ctx.javaFile.writeln('    return ${retFFM == 'MemorySegment' ? 'id' : types.paramValueFFMtoJ(types, paramElement('id', ret))};');
@@ -631,7 +631,7 @@ class WidgetGen implements AGen {
     } else if (retGen.objType().endsWith('ObjSt')) {
       ctx.dartFns.writeln('  return _create${retGen.objType()}(w);');
     } else {
-      ctx.dartFns.writeln('  return ${Params.paramValueDtoC(types, paramElement('w', ret))};');
+      ctx.dartFns.writeln('  return ${dartReturnValue(ret)};');
     }
     ctx.dartFns.writeln('}');
   }
@@ -658,7 +658,7 @@ class WidgetGen implements AGen {
       ctx.dartFns.writeln('  return _create${gen.objType()}(w);');
     }
     else {
-      ctx.dartFns.writeln('  return ${Params.paramValueDtoC(types, paramElement('w', node.returnType))};');
+      ctx.dartFns.writeln('  return ${dartReturnValue(node.returnType)};');
     }
     ctx.dartFns .writeln('}');
   }
@@ -738,6 +738,43 @@ class WidgetGen implements AGen {
 
 
 
+  /// Emits the check on `id`, the int a factory, static or instance accessor
+  /// returned for a result of type [rt], before it is converted. Only a
+  /// non-nullable handle may reject 0:
+  ///
+  ///  * int: every value is an answer, nothing is left to signal a failure;
+  ///  * bool, enum: 0 is an answer (false, the first constant). A failed call
+  ///    returns `exception` (-1); a null enum returns `nullValue` (-2), sent
+  ///    by [dartReturnValue];
+  ///  * nullable handle: 0 is Dart's null.
+  void writeJavaReturnCheck(DartType rt, String message) {
+    final nullable = rt.nullabilitySuffix == NullabilitySuffix.question;
+    final failed = 'throw new RuntimeException("$message");';
+    if (rt.isDartCoreInt) return;
+    if (rt.isDartCoreBool || rt.element is EnumElement) {
+      if (nullable && rt.element is EnumElement) {
+        ctx.javaFile.writeln('    if (id == -2) return null;');
+      }
+      ctx.javaFile.writeln('    if (id < 0) $failed');
+    } else if (nullable) {
+      ctx.javaFile
+        ..writeln('    if (id == 0) return null;')
+        ..writeln('    if (id < 0) $failed');
+    } else {
+      ctx.javaFile.writeln('    if (id <= 0) $failed');
+    }
+  }
+
+  /// The Dart expression that sends `w`, the result of a static or instance
+  /// method, to C. A nullable enum sends `nullValue` for null: index 0 is its
+  /// first constant, so [writeJavaInstanceBody] could not tell them apart.
+  String dartReturnValue(DartType ret) {
+    if (ret.element is EnumElement && ret.nullabilitySuffix == NullabilitySuffix.question) {
+      return '(w != null) ? w.index : nullValue';
+    }
+    return Params.paramValueDtoC(types, paramElement('w', ret));
+  }
+
   void writeJavaInstanceBody(String factoryName, Params jParams, FunctionTypedElement node) {
     final retType = types.type4FFMRet(node.returnType);
     if (node.returnType is VoidType) {
@@ -746,8 +783,7 @@ class WidgetGen implements AGen {
       ctx.javaFile.writeln('    var id = factories.$factoryName(${jParams.names});'); // java-11 split: int handle
     }
     if (retType == 'int') {
-      ctx.javaFile
-        .writeln('    if (id <= 0) throw new RuntimeException("Failed to created widget ${node.returnType}");');
+      writeJavaReturnCheck(node.returnType, 'Failed to created widget ${node.returnType}');
     }
     if (node.returnType is! VoidType) {
       // java-11 split: String-returning factories already yield a Java String (id); skip getString.

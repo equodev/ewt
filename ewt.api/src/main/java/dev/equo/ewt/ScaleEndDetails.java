@@ -33,7 +33,6 @@ public class ScaleEndDetails extends NativeObj.Base implements ScaleEndDetailsI 
   }
   public int pointerCount() {
     var id = factories.scaleEndDetailsPointerCount(this);
-    if (id <= 0) throw new RuntimeException("Failed to call pointerCount");
     return id;
   }
   @Override

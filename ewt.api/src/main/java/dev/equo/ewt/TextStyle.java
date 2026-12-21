@@ -43,7 +43,8 @@ public class TextStyle extends NativeObj.Base implements TextStyleI {
     int id = factories.textStyleLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget TextStyle");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget TextStyle");
     return new TextStyle(id);
   }
   public boolean inherit() {

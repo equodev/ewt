@@ -22,7 +22,8 @@ public class ActionIconTheme extends InheritedTheme implements ActionIconThemeI 
   }
   public static ActionIconThemeData of(BuildContextI context) {
     int id = factories.actionIconThemeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget ActionIconThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget ActionIconThemeData");
     return new ActionIconThemeData(id);
   }
   public ActionIconThemeData data() {

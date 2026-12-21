@@ -38,7 +38,8 @@ public class ProgressIndicatorThemeData extends NativeObj.Base implements Progre
     int id = factories.progressIndicatorThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget ProgressIndicatorThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget ProgressIndicatorThemeData");
     return new ProgressIndicatorThemeData(id);
   }
   public Color color() {

@@ -23,7 +23,8 @@ public class FilledButtonThemeData extends NativeObj.Base implements FilledButto
     int id = factories.filledButtonThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget FilledButtonThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget FilledButtonThemeData");
     return new FilledButtonThemeData(id);
   }
   @Override

@@ -27,7 +27,8 @@ public class DropdownMenuTheme extends InheritedTheme implements DropdownMenuThe
   }
   public static DropdownMenuThemeData maybeOf(BuildContextI context) {
     int id = factories.dropdownMenuThemeMaybeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget DropdownMenuThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget DropdownMenuThemeData");
     return new DropdownMenuThemeData(id);
   }
   public DropdownMenuThemeData data() {

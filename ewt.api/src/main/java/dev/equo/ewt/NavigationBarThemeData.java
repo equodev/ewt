@@ -34,7 +34,8 @@ public class NavigationBarThemeData extends NativeObj.Base implements Navigation
     int id = factories.navigationBarThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget NavigationBarThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget NavigationBarThemeData");
     return new NavigationBarThemeData(id);
   }
   public double height() {

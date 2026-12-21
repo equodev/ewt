@@ -2907,7 +2907,7 @@ int directionalityOf(DartDartObj context) {
 }
 int directionalityMaybeOf(DartDartObj context) {
   final w = Directionality.maybeOf(_widgetsMap[context]! as BuildContext);
-  return (w != null) ? w!.index : 0;
+  return (w != null) ? w.index : nullValue;
 }
 DirectionalityObjSt _createDirectionalityObjSt(Directionality? w) {
   final DirectionalityObjSt stObj = ffi.Struct.create();
@@ -9397,7 +9397,7 @@ int themeBrightnessOf(DartDartObj context) {
 }
 int themeMaybeBrightnessOf(DartDartObj context) {
   final w = Theme.maybeBrightnessOf(_widgetsMap[context]! as BuildContext);
-  return (w != null) ? w!.index : 0;
+  return (w != null) ? w.index : nullValue;
 }
 ThemeObjSt _createThemeObjSt(Theme? w) {
   final ThemeObjSt stObj = ffi.Struct.create();
@@ -17289,6 +17289,254 @@ NestedScrollViewObjSt _createNestedScrollViewObjSt(NestedScrollView? w) {
   return stObj;
 }
 
+void _setupAnimatedPhysicalModel(WidgetFactories f) {
+  f.animatedPhysicalModel.animatedPhysicalModel = ffi.Pointer.fromFunction(animatedPhysicalModelAnimatedPhysicalModel);
+}
+AnimatedPhysicalModelObjSt animatedPhysicalModelAnimatedPhysicalModel(DartDartObj child, ffi.Pointer<ffi.Int> shape, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<DartObj> borderRadius, ffi.Pointer<ffi.Double> elevation, DartDartObj color, ffi.Pointer<ffi.Int> animateColor, DartDartObj shadowColor, ffi.Pointer<ffi.Int> animateShadowColor, ffi.Pointer<DartObj> curve, DartDartObj duration, ffi.Pointer<VoidCallbackFFI> onEnd) {
+  final w = AnimatedPhysicalModel(child: _widgetsMap[child]! as Widget,
+      shape: shape.enumOr(BoxShape.values, BoxShape.rectangle),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.none),
+      borderRadius: borderRadius.objOrNul(),
+      elevation: elevation.doubleOr(0.0),
+      color: _widgetsMap[color]! as Color,
+      animateColor: animateColor.boolOr(true),
+      shadowColor: _widgetsMap[shadowColor]! as Color,
+      animateShadowColor: animateShadowColor.boolOr(true),
+      curve: curve.objOr(Curves.linear),
+      duration: _widgetsMap[duration]! as Duration,
+      onEnd: onEnd.toVoidCallbackFn());
+  return _createAnimatedPhysicalModelObjSt(w);
+}
+AnimatedPhysicalModelObjSt _createAnimatedPhysicalModelObjSt(AnimatedPhysicalModel? w) {
+  final AnimatedPhysicalModelObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.shape = w.shape.index;
+  stObj.clipBehavior = w.clipBehavior.index;
+  stObj.borderRadius = _createBorderRadiusObjSt(w.borderRadius);
+  stObj.elevation = w.elevation;
+  stObj.color = _addWidget(w.color);
+  stObj.animateColor = w.animateColor.toInt();
+  stObj.shadowColor = _addWidget(w.shadowColor);
+  stObj.animateShadowColor = w.animateShadowColor.toInt();
+  return stObj;
+}
+
+void _setupCupertinoDesktopTextSelectionToolbar(WidgetFactories f) {
+  f.cupertinoDesktopTextSelectionToolbar.cupertinoDesktopTextSelectionToolbar = ffi.Pointer.fromFunction(cupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbar);
+}
+CupertinoDesktopTextSelectionToolbarObjSt cupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbar(DartDartObj anchor, ArrayC children) {
+  final w = CupertinoDesktopTextSelectionToolbar(anchor: _widgetsMap[anchor]! as Offset,
+      children: children.listOrEmpty());
+  return _createCupertinoDesktopTextSelectionToolbarObjSt(w);
+}
+CupertinoDesktopTextSelectionToolbarObjSt _createCupertinoDesktopTextSelectionToolbarObjSt(CupertinoDesktopTextSelectionToolbar? w) {
+  final CupertinoDesktopTextSelectionToolbarObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.anchor = _addWidget(w.anchor);
+  return stObj;
+}
+
+void _setupCupertinoFocusHalo(WidgetFactories f) {
+  f.cupertinoFocusHalo.withRect = ffi.Pointer.fromFunction(cupertinoFocusHaloWithRect);
+  f.cupertinoFocusHalo.withRRect = ffi.Pointer.fromFunction(cupertinoFocusHaloWithRRect);
+  f.cupertinoFocusHalo.withRoundedSuperellipse = ffi.Pointer.fromFunction(cupertinoFocusHaloWithRoundedSuperellipse);
+}
+CupertinoFocusHaloObjSt cupertinoFocusHaloWithRect(DartDartObj child) {
+  final w = CupertinoFocusHalo.withRect(child: _widgetsMap[child]! as Widget);
+  return _createCupertinoFocusHaloObjSt(w);
+}
+CupertinoFocusHaloObjSt cupertinoFocusHaloWithRRect(DartDartObj child, DartDartObj borderRadius) {
+  final w = CupertinoFocusHalo.withRRect(child: _widgetsMap[child]! as Widget,
+      borderRadius: _widgetsMap[borderRadius]! as BorderRadiusGeometry);
+  return _createCupertinoFocusHaloObjSt(w);
+}
+CupertinoFocusHaloObjSt cupertinoFocusHaloWithRoundedSuperellipse(DartDartObj child, DartDartObj borderRadius) {
+  final w = CupertinoFocusHalo.withRoundedSuperellipse(child: _widgetsMap[child]! as Widget,
+      borderRadius: _widgetsMap[borderRadius]! as BorderRadiusGeometry);
+  return _createCupertinoFocusHaloObjSt(w);
+}
+CupertinoFocusHaloObjSt _createCupertinoFocusHaloObjSt(CupertinoFocusHalo? w) {
+  final CupertinoFocusHaloObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupCupertinoLinearActivityIndicator(WidgetFactories f) {
+  f.cupertinoLinearActivityIndicator.cupertinoLinearActivityIndicator = ffi.Pointer.fromFunction(cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator);
+}
+CupertinoLinearActivityIndicatorObjSt cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator(double progress, ffi.Pointer<ffi.Double> height, ffi.Pointer<DartObj> color) {
+  final w = CupertinoLinearActivityIndicator(progress: progress,
+      height: height.doubleOr(4.5),
+      color: color.objOrNul());
+  return _createCupertinoLinearActivityIndicatorObjSt(w);
+}
+CupertinoLinearActivityIndicatorObjSt _createCupertinoLinearActivityIndicatorObjSt(CupertinoLinearActivityIndicator? w) {
+  final CupertinoLinearActivityIndicatorObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.progress = w.progress;
+  stObj.height = w.height;
+  stObj.color = _addWidget(w.color);
+  return stObj;
+}
+
+void _setupCupertinoPageScaffoldBackgroundColor(WidgetFactories f) {
+  f.cupertinoPageScaffoldBackgroundColor.cupertinoPageScaffoldBackgroundColor = ffi.Pointer.fromFunction(cupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColor);
+  f.cupertinoPageScaffoldBackgroundColor.maybeOf = ffi.Pointer.fromFunction(cupertinoPageScaffoldBackgroundColorMaybeOf, exception);
+}
+CupertinoPageScaffoldBackgroundColorObjSt cupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColor(DartDartObj child, DartDartObj color) {
+  final w = CupertinoPageScaffoldBackgroundColor(child: _widgetsMap[child]! as Widget,
+      color: _widgetsMap[color]! as Color);
+  return _createCupertinoPageScaffoldBackgroundColorObjSt(w);
+}
+int cupertinoPageScaffoldBackgroundColorMaybeOf(DartDartObj context) {
+  final w = CupertinoPageScaffoldBackgroundColor.maybeOf(_widgetsMap[context]! as BuildContext);
+  return _addWidget(w);
+}
+CupertinoPageScaffoldBackgroundColorObjSt _createCupertinoPageScaffoldBackgroundColorObjSt(CupertinoPageScaffoldBackgroundColor? w) {
+  final CupertinoPageScaffoldBackgroundColorObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.color = _addWidget(w.color);
+  return stObj;
+}
+
+void _setupCupertinoPickerDefaultSelectionOverlay(WidgetFactories f) {
+  f.cupertinoPickerDefaultSelectionOverlay.cupertinoPickerDefaultSelectionOverlay = ffi.Pointer.fromFunction(cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay);
+}
+CupertinoPickerDefaultSelectionOverlayObjSt cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay(ffi.Pointer<DartObj> background, ffi.Pointer<ffi.Int> capStartEdge, ffi.Pointer<ffi.Int> capEndEdge) {
+  final w = CupertinoPickerDefaultSelectionOverlay(background: background.objOr(CupertinoColors.tertiarySystemFill),
+      capStartEdge: capStartEdge.boolOr(true),
+      capEndEdge: capEndEdge.boolOr(true));
+  return _createCupertinoPickerDefaultSelectionOverlayObjSt(w);
+}
+CupertinoPickerDefaultSelectionOverlayObjSt _createCupertinoPickerDefaultSelectionOverlayObjSt(CupertinoPickerDefaultSelectionOverlay? w) {
+  final CupertinoPickerDefaultSelectionOverlayObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.capStartEdge = w.capStartEdge.toInt();
+  stObj.capEndEdge = w.capEndEdge.toInt();
+  stObj.background = _addWidget(w.background);
+  return stObj;
+}
+
+void _setupCupertinoUserInterfaceLevel(WidgetFactories f) {
+  f.cupertinoUserInterfaceLevel.cupertinoUserInterfaceLevel = ffi.Pointer.fromFunction(cupertinoUserInterfaceLevelCupertinoUserInterfaceLevel);
+  f.cupertinoUserInterfaceLevel.of = ffi.Pointer.fromFunction(cupertinoUserInterfaceLevelOf, exception);
+  f.cupertinoUserInterfaceLevel.maybeOf = ffi.Pointer.fromFunction(cupertinoUserInterfaceLevelMaybeOf, exception);
+}
+CupertinoUserInterfaceLevelObjSt cupertinoUserInterfaceLevelCupertinoUserInterfaceLevel(int data, DartDartObj child) {
+  final w = CupertinoUserInterfaceLevel(data: CupertinoUserInterfaceLevelData.values[data],
+      child: _widgetsMap[child]! as Widget);
+  return _createCupertinoUserInterfaceLevelObjSt(w);
+}
+int cupertinoUserInterfaceLevelOf(DartDartObj context) {
+  final w = CupertinoUserInterfaceLevel.of(_widgetsMap[context]! as BuildContext);
+  return w.index;
+}
+int cupertinoUserInterfaceLevelMaybeOf(DartDartObj context) {
+  final w = CupertinoUserInterfaceLevel.maybeOf(_widgetsMap[context]! as BuildContext);
+  return (w != null) ? w.index : nullValue;
+}
+CupertinoUserInterfaceLevelObjSt _createCupertinoUserInterfaceLevelObjSt(CupertinoUserInterfaceLevel? w) {
+  final CupertinoUserInterfaceLevelObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  return stObj;
+}
+
+void _setupDisableWidgetInspectorScope(WidgetFactories f) {
+  f.disableWidgetInspectorScope.disableWidgetInspectorScope = ffi.Pointer.fromFunction(disableWidgetInspectorScopeDisableWidgetInspectorScope);
+}
+DisableWidgetInspectorScopeObjSt disableWidgetInspectorScopeDisableWidgetInspectorScope(DartDartObj child) {
+  final w = DisableWidgetInspectorScope(child: _widgetsMap[child]! as Widget);
+  return _createDisableWidgetInspectorScopeObjSt(w);
+}
+DisableWidgetInspectorScopeObjSt _createDisableWidgetInspectorScopeObjSt(DisableWidgetInspectorScope? w) {
+  final DisableWidgetInspectorScopeObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  return stObj;
+}
+
+void _setupDragBoundary(WidgetFactories f) {
+  f.dragBoundary.dragBoundary = ffi.Pointer.fromFunction(dragBoundaryDragBoundary);
+}
+DragBoundaryObjSt dragBoundaryDragBoundary(DartDartObj child) {
+  final w = DragBoundary(child: _widgetsMap[child]! as Widget);
+  return _createDragBoundaryObjSt(w);
+}
+DragBoundaryObjSt _createDragBoundaryObjSt(DragBoundary? w) {
+  final DragBoundaryObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  return stObj;
+}
+
+void _setupDropdownButtonHideUnderline(WidgetFactories f) {
+  f.dropdownButtonHideUnderline.dropdownButtonHideUnderline = ffi.Pointer.fromFunction(dropdownButtonHideUnderlineDropdownButtonHideUnderline);
+  f.dropdownButtonHideUnderline.at = ffi.Pointer.fromFunction(dropdownButtonHideUnderlineAt, exception);
+}
+DropdownButtonHideUnderlineObjSt dropdownButtonHideUnderlineDropdownButtonHideUnderline(DartDartObj child) {
+  final w = DropdownButtonHideUnderline(child: _widgetsMap[child]! as Widget);
+  return _createDropdownButtonHideUnderlineObjSt(w);
+}
+int dropdownButtonHideUnderlineAt(DartDartObj context) {
+  final w = DropdownButtonHideUnderline.at(_widgetsMap[context]! as BuildContext);
+  return w.toInt();
+}
+DropdownButtonHideUnderlineObjSt _createDropdownButtonHideUnderlineObjSt(DropdownButtonHideUnderline? w) {
+  final DropdownButtonHideUnderlineObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  return stObj;
+}
+
+void _setupEnableWidgetInspectorScope(WidgetFactories f) {
+  f.enableWidgetInspectorScope.enableWidgetInspectorScope = ffi.Pointer.fromFunction(enableWidgetInspectorScopeEnableWidgetInspectorScope);
+}
+EnableWidgetInspectorScopeObjSt enableWidgetInspectorScopeEnableWidgetInspectorScope(DartDartObj child) {
+  final w = EnableWidgetInspectorScope(child: _widgetsMap[child]! as Widget);
+  return _createEnableWidgetInspectorScopeObjSt(w);
+}
+EnableWidgetInspectorScopeObjSt _createEnableWidgetInspectorScopeObjSt(EnableWidgetInspectorScope? w) {
+  final EnableWidgetInspectorScopeObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  return stObj;
+}
+
+void _setupFlexibleSpaceBarSettings(WidgetFactories f) {
+  f.flexibleSpaceBarSettings.flexibleSpaceBarSettings = ffi.Pointer.fromFunction(flexibleSpaceBarSettingsFlexibleSpaceBarSettings);
+}
+FlexibleSpaceBarSettingsObjSt flexibleSpaceBarSettingsFlexibleSpaceBarSettings(double toolbarOpacity, double minExtent, double maxExtent, double currentExtent, DartDartObj child, ffi.Pointer<ffi.Int> isScrolledUnder, ffi.Pointer<ffi.Int> hasLeading) {
+  final w = FlexibleSpaceBarSettings(toolbarOpacity: toolbarOpacity,
+      minExtent: minExtent,
+      maxExtent: maxExtent,
+      currentExtent: currentExtent,
+      child: _widgetsMap[child]! as Widget,
+      isScrolledUnder: isScrolledUnder.boolOrNul(),
+      hasLeading: hasLeading.boolOrNul());
+  return _createFlexibleSpaceBarSettingsObjSt(w);
+}
+FlexibleSpaceBarSettingsObjSt _createFlexibleSpaceBarSettingsObjSt(FlexibleSpaceBarSettings? w) {
+  final FlexibleSpaceBarSettingsObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.toolbarOpacity = w.toolbarOpacity;
+  stObj.minExtent = w.minExtent;
+  stObj.maxExtent = w.maxExtent;
+  stObj.currentExtent = w.currentExtent;
+  stObj.isScrolledUnder = (w.isScrolledUnder != null) ? w.isScrolledUnder!.toInt() : 0;
+  stObj.hasLeading = (w.hasLeading != null) ? w.hasLeading!.toInt() : 0;
+  return stObj;
+}
+
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -17850,6 +18098,18 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupToggleButtonsThemeData(f);
   _setupTextSelectionThemeData(f);
   _setupButtonThemeData(f);
+  _setupAnimatedPhysicalModel(f);
+  _setupCupertinoDesktopTextSelectionToolbar(f);
+  _setupCupertinoFocusHalo(f);
+  _setupCupertinoLinearActivityIndicator(f);
+  _setupCupertinoPageScaffoldBackgroundColor(f);
+  _setupCupertinoPickerDefaultSelectionOverlay(f);
+  _setupCupertinoUserInterfaceLevel(f);
+  _setupDisableWidgetInspectorScope(f);
+  _setupDragBoundary(f);
+  _setupDropdownButtonHideUnderline(f);
+  _setupEnableWidgetInspectorScope(f);
+  _setupFlexibleSpaceBarSettings(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);

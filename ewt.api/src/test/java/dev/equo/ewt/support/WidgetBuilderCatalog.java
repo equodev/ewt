@@ -441,7 +441,41 @@ public final class WidgetBuilderCatalog {
         w("cupertinoContextMenuAction",
             () -> CupertinoContextMenuAction(Text("x").build()).build()),
         w("cupertinoExpansionTile",
-            () -> CupertinoExpansionTile(Text("title").build(), SizedBox().build()).build())
+            () -> CupertinoExpansionTile(Text("title").build(), SizedBox().build()).build()),
+        w("animatedPhysicalModel",
+            () -> AnimatedPhysicalModel(SizedBox().build())
+                .color(Color(0xff0000ff).build()).shadowColor(Color(0xff000000).build())
+                .duration(Duration().milliseconds(200).build()).build()),
+        w("cupertinoDesktopTextSelectionToolbar",
+            () -> CupertinoDesktopTextSelectionToolbar(Offset.zero(), List.of(SizedBox().build()))
+                .build()),
+        w("cupertinoFocusHalo_withRect",
+            () -> CupertinoFocusHalo_withRect(SizedBox().build()).build()),
+        w("cupertinoFocusHalo_withRRect",
+            () -> CupertinoFocusHalo_withRRect(SizedBox().build(),
+                BorderRadius_all(Radius_circular(8.0).build()).build()).build()),
+        w("cupertinoFocusHalo_withRoundedSuperellipse",
+            () -> CupertinoFocusHalo_withRoundedSuperellipse(SizedBox().build(),
+                BorderRadius_all(Radius_circular(8.0).build()).build()).build()),
+        w("cupertinoLinearActivityIndicator",
+            () -> CupertinoLinearActivityIndicator(0.5).build()),
+        w("cupertinoPageScaffoldBackgroundColor",
+            () -> CupertinoPageScaffoldBackgroundColor(SizedBox().build(),
+                Color(0xff0000ff).build()).build()),
+        w("cupertinoPickerDefaultSelectionOverlay",
+            () -> CupertinoPickerDefaultSelectionOverlay().build()),
+        w("cupertinoUserInterfaceLevel",
+            () -> CupertinoUserInterfaceLevel(CupertinoUserInterfaceLevelData.base,
+                SizedBox().build()).build()),
+        w("disableWidgetInspectorScope",
+            () -> DisableWidgetInspectorScope(SizedBox().build()).build()),
+        w("dragBoundary", () -> DragBoundary(SizedBox().build()).build()),
+        w("dropdownButtonHideUnderline",
+            () -> DropdownButtonHideUnderline(SizedBox().build()).build()),
+        w("enableWidgetInspectorScope",
+            () -> EnableWidgetInspectorScope(SizedBox().build()).build()),
+        w("flexibleSpaceBarSettings",
+            () -> FlexibleSpaceBarSettings(1.0, 56.0, 200.0, 100.0, SizedBox().build()).build())
     );
   }
 

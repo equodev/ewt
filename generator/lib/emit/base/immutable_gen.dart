@@ -42,10 +42,9 @@ class ImmutableGen extends ObjStGen {
         .writeln('    factories.$factoryName(${jParams.names});');
     } else {
       // Factory returns a foreign-free int id (see type4FFMRet); build via the int ctor.
+      ctx.javaFile.writeln('    int id = factories.$factoryName(${jParams.names});');
+      writeJavaReturnCheck(node.returnType, 'Failed to created widget $widgetClass');
       ctx.javaFile
-        ..writeln('    int id = factories.$factoryName(${jParams.names});')
-        ..writeln(
-            '    if (id <= 0) throw new RuntimeException("Failed to created widget $widgetClass");')
         ..writeln(
             '    return new ${types.type4J(node.returnType)}(id);');
     }

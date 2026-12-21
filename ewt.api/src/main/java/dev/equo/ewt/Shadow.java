@@ -29,7 +29,8 @@ public class Shadow extends NativeObj.Base implements ShadowI {
     var id = factories.shadowLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget Shadow?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget Shadow?");
     return new Shadow(id);
   }
   private static int _kColorDefault() {

@@ -27,12 +27,13 @@ public class Theme extends StatelessWidget implements ThemeI {
   }
   public static Brightness brightnessOf(BuildContextI context) {
     var id = factories.themeBrightnessOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget Brightness");
+    if (id < 0) throw new RuntimeException("Failed to created widget Brightness");
     return Brightness.values()[id];
   }
   public static Brightness maybeBrightnessOf(BuildContextI context) {
     var id = factories.themeMaybeBrightnessOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget Brightness?");
+    if (id == -2) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget Brightness?");
     return Brightness.values()[id];
   }
   public ThemeData data() {

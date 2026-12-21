@@ -35,7 +35,8 @@ public class Offset extends OffsetBase implements OffsetI {
     var id = factories.offsetLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget Offset?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget Offset?");
     return new Offset(id);
   }
   public double dx() {

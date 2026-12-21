@@ -27,7 +27,8 @@ public class DatePickerTheme extends InheritedTheme implements DatePickerThemeI 
   }
   public static DatePickerThemeData maybeOf(BuildContextI context) {
     int id = factories.datePickerThemeMaybeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget DatePickerThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget DatePickerThemeData");
     return new DatePickerThemeData(id);
   }
   public static DatePickerThemeData defaults(BuildContextI context) {

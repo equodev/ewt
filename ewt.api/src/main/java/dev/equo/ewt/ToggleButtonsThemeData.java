@@ -37,7 +37,8 @@ public class ToggleButtonsThemeData extends NativeObj.Base implements ToggleButt
     int id = factories.toggleButtonsThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget ToggleButtonsThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget ToggleButtonsThemeData");
     return new ToggleButtonsThemeData(id);
   }
   public TextStyle textStyle() {

@@ -37,7 +37,8 @@ public class TooltipThemeData extends NativeObj.Base implements TooltipThemeData
     int id = factories.tooltipThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget TooltipThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget TooltipThemeData");
     return new TooltipThemeData(id);
   }
   public double height() {

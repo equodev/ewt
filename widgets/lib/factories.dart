@@ -49,6 +49,8 @@ part 'type_registry_helpers.dart';
 
 final ffi.Pointer<WidgetFactories> factories = _setupFactories();
 const exception = -1;
+// A null enum returned by a static accessor: index 0 is its first constant.
+const nullValue = -2;
 const exceptionDouble = -1.0;
 Map<int, Object> _widgetsMap = {};
 // Identity-keyed reverse map so _addWidget can dedup by reference: the same

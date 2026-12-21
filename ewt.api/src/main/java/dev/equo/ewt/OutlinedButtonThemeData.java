@@ -23,7 +23,8 @@ public class OutlinedButtonThemeData extends NativeObj.Base implements OutlinedB
     int id = factories.outlinedButtonThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget OutlinedButtonThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget OutlinedButtonThemeData");
     return new OutlinedButtonThemeData(id);
   }
   @Override

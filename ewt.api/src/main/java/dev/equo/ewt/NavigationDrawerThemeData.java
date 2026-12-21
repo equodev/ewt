@@ -31,7 +31,8 @@ public class NavigationDrawerThemeData extends NativeObj.Base implements Navigat
     int id = factories.navigationDrawerThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget NavigationDrawerThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget NavigationDrawerThemeData");
     return new NavigationDrawerThemeData(id);
   }
   public double tileHeight() {

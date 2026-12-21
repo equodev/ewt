@@ -35,7 +35,8 @@ public class SearchViewThemeData extends NativeObj.Base implements SearchViewThe
     int id = factories.searchViewThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget SearchViewThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget SearchViewThemeData");
     return new SearchViewThemeData(id);
   }
   public Color backgroundColor() {

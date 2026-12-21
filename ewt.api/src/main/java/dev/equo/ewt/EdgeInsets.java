@@ -57,7 +57,8 @@ public class EdgeInsets extends EdgeInsetsGeometry implements EdgeInsetsI {
     int id = factories.edgeInsetsLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget EdgeInsets");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget EdgeInsets");
     return new EdgeInsets(id);
   }
   public double left() {

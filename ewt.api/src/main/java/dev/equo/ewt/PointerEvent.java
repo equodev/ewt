@@ -19,17 +19,15 @@ public abstract class PointerEvent extends NativeObj.Base implements PointerEven
   }
   public int pointer() {
     var id = factories.pointerEventPointer(this);
-    if (id <= 0) throw new RuntimeException("Failed to call pointer");
     return id;
   }
   public int buttons() {
     var id = factories.pointerEventButtons(this);
-    if (id <= 0) throw new RuntimeException("Failed to call buttons");
     return id;
   }
   public boolean down() {
     var id = factories.pointerEventDown(this);
-    if (id <= 0) throw new RuntimeException("Failed to call down");
+    if (id < 0) throw new RuntimeException("Failed to call down");
     return intToBool(id);
   }
   public double pressure() {

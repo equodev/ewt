@@ -22,7 +22,7 @@ public class PrimaryScrollController extends InheritedWidget implements PrimaryS
   public static boolean shouldInherit(BuildContextI context, Axis scrollDirection) {
     var id = factories.primaryScrollControllerShouldInherit(context.build(),
       scrollDirection);
-    if (id <= 0) throw new RuntimeException("Failed to created widget bool");
+    if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public Axis scrollDirection() {
