@@ -2465,6 +2465,10 @@ typedef struct {
     FlexibleSpaceBarSettingsObjSt (*flexibleSpaceBarSettings)(double toolbarOpacity, double minExtent, double maxExtent, double currentExtent, DartObj child, int* isScrolledUnder, int* hasLeading);
   } flexibleSpaceBarSettings;
 
+  struct DeviceOrientationBuilderSt {
+    DeviceOrientationBuilderObjSt (*deviceOrientationBuilder)(OrientationWidgetBuilderFFI builder);
+  } deviceOrientationBuilder;
+
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);
   } subState;

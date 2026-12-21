@@ -12548,6 +12548,10 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("FlexibleSpaceBarSettings_readBack_hasLeading read-back requires FFM/java22");
   }
 
+  default int deviceOrientationBuilderDeviceOrientationBuilder(BiFunction<BuildContext, Orientation, Widget> builder) {
+    throw new UnsupportedOperationException("deviceOrientationBuilderDeviceOrientationBuilder has no default (FFM/comm impl required)");
+  }
+
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     throw new UnsupportedOperationException("subStateSubState has no default (FFM/comm impl required)");
   }

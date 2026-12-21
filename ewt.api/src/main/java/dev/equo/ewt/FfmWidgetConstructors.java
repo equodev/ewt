@@ -22862,6 +22862,12 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return intToBool(FlexibleSpaceBarSettingsObjSt.hasLeading(st));
   }
 
+  public int deviceOrientationBuilderDeviceOrientationBuilder(BiFunction<BuildContext, Orientation, Widget> builder) {
+    var st = WidgetFactories.deviceOrientationBuilder(factories);
+    var fn = WidgetFactories.DeviceOrientationBuilderSt.deviceOrientationBuilder(st);
+    return retain(WidgetFactories.DeviceOrientationBuilderSt.deviceOrientationBuilder.invoke(fn, arena, ptrOrientationWidgetBuilderFn(builder)), DeviceOrientationBuilderObjSt::id);
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);

@@ -475,7 +475,9 @@ public final class WidgetBuilderCatalog {
         w("enableWidgetInspectorScope",
             () -> EnableWidgetInspectorScope(SizedBox().build()).build()),
         w("flexibleSpaceBarSettings",
-            () -> FlexibleSpaceBarSettings(1.0, 56.0, 200.0, 100.0, SizedBox().build()).build())
+            () -> FlexibleSpaceBarSettings(1.0, 56.0, 200.0, 100.0, SizedBox().build()).build()),
+        w("deviceOrientationBuilder",
+            () -> DeviceOrientationBuilder((ctx, o) -> SizedBox().build()).build())
     );
   }
 

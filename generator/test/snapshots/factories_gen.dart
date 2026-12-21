@@ -17537,6 +17537,20 @@ FlexibleSpaceBarSettingsObjSt _createFlexibleSpaceBarSettingsObjSt(FlexibleSpace
   return stObj;
 }
 
+void _setupDeviceOrientationBuilder(WidgetFactories f) {
+  f.deviceOrientationBuilder.deviceOrientationBuilder = ffi.Pointer.fromFunction(deviceOrientationBuilderDeviceOrientationBuilder);
+}
+DeviceOrientationBuilderObjSt deviceOrientationBuilderDeviceOrientationBuilder(OrientationWidgetBuilderFFI builder) {
+  final w = DeviceOrientationBuilder(builder: builder.toOrientationWidgetBuilderFn());
+  return _createDeviceOrientationBuilderObjSt(w);
+}
+DeviceOrientationBuilderObjSt _createDeviceOrientationBuilderObjSt(DeviceOrientationBuilder? w) {
+  final DeviceOrientationBuilderObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  return stObj;
+}
+
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -18110,6 +18124,7 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupDropdownButtonHideUnderline(f);
   _setupEnableWidgetInspectorScope(f);
   _setupFlexibleSpaceBarSettings(f);
+  _setupDeviceOrientationBuilder(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);

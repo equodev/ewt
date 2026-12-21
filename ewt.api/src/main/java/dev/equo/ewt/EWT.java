@@ -2534,6 +2534,10 @@ public class EWT {
     return FlexibleSpaceBarSettingsFlexibleSpaceBarSettingsBuilder.flexibleSpaceBarSettingsFlexibleSpaceBarSettings(toolbarOpacity, minExtent, maxExtent, currentExtent, child);
   }
 
+  public static DeviceOrientationBuilderDeviceOrientationBuilderBuilder DeviceOrientationBuilder(BiFunction<BuildContext, Orientation, Widget> builder) {
+    return DeviceOrientationBuilderDeviceOrientationBuilderBuilder.deviceOrientationBuilderDeviceOrientationBuilder(builder);
+  }
+
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}
    *  driven by {@code parent}. Web-only; see {@link OffsetAnimation}. */
   public static OffsetAnimation OffsetTween(OffsetI begin, OffsetI end, AnimationI parent) {

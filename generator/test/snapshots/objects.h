@@ -4697,6 +4697,9 @@ typedef struct {
 } FlexibleSpaceBarSettingsObjSt;
 typedef struct {
   int id;
+} DeviceOrientationBuilderObjSt;
+typedef struct {
+  int id;
   DartObj (*context)(void);
   int (*mounted)(void);
   void (*setState)(VoidCallbackFFI fn);

@@ -667,6 +667,7 @@ w.DragBoundary? dragBoundary;
 m.DropdownButtonHideUnderline? dropdownButtonHideUnderline;
 w.EnableWidgetInspectorScope? enableWidgetInspectorScope;
 m.FlexibleSpaceBarSettings? flexibleSpaceBarSettings;
+w.DeviceOrientationBuilder? deviceOrientationBuilder;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;
