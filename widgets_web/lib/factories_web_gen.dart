@@ -6772,6 +6772,26 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
   'performanceOverlayPerformanceOverlay': (p) => PerformanceOverlay(optionsMask: (p['optionsMask'] as int?) ?? 0),
   'performanceOverlayAllEnabled': (p) => PerformanceOverlay.allEnabled(),
 
+  'popScopePopScope': (p) => PopScope(child: decodeEwtWidget(p['child'] as Map<String,dynamic>),
+      canPop: (p['canPop'] as bool?) ?? true,
+      onPopInvokedWithResult: p['onPopInvokedWithResult'] == null ? null : ([Object? a, Object? b, Object? c]) {},
+      onPopInvoked: ewtWireValueCallback(p['onPopInvoked'])),
+
+  'selectionContainerDisabled': (p) => SelectionContainer.disabled(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
+  'sensitiveContentSensitiveContent': (p) => SensitiveContent(sensitivity: ContentSensitivity.values[p['sensitivity'] as int],
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
+  'shortcutRegistrarShortcutRegistrar': (p) => ShortcutRegistrar(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
+  'stretchEffectStretchEffect': (p) => StretchEffect(stretchStrength: ((p['stretchStrength'] as num?)?.toDouble()) ?? 0.0,
+      axis: Axis.values[p['axis'] as int],
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
+  'tooltipVisibilityTooltipVisibility': (p) => TooltipVisibility(visible: p['visible'] as bool,
+      child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+  'tooltipVisibilityOf': (p) => TooltipVisibility.of(ewtActiveBuildContext!),
+
 
   // SubmenuButton and PopupMenuButton are excluded from auto web decoding
   // (MenuController + itemBuilder returns a value); hand-maintained here.

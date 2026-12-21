@@ -17686,6 +17686,113 @@ PerformanceOverlayObjSt _createPerformanceOverlayObjSt(PerformanceOverlay? w) {
   return stObj;
 }
 
+void _setupPopScope(WidgetFactories f) {
+  f.popScope.popScope = ffi.Pointer.fromFunction(popScopePopScope);
+}
+PopScopeObjSt popScopePopScope(DartDartObj child, ffi.Pointer<ffi.Int> canPop, ffi.Pointer<PopInvokedWithResultCallbackForTFFI> onPopInvokedWithResult, ffi.Pointer<PopInvokedCallbackFFI> onPopInvoked) {
+  final w = PopScope(child: _widgetsMap[child]! as Widget,
+      canPop: canPop.boolOr(true),
+      onPopInvokedWithResult: onPopInvokedWithResult.toPopInvokedWithResultCallbackForTFn(),
+      onPopInvoked: onPopInvoked.toPopInvokedCallbackFn());
+  return _createPopScopeObjSt(w);
+}
+PopScopeObjSt _createPopScopeObjSt(PopScope? w) {
+  final PopScopeObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.canPop = w.canPop.toInt();
+  return stObj;
+}
+
+void _setupSelectionContainer(WidgetFactories f) {
+  f.selectionContainer.disabled = ffi.Pointer.fromFunction(selectionContainerDisabled);
+}
+SelectionContainerObjSt selectionContainerDisabled(DartDartObj child) {
+  final w = SelectionContainer.disabled(child: _widgetsMap[child]! as Widget);
+  return _createSelectionContainerObjSt(w);
+}
+SelectionContainerObjSt _createSelectionContainerObjSt(SelectionContainer? w) {
+  final SelectionContainerObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupSensitiveContent(WidgetFactories f) {
+  f.sensitiveContent.sensitiveContent = ffi.Pointer.fromFunction(sensitiveContentSensitiveContent);
+}
+SensitiveContentObjSt sensitiveContentSensitiveContent(int sensitivity, DartDartObj child) {
+  final w = SensitiveContent(sensitivity: ContentSensitivity.values[sensitivity],
+      child: _widgetsMap[child]! as Widget);
+  return _createSensitiveContentObjSt(w);
+}
+SensitiveContentObjSt _createSensitiveContentObjSt(SensitiveContent? w) {
+  final SensitiveContentObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.sensitivity = w.sensitivity.index;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupShortcutRegistrar(WidgetFactories f) {
+  f.shortcutRegistrar.shortcutRegistrar = ffi.Pointer.fromFunction(shortcutRegistrarShortcutRegistrar);
+}
+ShortcutRegistrarObjSt shortcutRegistrarShortcutRegistrar(DartDartObj child) {
+  final w = ShortcutRegistrar(child: _widgetsMap[child]! as Widget);
+  return _createShortcutRegistrarObjSt(w);
+}
+ShortcutRegistrarObjSt _createShortcutRegistrarObjSt(ShortcutRegistrar? w) {
+  final ShortcutRegistrarObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupStretchEffect(WidgetFactories f) {
+  f.stretchEffect.stretchEffect = ffi.Pointer.fromFunction(stretchEffectStretchEffect);
+}
+StretchEffectObjSt stretchEffectStretchEffect(ffi.Pointer<ffi.Double> stretchStrength, int axis, DartDartObj child) {
+  final w = StretchEffect(stretchStrength: stretchStrength.doubleOr(0.0),
+      axis: Axis.values[axis],
+      child: _widgetsMap[child]! as Widget);
+  return _createStretchEffectObjSt(w);
+}
+StretchEffectObjSt _createStretchEffectObjSt(StretchEffect? w) {
+  final StretchEffectObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.stretchStrength = w.stretchStrength;
+  stObj.axis = w.axis.index;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupTooltipVisibility(WidgetFactories f) {
+  f.tooltipVisibility.tooltipVisibility = ffi.Pointer.fromFunction(tooltipVisibilityTooltipVisibility);
+  f.tooltipVisibility.of = ffi.Pointer.fromFunction(tooltipVisibilityOf, exception);
+}
+TooltipVisibilityObjSt tooltipVisibilityTooltipVisibility(int visible, DartDartObj child) {
+  final w = TooltipVisibility(visible: visible.toBool(),
+      child: _widgetsMap[child]! as Widget);
+  return _createTooltipVisibilityObjSt(w);
+}
+int tooltipVisibilityOf(DartDartObj context) {
+  final w = TooltipVisibility.of(_widgetsMap[context]! as BuildContext);
+  return w.toInt();
+}
+TooltipVisibilityObjSt _createTooltipVisibilityObjSt(TooltipVisibility? w) {
+  final TooltipVisibilityObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.visible = w.visible.toInt();
+  return stObj;
+}
+
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -18265,6 +18372,12 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupLongPressDraggable(f);
   _setupMenuAcceleratorCallbackBinding(f);
   _setupPerformanceOverlay(f);
+  _setupPopScope(f);
+  _setupSelectionContainer(f);
+  _setupSensitiveContent(f);
+  _setupShortcutRegistrar(f);
+  _setupStretchEffect(f);
+  _setupTooltipVisibility(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);
@@ -19575,6 +19688,18 @@ extension on NestedScrollViewHeaderSliversBuilderFFI {
 }
 extension on ffi.Pointer<NestedScrollViewHeaderSliversBuilderFFI> {
   NestedScrollViewHeaderSliversBuilder? toNestedScrollViewHeaderSliversBuilderFn() => (this != ffi.nullptr) ? this.value.toNestedScrollViewHeaderSliversBuilderFn() : null;
+}
+
+extension on PopInvokedWithResultCallbackForTFFI {
+  PopInvokedWithResultCallback<T> toPopInvokedWithResultCallbackForTFn<T>() {
+    return (bool didPop, T? result) {
+      DartPopInvokedWithResultCallbackForTFFIFunction dFn = asFunction();
+      dFn(didPop.toInt(), _addWidget(result));
+    };
+  }
+}
+extension on ffi.Pointer<PopInvokedWithResultCallbackForTFFI> {
+  PopInvokedWithResultCallback<T>? toPopInvokedWithResultCallbackForTFn<T>() => (this != ffi.nullptr) ? this.value.toPopInvokedWithResultCallbackForTFn() : null;
 }
 
 extension on VoidCallbackDartObjFFI {

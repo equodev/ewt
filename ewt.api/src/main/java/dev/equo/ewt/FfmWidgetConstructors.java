@@ -22979,6 +22979,98 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return PerformanceOverlayObjSt.optionsMask(st);
   }
 
+  public <T> int popScopePopScope(Widget child, Optional<Boolean> canPop, Optional<BiConsumer<Boolean, NativeObj>> onPopInvokedWithResult, Optional<Consumer<Boolean>> onPopInvoked) {
+    var st = WidgetFactories.popScope(factories);
+    var fn = WidgetFactories.PopScopeSt.popScope(st);
+    return retain(WidgetFactories.PopScopeSt.popScope.invoke(fn, arena, child.build().getId(),
+      ptrBool(canPop),
+      onPopInvokedWithResult.isPresent() ? ptrHolder(ptrPopInvokedWithResultCallbackForTFn(onPopInvokedWithResult.get())) : MemorySegment.NULL,
+      onPopInvoked.isPresent() ? ptrHolder(ptrPopInvokedCallbackFn(onPopInvoked.get())) : MemorySegment.NULL), PopScopeObjSt::id);
+  }
+  public Widget PopScope_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(PopScopeObjSt.child(st)) {};
+  }
+  public boolean PopScope_readBack_canPop(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(PopScopeObjSt.canPop(st));
+  }
+
+  public int selectionContainerDisabled(Widget child) {
+    var st = WidgetFactories.selectionContainer(factories);
+    var fn = WidgetFactories.SelectionContainerSt.disabled(st);
+    return retain(WidgetFactories.SelectionContainerSt.disabled.invoke(fn, arena, child.build().getId()), SelectionContainerObjSt::id);
+  }
+  public Widget SelectionContainer_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(SelectionContainerObjSt.child(st)) {};
+  }
+
+  public int sensitiveContentSensitiveContent(ContentSensitivity sensitivity, Widget child) {
+    var st = WidgetFactories.sensitiveContent(factories);
+    var fn = WidgetFactories.SensitiveContentSt.sensitiveContent(st);
+    return retain(WidgetFactories.SensitiveContentSt.sensitiveContent.invoke(fn, arena, sensitivity.ordinal(),
+      child.build().getId()), SensitiveContentObjSt::id);
+  }
+  public ContentSensitivity SensitiveContent_readBack_sensitivity(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ContentSensitivity.values()[SensitiveContentObjSt.sensitivity(st)];
+  }
+  public Widget SensitiveContent_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(SensitiveContentObjSt.child(st)) {};
+  }
+
+  public int shortcutRegistrarShortcutRegistrar(Widget child) {
+    var st = WidgetFactories.shortcutRegistrar(factories);
+    var fn = WidgetFactories.ShortcutRegistrarSt.shortcutRegistrar(st);
+    return retain(WidgetFactories.ShortcutRegistrarSt.shortcutRegistrar.invoke(fn, arena, child.build().getId()), ShortcutRegistrarObjSt::id);
+  }
+  public Widget ShortcutRegistrar_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(ShortcutRegistrarObjSt.child(st)) {};
+  }
+
+  public int stretchEffectStretchEffect(OptionalDouble stretchStrength, Axis axis, Widget child) {
+    var st = WidgetFactories.stretchEffect(factories);
+    var fn = WidgetFactories.StretchEffectSt.stretchEffect(st);
+    return retain(WidgetFactories.StretchEffectSt.stretchEffect.invoke(fn, arena, ptr(stretchStrength),
+      axis.ordinal(),
+      child.build().getId()), StretchEffectObjSt::id);
+  }
+  public double StretchEffect_readBack_stretchStrength(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return StretchEffectObjSt.stretchStrength(st);
+  }
+  public Axis StretchEffect_readBack_axis(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Axis.values()[StretchEffectObjSt.axis(st)];
+  }
+  public Widget StretchEffect_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(StretchEffectObjSt.child(st)) {};
+  }
+
+  public int tooltipVisibilityTooltipVisibility(boolean visible, Widget child) {
+    var st = WidgetFactories.tooltipVisibility(factories);
+    var fn = WidgetFactories.TooltipVisibilitySt.tooltipVisibility(st);
+    return retain(WidgetFactories.TooltipVisibilitySt.tooltipVisibility.invoke(fn, arena, (visible ? 1 : 0),
+      child.build().getId()), TooltipVisibilityObjSt::id);
+  }
+  public int tooltipVisibilityOf(BuildContext context) {
+    var st = WidgetFactories.tooltipVisibility(factories);
+    var fn = WidgetFactories.TooltipVisibilitySt.of(st);
+    return WidgetFactories.TooltipVisibilitySt.of.invoke(fn, context.build().getId());
+  }
+  public Widget TooltipVisibility_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(TooltipVisibilityObjSt.child(st)) {};
+  }
+  public boolean TooltipVisibility_readBack_visible(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(TooltipVisibilityObjSt.visible(st));
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);
@@ -23610,6 +23702,11 @@ MemorySegment ptrNestedScrollViewHeaderSliversBuilderFn(BiFunction<BuildContext,
   return NestedScrollViewHeaderSliversBuilderFFI.allocate((context, innerBoxIsScrolled) -> {
     final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, intToBool(innerBoxIsScrolled));
     return ptrList(jFnRet);
+  }, arena);
+}
+<T> MemorySegment ptrPopInvokedWithResultCallbackForTFn(BiConsumer<Boolean, NativeObj> jFn) {
+  return PopInvokedWithResultCallbackForTFFI.allocate((didPop, result) -> {
+    jFn.accept(intToBool(didPop), NativeObj.byIdAndType(result, dev.equo.ewt.EWT.widgetTypeOf(result)));
   }, arena);
 }
 <T extends StatefulWidget> MemorySegment ptrVoidCallbackDartObjFn(Consumer<NativeObj> jFn) {

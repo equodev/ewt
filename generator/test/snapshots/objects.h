@@ -4735,6 +4735,35 @@ typedef struct {
 } PerformanceOverlayObjSt;
 typedef struct {
   int id;
+  DartObj child;
+  int canPop;
+} PopScopeObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+} SelectionContainerObjSt;
+typedef struct {
+  int id;
+  int sensitivity;
+  DartObj child;
+} SensitiveContentObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+} ShortcutRegistrarObjSt;
+typedef struct {
+  int id;
+  double stretchStrength;
+  int axis;
+  DartObj child;
+} StretchEffectObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+  int visible;
+} TooltipVisibilityObjSt;
+typedef struct {
+  int id;
   DartObj (*context)(void);
   int (*mounted)(void);
   void (*setState)(VoidCallbackFFI fn);

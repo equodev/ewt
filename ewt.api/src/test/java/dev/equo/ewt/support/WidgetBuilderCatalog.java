@@ -486,6 +486,12 @@ public final class WidgetBuilderCatalog {
         w("menuAcceleratorCallbackBinding",
             () -> MenuAcceleratorCallbackBinding().child(SizedBox().build()).build()),
         w("performanceOverlay", () -> PerformanceOverlay().build()),
+        w("popScope", () -> PopScope(SizedBox().build()).build()),
+        w("selectionContainer_disabled", () -> SelectionContainer_disabled(SizedBox().build()).build()),
+        w("sensitiveContent", () -> SensitiveContent(ContentSensitivity.sensitive, SizedBox().build()).build()),
+        w("shortcutRegistrar", () -> ShortcutRegistrar(SizedBox().build()).build()),
+        w("stretchEffect", () -> StretchEffect().axis(Axis.vertical).child(SizedBox().build()).build()),
+        w("tooltipVisibility", () -> TooltipVisibility(false, SizedBox().build()).build()),
         w("performanceOverlay_allEnabled", () -> PerformanceOverlay_allEnabled().build())
     );
   }

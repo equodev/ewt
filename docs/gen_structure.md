@@ -643,6 +643,62 @@ builds, so the native variant fails. Left out with the platform views.
 **To enable:** nothing to do in the generator; it would need a web-only
 variant suite.
 
+### `RadioGroup`
+
+Issue #112.
+
+**Why:** the public entry point of this generic widget takes no arguments
+(`EWT.RadioGroup()`), although `onChanged` and `child` are required, and the
+variants call it with both: `RadioGroupVariants.java` does not compile
+(`method radioGroup ... required: no arguments`).
+
+**To enable:** the entry point of a generic widget takes its required params,
+as the non-generic ones do.
+
+### `ValueListenableBuilder`
+
+Issue #113.
+
+**Why:** `valueListenable` is required and Java cannot make a
+`ValueListenable`: no native variant
+(`no sample for required ValueListenable<T> valueListenable`).
+
+**To enable:** the `ValueNotifier` shape (controller-or-state), with its sample.
+
+### `WidgetToRenderBoxAdapter`
+
+Issue #113.
+
+**Why:** its only param is a `RenderBox`, which Java cannot build: no native
+variant.
+
+**To enable:** render objects exposed to Java. Nothing smaller helps.
+
+### `RootWidget`
+
+Issue #114.
+
+**Why:** it is the root of a multi-view app (`runWidget`), not a widget of the
+tree EWT mounts: every variant fails with `has no RenderObject size`.
+
+**To enable:** a `FlutterView` in Java (no public constructor today) and a
+multi-view entry point.
+
+### `ViewCollection`
+
+Issue #114. Same gap as `RootWidget`: it holds `View`s at the root of a
+multi-view app, and does not render inside a tree.
+
+### `ViewAnchor`
+
+Issue #114.
+
+**Why:** it renders with only a `child`, but its `view` param needs a `View`,
+which needs a `FlutterView`: the `allSet` and `boundary` variants fail with
+`has no RenderObject size`.
+
+**To enable:** the same as `RootWidget`.
+
 ---
 
 ## 5. When to regenerate

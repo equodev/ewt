@@ -2564,6 +2564,30 @@ public class EWT {
     return PerformanceOverlayAllEnabledBuilder.performanceOverlayAllEnabled();
   }
 
+  public static <T extends NativeObj> PopScopePopScopeBuilder<T> PopScope(WidgetI child) {
+    return PopScopePopScopeBuilder.popScopePopScope(child);
+  }
+
+  public static SelectionContainerDisabledBuilder SelectionContainer_disabled(WidgetI child) {
+    return SelectionContainerDisabledBuilder.selectionContainerDisabled(child);
+  }
+
+  public static SensitiveContentSensitiveContentBuilder SensitiveContent(ContentSensitivity sensitivity, WidgetI child) {
+    return SensitiveContentSensitiveContentBuilder.sensitiveContentSensitiveContent(sensitivity, child);
+  }
+
+  public static ShortcutRegistrarShortcutRegistrarBuilder ShortcutRegistrar(WidgetI child) {
+    return ShortcutRegistrarShortcutRegistrarBuilder.shortcutRegistrarShortcutRegistrar(child);
+  }
+
+  public static StretchEffectStretchEffectBuilder StretchEffect() {
+    return StretchEffectStretchEffectBuilder.stretchEffectStretchEffect();
+  }
+
+  public static TooltipVisibilityTooltipVisibilityBuilder TooltipVisibility(boolean visible, WidgetI child) {
+    return TooltipVisibilityTooltipVisibilityBuilder.tooltipVisibilityTooltipVisibility(visible, child);
+  }
+
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}
    *  driven by {@code parent}. Web-only; see {@link OffsetAnimation}. */
   public static OffsetAnimation OffsetTween(OffsetI begin, OffsetI end, AnimationI parent) {

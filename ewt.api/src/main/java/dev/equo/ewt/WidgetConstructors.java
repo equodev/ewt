@@ -12611,6 +12611,66 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("PerformanceOverlay_readBack_optionsMask read-back requires FFM/java22");
   }
 
+  default <T> int popScopePopScope(Widget child, Optional<Boolean> canPop, Optional<BiConsumer<Boolean, NativeObj>> onPopInvokedWithResult, Optional<Consumer<Boolean>> onPopInvoked) {
+    throw new UnsupportedOperationException("popScopePopScope has no default (FFM/comm impl required)");
+  }
+  default Widget PopScope_readBack_child(Object st) {
+    throw new UnsupportedOperationException("PopScope_readBack_child read-back requires FFM/java22");
+  }
+  default boolean PopScope_readBack_canPop(Object st) {
+    throw new UnsupportedOperationException("PopScope_readBack_canPop read-back requires FFM/java22");
+  }
+
+  default int selectionContainerDisabled(Widget child) {
+    throw new UnsupportedOperationException("selectionContainerDisabled has no default (FFM/comm impl required)");
+  }
+  default Widget SelectionContainer_readBack_child(Object st) {
+    throw new UnsupportedOperationException("SelectionContainer_readBack_child read-back requires FFM/java22");
+  }
+
+  default int sensitiveContentSensitiveContent(ContentSensitivity sensitivity, Widget child) {
+    throw new UnsupportedOperationException("sensitiveContentSensitiveContent has no default (FFM/comm impl required)");
+  }
+  default ContentSensitivity SensitiveContent_readBack_sensitivity(Object st) {
+    throw new UnsupportedOperationException("SensitiveContent_readBack_sensitivity read-back requires FFM/java22");
+  }
+  default Widget SensitiveContent_readBack_child(Object st) {
+    throw new UnsupportedOperationException("SensitiveContent_readBack_child read-back requires FFM/java22");
+  }
+
+  default int shortcutRegistrarShortcutRegistrar(Widget child) {
+    throw new UnsupportedOperationException("shortcutRegistrarShortcutRegistrar has no default (FFM/comm impl required)");
+  }
+  default Widget ShortcutRegistrar_readBack_child(Object st) {
+    throw new UnsupportedOperationException("ShortcutRegistrar_readBack_child read-back requires FFM/java22");
+  }
+
+  default int stretchEffectStretchEffect(OptionalDouble stretchStrength, Axis axis, Widget child) {
+    throw new UnsupportedOperationException("stretchEffectStretchEffect has no default (FFM/comm impl required)");
+  }
+  default double StretchEffect_readBack_stretchStrength(Object st) {
+    throw new UnsupportedOperationException("StretchEffect_readBack_stretchStrength read-back requires FFM/java22");
+  }
+  default Axis StretchEffect_readBack_axis(Object st) {
+    throw new UnsupportedOperationException("StretchEffect_readBack_axis read-back requires FFM/java22");
+  }
+  default Widget StretchEffect_readBack_child(Object st) {
+    throw new UnsupportedOperationException("StretchEffect_readBack_child read-back requires FFM/java22");
+  }
+
+  default int tooltipVisibilityTooltipVisibility(boolean visible, Widget child) {
+    throw new UnsupportedOperationException("tooltipVisibilityTooltipVisibility has no default (FFM/comm impl required)");
+  }
+  default int tooltipVisibilityOf(BuildContext context) {
+    throw new UnsupportedOperationException("tooltipVisibilityOf has no default (FFM/comm impl required)");
+  }
+  default Widget TooltipVisibility_readBack_child(Object st) {
+    throw new UnsupportedOperationException("TooltipVisibility_readBack_child read-back requires FFM/java22");
+  }
+  default boolean TooltipVisibility_readBack_visible(Object st) {
+    throw new UnsupportedOperationException("TooltipVisibility_readBack_visible read-back requires FFM/java22");
+  }
+
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     throw new UnsupportedOperationException("subStateSubState has no default (FFM/comm impl required)");
   }

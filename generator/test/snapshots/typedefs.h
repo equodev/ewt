@@ -102,6 +102,7 @@ typedef DartObj (*ValueGetterForFutureFFI)(void);
 typedef void (*FormFieldSetterForStringFFI)(char* newValue);
 typedef char* (*FormFieldValidatorForStringFFI)(char* value);
 typedef ArrayC (*NestedScrollViewHeaderSliversBuilderFFI)(DartObj context, int innerBoxIsScrolled);
+typedef void (*PopInvokedWithResultCallbackForTFFI)(int didPop, DartObj result);
 typedef void (*VoidCallbackDartObjFFI)(DartObj );
 typedef DartObj (*DartObjCallbackDartObjFFI)(DartObj );
 typedef DartObj (*DartObjCallbackFFI)(void);

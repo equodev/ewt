@@ -13287,6 +13287,75 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public <T> int popScopePopScope(Widget child, Optional<Boolean> canPop, Optional<BiConsumer<Boolean, NativeObj>> onPopInvokedWithResult, Optional<Consumer<Boolean>> onPopInvoked) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    canPop.ifPresent(v -> p.put("canPop", v));
+    if (onPopInvokedWithResult.isPresent()) { p.put("onPopInvokedWithResult", nextCallbackId++); }
+    if (onPopInvoked.isPresent()) { int __cb_onPopInvoked = nextCallbackId++; p.put("onPopInvoked", __cb_onPopInvoked); java.util.function.Consumer<Boolean> __h_onPopInvoked = onPopInvoked.get(); callbacks.put(__cb_onPopInvoked, (java.util.function.Consumer<Object>)(v -> __h_onPopInvoked.accept((Boolean) v))); }
+    record(id, "popScopePopScope", p);
+    return id;
+  }
+
+  @Override
+  public int selectionContainerDisabled(Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    record(id, "selectionContainerDisabled", p);
+    return id;
+  }
+
+  @Override
+  public int sensitiveContentSensitiveContent(ContentSensitivity sensitivity, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("sensitivity", sensitivity.ordinal());
+    p.put("child", node(child));
+    record(id, "sensitiveContentSensitiveContent", p);
+    return id;
+  }
+
+  @Override
+  public int shortcutRegistrarShortcutRegistrar(Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    record(id, "shortcutRegistrarShortcutRegistrar", p);
+    return id;
+  }
+
+  @Override
+  public int stretchEffectStretchEffect(OptionalDouble stretchStrength, Axis axis, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (stretchStrength.isPresent()) { p.put("stretchStrength", stretchStrength.getAsDouble()); }
+    p.put("axis", axis.ordinal());
+    p.put("child", node(child));
+    record(id, "stretchEffectStretchEffect", p);
+    return id;
+  }
+
+  @Override
+  public int tooltipVisibilityTooltipVisibility(boolean visible, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("visible", visible);
+    p.put("child", node(child));
+    record(id, "tooltipVisibilityTooltipVisibility", p);
+    return id;
+  }
+  @Override
+  public int tooltipVisibilityOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "tooltipVisibilityOf", p);
+    return id;
+  }
+
+  @Override
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();

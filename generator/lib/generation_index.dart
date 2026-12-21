@@ -673,6 +673,12 @@ m.LicensePage? licensePage;
 w.LongPressDraggable? longPressDraggable;
 m.MenuAcceleratorCallbackBinding? menuAcceleratorCallbackBinding;
 w.PerformanceOverlay? performanceOverlay;
+w.PopScope? popScope;
+w.SelectionContainer? selectionContainer;
+w.SensitiveContent? sensitiveContent;
+w.ShortcutRegistrar? shortcutRegistrar;
+w.StretchEffect? stretchEffect;
+m.TooltipVisibility? tooltipVisibility;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;

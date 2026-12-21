@@ -2493,6 +2493,31 @@ typedef struct {
     PerformanceOverlayObjSt (*allEnabled)(void);
   } performanceOverlay;
 
+  struct PopScopeSt {
+    PopScopeObjSt (*popScope)(DartObj child, int* canPop, PopInvokedWithResultCallbackForTFFI* onPopInvokedWithResult, PopInvokedCallbackFFI* onPopInvoked);
+  } popScope;
+
+  struct SelectionContainerSt {
+    SelectionContainerObjSt (*disabled)(DartObj child);
+  } selectionContainer;
+
+  struct SensitiveContentSt {
+    SensitiveContentObjSt (*sensitiveContent)(int sensitivity, DartObj child);
+  } sensitiveContent;
+
+  struct ShortcutRegistrarSt {
+    ShortcutRegistrarObjSt (*shortcutRegistrar)(DartObj child);
+  } shortcutRegistrar;
+
+  struct StretchEffectSt {
+    StretchEffectObjSt (*stretchEffect)(double* stretchStrength, int axis, DartObj child);
+  } stretchEffect;
+
+  struct TooltipVisibilitySt {
+    TooltipVisibilityObjSt (*tooltipVisibility)(int visible, DartObj child);
+    int (*of)(DartObj context);
+  } tooltipVisibility;
+
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);
   } subState;
