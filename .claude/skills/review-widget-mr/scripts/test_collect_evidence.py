@@ -224,5 +224,49 @@ class LocalResults(unittest.TestCase):
         self.assertEqual(ce.native_diff(main, ce.junit_cases(self.XML))["regressions"], ["B/b"])
 
 
+class BlastRadius(unittest.TestCase):
+    DART = ("void _setupFoo(WidgetFactories f) {\n  f.foo.foo = x;\n}\n"
+            "FooObjSt fooFoo(ffi.Pointer<ffi.Int> a) {\n  final w = Foo(a: a.intOrNul());\n  return w;\n}\n"
+            "int fooBarBaz(int a) {\n  return 1;\n}\n")
+
+    def test_a_file_splits_into_named_blocks(self):
+        found = ce.blocks(self.DART, ce.DART_BLOCK, ce.DART_END)
+        self.assertEqual(list(found), ["_setupFoo", "fooFoo", "fooBarBaz"])
+        self.assertIn("intOrNul", found["fooFoo"])
+        web = ce.blocks("final x = {\n  'fooFoo': (p) => Foo(\n      a: 1),\n\n  'barBar': (p) => Bar(),\n\n};", ce.WEB_BLOCK, ce.WEB_END)
+        self.assertEqual(list(web), ["fooFoo", "barBar"])
+        self.assertNotIn("};", web["barBar"])
+
+    def test_registries_are_not_blocks(self):
+        dart = "void _setupFactories(WidgetFactories f) {\n  _setupFoo(f);\n}\n" + self.DART
+        self.assertNotIn("_setupFactories", ce.blocks(dart, ce.DART_BLOCK, ce.DART_END))
+
+    def test_only_blocks_that_existed_count_as_changed(self):
+        base = ce.blocks(self.DART, ce.DART_BLOCK, ce.DART_END)
+        head = ce.blocks(self.DART.replace("intOrNul()", "intOr(1)") + "int newNew() {\n}\n", ce.DART_BLOCK, ce.DART_END)
+        self.assertEqual(ce.changed_blocks(base, head), ["fooFoo"])
+        del head["fooBarBaz"]
+        self.assertEqual(ce.changed_blocks(base, head), ["fooBarBaz", "fooFoo"])
+
+    def test_a_function_belongs_to_the_longest_class_it_starts_with(self):
+        classes = ["Sized", "SizedBox", "Foo"]
+        self.assertEqual(ce.owner("sizedBoxFromSize", classes), "SizedBox")
+        self.assertEqual(ce.owner("_createSizedBoxObjSt", classes), "SizedBox")
+        self.assertEqual(ce.owner("date_pickerShowDatePicker", classes), "date_pickerShowDatePicker")
+
+    def test_new_classes_and_monoliths_are_not_in_the_radius(self):
+        radius = ce.blast_radius(["a/Foo.java", "a/EWT.java"], ["a/Bar.java", "a/BarI.java"],
+                                 ["fooFoo", "barBar"], ["fooFoo"], ["Foo", "Bar"])
+        self.assertEqual(radius, {"Foo": ["dart: fooFoo", "java", "web: fooFoo"]})
+
+    def test_h9_fails_on_a_changed_class_the_description_does_not_name(self):
+        def h9(radius, description):
+            checks = ce.hard_checks(Verdict.JOBS, Verdict.NATIVE, [], [], [], [], description, None, radius)
+            return next((c["status"], c["evidence"]) for c in checks if c["id"] == "H9")
+        self.assertEqual(h9({}, ""), ("pass", ""))
+        self.assertEqual(h9({"Foo": ["java"]}, "changes `Foo` on purpose"), ("pass", ""))
+        self.assertEqual(h9({"Foo": ["java"], "Bar": ["java"]}, "changes FooBar and `Bar`"), ("fail", "Foo"))
+
+
 if __name__ == "__main__":
     unittest.main()

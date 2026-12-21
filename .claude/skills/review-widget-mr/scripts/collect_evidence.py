@@ -29,6 +29,13 @@ CATALOG = "ewt.api/src/test/java/dev/equo/ewt/support/WidgetBuilderCatalog.java"
 INDEX = "generator/lib/generation_index.dart"
 LOCAL_NATIVE = "ewt.api/build/test-results/test/TEST-dev.equo.ewt.WidgetNativeRenderTest.xml"
 LOCAL_GAP = "generator/build/gap_report.json"
+DART_SNAPSHOT = "generator/test/snapshots/factories_gen.dart"
+WEB_FACTORIES = "widgets_web/lib/factories_web_gen.dart"
+MONOLITHS = ("EWT.java", "WidgetConstructors.java", "FfmWidgetConstructors.java", "SerializingWidgetConstructors.java")
+DART_BLOCK = re.compile(r"^(?![\s}/@])[^(=]*?\b(\w+)\(")
+WEB_BLOCK = re.compile(r"^  '(\w+)': ")
+DART_END, WEB_END = re.compile(r"^}"), re.compile(r"^\s*$")
+REGISTRIES = ("_setupFactories", "_setupTopFunctions")  # one line per class: they change with every addition
 FORBIDDEN = ["docs/coverage.md", "*.claude/settings.local.json", "*.env", "widgets/src/factories.h",
              "widgets/src/objects.h", "widgets/src/typedefs.h", "widgets/lib/factories_gen.dart",
              "widgets/lib/subwidgets.dart", "widgets/lib/widgets_bindings_generated.dart",
@@ -148,6 +155,55 @@ def removed_signatures(diff):
             for signature, original in found if signature not in added[p]]
 
 
+def blocks(text, start, end):
+    """{name: body} of the blocks a generated file is made of.
+
+    `start` matches a block's first line and `end` the line that closes it, so what follows the
+    last block (the file's tail, or blocks appended later) never counts as part of it."""
+    found, name = {}, None
+    for line in (text or "").splitlines():
+        if match := start.match(line):
+            name = match.group(1)
+            found[name] = []
+        if name:
+            found[name].append(line)
+            if end.match(line):
+                name = None
+    return {n: "\n".join(body) for n, body in found.items() if n not in REGISTRIES}
+
+
+def changed_blocks(base, head):
+    """Blocks on both sides whose text differs, and blocks only the base has: what existed and changed."""
+    return sorted(n for n in base if n not in head or head[n] != base[n])
+
+
+def owner(name, classes):
+    """The class a generated function belongs to (`sizedBoxFromSize` → SizedBox); the name itself if none."""
+    bare = re.sub(r"^_(?:create|setup)", "", name)
+    bare = bare[:1].lower() + bare[1:]
+    fits = [c for c in classes if bare.startswith(c[:1].lower() + c[1:])]
+    return max(fits, key=len) if fits else name
+
+
+def blast_radius(changed_files, added_files, dart, web, classes):
+    """Existing classes whose emitted code changed, each with where: {class: ["java", "dart: fn", ...]}.
+
+    The generator is deterministic, so a class that is not here behaves as it did before."""
+    new = {os.path.basename(f)[:-5].removesuffix("I") for f in added_files}
+    radius = collections.defaultdict(list)
+    for f in changed_files:
+        if os.path.basename(f) not in MONOLITHS:
+            radius[os.path.basename(f)[:-5].removesuffix("I")].append("java")
+    for side, names in (("dart", dart), ("web", web)):
+        for name in names:
+            radius[owner(name, classes)].append(f"{side}: {name}")
+    return {c: sorted(set(where)) for c, where in sorted(radius.items()) if c not in new}
+
+
+def undeclared(radius, description):
+    return [c for c in radius if not re.search(rf"(?<![\w.]){re.escape(c)}(?!\w)", description or "")]
+
+
 def new_classes(index_diff):
     """Classes the index gained. A `*Methods` companion (`om.OffsetMethods? offsetMethods;`) is not
     one: it adds accessors to a class that has its own line, and never has a factory."""
@@ -163,7 +219,7 @@ def has_factory(name, ewt_java):
     return re.search(rf"public static [\w<>., ]+ {name}(?:_\w+)?\(", ewt_java) is not None
 
 
-def hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks):
+def hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks, radius=None):
     def check(check_id, title, status, evidence=""):
         return {"id": check_id, "title": title, "status": status, "evidence": evidence}
 
@@ -212,6 +268,9 @@ def hard_checks(jobs, native, classes, forbidden, secret, removed, description, 
               ("announced, confirm it is intended: " if announced else "") + "; ".join(removed[:20])),
         check("H8", "Callbacks of new widgets were invoked",
               "n/a" if callbacks is None else "fail" if uncalled else "pass", ", ".join(uncalled)),
+        check("H9", "Every existing class whose emitted code changed is named in the description",
+              "n/a" if radius is None else "fail" if undeclared(radius, description) else "pass",
+              ", ".join(undeclared(radius, description or "")) if radius else ""),
     ]
 
 
@@ -370,11 +429,31 @@ def evidence(mr, description, base_pipeline, before, after, head_gap, jobs):
                 callbacks[invoked] = c["variants"].get(invoked, "missing")
 
     removed = removed_signatures(sh("git", "diff", "--diff-filter=MDR", f"{base}...{head}", "--", JAVA))
+
+    def at(sha, path):
+        return sh("git", "show", f"{sha}:{path}", check=False)
+
+    def java_files(status):
+        return sh("git", "diff", "--name-only", f"--diff-filter={status}", f"{base}...{head}", "--",
+                  f"{JAVA}/*.java").split("\n")[:-1]
+    merge_base = sh("git", "merge-base", base, head).strip()
+    known = [os.path.basename(f)[:-5] for f in sh("git", "ls-tree", "--name-only", head, f"{JAVA}/").split("\n")
+             if f.endswith(".java") and "/ffm/" not in f]
+    known = [c for c in known if not (c.endswith("I") and c[:-1] in known)]  # FooI is Foo's interface
+    radius = blast_radius(
+        java_files("MD"), java_files("A"),
+        changed_blocks(blocks(at(merge_base, DART_SNAPSHOT), DART_BLOCK, DART_END),
+                       blocks(at(head, DART_SNAPSHOT), DART_BLOCK, DART_END)),
+        changed_blocks(blocks(at(merge_base, WEB_FACTORIES), WEB_BLOCK, WEB_END),
+                       blocks(at(head, WEB_FACTORIES), WEB_BLOCK, WEB_END)),
+        known)
     forbidden, secret = forbidden_files(names), secrets(diff)
     return {
         "mr": mr,
         "baseline": {"pipeline": base_pipeline["id"], "sha": base_pipeline["sha"]} if base_pipeline else None,
-        "hard_checks": hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks),
+        "hard_checks": hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks,
+                                   radius),
+        "blast_radius": radius,
         "soft_jobs": {n: s for n, s in (jobs or {}).items()
                       if n not in HARD_JOBS and s not in ("success", "manual", "skipped")},
         "native": native,
@@ -402,6 +481,10 @@ def markdown(e):
     out += ["", "## New classes", ""]
     out += [f"- {c['name']}: factory {c['factory']}, catalog {c['catalog']}, variants {c['variants'] or 'none'}"
             for c in e["new_classes"]] or ["none"]
+    out += ["", "## Blast radius", "",
+            "Existing classes whose emitted Java, Dart or web code changed. Everything else is byte-identical.", ""]
+    out += [f"- {c}: {'; '.join(where[:6])}{' …' if len(where) > 6 else ''}"
+            for c, where in e["blast_radius"].items()] or ["none"]
     out += ["", "## For judgement", "", f"- gap report diff: {e['gap_report'] or 'n/a (no report on one side)'}",
             f"- generator smells: {e['smells'] or 'none'}", f"- soft jobs not green: {e['soft_jobs'] or 'none'}", f"- generator files: {e['files']['generator'] or 'none'}",
             f"- other files: {e['files']['other'] or 'none'}", ""]

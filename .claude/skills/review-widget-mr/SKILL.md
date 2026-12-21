@@ -60,6 +60,13 @@ refuses one with a shard missing).
   the description say so? H3: is the class a widget at all? H7: does the
   description's Breaking section announce exactly the removed signatures?
 
+- **H9 `fail`**: the evidence's "Blast radius" lists every class already on main
+  whose emitted code changed; the generator is deterministic, so a class that
+  is not there behaves as before. A class the description does not name is
+  either an effect the author did not see (find out why it changed: this is
+  how a fix breaks something else) or one they forgot to declare (add it to
+  "Existing classes changed" with the reason, then collect again).
+
 Done when every hard check is `pass`, `fail` or `n/a` (local: H1 `pending`).
 
 ## 3. Dispatch the reviewer

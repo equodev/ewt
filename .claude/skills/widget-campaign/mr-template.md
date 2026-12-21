@@ -7,6 +7,11 @@
 ## Generator
 <!-- Handlers and shapes added, each with what it unlocked. "None" when the batch is index lines only. -->
 
+## Existing classes changed
+<!-- Every class already on main whose emitted Java, Dart or web code changes, and why. The review computes
+     this list from the generated files (evidence "Blast radius") and fails on a class missing here (H9).
+     "None" when the change only adds classes. -->
+
 ## Breaking
 <!-- Removed or changed public signatures. Delete the section when there are none: the review reads its presence. -->
 
