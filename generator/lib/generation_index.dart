@@ -546,7 +546,7 @@ m.MaterialSlice? materialSlice;
 m.MaterialGap? materialGap;
 m.DesktopTextSelectionToolbar? desktopTextSelectionToolbar;
 m.DesktopTextSelectionToolbarButton? desktopTextSelectionToolbarButton;
-// TextSelectionToolbar skipped: `toolbarBuilder: ToolbarBuilder` where `ToolbarBuilder = Widget Function(BuildContext, Widget)`. When the caller doesn't wire it, the emitted Dart-side fallback is `(p0, p1) => null` — but the callback's return type is `Widget`, not `Widget?`, so `factories_gen.dart` fails to compile. Generator's null-fallback for Widget-returning callbacks needs a sensible non-null default.
+m.TextSelectionToolbar? textSelectionToolbar;
 m.TextSelectionToolbarTextButton? textSelectionToolbarTextButton;
 m.RefreshIndicator? refreshIndicator;
 m.BackButtonListener? backButtonListener;
@@ -694,6 +694,8 @@ w.SliverClipRRect? sliverClipRRect;
 w.SliverClipRect? sliverClipRect;
 m.TableRowInkWell? tableRowInkWell;
 w.UnmanagedRestorationScope? unmanagedRestorationScope;
+c.CupertinoMenuDivider? cupertinoMenuDivider;
+c.CupertinoTextSelectionToolbar? cupertinoTextSelectionToolbar;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;

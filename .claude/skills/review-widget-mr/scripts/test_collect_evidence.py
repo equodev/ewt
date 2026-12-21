@@ -1,5 +1,6 @@
 """Run with: python3 .claude/skills/review-widget-mr/scripts/test_collect_evidence.py"""
 
+import difflib
 import unittest
 
 import collect_evidence as ce
@@ -222,6 +223,84 @@ class LocalResults(unittest.TestCase):
     def test_a_local_failure_of_a_variant_that_passes_on_main_is_a_regression(self):
         main = ce.one_run(ce.native_cases(report(("B/b", "success", None))))
         self.assertEqual(ce.native_diff(main, ce.junit_cases(self.XML))["regressions"], ["B/b"])
+
+
+class BlastRadius(unittest.TestCase):
+    DART = ("void _setupFoo(WidgetFactories f) {\n  f.foo.foo = x;\n}\n"
+            "FooObjSt fooFoo(ffi.Pointer<ffi.Int> a) {\n  final w = Foo(a: a.intOrNul());\n  return w;\n}\n"
+            "int fooBarBaz(int a) {\n  return 1;\n}\n"
+            "extension on WidgetBuilderFFI {\n  Widget Function(BuildContext) toWidgetBuilderFn() {\n    return x;\n  }\n}\n"
+            "extension on ffi.Pointer<WidgetBuilderFFI> {\n  toFn() => value.toWidgetBuilderFn();\n}\n")
+    ANCHOR = ce.GENERATED[0][2]
+
+    def lost(self, head, base=None, anchor=None, after=False):
+        """What `git diff -U0` would report between the two texts, attributed."""
+        base = base or self.DART
+        before, now = base.splitlines(), head.splitlines()
+        removed = {n + 1 for tag, i1, i2, _, _ in difflib.SequenceMatcher(None, before, now, autojunk=False).get_opcodes()
+                   if tag in ("replace", "delete") for n in range(i1, i2)}
+        return ce.lost_lines(base, removed, anchor or self.ANCHOR, after)
+
+    def test_hunk_headers_give_the_removed_base_lines(self):
+        diff = "diff --git a/x b/x\n@@ -3 +3 @@\n-a\n+b\n@@ -10,2 +10,0 @@\n-c\n-d\n@@ -20,0 +19,2 @@\n+e\n+f\n"
+        self.assertEqual(ce.removed_lines(diff), {3, 10, 11})
+
+    def test_added_lines_are_not_a_change(self):
+        self.assertEqual(self.lost(self.DART + "int newNew() {\n  return 2;\n}\n"), {})
+
+    def test_a_changed_line_belongs_to_the_function_before_it(self):
+        self.assertEqual(self.lost(self.DART.replace("intOrNul()", "intOr(1)")), {"fooFoo": 1})
+        self.assertEqual(self.lost(self.DART.replace("int fooBarBaz(int a) {\n  return 1;\n}\n", "")), {"fooBarBaz": 2})
+
+    def test_a_changed_callback_converter_is_seen(self):
+        self.assertEqual(self.lost(self.DART.replace("return x;", "return y;")), {"WidgetBuilderFFI": 1})
+        self.assertEqual(self.lost(self.DART.replace("value.toWidgetBuilderFn()", "null")), {"WidgetBuilderFFI": 1})
+
+    def test_a_line_before_any_named_code_has_no_owner(self):
+        self.assertEqual(self.lost(self.DART, base="import 'x.dart';\n" + self.DART), {None: 1})
+
+    def test_a_struct_owns_the_lines_before_its_closing_name(self):
+        header = "typedef struct {\n  int id;\n  int a;\n} FooObjSt;\ntypedef struct {\n  int id;\n} BarObjSt;\n"
+        anchor = ce.GENERATED[3][2]
+        self.assertEqual(self.lost(header.replace("  int a;\n", "  double a;\n"), base=header, anchor=anchor, after=True),
+                         {"FooObjSt": 1})
+
+    def test_a_java_method_owns_its_body_and_registries_are_ignored(self):
+        java = ("public class X {\n  public int fooFoo(Optional<Widget> child) {\n    int id = call(child);\n"
+                "    return id;\n  }\n  private MemorySegment ptrWidgetBuilderFn(Object f) {\n    return f;\n  }\n}\n")
+        self.assertEqual(self.lost(java.replace("call(child)", "call(child, size)"), base=java, anchor=ce.JAVA_METHOD),
+                         {"fooFoo": 1})
+        self.assertEqual(self.lost(java.replace("return f;", "return null;"), base=java, anchor=ce.JAVA_METHOD),
+                         {"ptrWidgetBuilderFn": 1})
+        registry = "void _setupFactories(WidgetFactories f) {\n  _setupFoo(f);\n}\n"
+        self.assertEqual(self.lost(registry.replace("_setupFoo(f);", "_setupBar(f);"), base=registry), {})
+
+    def test_a_function_belongs_to_the_longest_class_it_starts_with(self):
+        classes = ["Sized", "SizedBox", "Foo", "Widget"]
+        self.assertEqual(ce.owner("sizedBoxFromSize", classes), "SizedBox")
+        self.assertEqual(ce.owner("_createSizedBoxObjSt", classes), "SizedBox")
+        self.assertEqual(ce.owner("date_pickerShowDatePicker", classes), "date_pickerShowDatePicker")
+        self.assertEqual(ce.owner("WidgetBuilderFFI", classes), "WidgetBuilderFFI")
+
+    def test_new_classes_and_monoliths_are_not_in_the_radius(self):
+        lost = [("g/factories_gen.dart", "dart", {"fooFoo": 2, "barBar": 1, "WidgetBuilderFFI": 1}),
+                ("w/factories_web_gen.dart", "web", {"fooFoo": 1}), ("g/typedefs.h", "c", {None: 3})]
+        radius = ce.blast_radius(["a/Foo.java", "a/EWT.java"], ["a/Bar.java", "a/BarI.java"], lost, ["Foo", "Bar"])
+        self.assertEqual(radius, {"Foo": ["dart: fooFoo", "java", "web: fooFoo"],
+                                  "WidgetBuilderFFI": ["dart: WidgetBuilderFFI"],
+                                  "typedefs.h": ["lines outside any named code"]})
+
+    def test_a_changed_variants_file_puts_its_widget_in_the_radius(self):
+        radius = ce.blast_radius(["t/variants/FooVariants.java"], ["t/variants/BarVariants.java"], [], ["Foo"])
+        self.assertEqual(radius, {"Foo": ["variants"]})
+
+    def test_h9_fails_on_a_changed_class_the_description_does_not_name(self):
+        def h9(radius, description):
+            checks = ce.hard_checks(Verdict.JOBS, Verdict.NATIVE, [], [], [], [], description, None, radius)
+            return next((c["status"], c["evidence"]) for c in checks if c["id"] == "H9")
+        self.assertEqual(h9({}, ""), ("pass", ""))
+        self.assertEqual(h9({"Foo": ["java"]}, "changes `Foo` on purpose"), ("pass", ""))
+        self.assertEqual(h9({"Foo": ["java"], "Bar": ["java"]}, "changes FooBar and `Bar`"), ("fail", "Foo"))
 
 
 if __name__ == "__main__":

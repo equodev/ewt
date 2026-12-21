@@ -493,6 +493,11 @@ public final class WidgetBuilderCatalog {
         w("stretchEffect", () -> StretchEffect().axis(Axis.vertical).child(SizedBox().build()).build()),
         w("tooltipVisibility", () -> TooltipVisibility(false, SizedBox().build()).build()),
         w("backdropGroup", () -> BackdropGroup(SizedBox().build()).build()),
+        w("cupertinoMenuDivider", () -> CupertinoMenuDivider().build()),
+        w("cupertinoTextSelectionToolbar", () -> CupertinoTextSelectionToolbar(
+            Offset.zero(), Offset.zero(), List.<WidgetI>of(SizedBox().build())).build()),
+        w("textSelectionToolbar", () -> TextSelectionToolbar(Offset.zero(), Offset.zero())
+            .addAllChildren(List.<WidgetI>of(SizedBox().build())).build()),
         w("clipPath_shape", () -> ClipPath.shape(CircleBorder().build())),
         w("overlay_wrap", () -> Overlay.wrap(SizedBox().build())),
         w("preferredSize", () -> PreferredSize(Size(10, 20).build(), SizedBox().build()).build()),

@@ -29,6 +29,20 @@ CATALOG = "ewt.api/src/test/java/dev/equo/ewt/support/WidgetBuilderCatalog.java"
 INDEX = "generator/lib/generation_index.dart"
 LOCAL_NATIVE = "ewt.api/build/test-results/test/TEST-dev.equo.ewt.WidgetNativeRenderTest.xml"
 LOCAL_GAP = "generator/build/gap_report.json"
+SNAPSHOTS = "generator/test/snapshots"
+WEB_FACTORIES = "widgets_web/lib/factories_web_gen.dart"
+MONOLITHS = ("EWT.java", "WidgetConstructors.java", "FfmWidgetConstructors.java", "SerializingWidgetConstructors.java")
+REGISTRIES = ("_setupFactories", "_setupTopFunctions")  # one line per class: they change with every addition
+JAVA_METHOD = re.compile(r"^  (?! )(?:[\w<>\[\],.?@]+ )+(\w+)\(")
+# (file, what names the code a line belongs to, whether that name comes after the line instead of before)
+GENERATED = [
+    (f"{SNAPSHOTS}/factories_gen.dart", "dart",
+     re.compile(r"^(?![\s}/@])[^(=]*?\b(\w+)\(|^extension (?:\w+ )?on .*?(\w+)>* \{"), False),
+    (WEB_FACTORIES, "web", re.compile(r"^  '(\w+)': "), False),
+    (f"{SNAPSHOTS}/factories.h", "c", re.compile(r"^\s*} (\w+);"), True),
+    (f"{SNAPSHOTS}/objects.h", "c", re.compile(r"^\s*} (\w+);"), True),
+    (f"{SNAPSHOTS}/typedefs.h", "c", re.compile(r"\(\*(\w+)\)"), False),
+] + [(f"{JAVA}/{name}", "java", JAVA_METHOD, False) for name in MONOLITHS]
 FORBIDDEN = ["docs/coverage.md", "*.claude/settings.local.json", "*.env", "widgets/src/factories.h",
              "widgets/src/objects.h", "widgets/src/typedefs.h", "widgets/lib/factories_gen.dart",
              "widgets/lib/subwidgets.dart", "widgets/lib/widgets_bindings_generated.dart",
@@ -148,6 +162,76 @@ def removed_signatures(diff):
             for signature, original in found if signature not in added[p]]
 
 
+HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? ")
+CLOSING = re.compile(r"^[\s})\];,]*$")  # a blank line or a lone `}`: a diff may pair it with either neighbour
+
+
+def removed_lines(diff):
+    """1-based numbers of the base lines a `git diff -U0` of one file removes or changes."""
+    numbers = set()
+    for line in (diff or "").splitlines():
+        if match := HUNK.match(line):
+            first, count = int(match.group(1)), int(match.group(2) or 1)
+            numbers.update(range(first, first + count))
+    return numbers
+
+
+def lost_lines(base, removed, anchor, after=False):
+    """Who owns each base line the head no longer has: {name: count}, None for a line with no owner.
+
+    A changed line is a removed one (plus a new one), an added line is not: this is what existed and
+    is no longer there. `anchor` matches the lines that name code (a function's first line, a
+    struct's closing line); a line belongs to the nearest one before it, or after it with `after`.
+    Every removed line gets an owner or None, so nothing in the file is outside the comparison."""
+    lines = (base or "").splitlines()
+    names, name = [], None
+    for line in (reversed(lines) if after else lines):
+        if match := anchor.search(line):
+            name = next(g for g in match.groups() if g)
+        names.append(name)
+    if after:
+        names.reverse()
+    lost = collections.Counter(names[n - 1] for n in removed if n <= len(lines) and not CLOSING.match(lines[n - 1]))
+    return {name: count for name, count in lost.items() if name not in REGISTRIES}
+
+
+def owner(name, classes):
+    """The class a generated function belongs to (`sizedBoxFromSize` → SizedBox); the name itself if none."""
+    if name.endswith("FFI"):  # a callback typedef (WidgetBuilderFFI) is shared, not Widget's
+        return name
+    bare = re.sub(r"^_(?:create|setup)", "", name)
+    bare = bare[:1].lower() + bare[1:]
+    fits = [c for c in classes if bare.startswith(c[:1].lower() + c[1:])]
+    return max(fits, key=len) if fits else name
+
+
+def blast_radius(changed_files, added_files, lost, classes):
+    """Existing code whose emitted form changed, each with where: {class: ["java", "dart: fn", ...]}.
+
+    `lost` is [(file, label, {owner name: lines})] from `lost_lines` over every generated file that
+    holds more than one class. A name no class owns (a callback converter, a transport helper) is
+    listed as itself, and lines with no owner under their file's name. The generator is
+    deterministic, so code that is not here was emitted exactly as before."""
+    new = {os.path.basename(f)[:-5].removesuffix("I") for f in added_files}
+    radius = collections.defaultdict(list)
+    for f in changed_files:
+        if f.endswith("Variants.java"):
+            radius[os.path.basename(f)[:-len("Variants.java")]].append("variants")
+        elif os.path.basename(f) not in MONOLITHS:
+            radius[os.path.basename(f)[:-5].removesuffix("I")].append("java")
+    for path, label, names in lost:
+        for name in names:
+            if name is None:
+                radius[os.path.basename(path)].append("lines outside any named code")
+            else:
+                radius[owner(name, classes)].append(f"{label}: {name}")
+    return {c: sorted(set(where)) for c, where in sorted(radius.items()) if c not in new}
+
+
+def undeclared(radius, description):
+    return [c for c in radius if not re.search(rf"(?<![\w.]){re.escape(c)}(?!\w)", description or "")]
+
+
 def new_classes(index_diff):
     """Classes the index gained. A `*Methods` companion (`om.OffsetMethods? offsetMethods;`) is not
     one: it adds accessors to a class that has its own line, and never has a factory."""
@@ -163,7 +247,7 @@ def has_factory(name, ewt_java):
     return re.search(rf"public static [\w<>., ]+ {name}(?:_\w+)?\(", ewt_java) is not None
 
 
-def hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks):
+def hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks, radius=None):
     def check(check_id, title, status, evidence=""):
         return {"id": check_id, "title": title, "status": status, "evidence": evidence}
 
@@ -212,6 +296,9 @@ def hard_checks(jobs, native, classes, forbidden, secret, removed, description, 
               ("announced, confirm it is intended: " if announced else "") + "; ".join(removed[:20])),
         check("H8", "Callbacks of new widgets were invoked",
               "n/a" if callbacks is None else "fail" if uncalled else "pass", ", ".join(uncalled)),
+        check("H9", "Every existing class whose emitted code changed is named in the description",
+              "n/a" if radius is None else "fail" if undeclared(radius, description) else "pass",
+              ", ".join(undeclared(radius, description or "")) if radius else ""),
     ]
 
 
@@ -370,11 +457,31 @@ def evidence(mr, description, base_pipeline, before, after, head_gap, jobs):
                 callbacks[invoked] = c["variants"].get(invoked, "missing")
 
     removed = removed_signatures(sh("git", "diff", "--diff-filter=MDR", f"{base}...{head}", "--", JAVA))
+
+    def at(sha, path):
+        return sh("git", "show", f"{sha}:{path}", check=False)
+
+    def java_files(status):
+        return sh("git", "diff", "--name-only", f"--diff-filter={status}", f"{base}...{head}", "--",
+                  f"{JAVA}/*.java", f"{VARIANTS}/*Variants.java").split("\n")[:-1]
+    merge_base = sh("git", "merge-base", base, head).strip()
+    known = [os.path.basename(f)[:-5] for f in sh("git", "ls-tree", "--name-only", head, f"{JAVA}/").split("\n")
+             if f.endswith(".java") and "/ffm/" not in f]
+    known = [c for c in known if not (c.endswith("I") and c[:-1] in known)]  # FooI is Foo's interface
+    radius = blast_radius(
+        java_files("MD"), java_files("A"),
+        [(path, label, lost_lines(at(merge_base, path),
+                                  removed_lines(sh("git", "diff", "-U0", merge_base, head, "--", path)),
+                                  anchor, after))
+         for path, label, anchor, after in GENERATED],
+        known)
     forbidden, secret = forbidden_files(names), secrets(diff)
     return {
         "mr": mr,
         "baseline": {"pipeline": base_pipeline["id"], "sha": base_pipeline["sha"]} if base_pipeline else None,
-        "hard_checks": hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks),
+        "hard_checks": hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks,
+                                   radius),
+        "blast_radius": radius,
         "soft_jobs": {n: s for n, s in (jobs or {}).items()
                       if n not in HARD_JOBS and s not in ("success", "manual", "skipped")},
         "native": native,
@@ -402,6 +509,12 @@ def markdown(e):
     out += ["", "## New classes", ""]
     out += [f"- {c['name']}: factory {c['factory']}, catalog {c['catalog']}, variants {c['variants'] or 'none'}"
             for c in e["new_classes"]] or ["none"]
+    out += ["", "## Blast radius", "",
+            "Existing code whose emitted form changed: per-class Java files and variants by file, and every line",
+            "that the Dart factories, web factories, C headers and Java transport classes had and no longer",
+            "have, by the function, struct or converter it belonged to.", ""]
+    out += [f"- {c}: {'; '.join(where[:6])}{' …' if len(where) > 6 else ''}"
+            for c, where in e["blast_radius"].items()] or ["none"]
     out += ["", "## For judgement", "", f"- gap report diff: {e['gap_report'] or 'n/a (no report on one side)'}",
             f"- generator smells: {e['smells'] or 'none'}", f"- soft jobs not green: {e['soft_jobs'] or 'none'}", f"- generator files: {e['files']['generator'] or 'none'}",
             f"- other files: {e['files']['other'] or 'none'}", ""]

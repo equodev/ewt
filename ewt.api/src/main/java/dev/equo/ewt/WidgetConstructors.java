@@ -12028,6 +12028,16 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("DesktopTextSelectionToolbarButton_readBack_child read-back requires FFM/java22");
   }
 
+  default int textSelectionToolbarTextSelectionToolbar(Offset anchorAbove, Offset anchorBelow, Optional<BiFunction<BuildContext, Widget, Widget>> toolbarBuilder, List<Widget> children) {
+    throw new UnsupportedOperationException("textSelectionToolbarTextSelectionToolbar has no default (FFM/comm impl required)");
+  }
+  default Offset TextSelectionToolbar_readBack_anchorAbove(Object st) {
+    throw new UnsupportedOperationException("TextSelectionToolbar_readBack_anchorAbove read-back requires FFM/java22");
+  }
+  default Offset TextSelectionToolbar_readBack_anchorBelow(Object st) {
+    throw new UnsupportedOperationException("TextSelectionToolbar_readBack_anchorBelow read-back requires FFM/java22");
+  }
+
   default int textSelectionToolbarTextButtonTextSelectionToolbarTextButton(Widget child, EdgeInsetsGeometry padding, Optional<Runnable> onPressed, Optional<AlignmentGeometry> alignment) {
     throw new UnsupportedOperationException("textSelectionToolbarTextButtonTextSelectionToolbarTextButton has no default (FFM/comm impl required)");
   }
@@ -12992,6 +13002,23 @@ public interface WidgetConstructors {
 
   default int unmanagedRestorationScopeUnmanagedRestorationScope(Widget child) {
     throw new UnsupportedOperationException("unmanagedRestorationScopeUnmanagedRestorationScope has no default (FFM/comm impl required)");
+  }
+
+  default int cupertinoMenuDividerCupertinoMenuDivider(Optional<Color> color) {
+    throw new UnsupportedOperationException("cupertinoMenuDividerCupertinoMenuDivider has no default (FFM/comm impl required)");
+  }
+  default Color CupertinoMenuDivider_readBack_color(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuDivider_readBack_color read-back requires FFM/java22");
+  }
+
+  default int cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(Offset anchorAbove, Offset anchorBelow, List<Widget> children, Optional<QuadFunction<BuildContext, Offset, Offset, Widget, Widget>> toolbarBuilder) {
+    throw new UnsupportedOperationException("cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar has no default (FFM/comm impl required)");
+  }
+  default Offset CupertinoTextSelectionToolbar_readBack_anchorAbove(Object st) {
+    throw new UnsupportedOperationException("CupertinoTextSelectionToolbar_readBack_anchorAbove read-back requires FFM/java22");
+  }
+  default Offset CupertinoTextSelectionToolbar_readBack_anchorBelow(Object st) {
+    throw new UnsupportedOperationException("CupertinoTextSelectionToolbar_readBack_anchorBelow read-back requires FFM/java22");
   }
 
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {

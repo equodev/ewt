@@ -6553,6 +6553,10 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       onPressed: ewtWireCallback(p['onPressed']),
       text: p['text'] as String),
 
+  'textSelectionToolbarTextSelectionToolbar': (p) => TextSelectionToolbar(anchorAbove: decodeEwtNode(p['anchorAbove'] as Map<String,dynamic>) as Offset,
+      anchorBelow: decodeEwtNode(p['anchorBelow'] as Map<String,dynamic>) as Offset,
+      children: ((p['children'] as List?) ?? const []).map((e) => decodeEwtWidget(e as Map<String,dynamic>)).toList()),
+
   'textSelectionToolbarTextButtonTextSelectionToolbarTextButton': (p) => TextSelectionToolbarTextButton(child: decodeEwtWidget(p['child'] as Map<String,dynamic>),
       padding: decodeEwtNode(p['padding'] as Map<String,dynamic>) as EdgeInsetsGeometry,
       onPressed: ewtWireCallback(p['onPressed']),
@@ -6940,6 +6944,12 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       overlayColor: _wspNul<Color?>(p['overlayColor'] == null ? null : decodeEwtNode(p['overlayColor'] as Map<String,dynamic>) as Color)),
 
   'unmanagedRestorationScopeUnmanagedRestorationScope': (p) => UnmanagedRestorationScope(child: decodeEwtWidget(p['child'] as Map<String,dynamic>)),
+
+  'cupertinoMenuDividerCupertinoMenuDivider': (p) => CupertinoMenuDivider(color: p['color'] == null ? CupertinoMenuDivider.kDefaultColor : decodeEwtNode(p['color'] as Map<String,dynamic>) as Color),
+
+  'cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar': (p) => CupertinoTextSelectionToolbar(anchorAbove: decodeEwtNode(p['anchorAbove'] as Map<String,dynamic>) as Offset,
+      anchorBelow: decodeEwtNode(p['anchorBelow'] as Map<String,dynamic>) as Offset,
+      children: ((p['children'] as List?) ?? const []).map((e) => decodeEwtWidget(e as Map<String,dynamic>)).toList()),
 
 
   // SubmenuButton and PopupMenuButton are excluded from auto web decoding

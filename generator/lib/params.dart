@@ -14,17 +14,41 @@ class Params {
   Params(this.types, List<FormalParameterElement> rawParameters,
       String Function(Types, FormalParameterElement, {bool annotated, bool wrap}) paramDef,
       {this.allTypes = false, String Function(Types, FormalParameterElement) paramValue = _paramName, String Function(Types, FormalParameterElement) escape = _paramName, bool relaxOnSurface = true}) : parameters = relaxOnSurface ? relaxFactoryParams(rawParameters) : List.of(rawParameters) {
-    var filtered = (allTypes ? parameters : parameters.where((p) => types.supportedType(p.type)))
-        .where((p) => !hasPrivateDefault(p));
+    var filtered = _emitted(types, parameters, allTypes: allTypes);
     // Empty string is the "skip" sentinel (see paramValueJson / _paramValueJsonRaw); filter out
     // so that optional value-returning fn params are omitted from the constructor call entirely.
     names = filtered.map((p) => paramValue(types, p)).where((v) => v.isNotEmpty).join(',\n      ');
-    var mandatory = filtered.takeWhile((p) => p.isRequired);
+    var mandatory = _leadingRequired(filtered);
     builderDecl = filtered.map((p) => '${paramDef(types, p, annotated: mandatory.contains(p), wrap: p.isOptional)} ${escape(types, p)}').join(', ');
     decl = filtered.map((p) => '${paramDef(types, p, wrap: p.isOptional)} ${escape(types, p)}').join(', ');
     required = mandatory.map((p) => '${paramDef(types, p)} ${escape(types, p)}').join(', ');
     requiredNames = mandatory.map((p) => paramValue(types, p)).join(', ');
   }
+
+  /// Names of the params a Java factory takes positionally: the leading run
+  /// of required ones, after the unsupported and private-default params are
+  /// taken out. A required param that follows an optional one is a mandatory
+  /// builder setter instead (`CupertinoDynamicColor.withBrightness({String?
+  /// debugLabel, required Color color, ...})` takes no arguments).
+  ///
+  /// For callers that write a call to a factory rather than the factory
+  /// itself; the constructor above takes its `mandatory` from the same rule.
+  static List<String> positionalNames(Types types, List<FormalParameterElement> rawParameters) =>
+      _leadingRequired(_emitted(types, relaxFactoryParams(rawParameters)))
+          .map((p) => p.name!)
+          .toList();
+
+  /// The params a factory is emitted with: the supported ones whose default
+  /// can be written.
+  static Iterable<FormalParameterElement> _emitted(Types types, List<FormalParameterElement> parameters,
+          {bool allTypes = false}) =>
+      (allTypes ? parameters : parameters.where((p) => types.supportedType(p.type)))
+          .where((p) => !hasPrivateDefault(p));
+
+  /// The one rule for "positional in Java": required, and not after an
+  /// optional param.
+  static Iterable<FormalParameterElement> _leadingRequired(Iterable<FormalParameterElement> emitted) =>
+      emitted.takeWhile((p) => p.isRequired);
 
   static String paramDef4J(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) {
     // Value handlers that mirror an inner type (WidgetStatePropertyHandler)
@@ -413,6 +437,12 @@ class Params {
   /// against the theme. There is no expression to pass that means "unset".
   static bool hasNoDefaultToPass(Types types, FormalParameterElement param) {
     final t = param.type;
+    if (t is FunctionType) {
+      return param.isNamed &&
+          param.isOptional &&
+          t.nullabilitySuffix == NullabilitySuffix.none &&
+          callbackDefaultCode(param) == null;
+    }
     return param.isNamed &&
         param.isOptional &&
         t is InterfaceType &&
@@ -422,6 +452,16 @@ class Params {
         t.element is! EnumElement &&
         types.getHandler(t) == null &&
         defaultObjCode(param) == null;
+  }
+
+  /// The default of an optional callback, when the generated factory can
+  /// name it. Null when there is none, or when it is private to Flutter
+  /// (`_defaultBottomSheetScrimBuilder`).
+  static final _privateName = RegExp(r'\b_[A-Za-z]');
+  static String? callbackDefaultCode(FormalParameterElement param) {
+    final code = param.defaultValueCode;
+    if (code == null || code.isEmpty || code == 'null' || _privateName.hasMatch(code)) return null;
+    return code;
   }
 
   static String? defaultObjCode(FormalParameterElement param) {

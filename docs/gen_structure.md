@@ -495,31 +495,6 @@ Issue #101.
 **Why / To enable:** same as `CupertinoTextSelectionToolbarButton` above
 (`.text` constructor against the `text` field).
 
-### `CupertinoMenuDivider`
-
-Issue #102.
-
-**Why:** the static const `baseColor` is inlined into Java as
-`CupertinoDynamicColor.withBrightness(Color.fromRGBO(...).build(), Color.fromRGBO(...).build())`,
-dropping the Dart named arguments (`color:`, `darkColor:`): the Java factory
-takes no positional arguments and javac rejects the call. Same inliner gap as
-`DefaultTextEditingShortcuts`.
-
-**To enable:** make the default-value inliner translate Dart named arguments
-into builder setters, or skip the static accessor when it cannot.
-
-### `CupertinoTextSelectionToolbar`
-
-Issue #103.
-
-**Why:** optional `toolbarBuilder` returns a non-nullable `Widget`; the
-Dart-side fallback for an unset callback is `(p0, p1, p2, p3) => null`, which
-`factories_gen.dart` fails to compile. Same gap as Material's
-`TextSelectionToolbar`.
-
-**To enable:** fall back to Flutter's own default for a non-nullable
-`Widget`-returning callback instead of a `null` lambda.
-
 ### `AnnotatedRegion`
 
 Issue #105.
@@ -645,15 +620,15 @@ variant suite.
 
 ### `RadioGroup`
 
-Issue #112.
+Issue #115.
 
-**Why:** the public entry point of this generic widget takes no arguments
-(`EWT.RadioGroup()`), although `onChanged` and `child` are required, and the
-variants call it with both: `RadioGroupVariants.java` does not compile
-(`method radioGroup ... required: no arguments`).
+**Why:** it generates, compiles and renders (the variant mismatch of #112 is
+fixed), but it cannot work: `groupValue` is a type-parameter value and reaches
+Flutter as the raw FFI pointer, so Dart infers `RadioGroup<Pointer<DartObj>>`,
+no `Radio` built from Java finds the group, and `onChanged` never fires.
 
-**To enable:** the entry point of a generic widget takes its required params,
-as the non-generic ones do.
+**To enable:** #115 (decode type-parameter values on both `RadioGroup` and
+`Radio`), with a test that taps a radio under a group.
 
 ### `ValueListenableBuilder`
 

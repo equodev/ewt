@@ -9225,7 +9225,32 @@ void _setupScaffold(WidgetFactories f) {
   f.scaffold.hasDrawer = ffi.Pointer.fromFunction(scaffoldHasDrawer, exception);
 }
 ScaffoldObjSt scaffoldScaffold(ffi.Pointer<DartObj> appBar, ffi.Pointer<DartObj> body, ffi.Pointer<DartObj> floatingActionButton, ffi.Pointer<ArrayC> persistentFooterButtons, ffi.Pointer<DartObj> persistentFooterAlignment, ffi.Pointer<DartObj> persistentFooterDecoration, ffi.Pointer<DartObj> drawer, ffi.Pointer<DrawerCallbackFFI> onDrawerChanged, ffi.Pointer<DartObj> endDrawer, ffi.Pointer<DrawerCallbackFFI> onEndDrawerChanged, ffi.Pointer<DartObj> bottomNavigationBar, ffi.Pointer<DartObj> bottomSheet, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<ffi.Int> resizeToAvoidBottomInset, ffi.Pointer<ffi.Int> primary, ffi.Pointer<ffi.Int> drawerDragStartBehavior, ffi.Pointer<ffi.Int> extendBody, ffi.Pointer<ffi.Int> drawerBarrierDismissible, ffi.Pointer<ffi.Int> extendBodyBehindAppBar, ffi.Pointer<DartObj> drawerScrimColor, ffi.Pointer<DartObjCallbackDartObjDartObjFFI> bottomSheetScrimBuilder, ffi.Pointer<ffi.Double> drawerEdgeDragWidth, ffi.Pointer<ffi.Int> drawerEnableOpenDragGesture, ffi.Pointer<ffi.Int> endDrawerEnableOpenDragGesture, ffi.Pointer<ffi.Char> restorationId) {
-  final w = Scaffold(appBar: appBar.objOrNul(),
+  final w = bottomSheetScrimBuilder == ffi.nullptr
+      ? Scaffold(appBar: appBar.objOrNul(),
+      body: body.objOrNul(),
+      floatingActionButton: floatingActionButton.objOrNul(),
+      persistentFooterButtons: persistentFooterButtons.listOrNul(),
+      persistentFooterAlignment: persistentFooterAlignment.objOr(AlignmentDirectional.centerEnd),
+      persistentFooterDecoration: persistentFooterDecoration.objOrNul(),
+      drawer: drawer.objOrNul(),
+      onDrawerChanged: onDrawerChanged.toDrawerCallbackFn(),
+      endDrawer: endDrawer.objOrNul(),
+      onEndDrawerChanged: onEndDrawerChanged.toDrawerCallbackFn(),
+      bottomNavigationBar: bottomNavigationBar.objOrNul(),
+      bottomSheet: bottomSheet.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      resizeToAvoidBottomInset: resizeToAvoidBottomInset.boolOrNul(),
+      primary: primary.boolOr(true),
+      drawerDragStartBehavior: drawerDragStartBehavior.enumOr(DragStartBehavior.values, DragStartBehavior.start),
+      extendBody: extendBody.boolOr(false),
+      drawerBarrierDismissible: drawerBarrierDismissible.boolOr(true),
+      extendBodyBehindAppBar: extendBodyBehindAppBar.boolOr(false),
+      drawerScrimColor: drawerScrimColor.objOrNul(),
+      drawerEdgeDragWidth: drawerEdgeDragWidth.doubleOrNul(),
+      drawerEnableOpenDragGesture: drawerEnableOpenDragGesture.boolOr(true),
+      endDrawerEnableOpenDragGesture: endDrawerEnableOpenDragGesture.boolOr(true),
+      restorationId: restorationId.strOrNul())
+      : Scaffold(appBar: appBar.objOrNul(),
       body: body.objOrNul(),
       floatingActionButton: floatingActionButton.objOrNul(),
       persistentFooterButtons: persistentFooterButtons.listOrNul(),
@@ -16942,6 +16967,29 @@ DesktopTextSelectionToolbarButtonObjSt _createDesktopTextSelectionToolbarButtonO
   return stObj;
 }
 
+void _setupTextSelectionToolbar(WidgetFactories f) {
+  f.textSelectionToolbar.textSelectionToolbar = ffi.Pointer.fromFunction(textSelectionToolbarTextSelectionToolbar);
+}
+TextSelectionToolbarObjSt textSelectionToolbarTextSelectionToolbar(DartDartObj anchorAbove, DartDartObj anchorBelow, ffi.Pointer<ToolbarBuilderFFI> toolbarBuilder, ArrayC children) {
+  final w = toolbarBuilder == ffi.nullptr
+      ? TextSelectionToolbar(anchorAbove: _widgetsMap[anchorAbove]! as Offset,
+      anchorBelow: _widgetsMap[anchorBelow]! as Offset,
+      children: children.listOrEmpty())
+      : TextSelectionToolbar(anchorAbove: _widgetsMap[anchorAbove]! as Offset,
+      anchorBelow: _widgetsMap[anchorBelow]! as Offset,
+      toolbarBuilder: toolbarBuilder.toToolbarBuilderFn()!,
+      children: children.listOrEmpty());
+  return _createTextSelectionToolbarObjSt(w);
+}
+TextSelectionToolbarObjSt _createTextSelectionToolbarObjSt(TextSelectionToolbar? w) {
+  final TextSelectionToolbarObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.anchorAbove = _addWidget(w.anchorAbove);
+  stObj.anchorBelow = _addWidget(w.anchorBelow);
+  return stObj;
+}
+
 void _setupTextSelectionToolbarTextButton(WidgetFactories f) {
   f.textSelectionToolbarTextButton.textSelectionToolbarTextButton = ffi.Pointer.fromFunction(textSelectionToolbarTextButtonTextSelectionToolbarTextButton);
   f.textSelectionToolbarTextButton.getPadding = ffi.Pointer.fromFunction(textSelectionToolbarTextButtonGetPadding, exception);
@@ -18302,6 +18350,44 @@ UnmanagedRestorationScopeObjSt _createUnmanagedRestorationScopeObjSt(UnmanagedRe
   return stObj;
 }
 
+void _setupCupertinoMenuDivider(WidgetFactories f) {
+  f.cupertinoMenuDivider.cupertinoMenuDivider = ffi.Pointer.fromFunction(cupertinoMenuDividerCupertinoMenuDivider);
+}
+CupertinoMenuDividerObjSt cupertinoMenuDividerCupertinoMenuDivider(ffi.Pointer<DartObj> color) {
+  final w = CupertinoMenuDivider(color: color.objOr(CupertinoMenuDivider.kDefaultColor));
+  return _createCupertinoMenuDividerObjSt(w);
+}
+CupertinoMenuDividerObjSt _createCupertinoMenuDividerObjSt(CupertinoMenuDivider? w) {
+  final CupertinoMenuDividerObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.color = _addWidget(w.color);
+  return stObj;
+}
+
+void _setupCupertinoTextSelectionToolbar(WidgetFactories f) {
+  f.cupertinoTextSelectionToolbar.cupertinoTextSelectionToolbar = ffi.Pointer.fromFunction(cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar);
+}
+CupertinoTextSelectionToolbarObjSt cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(DartDartObj anchorAbove, DartDartObj anchorBelow, ArrayC children, ffi.Pointer<CupertinoToolbarBuilderFFI> toolbarBuilder) {
+  final w = toolbarBuilder == ffi.nullptr
+      ? CupertinoTextSelectionToolbar(anchorAbove: _widgetsMap[anchorAbove]! as Offset,
+      anchorBelow: _widgetsMap[anchorBelow]! as Offset,
+      children: children.listOrEmpty())
+      : CupertinoTextSelectionToolbar(anchorAbove: _widgetsMap[anchorAbove]! as Offset,
+      anchorBelow: _widgetsMap[anchorBelow]! as Offset,
+      children: children.listOrEmpty(),
+      toolbarBuilder: toolbarBuilder.toCupertinoToolbarBuilderFn()!);
+  return _createCupertinoTextSelectionToolbarObjSt(w);
+}
+CupertinoTextSelectionToolbarObjSt _createCupertinoTextSelectionToolbarObjSt(CupertinoTextSelectionToolbar? w) {
+  final CupertinoTextSelectionToolbarObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.anchorAbove = _addWidget(w.anchorAbove);
+  stObj.anchorBelow = _addWidget(w.anchorBelow);
+  return stObj;
+}
+
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -18806,6 +18892,7 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupMergeableMaterial(f);
   _setupDesktopTextSelectionToolbar(f);
   _setupDesktopTextSelectionToolbarButton(f);
+  _setupTextSelectionToolbar(f);
   _setupTextSelectionToolbarTextButton(f);
   _setupRefreshIndicator(f);
   _setupBackButtonListener(f);
@@ -18905,6 +18992,8 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupSliverClipRect(f);
   _setupTableRowInkWell(f);
   _setupUnmanagedRestorationScope(f);
+  _setupCupertinoMenuDivider(f);
+  _setupCupertinoTextSelectionToolbar(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);
@@ -20154,6 +20243,19 @@ extension on ffi.Pointer<StepIconBuilderFFI> {
   StepIconBuilder? toStepIconBuilderFn() => (this != ffi.nullptr) ? this.value.toStepIconBuilderFn() : null;
 }
 
+extension on ToolbarBuilderFFI {
+  ToolbarBuilder toToolbarBuilderFn() {
+    return (BuildContext context, Widget child) => _runBuildScope(() {
+      DartToolbarBuilderFFIFunction dFn = asFunction();
+      final dFnRet = dFn(_addWidget(context), _addWidget(child));
+      return _widgetsMap[dFnRet]! as Widget;
+    });
+  }
+}
+extension on ffi.Pointer<ToolbarBuilderFFI> {
+  ToolbarBuilder? toToolbarBuilderFn() => (this != ffi.nullptr) ? this.value.toToolbarBuilderFn() : null;
+}
+
 extension on RefreshCallbackFFI {
   RefreshCallback toRefreshCallbackFn() {
     return () => _runBuildScope(() {
@@ -20240,6 +20342,19 @@ extension on PopInvokedWithResultCallbackForTFFI {
 }
 extension on ffi.Pointer<PopInvokedWithResultCallbackForTFFI> {
   PopInvokedWithResultCallback<T>? toPopInvokedWithResultCallbackForTFn<T>() => (this != ffi.nullptr) ? this.value.toPopInvokedWithResultCallbackForTFn() : null;
+}
+
+extension on CupertinoToolbarBuilderFFI {
+  CupertinoToolbarBuilder toCupertinoToolbarBuilderFn() {
+    return (BuildContext context, Offset anchorAbove, Offset anchorBelow, Widget child) => _runBuildScope(() {
+      DartCupertinoToolbarBuilderFFIFunction dFn = asFunction();
+      final dFnRet = dFn(_addWidget(context), _addWidget(anchorAbove), _addWidget(anchorBelow), _addWidget(child));
+      return _widgetsMap[dFnRet]! as Widget;
+    });
+  }
+}
+extension on ffi.Pointer<CupertinoToolbarBuilderFFI> {
+  CupertinoToolbarBuilder? toCupertinoToolbarBuilderFn() => (this != ffi.nullptr) ? this.value.toCupertinoToolbarBuilderFn() : null;
 }
 
 extension on VoidCallbackDartObjFFI {

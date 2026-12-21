@@ -2453,6 +2453,10 @@ public class EWT {
     return DesktopTextSelectionToolbarButtonTextBuilder.desktopTextSelectionToolbarButtonText(context);
   }
 
+  public static TextSelectionToolbarTextSelectionToolbarBuilder TextSelectionToolbar(OffsetI anchorAbove, OffsetI anchorBelow) {
+    return TextSelectionToolbarTextSelectionToolbarBuilder.textSelectionToolbarTextSelectionToolbar(anchorAbove, anchorBelow);
+  }
+
   public static TextSelectionToolbarTextButtonTextSelectionToolbarTextButtonBuilder TextSelectionToolbarTextButton(WidgetI child, EdgeInsetsGeometryI padding) {
     return TextSelectionToolbarTextButtonTextSelectionToolbarTextButtonBuilder.textSelectionToolbarTextButtonTextSelectionToolbarTextButton(child, padding);
   }
@@ -2679,6 +2683,14 @@ public class EWT {
 
   public static UnmanagedRestorationScopeUnmanagedRestorationScopeBuilder UnmanagedRestorationScope(WidgetI child) {
     return UnmanagedRestorationScopeUnmanagedRestorationScopeBuilder.unmanagedRestorationScopeUnmanagedRestorationScope(child);
+  }
+
+  public static CupertinoMenuDividerCupertinoMenuDividerBuilder CupertinoMenuDivider() {
+    return CupertinoMenuDividerCupertinoMenuDividerBuilder.cupertinoMenuDividerCupertinoMenuDivider();
+  }
+
+  public static CupertinoTextSelectionToolbarCupertinoTextSelectionToolbarBuilder CupertinoTextSelectionToolbar(OffsetI anchorAbove, OffsetI anchorBelow, List<WidgetI> children) {
+    return CupertinoTextSelectionToolbarCupertinoTextSelectionToolbarBuilder.cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(anchorAbove, anchorBelow, children);
   }
 
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}

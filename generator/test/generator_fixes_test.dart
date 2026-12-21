@@ -1,0 +1,83 @@
+// One group per generator fix, each on the Flutter class that showed the
+// defect. The snapshot test only proves that today's output did not move; these
+// say what the output has to be.
+
+import 'package:analyzer/dart/element/element.dart';
+import 'package:generator/gen.dart';
+import 'package:generator/types.dart';
+import 'package:test/test.dart';
+
+import '../bin/generator.dart' show widgetsToGenerate;
+
+Future<void> main() async {
+  late Types types;
+  late List<ClassElement> widgets;
+
+  ClassElement cls(String name) => widgets.firstWhere((w) => w.name == name);
+  WidgetGen generated(String name) => types.getGen(cls(name)) as WidgetGen..gen();
+  String dartFactory(String name, String function) {
+    final all = generated(name).genDartFactories();
+    final start = all.indexOf(' $function(');
+    return all.substring(start, all.indexOf('\n}', start));
+  }
+
+  setUpAll(() async {
+    final (classes, _) = await widgetsToGenerate('test/fixtures/index_generator_fixes.dart');
+    widgets = classes.toList();
+    types = Types(widgets);
+  });
+
+  group('positional params of a factory (#102, #112)', () {
+    test('the leading required params are positional', () {
+      expect(
+          Params.positionalNames(types, cls('TextSelectionToolbar').unnamedConstructor!.formalParameters),
+          ['anchorAbove', 'anchorBelow']);
+    });
+
+    test('a required param after an optional one is not', () {
+      // RadioGroup({super.key, this.groupValue, required this.onChanged, required this.child})
+      expect(Params.positionalNames(types, cls('RadioGroup').unnamedConstructor!.formalParameters), isEmpty);
+      // CupertinoDynamicColor.withBrightness({String? debugLabel, required color, required darkColor})
+      final withBrightness =
+          cls('CupertinoDynamicColor').constructors.firstWhere((c) => c.name == 'withBrightness');
+      expect(Params.positionalNames(types, withBrightness.formalParameters), isEmpty);
+    });
+
+    test('an inlined constant passes such params as setters', () {
+      final java = generated('CupertinoMenuDivider').genJavaClass();
+      expect(java, contains('CupertinoDynamicColor.withBrightness().color('));
+      expect(java, contains(').darkColor('));
+    });
+  });
+
+  group('an unset callback whose default is private (#103)', () {
+    test('is left out of the call when its return type cannot be null', () {
+      final dart = dartFactory('TextSelectionToolbar', 'textSelectionToolbarTextSelectionToolbar');
+      expect(dart, contains('final w = toolbarBuilder == ffi.nullptr'));
+      // One call without the argument, one with it.
+      expect('anchorAbove: '.allMatches(dart).length, 2);
+      expect('toolbarBuilder: '.allMatches(dart).length, 1);
+      expect(dart, isNot(contains('=> null')));
+    });
+
+    test('is left out too when it may return null, so Flutter builds its own', () {
+      final dart = dartFactory('Scaffold', 'scaffoldScaffold');
+      expect(dart, contains('bottomSheetScrimBuilder == ffi.nullptr'));
+      expect('bottomSheetScrimBuilder: '.allMatches(dart).length, 1);
+    });
+  });
+
+  group('enum constants (#116)', () {
+    test('a trailing private constant is not offered to Java', () {
+      final sensitivity = cls('SensitiveContent')
+          .unnamedConstructor!
+          .formalParameters
+          .firstWhere((p) => p.name == 'sensitivity')
+          .type
+          .element as EnumElement;
+      final java = EnumGen(types, sensitivity).genJavaClass();
+      expect(java, contains('autoSensitive, sensitive, notSensitive'));
+      expect(java, isNot(contains('_unknown')));
+    });
+  });
+}
