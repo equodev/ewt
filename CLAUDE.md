@@ -96,7 +96,8 @@ looks similar to a deferred one, and UPDATE this doc (not
 ### Widget galleries
 
 Runnable examples live in `examples/src/main/java/dev/equo/gallery/`, one gallery
-per widget family, named `<Family>Gallery`:
+per widget family, named `<Family>Gallery`, plus one per batch of new widgets,
+named `WidgetBatch<NN>Gallery` (the `widget-demo` skill makes and records those):
 
 | Gallery | Covers |
 |---|---|
@@ -106,6 +107,7 @@ per widget family, named `<Family>Gallery`:
 | `ChainedAnimationsGallery` | `AnimationController` imperative methods sequenced with `Future.then(...)` — runs on desktop + web |
 | `ScrollWidgetsGallery` | ListView, GridView, PageView |
 | `TabsGallery` | DefaultTabController, TabBar, Tab, TabBarView |
+| `WidgetBatches01To03Gallery` | the widgets of campaign batches 01 to 03, a card each |
 
 ```bash
 ./gradlew :ewt.api:jar -PuseLocal=true

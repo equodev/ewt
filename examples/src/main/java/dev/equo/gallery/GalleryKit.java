@@ -47,6 +47,33 @@ public final class GalleryKit {
     return rect(16.0, 16.0, c);
   }
 
+  /**
+   * One widget of a batch gallery: its class name, the widget itself, and what
+   * to do with it or what its last callback said. Four cards fit side by side,
+   * and two rows of them, in the 1280x800 window a demo is recorded in.
+   */
+  public static Widget card(String widget, String status, Widget demo) {
+    return Container()
+        .width(296.0).height(300.0)
+        .padding(EdgeInsets_all(12.0))
+        .decoration(BoxDecoration()
+            .color(Colors.white())
+            .borderRadius(BorderRadius_circular(12.0))
+            .border(Border_all().color(Colors.black12()).width(1.0)))
+        .child(Column()
+            .crossAxisAlignment(CrossAxisAlignment.start)
+            .children(List.of(
+                Text(widget).style(TextStyle().fontSize(13.0).fontWeight(FontWeight.w600())),
+                Expanded().child(Center().child(demo)),
+                Text(status).style(TextStyle().fontSize(13.0).color(Colors.black54())))));
+  }
+
+  /** The cards of one batch, wrapping and scrolling when they do not fit. */
+  public static Widget cards(List<WidgetI> cards) {
+    return SingleChildScrollView().child(Padding(EdgeInsets_all(12.0))
+        .child(Wrap().spacing(12.0).runSpacing(12.0).children(cards)));
+  }
+
   /** Standard page shell: themed MaterialApp + Scaffold + scrolling body. */
   public static Widget page(BuildContext ctx, String title, ColorI seed, List<WidgetI> children) {
     return Scaffold()

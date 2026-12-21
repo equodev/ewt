@@ -1,5 +1,6 @@
 """Run with: python3 .claude/skills/widget-campaign/scripts/test_discord.py"""
 
+import email
 import json
 import os
 import subprocess
@@ -26,12 +27,17 @@ class Fake(BaseHTTPRequestHandler):
 
     def handle_any(self):
         length = int(self.headers.get("Content-Length") or 0)
-        body = json.loads(self.rfile.read(length)) if length else None
+        body = self.rfile.read(length) if length else None
+        if body and self.headers.get("Content-Type") == "application/json":
+            body = json.loads(body)
         Fake.calls.append((self.command, self.path, body, self.headers.get("Authorization")))
+        Fake.content_type = self.headers.get("Content-Type")
         if Fake.fail:
             return self.reply(*Fake.fail.pop(0))
         if self.path.endswith("/guilds/G/channels") and self.command == "GET":
             return self.reply(200, Fake.channels)
+        if self.path.endswith("/guilds/G/roles"):
+            return self.reply(200, [{"id": "r1", "name": "ewt-bots"}, {"id": "r2", "name": "ewt"}])
         if self.path.endswith("/guilds/G/channels"):
             Fake.channels.append({"id": "new", "name": body["name"], "parent_id": body["parent_id"]})
             return self.reply(201, Fake.channels[-1])
@@ -101,6 +107,53 @@ class Discord(unittest.TestCase):
         self.assertGreater(len(parts), 1)
         self.assertTrue(all(len(p) <= 2000 for p in parts))
         self.assertEqual("\n".join(parts).count("línea"), 700)
+
+    def multipart(self, body):
+        """The parts of an upload, by field name, read by the standard library's own MIME parser."""
+        message = email.message_from_bytes(b"Content-Type: " + Fake.content_type.encode() + b"\r\n\r\n" + body)
+        return {p.get_param("name", header="content-disposition"): p for p in message.get_payload()}
+
+    def test_post_with_a_file_sends_one_message_with_both(self):
+        video = Path(self.tmp.name) / "demo.mp4"
+        video.write_bytes(b"\x00\x01--\r\nvideo\xff")
+        r = self.run_it("post", "--mr", "7", "--text", "hola @everyone", "--file", str(video))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        [(path, body)] = self.posts()
+        self.assertEqual(path, "/channels/c7/messages")
+        parts = self.multipart(body)
+        self.assertEqual(json.loads(parts["payload_json"].get_payload(decode=True)),
+                         {"content": "hola @everyone", "allowed_mentions": {"parse": []}})
+        self.assertEqual(parts["files[0]"].get_filename(), "demo.mp4")
+        self.assertEqual(parts["files[0]"].get_payload(decode=True), video.read_bytes())
+
+    def test_a_long_text_carries_its_file_once(self):
+        video = Path(self.tmp.name) / "demo.mp4"
+        video.write_bytes(b"video")
+        self.assertEqual(self.run_it("post", "--mr", "7", "--text", "x\n" * 1500, "--file", str(video)).returncode, 0)
+        bodies = [b for _, b in self.posts()]
+        self.assertGreater(len(bodies), 1)
+        self.assertEqual([isinstance(b, bytes) for b in bodies], [True] + [False] * (len(bodies) - 1))
+
+    def test_a_mention_pings_that_role_once_and_nobody_else(self):
+        r = self.run_it("post", "--mr", "7", "--mention", "ewt", "--text", "hola @everyone\n" + "x\n" * 1500)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        first, *rest = [b for _, b in self.posts()]
+        self.assertTrue(first["content"].startswith("<@&r2> hola @everyone"))
+        self.assertEqual(first["allowed_mentions"], {"parse": [], "roles": ["r2"]})
+        self.assertEqual([b["allowed_mentions"] for b in rest], [{"parse": []}] * len(rest))
+        self.assertTrue(rest)
+
+    def test_an_unknown_role_posts_nothing(self):
+        r = self.run_it("post", "--mr", "7", "--mention", "nope", "--text", "x")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("No role named nope", r.stderr)
+        self.assertEqual(self.posts(), [])
+
+    def test_a_missing_file_posts_nothing(self):
+        r = self.run_it("post", "--mr", "7", "--text", "x", "--file", str(Path(self.tmp.name) / "no.mp4"))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("no.mp4", r.stderr)
+        self.assertEqual(self.posts(), [])
 
     def test_alert_goes_to_the_alerts_channel(self):
         self.run_it("alert", "--text", "x")
