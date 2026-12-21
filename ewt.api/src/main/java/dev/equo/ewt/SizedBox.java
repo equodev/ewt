@@ -40,8 +40,9 @@ public class SizedBox extends SingleChildRenderObjectWidget implements SizedBoxI
     return SizedBoxShrinkBuilder.sizedBoxShrink();
   }
   @Builder.Factory
-  static SizedBox sizedBoxFromSize(Optional<WidgetI> child) {
-    int id = factories.sizedBoxFromSize(child.map(WidgetI::build));
+  static SizedBox sizedBoxFromSize(Optional<WidgetI> child, Optional<SizeI> size) {
+    int id = factories.sizedBoxFromSize(child.map(WidgetI::build),
+      size.map(SizeI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget SizedBox");
     return new SizedBox(id);
   }

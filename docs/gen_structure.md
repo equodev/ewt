@@ -699,6 +699,26 @@ which needs a `FlutterView`: the `allSet` and `boundary` variants fail with
 
 **To enable:** the same as `RootWidget`.
 
+### `AnimatedModalBarrier`
+
+Issue #104.
+
+**Why:** `color` is a required `Animation<Color?>`, and there is no sample for
+an `Animation`: no native variant.
+
+**To enable:** the `Animation` sample of #104 (a stopped animation whose value
+Java can set).
+
+### `SliverAnimatedList`
+
+Issue #117.
+
+**Why:** the required `itemBuilder` takes an `Animation<double>`, and the
+variants emitter has no sample for that callback: no native variant. Items are
+inserted through `SliverAnimatedListState`, which Java cannot reach.
+
+**To enable:** the callback sample, and a `GlobalKey` shape to reach the state.
+
 ---
 
 ## 5. When to regenerate

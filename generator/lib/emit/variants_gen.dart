@@ -215,8 +215,7 @@ const _sampleOverrides = <String, String?>{
   // ValueKey does not exist in EWT; Key params just get skipped
   'Key': null,
 
-  // Size, Rect, AssetImage, TextInputType, ImageProvider do not exist in EWT
-  'Size': null,
+  // Rect, AssetImage, TextInputType, ImageProvider do not exist in EWT
   'Rect': null,
   'AssetImage': null,
   'ImageProvider': null,
@@ -315,7 +314,6 @@ const _boundaryOverrides = <String, String?>{
   'Alignment': 'Alignment.center()',
   'Curve': 'Curves.linear()',
   'Key': null,
-  'Size': null,
   'Rect': null,
   'AssetImage': null,
   'ImageProvider': null,

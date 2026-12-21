@@ -12,8 +12,8 @@ public final class BottomSheetVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("bottomSheet_allSet", List.of(PropExpectation.equalTo("enableDrag", true), PropExpectation.equalTo("showDragHandle", true), PropExpectation.notNull("dragHandleColor"), PropExpectation.notNull("backgroundColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("shape"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("constraints"))),
-          Map.entry("bottomSheet_boundary", List.of(PropExpectation.equalTo("enableDrag", false), PropExpectation.equalTo("showDragHandle", false), PropExpectation.notNull("dragHandleColor"), PropExpectation.notNull("backgroundColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("shape"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("constraints")))
+          Map.entry("bottomSheet_allSet", List.of(PropExpectation.equalTo("enableDrag", true), PropExpectation.equalTo("showDragHandle", true), PropExpectation.notNull("dragHandleColor"), PropExpectation.notNull("dragHandleSize"), PropExpectation.notNull("backgroundColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 1.0), PropExpectation.notNull("shape"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("constraints"))),
+          Map.entry("bottomSheet_boundary", List.of(PropExpectation.equalTo("enableDrag", false), PropExpectation.equalTo("showDragHandle", false), PropExpectation.notNull("dragHandleColor"), PropExpectation.notNull("dragHandleSize"), PropExpectation.notNull("backgroundColor"), PropExpectation.notNull("shadowColor"), PropExpectation.equalTo("elevation", 0.0), PropExpectation.notNull("shape"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.notNull("constraints")))
       );
 
   public static Widget bottomSheet_required() {
@@ -21,11 +21,11 @@ public final class BottomSheetVariants {
   }
 
   public static Widget bottomSheet_allSet() {
-    return BottomSheet.bottomSheet().onClosing(() -> {}).builder((_a0) -> SizedBox().width(1.0).height(1.0).build()).enableDrag(true).showDragHandle(true).dragHandleColor(Color(0xff0000ff).build()).onDragStart((_a0) -> {}).onDragEnd((_a0, _a1) -> {}).backgroundColor(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).elevation(1.0).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).clipBehavior(Clip.none).constraints(BoxConstraints.boxConstraints().build()).build();
+    return BottomSheet.bottomSheet().onClosing(() -> {}).builder((_a0) -> SizedBox().width(1.0).height(1.0).build()).enableDrag(true).showDragHandle(true).dragHandleColor(Color(0xff0000ff).build()).dragHandleSize(Size(100.0, 100.0).build()).onDragStart((_a0) -> {}).onDragEnd((_a0, _a1) -> {}).backgroundColor(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).elevation(1.0).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).clipBehavior(Clip.none).constraints(BoxConstraints.boxConstraints().build()).build();
   }
 
   public static Widget bottomSheet_boundary() {
-    return BottomSheet.bottomSheet().onClosing(() -> {}).builder((_a0) -> SizedBox().width(1.0).height(1.0).build()).enableDrag(false).showDragHandle(false).dragHandleColor(Color(0xff0000ff).build()).onDragStart((_a0) -> {}).onDragEnd((_a0, _a1) -> {}).backgroundColor(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).elevation(0.0).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).clipBehavior(Clip.none).constraints(BoxConstraints.boxConstraints().build()).build();
+    return BottomSheet.bottomSheet().onClosing(() -> {}).builder((_a0) -> SizedBox().width(1.0).height(1.0).build()).enableDrag(false).showDragHandle(false).dragHandleColor(Color(0xff0000ff).build()).dragHandleSize(Size(100.0, 100.0).build()).onDragStart((_a0) -> {}).onDragEnd((_a0, _a1) -> {}).backgroundColor(Color(0xff0000ff).build()).shadowColor(Color(0xff0000ff).build()).elevation(0.0).shape(RoundedRectangleBorder.roundedRectangleBorder().build()).clipBehavior(Clip.none).constraints(BoxConstraints.boxConstraints().build()).build();
   }
 
   public static Widget bottomSheet_callbackWired() {

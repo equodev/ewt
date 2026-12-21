@@ -585,11 +585,17 @@ public interface WidgetConstructors {
   default int boxConstraintsBoxConstraints(OptionalDouble minWidth, OptionalDouble maxWidth, OptionalDouble minHeight, OptionalDouble maxHeight) {
     throw new UnsupportedOperationException("boxConstraintsBoxConstraints has no default (FFM/comm impl required)");
   }
+  default int boxConstraintsTight(Size size) {
+    throw new UnsupportedOperationException("boxConstraintsTight has no default (FFM/comm impl required)");
+  }
   default int boxConstraintsTightFor(OptionalDouble width, OptionalDouble height) {
     throw new UnsupportedOperationException("boxConstraintsTightFor has no default (FFM/comm impl required)");
   }
   default int boxConstraintsTightForFinite(OptionalDouble width, OptionalDouble height) {
     throw new UnsupportedOperationException("boxConstraintsTightForFinite has no default (FFM/comm impl required)");
+  }
+  default int boxConstraintsLoose(Size size) {
+    throw new UnsupportedOperationException("boxConstraintsLoose has no default (FFM/comm impl required)");
   }
   default int boxConstraintsExpand(OptionalDouble width, OptionalDouble height) {
     throw new UnsupportedOperationException("boxConstraintsExpand has no default (FFM/comm impl required)");
@@ -609,6 +615,12 @@ public interface WidgetConstructors {
   default double BoxConstraints_readBack_maxHeight(Object st) {
     throw new UnsupportedOperationException("BoxConstraints_readBack_maxHeight read-back requires FFM/java22");
   }
+  default Size BoxConstraints_readBack_biggest(Object st) {
+    throw new UnsupportedOperationException("BoxConstraints_readBack_biggest read-back requires FFM/java22");
+  }
+  default Size BoxConstraints_readBack_smallest(Object st) {
+    throw new UnsupportedOperationException("BoxConstraints_readBack_smallest read-back requires FFM/java22");
+  }
   default boolean BoxConstraints_readBack_hasTightWidth(Object st) {
     throw new UnsupportedOperationException("BoxConstraints_readBack_hasTightWidth read-back requires FFM/java22");
   }
@@ -626,6 +638,28 @@ public interface WidgetConstructors {
   }
   default boolean BoxConstraints_readBack_hasInfiniteHeight(Object st) {
     throw new UnsupportedOperationException("BoxConstraints_readBack_hasInfiniteHeight read-back requires FFM/java22");
+  }
+
+  default int sizeSize(double width, double height) {
+    throw new UnsupportedOperationException("sizeSize has no default (FFM/comm impl required)");
+  }
+  default int sizeCopy(Size source) {
+    throw new UnsupportedOperationException("sizeCopy has no default (FFM/comm impl required)");
+  }
+  default int sizeSquare(double dimension) {
+    throw new UnsupportedOperationException("sizeSquare has no default (FFM/comm impl required)");
+  }
+  default int sizeFromWidth(double width) {
+    throw new UnsupportedOperationException("sizeFromWidth has no default (FFM/comm impl required)");
+  }
+  default int sizeFromHeight(double height) {
+    throw new UnsupportedOperationException("sizeFromHeight has no default (FFM/comm impl required)");
+  }
+  default int sizeFromRadius(double radius) {
+    throw new UnsupportedOperationException("sizeFromRadius has no default (FFM/comm impl required)");
+  }
+  default int sizeLerp(Size a, Size b, double t) {
+    throw new UnsupportedOperationException("sizeLerp has no default (FFM/comm impl required)");
   }
 
   default int containerContainer(Optional<AlignmentGeometry> alignment, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Boolean> isAntiAlias, Optional<Decoration> decoration, Optional<Decoration> foregroundDecoration, OptionalDouble width, OptionalDouble height, Optional<BoxConstraints> constraints, Optional<EdgeInsetsGeometry> margin, Optional<AlignmentGeometry> transformAlignment, Optional<Widget> child, Optional<Clip> clipBehavior) {
@@ -1281,7 +1315,7 @@ public interface WidgetConstructors {
   default int sizedBoxShrink(Optional<Widget> child) {
     throw new UnsupportedOperationException("sizedBoxShrink has no default (FFM/comm impl required)");
   }
-  default int sizedBoxFromSize(Optional<Widget> child) {
+  default int sizedBoxFromSize(Optional<Widget> child, Optional<Size> size) {
     throw new UnsupportedOperationException("sizedBoxFromSize has no default (FFM/comm impl required)");
   }
   default int sizedBoxSquare(Optional<Widget> child, OptionalDouble dimension) {
@@ -2207,7 +2241,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("DragTarget_readBack_hitTestBehavior read-back requires FFM/java22");
   }
 
-  default int heroHero(NativeObj tag, Optional<PentaFunction<BuildContext, Animation, HeroFlightDirection, BuildContext, BuildContext, Widget>> flightShuttleBuilder, Optional<Boolean> transitionOnUserGestures, Optional<Curve> curve, Optional<Curve> reverseCurve, Widget child) {
+  default int heroHero(NativeObj tag, Optional<PentaFunction<BuildContext, Animation, HeroFlightDirection, BuildContext, BuildContext, Widget>> flightShuttleBuilder, Optional<TriFunction<BuildContext, Size, Widget, Widget>> placeholderBuilder, Optional<Boolean> transitionOnUserGestures, Optional<Curve> curve, Optional<Curve> reverseCurve, Widget child) {
     throw new UnsupportedOperationException("heroHero has no default (FFM/comm impl required)");
   }
   default Widget Hero_readBack_child(Object st) {
@@ -3752,7 +3786,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("inputBorderNone has no default (FFM/comm impl required)");
   }
 
-  default int userAccountsDrawerHeaderUserAccountsDrawerHeader(Optional<Decoration> decoration, Optional<EdgeInsetsGeometry> margin, Optional<Widget> currentAccountPicture, Optional<List<Widget>> otherAccountsPictures, Optional<Widget> accountName, Optional<Widget> accountEmail, Optional<Runnable> onDetailsPressed, Optional<Color> arrowColor) {
+  default int userAccountsDrawerHeaderUserAccountsDrawerHeader(Optional<Decoration> decoration, Optional<EdgeInsetsGeometry> margin, Optional<Widget> currentAccountPicture, Optional<List<Widget>> otherAccountsPictures, Optional<Size> currentAccountPictureSize, Optional<Size> otherAccountsPicturesSize, Optional<Widget> accountName, Optional<Widget> accountEmail, Optional<Runnable> onDetailsPressed, Optional<Color> arrowColor) {
     throw new UnsupportedOperationException("userAccountsDrawerHeaderUserAccountsDrawerHeader has no default (FFM/comm impl required)");
   }
   default Decoration UserAccountsDrawerHeader_readBack_decoration(Object st) {
@@ -3763,6 +3797,12 @@ public interface WidgetConstructors {
   }
   default Widget UserAccountsDrawerHeader_readBack_currentAccountPicture(Object st) {
     throw new UnsupportedOperationException("UserAccountsDrawerHeader_readBack_currentAccountPicture read-back requires FFM/java22");
+  }
+  default Size UserAccountsDrawerHeader_readBack_currentAccountPictureSize(Object st) {
+    throw new UnsupportedOperationException("UserAccountsDrawerHeader_readBack_currentAccountPictureSize read-back requires FFM/java22");
+  }
+  default Size UserAccountsDrawerHeader_readBack_otherAccountsPicturesSize(Object st) {
+    throw new UnsupportedOperationException("UserAccountsDrawerHeader_readBack_otherAccountsPicturesSize read-back requires FFM/java22");
   }
   default Widget UserAccountsDrawerHeader_readBack_accountName(Object st) {
     throw new UnsupportedOperationException("UserAccountsDrawerHeader_readBack_accountName read-back requires FFM/java22");
@@ -4328,7 +4368,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("TextTheme_readBack_labelSmall read-back requires FFM/java22");
   }
 
-  default int themeDataThemeData(Optional<Boolean> applyElevationOverlayColor, Optional<NoDefaultCupertinoThemeData> cupertinoOverrideTheme, Optional<NativeObj> inputDecorationTheme, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<TargetPlatform> platform, Optional<Boolean> useMaterial3, Optional<Boolean> useSystemColors, Optional<VisualDensity> visualDensity, Optional<ColorScheme> colorScheme, Optional<Brightness> brightness, Optional<Color> colorSchemeSeed, Optional<Color> canvasColor, Optional<Color> cardColor, Optional<Color> disabledColor, Optional<Color> dividerColor, Optional<Color> focusColor, Optional<Color> highlightColor, Optional<Color> hintColor, Optional<Color> hoverColor, Optional<Color> primaryColor, Optional<Color> primaryColorDark, Optional<Color> primaryColorLight, Optional<MaterialColor> primarySwatch, Optional<Color> scaffoldBackgroundColor, Optional<Color> secondaryHeaderColor, Optional<Color> shadowColor, Optional<Color> splashColor, Optional<Color> unselectedWidgetColor, Optional<String> fontFamily, Optional<List<String>> fontFamilyFallback, Optional<String> _package, Optional<IconThemeData> iconTheme, Optional<IconThemeData> primaryIconTheme, Optional<TextTheme> primaryTextTheme, Optional<TextTheme> textTheme, Optional<ActionIconThemeData> actionIconTheme, Optional<NativeObj> appBarTheme, Optional<BadgeThemeData> badgeTheme, Optional<BottomAppBarThemeData> bottomAppBarTheme, Optional<BottomNavigationBarThemeData> bottomNavigationBarTheme, Optional<BottomSheetThemeData> bottomSheetTheme, Optional<ButtonThemeData> buttonTheme, Optional<CardThemeData> cardTheme, Optional<CarouselViewThemeData> carouselViewTheme, Optional<CheckboxThemeData> checkboxTheme, Optional<ChipThemeData> chipTheme, Optional<DataTableThemeData> dataTableTheme, Optional<DatePickerThemeData> datePickerTheme, Optional<DialogThemeData> dialogTheme, Optional<DividerThemeData> dividerTheme, Optional<DrawerThemeData> drawerTheme, Optional<DropdownMenuThemeData> dropdownMenuTheme, Optional<ElevatedButtonThemeData> elevatedButtonTheme, Optional<ExpansionTileThemeData> expansionTileTheme, Optional<FilledButtonThemeData> filledButtonTheme, Optional<FloatingActionButtonThemeData> floatingActionButtonTheme, Optional<IconButtonThemeData> iconButtonTheme, Optional<MenuBarThemeData> menuBarTheme, Optional<MenuButtonThemeData> menuButtonTheme, Optional<MenuThemeData> menuTheme, Optional<NavigationBarThemeData> navigationBarTheme, Optional<NavigationDrawerThemeData> navigationDrawerTheme, Optional<NavigationRailThemeData> navigationRailTheme, Optional<OutlinedButtonThemeData> outlinedButtonTheme, Optional<PopupMenuThemeData> popupMenuTheme, Optional<ProgressIndicatorThemeData> progressIndicatorTheme, Optional<RadioThemeData> radioTheme, Optional<SearchBarThemeData> searchBarTheme, Optional<SearchViewThemeData> searchViewTheme, Optional<SegmentedButtonThemeData> segmentedButtonTheme, Optional<SliderThemeData> sliderTheme, Optional<SnackBarThemeData> snackBarTheme, Optional<SwitchThemeData> switchTheme, Optional<TabBarThemeData> tabBarTheme, Optional<TextButtonThemeData> textButtonTheme, Optional<TextSelectionThemeData> textSelectionTheme, Optional<TimePickerThemeData> timePickerTheme, Optional<ToggleButtonsThemeData> toggleButtonsTheme, Optional<TooltipThemeData> tooltipTheme, Optional<Color> dialogBackgroundColor, Optional<Color> indicatorColor) {
+  default int themeDataThemeData(Optional<Boolean> applyElevationOverlayColor, Optional<NoDefaultCupertinoThemeData> cupertinoOverrideTheme, Optional<NativeObj> inputDecorationTheme, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<TargetPlatform> platform, Optional<Boolean> useMaterial3, Optional<Boolean> useSystemColors, Optional<VisualDensity> visualDensity, Optional<ColorScheme> colorScheme, Optional<Brightness> brightness, Optional<Color> colorSchemeSeed, Optional<Color> canvasColor, Optional<Color> cardColor, Optional<Color> disabledColor, Optional<Color> dividerColor, Optional<Color> focusColor, Optional<Color> highlightColor, Optional<Color> hintColor, Optional<Color> hoverColor, Optional<Color> primaryColor, Optional<Color> primaryColorDark, Optional<Color> primaryColorLight, Optional<MaterialColor> primarySwatch, Optional<Color> scaffoldBackgroundColor, Optional<Color> secondaryHeaderColor, Optional<Color> shadowColor, Optional<Color> splashColor, Optional<Color> unselectedWidgetColor, Optional<String> fontFamily, Optional<List<String>> fontFamilyFallback, Optional<String> _package, Optional<IconThemeData> iconTheme, Optional<IconThemeData> primaryIconTheme, Optional<TextTheme> primaryTextTheme, Optional<TextTheme> textTheme, Optional<ActionIconThemeData> actionIconTheme, Optional<NativeObj> appBarTheme, Optional<BadgeThemeData> badgeTheme, Optional<MaterialBannerThemeData> bannerTheme, Optional<BottomAppBarThemeData> bottomAppBarTheme, Optional<BottomNavigationBarThemeData> bottomNavigationBarTheme, Optional<BottomSheetThemeData> bottomSheetTheme, Optional<ButtonThemeData> buttonTheme, Optional<CardThemeData> cardTheme, Optional<CarouselViewThemeData> carouselViewTheme, Optional<CheckboxThemeData> checkboxTheme, Optional<ChipThemeData> chipTheme, Optional<DataTableThemeData> dataTableTheme, Optional<DatePickerThemeData> datePickerTheme, Optional<DialogThemeData> dialogTheme, Optional<DividerThemeData> dividerTheme, Optional<DrawerThemeData> drawerTheme, Optional<DropdownMenuThemeData> dropdownMenuTheme, Optional<ElevatedButtonThemeData> elevatedButtonTheme, Optional<ExpansionTileThemeData> expansionTileTheme, Optional<FilledButtonThemeData> filledButtonTheme, Optional<FloatingActionButtonThemeData> floatingActionButtonTheme, Optional<IconButtonThemeData> iconButtonTheme, Optional<MenuBarThemeData> menuBarTheme, Optional<MenuButtonThemeData> menuButtonTheme, Optional<MenuThemeData> menuTheme, Optional<NavigationBarThemeData> navigationBarTheme, Optional<NavigationDrawerThemeData> navigationDrawerTheme, Optional<NavigationRailThemeData> navigationRailTheme, Optional<OutlinedButtonThemeData> outlinedButtonTheme, Optional<PopupMenuThemeData> popupMenuTheme, Optional<ProgressIndicatorThemeData> progressIndicatorTheme, Optional<RadioThemeData> radioTheme, Optional<SearchBarThemeData> searchBarTheme, Optional<SearchViewThemeData> searchViewTheme, Optional<SegmentedButtonThemeData> segmentedButtonTheme, Optional<SliderThemeData> sliderTheme, Optional<SnackBarThemeData> snackBarTheme, Optional<SwitchThemeData> switchTheme, Optional<TabBarThemeData> tabBarTheme, Optional<TextButtonThemeData> textButtonTheme, Optional<TextSelectionThemeData> textSelectionTheme, Optional<TimePickerThemeData> timePickerTheme, Optional<ToggleButtonsThemeData> toggleButtonsTheme, Optional<TooltipThemeData> tooltipTheme, Optional<Color> dialogBackgroundColor, Optional<Color> indicatorColor) {
     throw new UnsupportedOperationException("themeDataThemeData has no default (FFM/comm impl required)");
   }
   default int themeDataFrom(ColorScheme colorScheme, Optional<TextTheme> textTheme, Optional<Boolean> useMaterial3) {
@@ -4441,6 +4481,9 @@ public interface WidgetConstructors {
   }
   default BadgeThemeData ThemeData_readBack_badgeTheme(Object st) {
     throw new UnsupportedOperationException("ThemeData_readBack_badgeTheme read-back requires FFM/java22");
+  }
+  default MaterialBannerThemeData ThemeData_readBack_bannerTheme(Object st) {
+    throw new UnsupportedOperationException("ThemeData_readBack_bannerTheme read-back requires FFM/java22");
   }
   default BottomAppBarThemeData ThemeData_readBack_bottomAppBarTheme(Object st) {
     throw new UnsupportedOperationException("ThemeData_readBack_bottomAppBarTheme read-back requires FFM/java22");
@@ -4641,6 +4684,37 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("BadgeThemeData_readBack_offset read-back requires FFM/java22");
   }
 
+  default int materialBannerThemeDataMaterialBannerThemeData(Optional<Color> backgroundColor, Optional<Color> surfaceTintColor, Optional<Color> shadowColor, Optional<Color> dividerColor, Optional<TextStyle> contentTextStyle, OptionalDouble elevation, Optional<EdgeInsetsGeometry> padding, Optional<EdgeInsetsGeometry> leadingPadding) {
+    throw new UnsupportedOperationException("materialBannerThemeDataMaterialBannerThemeData has no default (FFM/comm impl required)");
+  }
+  default int materialBannerThemeDataLerp(MaterialBannerThemeData a, MaterialBannerThemeData b, double t) {
+    throw new UnsupportedOperationException("materialBannerThemeDataLerp has no default (FFM/comm impl required)");
+  }
+  default Color MaterialBannerThemeData_readBack_backgroundColor(Object st) {
+    throw new UnsupportedOperationException("MaterialBannerThemeData_readBack_backgroundColor read-back requires FFM/java22");
+  }
+  default Color MaterialBannerThemeData_readBack_surfaceTintColor(Object st) {
+    throw new UnsupportedOperationException("MaterialBannerThemeData_readBack_surfaceTintColor read-back requires FFM/java22");
+  }
+  default Color MaterialBannerThemeData_readBack_shadowColor(Object st) {
+    throw new UnsupportedOperationException("MaterialBannerThemeData_readBack_shadowColor read-back requires FFM/java22");
+  }
+  default Color MaterialBannerThemeData_readBack_dividerColor(Object st) {
+    throw new UnsupportedOperationException("MaterialBannerThemeData_readBack_dividerColor read-back requires FFM/java22");
+  }
+  default TextStyle MaterialBannerThemeData_readBack_contentTextStyle(Object st) {
+    throw new UnsupportedOperationException("MaterialBannerThemeData_readBack_contentTextStyle read-back requires FFM/java22");
+  }
+  default double MaterialBannerThemeData_readBack_elevation(Object st) {
+    throw new UnsupportedOperationException("MaterialBannerThemeData_readBack_elevation read-back requires FFM/java22");
+  }
+  default EdgeInsetsGeometry MaterialBannerThemeData_readBack_padding(Object st) {
+    throw new UnsupportedOperationException("MaterialBannerThemeData_readBack_padding read-back requires FFM/java22");
+  }
+  default EdgeInsetsGeometry MaterialBannerThemeData_readBack_leadingPadding(Object st) {
+    throw new UnsupportedOperationException("MaterialBannerThemeData_readBack_leadingPadding read-back requires FFM/java22");
+  }
+
   default int bottomAppBarThemeDataBottomAppBarThemeData(Optional<Color> color, OptionalDouble elevation, OptionalDouble height, Optional<Color> surfaceTintColor, Optional<Color> shadowColor, Optional<EdgeInsetsGeometry> padding) {
     throw new UnsupportedOperationException("bottomAppBarThemeDataBottomAppBarThemeData has no default (FFM/comm impl required)");
   }
@@ -4712,7 +4786,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("BottomNavigationBarThemeData_readBack_landscapeLayout read-back requires FFM/java22");
   }
 
-  default int bottomSheetThemeDataBottomSheetThemeData(Optional<Color> backgroundColor, Optional<Color> surfaceTintColor, OptionalDouble elevation, Optional<Color> modalBackgroundColor, Optional<Color> modalBarrierColor, Optional<Color> shadowColor, OptionalDouble modalElevation, Optional<ShapeBorder> shape, Optional<Boolean> showDragHandle, Optional<Color> dragHandleColor, Optional<Clip> clipBehavior, Optional<BoxConstraints> constraints) {
+  default int bottomSheetThemeDataBottomSheetThemeData(Optional<Color> backgroundColor, Optional<Color> surfaceTintColor, OptionalDouble elevation, Optional<Color> modalBackgroundColor, Optional<Color> modalBarrierColor, Optional<Color> shadowColor, OptionalDouble modalElevation, Optional<ShapeBorder> shape, Optional<Boolean> showDragHandle, Optional<Color> dragHandleColor, Optional<Size> dragHandleSize, Optional<Clip> clipBehavior, Optional<BoxConstraints> constraints) {
     throw new UnsupportedOperationException("bottomSheetThemeDataBottomSheetThemeData has no default (FFM/comm impl required)");
   }
   default int bottomSheetThemeDataLerp(BottomSheetThemeData a, BottomSheetThemeData b, double t) {
@@ -4747,6 +4821,9 @@ public interface WidgetConstructors {
   }
   default Color BottomSheetThemeData_readBack_dragHandleColor(Object st) {
     throw new UnsupportedOperationException("BottomSheetThemeData_readBack_dragHandleColor read-back requires FFM/java22");
+  }
+  default Size BottomSheetThemeData_readBack_dragHandleSize(Object st) {
+    throw new UnsupportedOperationException("BottomSheetThemeData_readBack_dragHandleSize read-back requires FFM/java22");
   }
   default Clip BottomSheetThemeData_readBack_clipBehavior(Object st) {
     throw new UnsupportedOperationException("BottomSheetThemeData_readBack_clipBehavior read-back requires FFM/java22");
@@ -5369,7 +5446,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("NavigationBarThemeData_readBack_labelPadding read-back requires FFM/java22");
   }
 
-  default int navigationDrawerThemeDataNavigationDrawerThemeData(OptionalDouble tileHeight, Optional<Color> backgroundColor, OptionalDouble elevation, Optional<Color> shadowColor, Optional<Color> surfaceTintColor, Optional<Color> indicatorColor, Optional<ShapeBorder> indicatorShape, Optional<TextStyle> labelTextStyle, Optional<IconThemeData> iconTheme) {
+  default int navigationDrawerThemeDataNavigationDrawerThemeData(OptionalDouble tileHeight, Optional<Color> backgroundColor, OptionalDouble elevation, Optional<Color> shadowColor, Optional<Color> surfaceTintColor, Optional<Color> indicatorColor, Optional<ShapeBorder> indicatorShape, Optional<Size> indicatorSize, Optional<TextStyle> labelTextStyle, Optional<IconThemeData> iconTheme) {
     throw new UnsupportedOperationException("navigationDrawerThemeDataNavigationDrawerThemeData has no default (FFM/comm impl required)");
   }
   default int navigationDrawerThemeDataLerp(NavigationDrawerThemeData a, NavigationDrawerThemeData b, double t) {
@@ -5395,6 +5472,9 @@ public interface WidgetConstructors {
   }
   default ShapeBorder NavigationDrawerThemeData_readBack_indicatorShape(Object st) {
     throw new UnsupportedOperationException("NavigationDrawerThemeData_readBack_indicatorShape read-back requires FFM/java22");
+  }
+  default Size NavigationDrawerThemeData_readBack_indicatorSize(Object st) {
+    throw new UnsupportedOperationException("NavigationDrawerThemeData_readBack_indicatorSize read-back requires FFM/java22");
   }
 
   default int navigationRailThemeDataNavigationRailThemeData(Optional<Color> backgroundColor, OptionalDouble elevation, Optional<TextStyle> unselectedLabelTextStyle, Optional<TextStyle> selectedLabelTextStyle, Optional<IconThemeData> unselectedIconTheme, Optional<IconThemeData> selectedIconTheme, OptionalDouble groupAlignment, Optional<NavigationRailLabelType> labelType, Optional<Boolean> useIndicator, Optional<Color> indicatorColor, Optional<ShapeBorder> indicatorShape, OptionalDouble minWidth, OptionalDouble minExtendedWidth) {
@@ -5633,7 +5713,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("SegmentedButtonThemeData_readBack_selectedIcon read-back requires FFM/java22");
   }
 
-  default int sliderThemeDataSliderThemeData(OptionalDouble trackHeight, Optional<Color> activeTrackColor, Optional<Color> inactiveTrackColor, Optional<Color> secondaryActiveTrackColor, Optional<Color> disabledActiveTrackColor, Optional<Color> disabledInactiveTrackColor, Optional<Color> disabledSecondaryActiveTrackColor, Optional<Color> activeTickMarkColor, Optional<Color> inactiveTickMarkColor, Optional<Color> disabledActiveTickMarkColor, Optional<Color> disabledInactiveTickMarkColor, Optional<Color> thumbColor, Optional<Color> overlappingShapeStrokeColor, Optional<Color> disabledThumbColor, Optional<Color> overlayColor, Optional<Color> valueIndicatorColor, Optional<Color> valueIndicatorStrokeColor, Optional<SliderComponentShape> overlayShape, Optional<SliderComponentShape> thumbShape, Optional<SliderComponentShape> valueIndicatorShape, Optional<ShowValueIndicator> showValueIndicator, Optional<TextStyle> valueIndicatorTextStyle, OptionalDouble minThumbSeparation, Optional<SliderInteraction> allowedInteraction, Optional<EdgeInsetsGeometry> padding, OptionalDouble trackGap, Optional<Boolean> year2023) {
+  default int sliderThemeDataSliderThemeData(OptionalDouble trackHeight, Optional<Color> activeTrackColor, Optional<Color> inactiveTrackColor, Optional<Color> secondaryActiveTrackColor, Optional<Color> disabledActiveTrackColor, Optional<Color> disabledInactiveTrackColor, Optional<Color> disabledSecondaryActiveTrackColor, Optional<Color> activeTickMarkColor, Optional<Color> inactiveTickMarkColor, Optional<Color> disabledActiveTickMarkColor, Optional<Color> disabledInactiveTickMarkColor, Optional<Color> thumbColor, Optional<Color> overlappingShapeStrokeColor, Optional<Color> disabledThumbColor, Optional<Color> overlayColor, Optional<Color> valueIndicatorColor, Optional<Color> valueIndicatorStrokeColor, Optional<SliderComponentShape> overlayShape, Optional<SliderComponentShape> thumbShape, Optional<SliderComponentShape> valueIndicatorShape, Optional<ShowValueIndicator> showValueIndicator, Optional<TextStyle> valueIndicatorTextStyle, OptionalDouble minThumbSeparation, Optional<SliderInteraction> allowedInteraction, Optional<EdgeInsetsGeometry> padding, Optional<Size> thumbSize, OptionalDouble trackGap, Optional<Boolean> year2023) {
     throw new UnsupportedOperationException("sliderThemeDataSliderThemeData has no default (FFM/comm impl required)");
   }
   default int sliderThemeDataFromPrimaryColors(Color primaryColor, Color primaryColorDark, Color primaryColorLight, TextStyle valueIndicatorTextStyle) {
@@ -6244,6 +6324,9 @@ public interface WidgetConstructors {
   default int appBarAppBar(Optional<Widget> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Widget> title, Optional<List<Widget>> actions, Optional<Boolean> automaticallyImplyActions, Optional<Widget> flexibleSpace, Optional<PreferredSizeWidget> bottom, OptionalDouble elevation, OptionalDouble scrolledUnderElevation, Optional<Color> shadowColor, Optional<Color> surfaceTintColor, Optional<ShapeBorder> shape, Optional<Color> backgroundColor, Optional<Color> foregroundColor, Optional<IconThemeData> iconTheme, Optional<IconThemeData> actionsIconTheme, Optional<Boolean> primary, Optional<Boolean> centerTitle, Optional<Boolean> excludeHeaderSemantics, OptionalDouble titleSpacing, OptionalDouble toolbarOpacity, OptionalDouble bottomOpacity, OptionalDouble toolbarHeight, OptionalDouble leadingWidth, Optional<TextStyle> toolbarTextStyle, Optional<TextStyle> titleTextStyle, Optional<Boolean> forceMaterialTransparency, Optional<Boolean> useDefaultSemanticsOrder, Optional<Clip> clipBehavior, Optional<EdgeInsetsGeometry> actionsPadding, Optional<Boolean> animateColor) {
     throw new UnsupportedOperationException("appBarAppBar has no default (FFM/comm impl required)");
   }
+  default double appBarPreferredHeightFor(BuildContext context, Size preferredSize) {
+    throw new UnsupportedOperationException("appBarPreferredHeightFor has no default (FFM/comm impl required)");
+  }
   default Widget AppBar_readBack_leading(Object st) {
     throw new UnsupportedOperationException("AppBar_readBack_leading read-back requires FFM/java22");
   }
@@ -6306,6 +6389,9 @@ public interface WidgetConstructors {
   }
   default double AppBar_readBack_bottomOpacity(Object st) {
     throw new UnsupportedOperationException("AppBar_readBack_bottomOpacity read-back requires FFM/java22");
+  }
+  default Size AppBar_readBack_preferredSize(Object st) {
+    throw new UnsupportedOperationException("AppBar_readBack_preferredSize read-back requires FFM/java22");
   }
   default double AppBar_readBack_toolbarHeight(Object st) {
     throw new UnsupportedOperationException("AppBar_readBack_toolbarHeight read-back requires FFM/java22");
@@ -9466,13 +9552,13 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("CupertinoTabView_readBack_restorationScopeId read-back requires FFM/java22");
   }
 
-  default int cupertinoButtonCupertinoButton(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> foregroundColor, Optional<Color> disabledColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
+  default int cupertinoButtonCupertinoButton(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> foregroundColor, Optional<Color> disabledColor, OptionalDouble minSize, Optional<Size> minimumSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
     throw new UnsupportedOperationException("cupertinoButtonCupertinoButton has no default (FFM/comm impl required)");
   }
-  default int cupertinoButtonTinted(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> foregroundColor, Optional<Color> disabledColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
+  default int cupertinoButtonTinted(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> foregroundColor, Optional<Color> disabledColor, OptionalDouble minSize, Optional<Size> minimumSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
     throw new UnsupportedOperationException("cupertinoButtonTinted has no default (FFM/comm impl required)");
   }
-  default int cupertinoButtonFilled(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> disabledColor, Optional<Color> foregroundColor, OptionalDouble minSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
+  default int cupertinoButtonFilled(Widget child, Optional<CupertinoButtonSize> sizeStyle, Optional<EdgeInsetsGeometry> padding, Optional<Color> color, Optional<Color> disabledColor, Optional<Color> foregroundColor, OptionalDouble minSize, Optional<Size> minimumSize, OptionalDouble pressedOpacity, Optional<BorderRadius> borderRadius, Optional<AlignmentGeometry> alignment, Optional<Color> focusColor, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Runnable> onLongPress, Optional<Runnable> onPressed) {
     throw new UnsupportedOperationException("cupertinoButtonFilled has no default (FFM/comm impl required)");
   }
   default double cupertinoButtonTapMoveSlop() {
@@ -9495,6 +9581,9 @@ public interface WidgetConstructors {
   }
   default double CupertinoButton_readBack_minSize(Object st) {
     throw new UnsupportedOperationException("CupertinoButton_readBack_minSize read-back requires FFM/java22");
+  }
+  default Size CupertinoButton_readBack_minimumSize(Object st) {
+    throw new UnsupportedOperationException("CupertinoButton_readBack_minimumSize read-back requires FFM/java22");
   }
   default double CupertinoButton_readBack_pressedOpacity(Object st) {
     throw new UnsupportedOperationException("CupertinoButton_readBack_pressedOpacity read-back requires FFM/java22");
@@ -10061,7 +10150,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("CupertinoTextField_readBack_selectionEnabled read-back requires FFM/java22");
   }
 
-  default int cupertinoCheckboxCupertinoCheckbox(Optional<Boolean> value, Optional<Boolean> tristate, Optional<Consumer<Boolean>> onChanged, Optional<Color> activeColor, Optional<Color> inactiveColor, Optional<Color> fillColor, Optional<Color> checkColor, Optional<Color> focusColor, Optional<Boolean> autofocus, Optional<BorderSide> side, Optional<OutlinedBorder> shape, Optional<String> semanticLabel) {
+  default int cupertinoCheckboxCupertinoCheckbox(Optional<Boolean> value, Optional<Boolean> tristate, Optional<Consumer<Boolean>> onChanged, Optional<Color> activeColor, Optional<Color> inactiveColor, Optional<Color> fillColor, Optional<Color> checkColor, Optional<Color> focusColor, Optional<Boolean> autofocus, Optional<BorderSide> side, Optional<OutlinedBorder> shape, Optional<Size> tapTargetSize, Optional<String> semanticLabel) {
     throw new UnsupportedOperationException("cupertinoCheckboxCupertinoCheckbox has no default (FFM/comm impl required)");
   }
   default boolean CupertinoCheckbox_readBack_value(Object st) {
@@ -10090,6 +10179,9 @@ public interface WidgetConstructors {
   }
   default OutlinedBorder CupertinoCheckbox_readBack_shape(Object st) {
     throw new UnsupportedOperationException("CupertinoCheckbox_readBack_shape read-back requires FFM/java22");
+  }
+  default Size CupertinoCheckbox_readBack_tapTargetSize(Object st) {
+    throw new UnsupportedOperationException("CupertinoCheckbox_readBack_tapTargetSize read-back requires FFM/java22");
   }
   default String CupertinoCheckbox_readBack_semanticLabel(Object st) {
     throw new UnsupportedOperationException("CupertinoCheckbox_readBack_semanticLabel read-back requires FFM/java22");
@@ -10228,8 +10320,14 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("orientationBuilderOrientationBuilder has no default (FFM/comm impl required)");
   }
 
+  default int preferredSizePreferredSize(Size preferredSize, Widget child) {
+    throw new UnsupportedOperationException("preferredSizePreferredSize has no default (FFM/comm impl required)");
+  }
   default Widget PreferredSize_readBack_child(Object st) {
     throw new UnsupportedOperationException("PreferredSize_readBack_child read-back requires FFM/java22");
+  }
+  default Size PreferredSize_readBack_preferredSize(Object st) {
+    throw new UnsupportedOperationException("PreferredSize_readBack_preferredSize read-back requires FFM/java22");
   }
 
   default int iconThemeIconTheme(IconThemeData data, Widget child) {
@@ -10474,7 +10572,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("ButtonBar_readBack_overflowButtonSpacing read-back requires FFM/java22");
   }
 
-  default int bottomSheetBottomSheet(Optional<AnimationController> animationController, Optional<Boolean> enableDrag, Optional<Boolean> showDragHandle, Optional<Color> dragHandleColor, Optional<Consumer<DragStartDetails>> onDragStart, Optional<BiConsumer<DragEndDetails, Boolean>> onDragEnd, Optional<Color> backgroundColor, Optional<Color> shadowColor, OptionalDouble elevation, Optional<ShapeBorder> shape, Optional<Clip> clipBehavior, Optional<BoxConstraints> constraints, Runnable onClosing, Function<BuildContext, Widget> builder) {
+  default int bottomSheetBottomSheet(Optional<AnimationController> animationController, Optional<Boolean> enableDrag, Optional<Boolean> showDragHandle, Optional<Color> dragHandleColor, Optional<Size> dragHandleSize, Optional<Consumer<DragStartDetails>> onDragStart, Optional<BiConsumer<DragEndDetails, Boolean>> onDragEnd, Optional<Color> backgroundColor, Optional<Color> shadowColor, OptionalDouble elevation, Optional<ShapeBorder> shape, Optional<Clip> clipBehavior, Optional<BoxConstraints> constraints, Runnable onClosing, Function<BuildContext, Widget> builder) {
     throw new UnsupportedOperationException("bottomSheetBottomSheet has no default (FFM/comm impl required)");
   }
   default int bottomSheetCreateAnimationController(TickerProvider vsync) {
@@ -10491,6 +10589,9 @@ public interface WidgetConstructors {
   }
   default Color BottomSheet_readBack_dragHandleColor(Object st) {
     throw new UnsupportedOperationException("BottomSheet_readBack_dragHandleColor read-back requires FFM/java22");
+  }
+  default Size BottomSheet_readBack_dragHandleSize(Object st) {
+    throw new UnsupportedOperationException("BottomSheet_readBack_dragHandleSize read-back requires FFM/java22");
   }
   default Color BottomSheet_readBack_backgroundColor(Object st) {
     throw new UnsupportedOperationException("BottomSheet_readBack_backgroundColor read-back requires FFM/java22");
@@ -11375,6 +11476,12 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("DecoratedBoxTransition_readBack_child read-back requires FFM/java22");
   }
 
+  default int relativePositionedTransitionRelativePositionedTransition(Animation rect, Size size, Widget child) {
+    throw new UnsupportedOperationException("relativePositionedTransitionRelativePositionedTransition has no default (FFM/comm impl required)");
+  }
+  default Size RelativePositionedTransition_readBack_size(Object st) {
+    throw new UnsupportedOperationException("RelativePositionedTransition_readBack_size read-back requires FFM/java22");
+  }
   default Widget RelativePositionedTransition_readBack_child(Object st) {
     throw new UnsupportedOperationException("RelativePositionedTransition_readBack_child read-back requires FFM/java22");
   }
@@ -12027,6 +12134,9 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("CompositedTransformFollower_readBack_offset read-back requires FFM/java22");
   }
 
+  default int rawMagnifierRawMagnifier(Optional<Widget> child, Optional<Clip> clipBehavior, Optional<Offset> focalPointOffset, OptionalDouble magnificationScale, Size size) {
+    throw new UnsupportedOperationException("rawMagnifierRawMagnifier has no default (FFM/comm impl required)");
+  }
   default Widget RawMagnifier_readBack_child(Object st) {
     throw new UnsupportedOperationException("RawMagnifier_readBack_child read-back requires FFM/java22");
   }
@@ -12038,6 +12148,9 @@ public interface WidgetConstructors {
   }
   default double RawMagnifier_readBack_magnificationScale(Object st) {
     throw new UnsupportedOperationException("RawMagnifier_readBack_magnificationScale read-back requires FFM/java22");
+  }
+  default Size RawMagnifier_readBack_size(Object st) {
+    throw new UnsupportedOperationException("RawMagnifier_readBack_size read-back requires FFM/java22");
   }
 
   default boolean KeyboardListener_readBack_autofocus(Object st) {
@@ -12313,8 +12426,14 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("ShrinkWrappingViewport_readBack_cacheExtentStyle read-back requires FFM/java22");
   }
 
+  default int sizedOverflowBoxSizedOverflowBox(Size size, Optional<AlignmentGeometry> alignment, Optional<Widget> child) {
+    throw new UnsupportedOperationException("sizedOverflowBoxSizedOverflowBox has no default (FFM/comm impl required)");
+  }
   default AlignmentGeometry SizedOverflowBox_readBack_alignment(Object st) {
     throw new UnsupportedOperationException("SizedOverflowBox_readBack_alignment read-back requires FFM/java22");
+  }
+  default Size SizedOverflowBox_readBack_size(Object st) {
+    throw new UnsupportedOperationException("SizedOverflowBox_readBack_size read-back requires FFM/java22");
   }
 
   default int cupertinoDynamicColorCupertinoDynamicColor(Optional<String> debugLabel, Color color, Color darkColor, Color highContrastColor, Color darkHighContrastColor, Color elevatedColor, Color darkElevatedColor, Color highContrastElevatedColor, Color darkHighContrastElevatedColor) {
@@ -12669,6 +12788,211 @@ public interface WidgetConstructors {
   }
   default boolean TooltipVisibility_readBack_visible(Object st) {
     throw new UnsupportedOperationException("TooltipVisibility_readBack_visible read-back requires FFM/java22");
+  }
+
+  default int willPopScopeWillPopScope(Widget child, Optional<Supplier<Future<Boolean>>> onWillPop) {
+    throw new UnsupportedOperationException("willPopScopeWillPopScope has no default (FFM/comm impl required)");
+  }
+  default Widget WillPopScope_readBack_child(Object st) {
+    throw new UnsupportedOperationException("WillPopScope_readBack_child read-back requires FFM/java22");
+  }
+
+  default int backdropGroupBackdropGroup(Widget child) {
+    throw new UnsupportedOperationException("backdropGroupBackdropGroup has no default (FFM/comm impl required)");
+  }
+  default int backdropGroupOf(BuildContext context) {
+    throw new UnsupportedOperationException("backdropGroupOf has no default (FFM/comm impl required)");
+  }
+
+  default int bottomNavigationBarBottomNavigationBar(List<BottomNavigationBarItem> items, Optional<Consumer<Integer>> onTap, OptionalInt currentIndex, OptionalDouble elevation, Optional<BottomNavigationBarType> type, Optional<Color> fixedColor, Optional<Color> backgroundColor, OptionalDouble iconSize, Optional<Color> selectedItemColor, Optional<Color> unselectedItemColor, Optional<IconThemeData> selectedIconTheme, Optional<IconThemeData> unselectedIconTheme, OptionalDouble selectedFontSize, OptionalDouble unselectedFontSize, Optional<TextStyle> selectedLabelStyle, Optional<TextStyle> unselectedLabelStyle, Optional<Boolean> showSelectedLabels, Optional<Boolean> showUnselectedLabels, Optional<Boolean> enableFeedback, Optional<BottomNavigationBarLandscapeLayout> landscapeLayout, Optional<Boolean> useLegacyColorScheme) {
+    throw new UnsupportedOperationException("bottomNavigationBarBottomNavigationBar has no default (FFM/comm impl required)");
+  }
+  default int BottomNavigationBar_readBack_currentIndex(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_currentIndex read-back requires FFM/java22");
+  }
+  default double BottomNavigationBar_readBack_elevation(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_elevation read-back requires FFM/java22");
+  }
+  default BottomNavigationBarType BottomNavigationBar_readBack_type(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_type read-back requires FFM/java22");
+  }
+  default Color BottomNavigationBar_readBack_backgroundColor(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_backgroundColor read-back requires FFM/java22");
+  }
+  default double BottomNavigationBar_readBack_iconSize(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_iconSize read-back requires FFM/java22");
+  }
+  default Color BottomNavigationBar_readBack_selectedItemColor(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_selectedItemColor read-back requires FFM/java22");
+  }
+  default Color BottomNavigationBar_readBack_unselectedItemColor(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_unselectedItemColor read-back requires FFM/java22");
+  }
+  default IconThemeData BottomNavigationBar_readBack_selectedIconTheme(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_selectedIconTheme read-back requires FFM/java22");
+  }
+  default IconThemeData BottomNavigationBar_readBack_unselectedIconTheme(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_unselectedIconTheme read-back requires FFM/java22");
+  }
+  default TextStyle BottomNavigationBar_readBack_selectedLabelStyle(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_selectedLabelStyle read-back requires FFM/java22");
+  }
+  default TextStyle BottomNavigationBar_readBack_unselectedLabelStyle(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_unselectedLabelStyle read-back requires FFM/java22");
+  }
+  default double BottomNavigationBar_readBack_selectedFontSize(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_selectedFontSize read-back requires FFM/java22");
+  }
+  default double BottomNavigationBar_readBack_unselectedFontSize(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_unselectedFontSize read-back requires FFM/java22");
+  }
+  default boolean BottomNavigationBar_readBack_showUnselectedLabels(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_showUnselectedLabels read-back requires FFM/java22");
+  }
+  default boolean BottomNavigationBar_readBack_showSelectedLabels(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_showSelectedLabels read-back requires FFM/java22");
+  }
+  default boolean BottomNavigationBar_readBack_enableFeedback(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_enableFeedback read-back requires FFM/java22");
+  }
+  default BottomNavigationBarLandscapeLayout BottomNavigationBar_readBack_landscapeLayout(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_landscapeLayout read-back requires FFM/java22");
+  }
+  default boolean BottomNavigationBar_readBack_useLegacyColorScheme(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_useLegacyColorScheme read-back requires FFM/java22");
+  }
+  default Color BottomNavigationBar_readBack_fixedColor(Object st) {
+    throw new UnsupportedOperationException("BottomNavigationBar_readBack_fixedColor read-back requires FFM/java22");
+  }
+
+  default int clipPathClipPath(Optional<Clip> clipBehavior, Optional<Widget> child) {
+    throw new UnsupportedOperationException("clipPathClipPath has no default (FFM/comm impl required)");
+  }
+  default int clipPathShape(ShapeBorder shape, Optional<Clip> clipBehavior, Optional<Widget> child) {
+    throw new UnsupportedOperationException("clipPathShape has no default (FFM/comm impl required)");
+  }
+  default Clip ClipPath_readBack_clipBehavior(Object st) {
+    throw new UnsupportedOperationException("ClipPath_readBack_clipBehavior read-back requires FFM/java22");
+  }
+
+  default int cupertinoMagnifierCupertinoMagnifier(Optional<Size> size, Optional<BorderRadius> borderRadius, Optional<Offset> additionalFocalPointOffset, Optional<List<BoxShadow>> shadows, Optional<Clip> clipBehavior, Optional<BorderSide> borderSide, Optional<Animation> inOutAnimation, OptionalDouble magnificationScale) {
+    throw new UnsupportedOperationException("cupertinoMagnifierCupertinoMagnifier has no default (FFM/comm impl required)");
+  }
+  default Clip CupertinoMagnifier_readBack_clipBehavior(Object st) {
+    throw new UnsupportedOperationException("CupertinoMagnifier_readBack_clipBehavior read-back requires FFM/java22");
+  }
+  default BorderSide CupertinoMagnifier_readBack_borderSide(Object st) {
+    throw new UnsupportedOperationException("CupertinoMagnifier_readBack_borderSide read-back requires FFM/java22");
+  }
+  default Size CupertinoMagnifier_readBack_size(Object st) {
+    throw new UnsupportedOperationException("CupertinoMagnifier_readBack_size read-back requires FFM/java22");
+  }
+  default BorderRadius CupertinoMagnifier_readBack_borderRadius(Object st) {
+    throw new UnsupportedOperationException("CupertinoMagnifier_readBack_borderRadius read-back requires FFM/java22");
+  }
+  default Animation CupertinoMagnifier_readBack_inOutAnimation(Object st) {
+    throw new UnsupportedOperationException("CupertinoMagnifier_readBack_inOutAnimation read-back requires FFM/java22");
+  }
+  default Offset CupertinoMagnifier_readBack_additionalFocalPointOffset(Object st) {
+    throw new UnsupportedOperationException("CupertinoMagnifier_readBack_additionalFocalPointOffset read-back requires FFM/java22");
+  }
+  default double CupertinoMagnifier_readBack_magnificationScale(Object st) {
+    throw new UnsupportedOperationException("CupertinoMagnifier_readBack_magnificationScale read-back requires FFM/java22");
+  }
+
+  default int glowingOverscrollIndicatorGlowingOverscrollIndicator(Optional<Boolean> showLeading, Optional<Boolean> showTrailing, AxisDirection axisDirection, Color color, Optional<Widget> child) {
+    throw new UnsupportedOperationException("glowingOverscrollIndicatorGlowingOverscrollIndicator has no default (FFM/comm impl required)");
+  }
+  default boolean GlowingOverscrollIndicator_readBack_showLeading(Object st) {
+    throw new UnsupportedOperationException("GlowingOverscrollIndicator_readBack_showLeading read-back requires FFM/java22");
+  }
+  default boolean GlowingOverscrollIndicator_readBack_showTrailing(Object st) {
+    throw new UnsupportedOperationException("GlowingOverscrollIndicator_readBack_showTrailing read-back requires FFM/java22");
+  }
+  default AxisDirection GlowingOverscrollIndicator_readBack_axisDirection(Object st) {
+    throw new UnsupportedOperationException("GlowingOverscrollIndicator_readBack_axisDirection read-back requires FFM/java22");
+  }
+  default Color GlowingOverscrollIndicator_readBack_color(Object st) {
+    throw new UnsupportedOperationException("GlowingOverscrollIndicator_readBack_color read-back requires FFM/java22");
+  }
+  default Widget GlowingOverscrollIndicator_readBack_child(Object st) {
+    throw new UnsupportedOperationException("GlowingOverscrollIndicator_readBack_child read-back requires FFM/java22");
+  }
+  default Axis GlowingOverscrollIndicator_readBack_axis(Object st) {
+    throw new UnsupportedOperationException("GlowingOverscrollIndicator_readBack_axis read-back requires FFM/java22");
+  }
+
+  default int magnifierMagnifier(Optional<Offset> additionalFocalPointOffset, Optional<BorderRadius> borderRadius, Optional<Color> filmColor, Optional<List<BoxShadow>> shadows, Optional<Clip> clipBehavior, Optional<Size> size) {
+    throw new UnsupportedOperationException("magnifierMagnifier has no default (FFM/comm impl required)");
+  }
+  default Offset Magnifier_readBack_additionalFocalPointOffset(Object st) {
+    throw new UnsupportedOperationException("Magnifier_readBack_additionalFocalPointOffset read-back requires FFM/java22");
+  }
+  default BorderRadius Magnifier_readBack_borderRadius(Object st) {
+    throw new UnsupportedOperationException("Magnifier_readBack_borderRadius read-back requires FFM/java22");
+  }
+  default Color Magnifier_readBack_filmColor(Object st) {
+    throw new UnsupportedOperationException("Magnifier_readBack_filmColor read-back requires FFM/java22");
+  }
+  default Clip Magnifier_readBack_clipBehavior(Object st) {
+    throw new UnsupportedOperationException("Magnifier_readBack_clipBehavior read-back requires FFM/java22");
+  }
+  default Size Magnifier_readBack_size(Object st) {
+    throw new UnsupportedOperationException("Magnifier_readBack_size read-back requires FFM/java22");
+  }
+
+  default int materialBannerThemeMaterialBannerTheme(Optional<MaterialBannerThemeData> data, Widget child) {
+    throw new UnsupportedOperationException("materialBannerThemeMaterialBannerTheme has no default (FFM/comm impl required)");
+  }
+  default int materialBannerThemeOf(BuildContext context) {
+    throw new UnsupportedOperationException("materialBannerThemeOf has no default (FFM/comm impl required)");
+  }
+  default MaterialBannerThemeData MaterialBannerTheme_readBack_data(Object st) {
+    throw new UnsupportedOperationException("MaterialBannerTheme_readBack_data read-back requires FFM/java22");
+  }
+
+  default int overlayOverlay(Optional<Clip> clipBehavior, Optional<Boolean> alwaysSizeToContent) {
+    throw new UnsupportedOperationException("overlayOverlay has no default (FFM/comm impl required)");
+  }
+  default int overlayWrap(Optional<Clip> clipBehavior, Optional<Boolean> alwaysSizeToContent, Widget child) {
+    throw new UnsupportedOperationException("overlayWrap has no default (FFM/comm impl required)");
+  }
+  default Clip Overlay_readBack_clipBehavior(Object st) {
+    throw new UnsupportedOperationException("Overlay_readBack_clipBehavior read-back requires FFM/java22");
+  }
+  default boolean Overlay_readBack_alwaysSizeToContent(Object st) {
+    throw new UnsupportedOperationException("Overlay_readBack_alwaysSizeToContent read-back requires FFM/java22");
+  }
+
+  default int sliverClipRRectSliverClipRRect(Widget sliver, Optional<BorderRadiusGeometry> borderRadius, Optional<Clip> clipBehavior, Optional<ClipOverlapBehavior> clipOverlap) {
+    throw new UnsupportedOperationException("sliverClipRRectSliverClipRRect has no default (FFM/comm impl required)");
+  }
+  default BorderRadiusGeometry SliverClipRRect_readBack_borderRadius(Object st) {
+    throw new UnsupportedOperationException("SliverClipRRect_readBack_borderRadius read-back requires FFM/java22");
+  }
+  default Clip SliverClipRRect_readBack_clipBehavior(Object st) {
+    throw new UnsupportedOperationException("SliverClipRRect_readBack_clipBehavior read-back requires FFM/java22");
+  }
+  default ClipOverlapBehavior SliverClipRRect_readBack_clipOverlap(Object st) {
+    throw new UnsupportedOperationException("SliverClipRRect_readBack_clipOverlap read-back requires FFM/java22");
+  }
+
+  default int sliverClipRectSliverClipRect(Widget sliver, Optional<Clip> clipBehavior, Optional<ClipOverlapBehavior> clipOverlap) {
+    throw new UnsupportedOperationException("sliverClipRectSliverClipRect has no default (FFM/comm impl required)");
+  }
+  default Clip SliverClipRect_readBack_clipBehavior(Object st) {
+    throw new UnsupportedOperationException("SliverClipRect_readBack_clipBehavior read-back requires FFM/java22");
+  }
+  default ClipOverlapBehavior SliverClipRect_readBack_clipOverlap(Object st) {
+    throw new UnsupportedOperationException("SliverClipRect_readBack_clipOverlap read-back requires FFM/java22");
+  }
+
+  default int tableRowInkWellTableRowInkWell(Optional<Widget> child, Optional<Runnable> onTap, Optional<Runnable> onDoubleTap, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHighlightChanged, Optional<Consumer<Boolean>> onHover, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Color> overlayColor) {
+    throw new UnsupportedOperationException("tableRowInkWellTableRowInkWell has no default (FFM/comm impl required)");
+  }
+
+  default int unmanagedRestorationScopeUnmanagedRestorationScope(Widget child) {
+    throw new UnsupportedOperationException("unmanagedRestorationScopeUnmanagedRestorationScope has no default (FFM/comm impl required)");
   }
 
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {

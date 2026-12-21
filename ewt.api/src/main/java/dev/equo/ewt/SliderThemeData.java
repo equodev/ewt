@@ -11,7 +11,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static SliderThemeData sliderThemeDataSliderThemeData(OptionalDouble trackHeight, Optional<ColorI> activeTrackColor, Optional<ColorI> inactiveTrackColor, Optional<ColorI> secondaryActiveTrackColor, Optional<ColorI> disabledActiveTrackColor, Optional<ColorI> disabledInactiveTrackColor, Optional<ColorI> disabledSecondaryActiveTrackColor, Optional<ColorI> activeTickMarkColor, Optional<ColorI> inactiveTickMarkColor, Optional<ColorI> disabledActiveTickMarkColor, Optional<ColorI> disabledInactiveTickMarkColor, Optional<ColorI> thumbColor, Optional<ColorI> overlappingShapeStrokeColor, Optional<ColorI> disabledThumbColor, Optional<ColorI> overlayColor, Optional<ColorI> valueIndicatorColor, Optional<ColorI> valueIndicatorStrokeColor, Optional<SliderComponentShapeI> overlayShape, Optional<SliderComponentShapeI> thumbShape, Optional<SliderComponentShapeI> valueIndicatorShape, Optional<ShowValueIndicator> showValueIndicator, Optional<TextStyleI> valueIndicatorTextStyle, OptionalDouble minThumbSeparation, Optional<SliderInteraction> allowedInteraction, Optional<EdgeInsetsGeometryI> padding, OptionalDouble trackGap, Optional<Boolean> year2023) {
+  static SliderThemeData sliderThemeDataSliderThemeData(OptionalDouble trackHeight, Optional<ColorI> activeTrackColor, Optional<ColorI> inactiveTrackColor, Optional<ColorI> secondaryActiveTrackColor, Optional<ColorI> disabledActiveTrackColor, Optional<ColorI> disabledInactiveTrackColor, Optional<ColorI> disabledSecondaryActiveTrackColor, Optional<ColorI> activeTickMarkColor, Optional<ColorI> inactiveTickMarkColor, Optional<ColorI> disabledActiveTickMarkColor, Optional<ColorI> disabledInactiveTickMarkColor, Optional<ColorI> thumbColor, Optional<ColorI> overlappingShapeStrokeColor, Optional<ColorI> disabledThumbColor, Optional<ColorI> overlayColor, Optional<ColorI> valueIndicatorColor, Optional<ColorI> valueIndicatorStrokeColor, Optional<SliderComponentShapeI> overlayShape, Optional<SliderComponentShapeI> thumbShape, Optional<SliderComponentShapeI> valueIndicatorShape, Optional<ShowValueIndicator> showValueIndicator, Optional<TextStyleI> valueIndicatorTextStyle, OptionalDouble minThumbSeparation, Optional<SliderInteraction> allowedInteraction, Optional<EdgeInsetsGeometryI> padding, Optional<SizeI> thumbSize, OptionalDouble trackGap, Optional<Boolean> year2023) {
     int id = factories.sliderThemeDataSliderThemeData(trackHeight,
       activeTrackColor.map(ColorI::build),
       inactiveTrackColor.map(ColorI::build),
@@ -37,6 +37,7 @@ public class SliderThemeData extends NativeObj.Base implements SliderThemeDataI 
       minThumbSeparation,
       allowedInteraction,
       padding.map(EdgeInsetsGeometryI::build),
+      thumbSize.map(SizeI::build),
       trackGap,
       year2023);
     if (id <= 0) throw new RuntimeException("Failed to created widget SliderThemeData");

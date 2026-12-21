@@ -184,6 +184,8 @@ typedef struct {
   double maxWidth;
   double minHeight;
   double maxHeight;
+  DartObj biggest;
+  DartObj smallest;
   int hasTightWidth;
   int hasTightHeight;
   int hasBoundedWidth;
@@ -1330,6 +1332,8 @@ typedef struct {
   DartObj decoration;
   DartObj margin;
   DartObj currentAccountPicture;
+  DartObj currentAccountPictureSize;
+  DartObj otherAccountsPicturesSize;
   DartObj accountName;
   DartObj accountEmail;
   DartObj arrowColor;
@@ -1597,6 +1601,17 @@ typedef struct {
 } BadgeThemeDataObjSt;
 typedef struct {
   int id;
+  DartObj backgroundColor;
+  DartObj surfaceTintColor;
+  DartObj shadowColor;
+  DartObj dividerColor;
+  TextStyleObjSt contentTextStyle;
+  double elevation;
+  DartObj padding;
+  DartObj leadingPadding;
+} MaterialBannerThemeDataObjSt;
+typedef struct {
+  int id;
   DartObj color;
   double elevation;
   double height;
@@ -1632,6 +1647,7 @@ typedef struct {
   DartObj shape;
   int showDragHandle;
   DartObj dragHandleColor;
+  DartObj dragHandleSize;
   int clipBehavior;
   BoxConstraintsObjSt constraints;
 } BottomSheetThemeDataObjSt;
@@ -1862,6 +1878,7 @@ typedef struct {
   DartObj surfaceTintColor;
   DartObj indicatorColor;
   DartObj indicatorShape;
+  DartObj indicatorSize;
 } NavigationDrawerThemeDataObjSt;
 typedef struct {
   int id;
@@ -2116,6 +2133,7 @@ typedef struct {
   ActionIconThemeDataObjSt actionIconTheme;
   AppBarThemeDataObjSt appBarTheme;
   BadgeThemeDataObjSt badgeTheme;
+  MaterialBannerThemeDataObjSt bannerTheme;
   BottomAppBarThemeDataObjSt bottomAppBarTheme;
   BottomNavigationBarThemeDataObjSt bottomNavigationBarTheme;
   BottomSheetThemeDataObjSt bottomSheetTheme;
@@ -2228,6 +2246,7 @@ typedef struct {
   double titleSpacing;
   double toolbarOpacity;
   double bottomOpacity;
+  DartObj preferredSize;
   double toolbarHeight;
   double leadingWidth;
   TextStyleObjSt toolbarTextStyle;
@@ -3384,6 +3403,7 @@ typedef struct {
   DartObj disabledColor;
   DartObj foregroundColor;
   double minSize;
+  DartObj minimumSize;
   double pressedOpacity;
   BorderRadiusObjSt borderRadius;
   int sizeStyle;
@@ -3603,6 +3623,7 @@ typedef struct {
   int autofocus;
   BorderSideObjSt side;
   DartObj shape;
+  DartObj tapTargetSize;
   char* semanticLabel;
 } CupertinoCheckboxObjSt;
 typedef struct {
@@ -3665,6 +3686,7 @@ typedef struct {
 typedef struct {
   int id;
   DartObj child;
+  DartObj preferredSize;
 } PreferredSizeObjSt;
 typedef struct {
   int id;
@@ -3861,6 +3883,7 @@ typedef struct {
   int enableDrag;
   int showDragHandle;
   DartObj dragHandleColor;
+  DartObj dragHandleSize;
   DartObj backgroundColor;
   DartObj shadowColor;
   double elevation;
@@ -4189,6 +4212,7 @@ typedef struct {
 } DecoratedBoxTransitionObjSt;
 typedef struct {
   int id;
+  DartObj size;
   DartObj child;
   DartObj rect;
 } RelativePositionedTransitionObjSt;
@@ -4467,6 +4491,7 @@ typedef struct {
   int clipBehavior;
   DartObj focalPointOffset;
   double magnificationScale;
+  DartObj size;
 } RawMagnifierObjSt;
 typedef struct {
   int id;
@@ -4586,6 +4611,7 @@ typedef struct {
 typedef struct {
   int id;
   DartObj alignment;
+  DartObj size;
 } SizedOverflowBoxObjSt;
 typedef struct {
   int id;
@@ -4762,6 +4788,107 @@ typedef struct {
   DartObj child;
   int visible;
 } TooltipVisibilityObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+} WillPopScopeObjSt;
+typedef struct {
+  int id;
+} BackdropGroupObjSt;
+typedef struct {
+  int id;
+  int currentIndex;
+  double elevation;
+  int type;
+  DartObj backgroundColor;
+  double iconSize;
+  DartObj selectedItemColor;
+  DartObj unselectedItemColor;
+  IconThemeDataObjSt selectedIconTheme;
+  IconThemeDataObjSt unselectedIconTheme;
+  TextStyleObjSt selectedLabelStyle;
+  TextStyleObjSt unselectedLabelStyle;
+  double selectedFontSize;
+  double unselectedFontSize;
+  int showUnselectedLabels;
+  int showSelectedLabels;
+  int enableFeedback;
+  int landscapeLayout;
+  int useLegacyColorScheme;
+  DartObj fixedColor;
+} BottomNavigationBarObjSt;
+typedef struct {
+  int id;
+  int clipBehavior;
+} ClipPathObjSt;
+typedef struct {
+  int id;
+  int clipBehavior;
+  BorderSideObjSt borderSide;
+  DartObj size;
+  BorderRadiusObjSt borderRadius;
+  DartObj inOutAnimation;
+  DartObj additionalFocalPointOffset;
+  double magnificationScale;
+} CupertinoMagnifierObjSt;
+typedef struct {
+  int id;
+  int showLeading;
+  int showTrailing;
+  int axisDirection;
+  DartObj color;
+  DartObj child;
+  int axis;
+} GlowingOverscrollIndicatorObjSt;
+typedef struct {
+  int id;
+  DartObj additionalFocalPointOffset;
+  BorderRadiusObjSt borderRadius;
+  DartObj filmColor;
+  int clipBehavior;
+  DartObj size;
+} MagnifierObjSt;
+typedef struct {
+  int id;
+  MaterialBannerThemeDataObjSt data;
+} MaterialBannerThemeObjSt;
+typedef struct {
+  int id;
+  int clipBehavior;
+  int alwaysSizeToContent;
+} OverlayObjSt;
+typedef struct {
+  int id;
+  DartObj borderRadius;
+  int clipBehavior;
+  int clipOverlap;
+} SliverClipRRectObjSt;
+typedef struct {
+  int id;
+  int clipBehavior;
+  int clipOverlap;
+} SliverClipRectObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+  int containedInkWell;
+  int highlightShape;
+  double radius;
+  BorderRadiusObjSt borderRadius;
+  DartObj customBorder;
+  DartObj focusColor;
+  DartObj hoverColor;
+  DartObj highlightColor;
+  DartObj splashColor;
+  int enableFeedback;
+  int excludeFromSemantics;
+  int autofocus;
+  int canRequestFocus;
+  DartObj hoverDuration;
+} TableRowInkWellObjSt;
+typedef struct {
+  int id;
+} UnmanagedRestorationScopeObjSt;
 typedef struct {
   int id;
   DartObj (*context)(void);
