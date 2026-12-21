@@ -6,16 +6,16 @@ Flutter 3.50.1
 
 | Library | Supported | Total | % |
 |---|---:|---:|---:|
-| Basic widgets | 188 | 297 | 63% |
-| Material | 159 | 189 | 84% |
+| Basic widgets | 197 | 297 | 66% |
+| Material | 162 | 189 | 85% |
 | Cupertino | 37 | 58 | 63% |
-| **Total** | **384** | **544** | **70%** |
+| **Total** | **396** | **544** | **72%** |
 
 ## Basic widgets
 
 _package:flutter/widgets.dart — raw building blocks, no default styling_
 
-**188 of 297 supported**
+**197 of 297 supported**
 
 - [x] AbsorbPointer
 - [x] Align
@@ -65,6 +65,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] DefaultSelectionStyle
 - [x] DefaultTextHeightBehavior
 - [x] DefaultTextStyle
+- [x] DeviceOrientationBuilder
 - [x] Directionality
 - [x] DisableWidgetInspectorScope
 - [x] DisplayFeatureSubScreen
@@ -110,12 +111,14 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] IntrinsicHeight
 - [x] IntrinsicWidth
 - [x] KeyboardListener
+- [x] KeyedSubtree
 - [x] LayoutBuilder
 - [x] LimitedBox
 - [x] ListBody
 - [x] ListView
 - [x] ListWheelScrollView
 - [x] Listener
+- [x] LongPressDraggable
 - [x] LookupBoundary
 - [x] MatrixTransition
 - [x] MergeSemantics
@@ -133,9 +136,11 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] Padding
 - [x] PageStorage
 - [x] PageView
+- [x] PerformanceOverlay
 - [x] PhysicalModel
 - [x] PinnedHeaderSliver
 - [x] Placeholder
+- [x] PopScope
 - [x] Positioned
 - [x] PositionedDirectional
 - [x] PositionedTransition
@@ -158,8 +163,11 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] SafeArea
 - [x] ScaleTransition
 - [x] ScrollNotificationObserver
+- [x] SelectionContainer
 - [x] SelectionListener
 - [x] SemanticsDebugger
+- [x] SensitiveContent
+- [x] ShortcutRegistrar
 - [x] ShrinkWrappingViewport
 - [x] SingleChildScrollView
 - [x] SizeChangedLayoutNotifier
@@ -194,6 +202,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] Spacer
 - [x] Stack
 - [x] StatefulBuilder
+- [x] StretchEffect
 - [x] StretchingOverscrollIndicator
 - [x] TableCell
 - [x] TapRegion
@@ -225,7 +234,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] CustomSingleChildLayout
 - [ ] DefaultTextEditingShortcuts
 - [ ] DefaultTextStyleTransition
-- [ ] DeviceOrientationBuilder
 - [ ] Dismissible
 - [ ] DraggableScrollableSheet
 - [ ] DualTransitionBuilder
@@ -238,25 +246,21 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] GlowingOverscrollIndicator
 - [ ] HtmlElementView
 - [ ] KeepAlive
-- [ ] KeyedSubtree
 - [ ] LayoutId
 - [ ] ListWheelViewport
 - [ ] ListenableBuilder
 - [ ] Localizations
-- [ ] LongPressDraggable
 - [ ] MediaQuery
 - [ ] MetaData
 - [ ] NestedScrollViewViewport
 - [ ] NotificationListener
 - [ ] Offstage
 - [ ] Overlay
-- [ ] PerformanceOverlay
 - [ ] PhysicalShape
 - [ ] PlatformMenuBar
 - [ ] PlatformSelectableRegionContextMenu
 - [ ] PlatformViewLink
 - [ ] PlatformViewSurface
-- [ ] PopScope
 - [ ] RadioGroup
 - [ ] RawAutocomplete
 - [ ] RawGestureDetector
@@ -274,13 +278,10 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] Scrollable
 - [ ] SelectableRegion
 - [ ] SelectableRegionSelectionStatusScope
-- [ ] SelectionContainer
 - [ ] SelectionRegistrarScope
 - [ ] Semantics
-- [ ] SensitiveContent
 - [ ] ShaderMask
 - [ ] SharedAppData
-- [ ] ShortcutRegistrar
 - [ ] Shortcuts
 - [ ] SliverAnimatedGrid
 - [ ] SliverAnimatedList
@@ -293,7 +294,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] SliverPersistentHeader
 - [ ] SliverReorderableList
 - [ ] StreamBuilder
-- [ ] StretchEffect
 - [ ] SystemContextMenu
 - [ ] Table
 - [ ] TextSelectionGestureDetector
@@ -319,7 +319,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 
 _package:flutter/material.dart — Material Design components (Google)_
 
-**159 of 189 supported**
+**162 of 189 supported**
 
 - [x] AboutDialog
 - [x] AboutListTile
@@ -401,12 +401,14 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] InputChip
 - [x] InputDatePickerFormField
 - [x] InputDecorator
+- [x] LicensePage
 - [x] LinearProgressIndicator
 - [x] ListTile
 - [x] Material
 - [x] MaterialApp
 - [x] MaterialBanner
 - [x] MaterialButton
+- [x] MenuAcceleratorCallbackBinding
 - [x] MenuAnchor
 - [x] MenuBar
 - [x] MenuBarTheme
@@ -477,6 +479,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] ToggleButtonsTheme
 - [x] Tooltip
 - [x] TooltipTheme
+- [x] TooltipVisibility
 - [x] UserAccountsDrawerHeader
 - [x] VerticalDivider
 - [x] YearPicker
@@ -491,11 +494,9 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] FlexibleSpaceBar
 - [ ] InkResponse
 - [ ] InputDecorationTheme
-- [ ] LicensePage
 - [ ] ListTileTheme
 - [ ] Magnifier
 - [ ] MaterialBannerTheme
-- [ ] MenuAcceleratorCallbackBinding
 - [ ] MenuAcceleratorLabel
 - [ ] NavigationIndicator
 - [ ] PaginatedDataTable
@@ -509,7 +510,6 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] TextMagnifier
 - [ ] TextSelectionToolbar
 - [ ] ToggleButtons
-- [ ] TooltipVisibility
 
 ## Cupertino
 
