@@ -1,6 +1,6 @@
 # Widget MR checklist
 
-Hard checks (H1 to H9) come from `evidence.md`. The rest is yours: read the
+Hard checks (H1 to H10) come from `evidence.md`. The rest is yours: read the
 code, at the MR's head, and answer each item with the line that settles it.
 
 ## Generator and native bridge

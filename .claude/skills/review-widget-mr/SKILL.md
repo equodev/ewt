@@ -67,6 +67,11 @@ refuses one with a shard missing).
   how a fix breaks something else) or one they forgot to declare (add it to
   "Existing classes changed" with the reason, then collect again).
 
+- **H10 `fail`**: the change makes a param lose its Flutter default (a line was
+  added to `generator/test/snapshots/default_parity.txt`: the emitted factory
+  passes null or `[]` where Flutter would have used the declared default).
+  There is nothing to resolve: fix the emission, or leave the widget out.
+
 Done when every hard check is `pass`, `fail` or `n/a` (local: H1 `pending`).
 
 ## 3. Dispatch the reviewer

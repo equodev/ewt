@@ -408,6 +408,11 @@ class Params {
   /// insetPadding, …}) = _AdaptiveAlertDialog;`) and a bare `super.x` declare
   /// the param without a default; the value lives on the constructor they
   /// forward to. Follows those hops until one states a default.
+  /// The default [param] has in Flutter, as declared: the source text on the
+  /// constructor that states it, or null when none does. What the factory
+  /// passes for an unset param is a different question (`defaultObjCode`).
+  static String? declaredDefault(FormalParameterElement param) => _defaultSource(param).defaultValueCode;
+
   static FormalParameterElement _defaultSource(FormalParameterElement param) {
     var current = param;
     while (current.defaultValueCode == null) {

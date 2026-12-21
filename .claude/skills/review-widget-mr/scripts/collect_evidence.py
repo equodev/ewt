@@ -31,6 +31,7 @@ LOCAL_NATIVE = "ewt.api/build/test-results/test/TEST-dev.equo.ewt.WidgetNativeRe
 LOCAL_GAP = "generator/build/gap_report.json"
 SNAPSHOTS = "generator/test/snapshots"
 WEB_FACTORIES = "widgets_web/lib/factories_web_gen.dart"
+DEFAULT_PARITY = f"{SNAPSHOTS}/default_parity.txt"
 MONOLITHS = ("EWT.java", "WidgetConstructors.java", "FfmWidgetConstructors.java", "SerializingWidgetConstructors.java")
 REGISTRIES = ("_setupFactories", "_setupTopFunctions")  # one line per class: they change with every addition
 JAVA_METHOD = re.compile(r"^  (?! )(?:[\w<>\[\],.?@]+ )+(\w+)\(")
@@ -228,6 +229,19 @@ def blast_radius(changed_files, added_files, lost, classes):
     return {c: sorted(set(where)) for c, where in sorted(radius.items()) if c not in new}
 
 
+def new_default_losses(base, head):
+    """Params that lose their Flutter default at the head and did not at the base; None with no base.
+
+    Both texts are `default_parity.txt`, written by the generator: one line per emitted factory param
+    that reaches Flutter as something other than its declared default when Java leaves it unset."""
+    if base is None or head is None:
+        return None
+
+    def losses(text):
+        return {line for line in text.splitlines() if line.strip() and not line.startswith("#")}
+    return sorted(losses(head) - losses(base))
+
+
 def undeclared(radius, description):
     return [c for c in radius if not re.search(rf"(?<![\w.]){re.escape(c)}(?!\w)", description or "")]
 
@@ -247,7 +261,8 @@ def has_factory(name, ewt_java):
     return re.search(rf"public static [\w<>., ]+ {name}(?:_\w+)?\(", ewt_java) is not None
 
 
-def hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks, radius=None):
+def hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks, radius=None,
+                defaults=None):
     def check(check_id, title, status, evidence=""):
         return {"id": check_id, "title": title, "status": status, "evidence": evidence}
 
@@ -299,6 +314,8 @@ def hard_checks(jobs, native, classes, forbidden, secret, removed, description, 
         check("H9", "Every existing class whose emitted code changed is named in the description",
               "n/a" if radius is None else "fail" if undeclared(radius, description) else "pass",
               ", ".join(undeclared(radius, description or "")) if radius else ""),
+        check("H10", "No param newly loses its Flutter default when left unset",
+              "n/a" if defaults is None else "fail" if defaults else "pass", "; ".join(defaults or [])),
     ]
 
 
@@ -480,7 +497,7 @@ def evidence(mr, description, base_pipeline, before, after, head_gap, jobs):
         "mr": mr,
         "baseline": {"pipeline": base_pipeline["id"], "sha": base_pipeline["sha"]} if base_pipeline else None,
         "hard_checks": hard_checks(jobs, native, classes, forbidden, secret, removed, description, callbacks,
-                                   radius),
+                                   radius, new_default_losses(at(merge_base, DEFAULT_PARITY), at(head, DEFAULT_PARITY))),
         "blast_radius": radius,
         "soft_jobs": {n: s for n, s in (jobs or {}).items()
                       if n not in HARD_JOBS and s not in ("success", "manual", "skipped")},
