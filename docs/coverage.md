@@ -6,16 +6,16 @@ Flutter 3.50.1
 
 | Library | Supported | Total | % |
 |---|---:|---:|---:|
-| Basic widgets | 197 | 297 | 66% |
-| Material | 162 | 189 | 85% |
-| Cupertino | 37 | 58 | 63% |
-| **Total** | **396** | **544** | **72%** |
+| Basic widgets | 204 | 297 | 68% |
+| Material | 166 | 189 | 87% |
+| Cupertino | 38 | 58 | 65% |
+| **Total** | **408** | **544** | **75%** |
 
 ## Basic widgets
 
 _package:flutter/widgets.dart — raw building blocks, no default styling_
 
-**197 of 297 supported**
+**204 of 297 supported**
 
 - [x] AbsorbPointer
 - [x] Align
@@ -41,12 +41,14 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] AutomaticKeepAlive
 - [x] BackButtonListener
 - [x] BackdropFilter
+- [x] BackdropGroup
 - [x] Banner
 - [x] Baseline
 - [x] BlockSemantics
 - [x] Center
 - [x] CheckedModeBanner
 - [x] ClipOval
+- [x] ClipPath
 - [x] ClipRRect
 - [x] ClipRSuperellipse
 - [x] ClipRect
@@ -93,6 +95,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] FractionalTranslation
 - [x] FractionallySizedBox
 - [x] GestureDetector
+- [x] GlowingOverscrollIndicator
 - [x] GridPaper
 - [x] GridView
 - [x] Hero
@@ -132,6 +135,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] OrientationBuilder
 - [x] OverflowBar
 - [x] OverflowBox
+- [x] Overlay
 - [x] OverlayPortal
 - [x] Padding
 - [x] PageStorage
@@ -176,6 +180,8 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] SizedOverflowBox
 - [x] SlideTransition
 - [x] SliverAnimatedOpacity
+- [x] SliverClipRRect
+- [x] SliverClipRect
 - [x] SliverConstrainedCrossAxis
 - [x] SliverCrossAxisGroup
 - [x] SliverEnsureSemantics
@@ -212,6 +218,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] TickerMode
 - [x] Transform
 - [x] UnconstrainedBox
+- [x] UnmanagedRestorationScope
 - [x] Visibility
 - [x] Wrap
 - [ ] ActionListener
@@ -224,10 +231,8 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] AnnotatedRegion
 - [ ] AppKitView
 - [ ] AutocompleteHighlightedOption
-- [ ] BackdropGroup
 - [ ] Builder
 - [ ] CallbackShortcuts
-- [ ] ClipPath
 - [ ] ConstraintsTransformBox
 - [ ] CustomMultiChildLayout
 - [ ] CustomPaint
@@ -243,7 +248,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] FocusTraversalOrder
 - [ ] FormField
 - [ ] FutureBuilder
-- [ ] GlowingOverscrollIndicator
 - [ ] HtmlElementView
 - [ ] KeepAlive
 - [ ] LayoutId
@@ -255,7 +259,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] NestedScrollViewViewport
 - [ ] NotificationListener
 - [ ] Offstage
-- [ ] Overlay
 - [ ] PhysicalShape
 - [ ] PlatformMenuBar
 - [ ] PlatformSelectableRegionContextMenu
@@ -285,8 +288,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] Shortcuts
 - [ ] SliverAnimatedGrid
 - [ ] SliverAnimatedList
-- [ ] SliverClipRRect
-- [ ] SliverClipRect
 - [ ] SliverCrossAxisExpanded
 - [ ] SliverLayoutBuilder
 - [ ] SliverOverlapAbsorber
@@ -304,7 +305,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] TwoDimensionalScrollable
 - [ ] UiKitView
 - [ ] UndoHistory
-- [ ] UnmanagedRestorationScope
 - [ ] ValueListenableBuilder
 - [ ] View
 - [ ] ViewAnchor
@@ -319,7 +319,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 
 _package:flutter/material.dart — Material Design components (Google)_
 
-**162 of 189 supported**
+**166 of 189 supported**
 
 - [x] AboutDialog
 - [x] AboutListTile
@@ -335,6 +335,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] BadgeTheme
 - [x] BottomAppBar
 - [x] BottomAppBarTheme
+- [x] BottomNavigationBar
 - [x] BottomNavigationBarTheme
 - [x] BottomSheet
 - [x] ButtonBar
@@ -404,9 +405,11 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] LicensePage
 - [x] LinearProgressIndicator
 - [x] ListTile
+- [x] Magnifier
 - [x] Material
 - [x] MaterialApp
 - [x] MaterialBanner
+- [x] MaterialBannerTheme
 - [x] MaterialButton
 - [x] MenuAcceleratorCallbackBinding
 - [x] MenuAnchor
@@ -468,6 +471,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] TabBarView
 - [x] TabPageSelector
 - [x] TabPageSelectorIndicator
+- [x] TableRowInkWell
 - [x] TextButton
 - [x] TextButtonTheme
 - [x] TextField
@@ -486,7 +490,6 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] AdaptiveTextSelectionToolbar
 - [ ] AnimatedIcon
 - [ ] Autocomplete
-- [ ] BottomNavigationBar
 - [ ] ButtonBarTheme
 - [ ] DropdownButtonFormField
 - [ ] DropdownMenu
@@ -495,8 +498,6 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] InkResponse
 - [ ] InputDecorationTheme
 - [ ] ListTileTheme
-- [ ] Magnifier
-- [ ] MaterialBannerTheme
 - [ ] MenuAcceleratorLabel
 - [ ] NavigationIndicator
 - [ ] PaginatedDataTable
@@ -505,7 +506,6 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] ScrollbarTheme
 - [ ] SearchAnchor
 - [ ] SpellCheckSuggestionsToolbar
-- [ ] TableRowInkWell
 - [ ] TextFormField
 - [ ] TextMagnifier
 - [ ] TextSelectionToolbar
@@ -515,7 +515,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 
 _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 
-**37 of 58 supported**
+**38 of 58 supported**
 
 - [x] CupertinoActionSheet
 - [x] CupertinoActionSheetAction
@@ -536,6 +536,7 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoListSection
 - [x] CupertinoListTile
 - [x] CupertinoListTileChevron
+- [x] CupertinoMagnifier
 - [x] CupertinoNavigationBar
 - [x] CupertinoNavigationBarBackButton
 - [x] CupertinoPageScaffold
@@ -558,7 +559,6 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [ ] CupertinoDatePicker
 - [ ] CupertinoDesktopTextSelectionToolbarButton
 - [ ] CupertinoFullscreenDialogTransition
-- [ ] CupertinoMagnifier
 - [ ] CupertinoMenuAnchor
 - [ ] CupertinoMenuDivider
 - [ ] CupertinoMenuItem
