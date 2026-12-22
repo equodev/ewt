@@ -594,6 +594,7 @@ typedef struct {
 } ListViewObjSt;
 typedef struct {
   int id;
+  DartObj gridDelegate;
 } GridViewObjSt;
 typedef struct {
   int id;
@@ -2109,6 +2110,18 @@ typedef struct {
 } TooltipThemeDataObjSt;
 typedef struct {
   int id;
+  int alignment;
+  int mainAxisSize;
+  int buttonTextTheme;
+  double buttonMinWidth;
+  double buttonHeight;
+  DartObj buttonPadding;
+  int buttonAlignedDropdown;
+  int layoutBehavior;
+  int overflowDirection;
+} ButtonBarThemeDataObjSt;
+typedef struct {
+  int id;
   int applyElevationOverlayColor;
   NoDefaultCupertinoThemeDataObjSt cupertinoOverrideTheme;
   int materialTapTargetSize;
@@ -2184,6 +2197,7 @@ typedef struct {
   DartObj dialogBackgroundColor;
   DartObj indicatorColor;
   int brightness;
+  ButtonBarThemeDataObjSt buttonBarTheme;
 } ThemeDataObjSt;
 typedef struct {
   int id;
@@ -2954,6 +2968,10 @@ typedef struct {
   int enabled;
   BorderSideObjSt side;
 } RadioObjSt;
+typedef struct {
+  int id;
+  DartObj child;
+} RadioGroupObjSt;
 typedef struct {
   int id;
   int toggleable;
@@ -4232,6 +4250,7 @@ typedef struct {
 } SliverListObjSt;
 typedef struct {
   int id;
+  DartObj gridDelegate;
 } SliverGridObjSt;
 typedef struct {
   int id;
@@ -4911,12 +4930,19 @@ typedef struct {
 } OffstageObjSt;
 typedef struct {
   int id;
+  char* label;
+  int type;
+} ContextMenuButtonItemObjSt;
+typedef struct {
+  int id;
   DartObj child;
+  ContextMenuButtonItemObjSt buttonItem;
   char* text;
 } CupertinoTextSelectionToolbarButtonObjSt;
 typedef struct {
   int id;
   DartObj child;
+  ContextMenuButtonItemObjSt buttonItem;
   char* text;
 } CupertinoDesktopTextSelectionToolbarButtonObjSt;
 typedef struct {
@@ -5089,6 +5115,57 @@ typedef struct {
   int ignorePointer;
   DartObj child;
 } RawTooltipObjSt;
+typedef struct {
+  int id;
+  int onUserTapAlwaysCalled;
+  int behavior;
+  DartObj child;
+} TextSelectionGestureDetectorObjSt;
+typedef struct {
+  int id;
+} ActivateIntentObjSt;
+typedef struct {
+  int id;
+  DartObj action;
+  DartObj child;
+} ActionListenerObjSt;
+typedef struct {
+  int id;
+  DartObj primaryAnchor;
+  DartObj secondaryAnchor;
+} TextSelectionToolbarAnchorsObjSt;
+typedef struct {
+  int id;
+  TextSelectionToolbarAnchorsObjSt anchors;
+} CupertinoAdaptiveTextSelectionToolbarObjSt;
+typedef struct {
+  int id;
+  DartObj anchor;
+} SpellCheckSuggestionsToolbarObjSt;
+typedef struct {
+  int id;
+  DartObj gridDelegate;
+} SliverAnimatedGridObjSt;
+typedef struct {
+  int id;
+  DartObj gridDelegate;
+} AnimatedGridObjSt;
+typedef struct {
+  int id;
+  ButtonBarThemeDataObjSt data;
+} ButtonBarThemeObjSt;
+typedef struct {
+  int id;
+  DartObj delegate;
+} CustomSingleChildLayoutObjSt;
+typedef struct {
+  int id;
+  double order;
+} NumericFocusOrderObjSt;
+typedef struct {
+  int id;
+  DartObj order;
+} FocusTraversalOrderObjSt;
 typedef struct {
   int id;
   DartObj (*context)(void);

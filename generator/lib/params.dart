@@ -292,6 +292,12 @@ class Params {
         }
       }
     }
+    // A value typed by a type parameter (Radio.value) is any object Java made: a node (#115).
+    if (t is TypeParameterType) {
+      return param.isOptional
+          ? '$name.ifPresent(v -> p.put("$key", node(v)));'
+          : 'p.put("$key", node($name));';
+    }
     // Fallback for primitives / other types: record as-is
     return 'p.put("$key", $name);';
   }

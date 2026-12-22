@@ -129,6 +129,34 @@ class WidgetGen implements AGen {
   /// (prefix with `_Tracked` — see factories.dart for the tracked variant).
   String dartFactoryCtorClass(FunctionTypedElement node) => widgetClass;
 
+  /// The type arguments a constructor call of [node] spells out: `<Object>`, or each type
+  /// parameter's bound, when [node] takes a value typed by one of its class's type parameters
+  /// (`Radio<T>.value`, `DropdownMenuItem<T>.value`). Java passes any object there, so an
+  /// inferred T would be whatever the decoded argument's static type is; and the widgets of
+  /// one group have to agree on T (a `RadioGroup<T>` finds its radios by their exact type).
+  /// Empty for every other call, and when a bound refers to a type parameter.
+  String valueTypeArguments(FunctionTypedElement node) {
+    if (node is! ConstructorElement || dartFactoryCtorClass(node) != widgetClass) return '';
+    final typeParams = dartClass.typeParameters;
+    final takesValue = node.formalParameters.any((p) {
+      final t = p.type;
+      return t is TypeParameterType && typeParams.any((tp) => tp.name == t.element.name);
+    });
+    if (!takesValue) return '';
+    final args = <String>[];
+    for (final tp in typeParams) {
+      final bound = tp.bound;
+      if (bound == null || bound.isDartCoreObject) {
+        args.add('Object');
+      } else if (bound is InterfaceType && bound.typeArguments.isEmpty) {
+        args.add(bound.element.name!);
+      } else {
+        return '';
+      }
+    }
+    return '<${args.join(', ')}>';
+  }
+
   /// Custom writer for the whole `@Override ... $factoryName(...)` body in
   /// [EmitContext.javaSerializer]. Return true to short-circuit the default
   /// emission. Default: false. Used by widgets whose serializer body is not
@@ -602,7 +630,10 @@ class WidgetGen implements AGen {
     final invoke = 'WidgetFactories.${widgetClass}St.$factory.invoke(${['fn${useArena ? ', arena' : ''}', jParamsFFM.names.nullIfEmpty].nonNulls.join(', ')})';
     ctx.javaFactories..writeln('  public $retIface $factoryName(${jParams.decl}) {');
     if (isStringRet) {
-      ctx.javaFactories.writeln('    throw new UnsupportedOperationException("$factoryName (String return) is a java-11 split v1 gap");');
+      ctx.javaFactories
+        ..writeln('    var st = WidgetFactories.$widgetField(factories);')
+        ..writeln('    var fn = WidgetFactories.${widgetClass}St.$factory(st);')
+        ..writeln('    return memToStr($invoke);');
     } else {
       ctx.javaFactories
         ..writeln('    var st = WidgetFactories.$widgetField(factories);')
@@ -648,7 +679,7 @@ class WidgetGen implements AGen {
     // _create*ObjSt(null) yields an empty struct (id 0) and paramValueDtoC
     // falls back to 0 / nullptr for a null value.
     final ctorClass = dartFactoryCtorClass(node);
-    final ctorName = '$ctorClass${factoryElementName(node).isEmpty ? '' : '.$factory'}';
+    final ctorName = '$ctorClass${valueTypeArguments(node)}${factoryElementName(node).isEmpty ? '' : '.$factory'}';
     ctx.dartFns
       ..writeln('${types.type4DRet(node.returnType)} $factoryName(${dartParams.decl}) {')
       ..writeln('  ${gen == null ? '' : 'final w = '}${_dartCtorCall(ctorName, node)};');
@@ -832,6 +863,9 @@ class WidgetGen implements AGen {
 
   void writeConst(FieldElement fld, int constId) {
     final javaType = constJavaType(fld);
+    // A constant of a type Java has no class for (WidgetsApp._defaultShortcuts, a
+    // Map<ShortcutActivator, Intent>) would name classes that do not exist.
+    if (!types.supportsQuietly(javaType)) return;
     String factory = _escape4D(fld.name!);
     var initializer = fld.constantInitializer;
     // Dart `int` is unbounded but Java `int` is 32-bit; large numeric consts

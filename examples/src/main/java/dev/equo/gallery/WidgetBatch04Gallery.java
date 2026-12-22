@@ -20,9 +20,9 @@ import static dev.equo.gallery.GalleryKit.*;
  * What the cards cannot show yet: RawTooltip's onTriggered, which answers
  * touch and stylus only, so its card changes the tooltip from Java instead;
  * CustomPaint paints nothing, because its painter is a CustomPainter subclass,
- * which Java cannot write yet; the DropdownButtonFormField items carry no value
- * (#115); AnimatedList and SliverAnimatedList keep their initial items, because
- * inserting goes through their State, which Java cannot reach.
+ * which Java cannot write yet; AnimatedList and SliverAnimatedList keep their
+ * initial items, because inserting goes through their State, which Java cannot
+ * reach.
  */
 public class WidgetBatch04Gallery {
 
@@ -155,10 +155,11 @@ public class WidgetBatch04Gallery {
                       .child(column(tile(0), SizedBox().height(6.0), tile(1), SizedBox().height(6.0), tile(2)))))),
 
           card("DropdownButtonFormField", _drop,
-              SizedBox().width(220.0).child(EWT.<NativeObj>DropdownButtonFormField()
+              SizedBox().width(220.0).child(EWT.<EwtValue>DropdownButtonFormField()
                   .decoration(InputDecoration().labelText("Size"))
+                  .initialValue(EwtValue("Small").build())
                   .onTap(() -> setState(() -> _drop = "onTap: the menu opens"))
-                  .onChanged(v -> {})
+                  .onChanged(v -> setState(() -> _drop = "onChanged: " + ((EwtValue) v).text()))
                   .items(List.of(sizeItem("Small"), sizeItem("Medium"), sizeItem("Large"))).build())),
 
           card("InkResponse", _ink,
@@ -224,9 +225,8 @@ public class WidgetBatch04Gallery {
           .onTap(() -> setState(() -> _tile = i));
     }
 
-    DropdownMenuItem<NativeObj> sizeItem(String label) {
-      return EWT.<NativeObj>DropdownMenuItem().child(Text(label))
-          .onTap(() -> setState(() -> _drop = "onTap of item " + label)).build();
+    DropdownMenuItem<EwtValue> sizeItem(String label) {
+      return EWT.<EwtValue>DropdownMenuItem().value(EwtValue(label).build()).child(Text(label)).build();
     }
 
     /** ReorderableListView reads a key on every child; KeyedSubtree.wrap gives one that follows the item. */

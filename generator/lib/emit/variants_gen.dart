@@ -14,6 +14,7 @@
 
 import 'dart:io';
 import 'package:analyzer/dart/element/element.dart';
+import 'package:analyzer/dart/element/nullability_suffix.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:generator/gen.dart';
 
@@ -91,6 +92,9 @@ const _collapsingParams = <String, ({String value, bool isDefault})>{
   // An animated sliver list starts with `initialItemCount` items, 0 by
   // default, and no item has no extent.
   'SliverAnimatedList.sliverAnimatedList.initialItemCount': (value: '0', isDefault: true),
+  'SliverAnimatedGrid.sliverAnimatedGrid.initialItemCount': (value: '0', isDefault: true),
+  // A builder grid of no items has no extent.
+  'SliverGrid.builder.itemCount': (value: '0', isDefault: false),
 };
 
 /// Param names that state an extent of the widget itself: set to zero, the
@@ -943,7 +947,36 @@ class VariantsEmitter {
     return n == null || n.isEmpty || n == 'new' ? 'default constructor' : n;
   }
 
-  /// Emit the monolithic WidgetVariantsRegistry.java
+  /// The most `Arguments` one method of the registry returns. One `Stream.of` with every variant
+  /// passed the JVM's limit of 64 KB of code a method (#124); this many take about 9 KB.
+  static const registryChunk = 200;
+
+  /// Java source of `public static Stream<Arguments> [name]()`, returning the Java expressions
+  /// [entries] in their order, spread over private methods `[name]0()`, `[name]1()`... of at most
+  /// [chunk] entries each.
+  static String chunkedStream(String name, List<String> entries, {int chunk = registryChunk}) {
+    final parts = [
+      for (var i = 0; i < entries.length; i += chunk)
+        entries.sublist(i, i + chunk < entries.length ? i + chunk : entries.length),
+    ];
+    final buf = StringBuffer()
+      ..writeln('  public static Stream<Arguments> $name() {')
+      ..writeln('    return Stream.<Stream<Arguments>>of('
+          '${[for (var i = 0; i < parts.length; i++) '$name$i()'].join(', ')}).flatMap(s -> s);')
+      ..writeln('  }');
+    for (var i = 0; i < parts.length; i++) {
+      buf
+        ..writeln()
+        ..writeln('  private static Stream<Arguments> $name$i() {')
+        ..writeln('    return Stream.of(')
+        ..writeln(parts[i].map((e) => '        $e').join(',\n'))
+        ..writeln('    );')
+        ..writeln('  }');
+    }
+    return buf.toString();
+  }
+
+  /// Emit WidgetVariantsRegistry.java
   void emitRegistry() {
     if (_registryEntries.isEmpty) return;
 
@@ -968,21 +1001,12 @@ class VariantsEmitter {
     buf.writeln('   * entry exists; the fifth is true when a zero-size render is a valid');
     buf.writeln('   * outcome for the variant.');
     buf.writeln('   */');
-    buf.writeln('  public static Stream<Arguments> allVariants() {');
-    buf.writeln('    return Stream.of(');
-
-    for (var i = 0; i < _registryEntries.length; i++) {
-      final e = _registryEntries[i];
-      final comma = i < _registryEntries.length - 1 ? ',' : '';
-      final expArg = e.expectations != null
-          ? '${e.widgetName}Variants.EXPECTATIONS.get("${e.variantLabel}")'
-          : 'null';
-      buf.writeln(
-          '        Arguments.of("${e.widgetName}", "${e.variantLabel}", (Callable<Widget>) ${e.methodRef}, $expArg, ${e.sizeMayBeZero})$comma');
-    }
-
-    buf.writeln('    );');
-    buf.writeln('  }');
+    buf.write(chunkedStream('allVariants', [
+      for (final e in _registryEntries)
+        'Arguments.of("${e.widgetName}", "${e.variantLabel}", (Callable<Widget>) ${e.methodRef}, '
+            '${e.expectations != null ? '${e.widgetName}Variants.EXPECTATIONS.get("${e.variantLabel}")' : 'null'}, '
+            '${e.sizeMayBeZero})',
+    ]));
     buf.writeln();
     buf.writeln('  /**');
     buf.writeln('   * Returns (widgetName, reason) for every concrete widget EWT generates');
@@ -1252,13 +1276,18 @@ class VariantsEmitter {
 
   /// A sample for a type EWT generates a builder for, made by calling that
   /// builder: its unnamed constructor when every required param can itself be
-  /// sampled, else the first public constructor for which that holds. Null
-  /// for abstract classes, generic classes, and classes with no such
-  /// constructor.
+  /// sampled, else the first public constructor for which that holds. A class
+  /// generic only over its own type parameters (`DropdownMenuEntry<T>`) is no
+  /// different: Java infers the type argument from the arguments. An abstract
+  /// class (`SliverGridDelegate`, `FocusOrder`) takes the sample of the first
+  /// class EWT generates that extends or implements it, by name. Null for
+  /// classes generic over a fixed type, and when none of that works.
   String? _generatedSample(DartType t) {
-    if (t is! InterfaceType || t.typeArguments.isNotEmpty) return null;
+    if (t is! InterfaceType) return null;
     final cls = _generated[t.element.name];
-    if (cls == null || cls != t.element || cls.isAbstract) return null;
+    if (cls == null || cls != t.element) return null;
+    if (cls.isAbstract) return _subclassSample(cls);
+    if (t.typeArguments.any((a) => a is! TypeParameterType)) return null;
     final name = cls.name!;
     if (_generatedSamples.containsKey(name)) return _generatedSamples[name];
     _generatedSamples[name] = null; // a type that needs itself has no sample
@@ -1272,12 +1301,29 @@ class VariantsEmitter {
       // A mandatory param after an optional one becomes a builder setter;
       // those constructors are left to the hand-written tables.
       if (c.formalParameters.skip(leading.length).any(mandatory)) continue;
-      final args = leading.map((p) => _sampleCode(p.type)).toList();
+      final args = leading.map((p) => _sampleCode(p.type, allowReturning: true)).toList();
       if (args.contains(null)) continue;
       final factory = inClassFactoryName(_javaGetterNames?.call(cls) ?? const {},
           factoryElementName(c).isEmpty ? field : factoryElementName(c),
           takesArguments: args.isNotEmpty);
       return _generatedSamples[name] = '$name.$factory(${args.join(', ')}).build()';
+    }
+    return null;
+  }
+
+  /// The sample of the first concrete class EWT generates that is an [abstract] (see
+  /// [_generatedSample]).
+  String? _subclassSample(ClassElement abstract) {
+    final name = abstract.name!;
+    if (_generatedSamples.containsKey(name)) return _generatedSamples[name];
+    _generatedSamples[name] = null;
+    final subclasses = _generated.values
+        .where((c) => !c.isAbstract && c.allSupertypes.any((s) => s.element == abstract))
+        .toList()
+      ..sort((a, b) => a.name!.compareTo(b.name!));
+    for (final c in subclasses) {
+      final sample = _generatedSample(c.thisType);
+      if (sample != null) return _generatedSamples[name] = sample;
     }
     return null;
   }
@@ -1363,7 +1409,8 @@ class VariantsEmitter {
       final inner = _sampleCode(t.typeArguments.first);
       return inner == null ? null : 'List.of($inner)';
     }
-    return _sampleCode(t);
+    // A nullable result may always be null (CallbackAction.onInvoke returns Object?).
+    return _sampleCode(t) ?? (t.nullabilitySuffix == NullabilitySuffix.question ? 'null' : null);
   }
 
   /// Works out which optional params every variant of [node] must set and

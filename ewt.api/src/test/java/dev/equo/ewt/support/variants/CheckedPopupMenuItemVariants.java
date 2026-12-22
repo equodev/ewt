@@ -15,11 +15,11 @@ public final class CheckedPopupMenuItemVariants {
   }
 
   public static Widget checkedPopupMenuItem_allSet() {
-    return Material.material().child(CheckedPopupMenuItem.checkedPopupMenuItem().checked(true).enabled(true).padding(EdgeInsets_all(8.0).build()).height(1.0).child(SizedBox().width(1.0).height(1.0).build()).onTap(() -> {}).build()).build();
+    return Material.material().child(CheckedPopupMenuItem.checkedPopupMenuItem().value(EwtValue("hello").build()).checked(true).enabled(true).padding(EdgeInsets_all(8.0).build()).height(1.0).child(SizedBox().width(1.0).height(1.0).build()).onTap(() -> {}).build()).build();
   }
 
   public static Widget checkedPopupMenuItem_boundary() {
-    return Material.material().child(CheckedPopupMenuItem.checkedPopupMenuItem().checked(false).enabled(false).padding(EdgeInsets_all(8.0).build()).height(0.0).child(SizedBox().width(1.0).height(1.0).build()).onTap(() -> {}).build()).build();
+    return Material.material().child(CheckedPopupMenuItem.checkedPopupMenuItem().value(EwtValue("hello").build()).checked(false).enabled(false).padding(EdgeInsets_all(8.0).build()).height(0.0).child(SizedBox().width(1.0).height(1.0).build()).onTap(() -> {}).build()).build();
   }
 
   public static Widget checkedPopupMenuItem_callbackWired() {

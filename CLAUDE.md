@@ -109,6 +109,7 @@ named `WidgetBatch<NN>Gallery` (the `widget-demo` skill makes and records those)
 | `TabsGallery` | DefaultTabController, TabBar, Tab, TabBarView |
 | `WidgetBatches01To03Gallery` | the widgets of campaign batches 01 to 03, a card each |
 | `WidgetBatch04Gallery` | the widgets of campaign batch 04 (reorderable and animated lists, Cupertino menus, themes), a card each |
+| `WidgetBatch05Gallery` | the widgets of campaign batch 05 (text field, selection toolbars, animated grids) and the radios and dropdown #115 made work, a card each |
 
 ```bash
 ./gradlew :ewt.api:jar -PuseLocal=true
