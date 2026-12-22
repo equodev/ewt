@@ -19,35 +19,35 @@ public final class ReorderableListViewVariants {
       );
 
   public static Widget reorderableListView_required() {
-    return ReorderableListView.reorderableListView(List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())).build();
+    return ReorderableListView.reorderableListView(List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())).onReorderItem((_a0, _a1) -> {}).build();
   }
 
   public static Widget reorderableListView_allSet() {
-    return ReorderableListView.reorderableListView(List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())).onReorder((_a0, _a1) -> {}).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(1.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).buildDefaultDragHandles(true).padding(EdgeInsets_all(8.0).build()).header(SizedBox().width(1.0).height(1.0).build()).footer(SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(true).primary(true).shrinkWrap(true).anchor(1.0).cacheExtent(1.0).dragStartBehavior(DragStartBehavior.down).keyboardDismissBehavior(ScrollViewKeyboardDismissBehavior.manual).restorationId("hello").clipBehavior(Clip.none).autoScrollerVelocityScalar(1.0).build();
+    return ReorderableListView.reorderableListView(List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(1.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).buildDefaultDragHandles(true).padding(EdgeInsets_all(8.0).build()).header(SizedBox().width(1.0).height(1.0).build()).footer(SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(true).primary(true).shrinkWrap(true).anchor(1.0).cacheExtent(1.0).dragStartBehavior(DragStartBehavior.down).keyboardDismissBehavior(ScrollViewKeyboardDismissBehavior.manual).restorationId("hello").clipBehavior(Clip.none).autoScrollerVelocityScalar(1.0).build();
   }
 
   public static Widget reorderableListView_boundary() {
-    return ReorderableListView.reorderableListView(List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())).onReorder((_a0, _a1) -> {}).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(0.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).buildDefaultDragHandles(false).padding(EdgeInsets_all(8.0).build()).header(SizedBox().width(1.0).height(1.0).build()).footer(SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(false).primary(false).shrinkWrap(false).anchor(0.0).cacheExtent(0.0).dragStartBehavior(DragStartBehavior.down).keyboardDismissBehavior(ScrollViewKeyboardDismissBehavior.manual).restorationId("").clipBehavior(Clip.none).autoScrollerVelocityScalar(0.0).build();
+    return ReorderableListView.reorderableListView(List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(0.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).buildDefaultDragHandles(false).padding(EdgeInsets_all(8.0).build()).header(SizedBox().width(1.0).height(1.0).build()).footer(SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(false).primary(false).shrinkWrap(false).anchor(0.0).cacheExtent(0.0).dragStartBehavior(DragStartBehavior.down).keyboardDismissBehavior(ScrollViewKeyboardDismissBehavior.manual).restorationId("").clipBehavior(Clip.none).autoScrollerVelocityScalar(0.0).build();
   }
 
   public static Widget reorderableListView_callbackWired() {
-    return ReorderableListView.reorderableListView(List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())).onReorder((_a0, _a1) -> {}).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).build();
+    return ReorderableListView.reorderableListView(List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).build();
   }
 
   public static Widget builder_required() {
-    return ReorderableListView.builder((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).build();
+    return ReorderableListView.builder((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorderItem((_a0, _a1) -> {}).build();
   }
 
   public static Widget builder_allSet() {
-    return ReorderableListView.builder((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorder((_a0, _a1) -> {}).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(1.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).buildDefaultDragHandles(true).padding(EdgeInsets_all(8.0).build()).header(SizedBox().width(1.0).height(1.0).build()).footer(SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(true).primary(true).shrinkWrap(true).anchor(1.0).cacheExtent(1.0).dragStartBehavior(DragStartBehavior.down).keyboardDismissBehavior(ScrollViewKeyboardDismissBehavior.manual).restorationId("hello").clipBehavior(Clip.none).autoScrollerVelocityScalar(1.0).build();
+    return ReorderableListView.builder((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(1.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).buildDefaultDragHandles(true).padding(EdgeInsets_all(8.0).build()).header(SizedBox().width(1.0).height(1.0).build()).footer(SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(true).primary(true).shrinkWrap(true).anchor(1.0).cacheExtent(1.0).dragStartBehavior(DragStartBehavior.down).keyboardDismissBehavior(ScrollViewKeyboardDismissBehavior.manual).restorationId("hello").clipBehavior(Clip.none).autoScrollerVelocityScalar(1.0).build();
   }
 
   public static Widget builder_boundary() {
-    return ReorderableListView.builder((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorder((_a0, _a1) -> {}).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(0.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).buildDefaultDragHandles(false).padding(EdgeInsets_all(8.0).build()).header(SizedBox().width(1.0).height(1.0).build()).footer(SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(false).primary(false).shrinkWrap(false).anchor(0.0).cacheExtent(0.0).dragStartBehavior(DragStartBehavior.down).keyboardDismissBehavior(ScrollViewKeyboardDismissBehavior.manual).restorationId("").clipBehavior(Clip.none).autoScrollerVelocityScalar(0.0).build();
+    return ReorderableListView.builder((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(0.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).buildDefaultDragHandles(false).padding(EdgeInsets_all(8.0).build()).header(SizedBox().width(1.0).height(1.0).build()).footer(SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(false).primary(false).shrinkWrap(false).anchor(0.0).cacheExtent(0.0).dragStartBehavior(DragStartBehavior.down).keyboardDismissBehavior(ScrollViewKeyboardDismissBehavior.manual).restorationId("").clipBehavior(Clip.none).autoScrollerVelocityScalar(0.0).build();
   }
 
   public static Widget builder_callbackWired() {
-    return ReorderableListView.builder((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorder((_a0, _a1) -> {}).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).build();
+    return ReorderableListView.builder((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).build();
   }
 
 }

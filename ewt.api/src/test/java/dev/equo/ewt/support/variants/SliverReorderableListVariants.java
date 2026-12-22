@@ -17,19 +17,19 @@ public final class SliverReorderableListVariants {
       );
 
   public static Widget sliverReorderableList_required() {
-    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverReorderableList.sliverReorderableList((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).build())).build();
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverReorderableList.sliverReorderableList((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorderItem((_a0, _a1) -> {}).build())).build();
   }
 
   public static Widget sliverReorderableList_allSet() {
-    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverReorderableList.sliverReorderableList((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorder((_a0, _a1) -> {}).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(1.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).autoScrollerVelocityScalar(1.0).build())).build();
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverReorderableList.sliverReorderableList((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(1.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).autoScrollerVelocityScalar(1.0).build())).build();
   }
 
   public static Widget sliverReorderableList_boundary() {
-    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverReorderableList.sliverReorderableList((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorder((_a0, _a1) -> {}).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(0.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).autoScrollerVelocityScalar(0.0).build())).build();
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverReorderableList.sliverReorderableList((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).itemExtent(0.0).prototypeItem(SizedBox().width(1.0).height(1.0).build()).autoScrollerVelocityScalar(0.0).build())).build();
   }
 
   public static Widget sliverReorderableList_callbackWired() {
-    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverReorderableList.sliverReorderableList((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorder((_a0, _a1) -> {}).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).build())).build();
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverReorderableList.sliverReorderableList((_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build(), 1).onReorderItem((_a0, _a1) -> {}).onReorderStart((_a0) -> {}).onReorderEnd((_a0) -> {}).build())).build();
   }
 
 }
