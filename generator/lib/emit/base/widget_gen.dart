@@ -863,6 +863,9 @@ class WidgetGen implements AGen {
 
   void writeConst(FieldElement fld, int constId) {
     final javaType = constJavaType(fld);
+    // A constant of a type Java has no class for (WidgetsApp._defaultShortcuts, a
+    // Map<ShortcutActivator, Intent>) would name classes that do not exist.
+    if (!types.supportsQuietly(javaType)) return;
     String factory = _escape4D(fld.name!);
     var initializer = fld.constantInitializer;
     // Dart `int` is unbounded but Java `int` is 32-bit; large numeric consts

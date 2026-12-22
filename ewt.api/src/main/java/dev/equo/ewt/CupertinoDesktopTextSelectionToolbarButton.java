@@ -30,9 +30,26 @@ public class CupertinoDesktopTextSelectionToolbarButton extends StatefulWidget i
   public static CupertinoDesktopTextSelectionToolbarButtonTextBuilder createText() {
     return CupertinoDesktopTextSelectionToolbarButtonTextBuilder.cupertinoDesktopTextSelectionToolbarButtonText();
   }
+  @Builder.Factory
+  static CupertinoDesktopTextSelectionToolbarButton cupertinoDesktopTextSelectionToolbarButtonButtonItem(@Builder.Parameter ContextMenuButtonItemI buttonItem) {
+    int id = factories.cupertinoDesktopTextSelectionToolbarButtonButtonItem(buttonItem.build());
+    if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoDesktopTextSelectionToolbarButton");
+    return new CupertinoDesktopTextSelectionToolbarButton(id);
+  }
+  public static CupertinoDesktopTextSelectionToolbarButtonButtonItemBuilder buttonItem(ContextMenuButtonItemI buttonItem) {
+    return CupertinoDesktopTextSelectionToolbarButtonButtonItemBuilder.cupertinoDesktopTextSelectionToolbarButtonButtonItem(buttonItem);
+  }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoDesktopTextSelectionToolbarButtonChild not supported on web");
     return factories.CupertinoDesktopTextSelectionToolbarButton_readBack_child(nativeStruct);
+  }
+  public ContextMenuButtonItem buttonItem() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      int __nid = __s.recordAccessor("cupertinoDesktopTextSelectionToolbarButtonButtonItem", this);
+      return new ContextMenuButtonItem(__nid);
+    }
+    return factories.CupertinoDesktopTextSelectionToolbarButton_readBack_buttonItem(nativeStruct);
   }
   public String text() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoDesktopTextSelectionToolbarButtonText not supported on web");

@@ -378,6 +378,16 @@ callbacks whose parameters are `List<T>` of an ObjSt-emitted type can
 round-trip. Same infrastructure would unblock any future widget with a
 callback taking a widget list.
 
+### `DropdownMenuFormField`
+
+Issue #126.
+
+**Why:** the same `filterCallback` and `searchCallback` as `DropdownMenu<T>`:
+their `List<DropdownMenuEntry<T>>` argument reaches the Java function as the
+raw `MemorySegment`, which javac rejects.
+
+**To enable:** as for `DropdownMenu<T>`.
+
 ### Curve serialization on the web transport
 
 **What works today.** Any `Future<T>`-returning companion method (e.g.
@@ -601,6 +611,18 @@ Issue #113.
 (`no sample for required ValueListenable<T> valueListenable`).
 
 **To enable:** the `ValueNotifier` shape (controller-or-state), with its sample.
+
+### `WidgetsApp`
+
+Issue #127.
+
+**Why:** `moveExitWidgetSelectionButtonBuilder` (the widget inspector's, debug
+builds only) has an optional named `bool usesDefaultAlignment`. It crosses as
+a pointer, and the Java upcall converter reads it as an int, which javac
+rejects.
+
+**To enable:** read an optional callback param through its pointer in the
+upcall converter, falling back to its declared default.
 
 ### `WidgetToRenderBoxAdapter`
 

@@ -201,6 +201,31 @@ Future<void> main() async {
     });
   });
 
+  group('a variant sample for a class EWT generates', () {
+    VariantsEmitter emitter() => VariantsEmitter(widgets, (params) => Params.positionalNames(types, params),
+        (c) => (types.getGen(c) as WidgetGen).javaGetterNames(), types.supportsQuietly);
+
+    test('of an abstract class is one of its generated subclasses', () {
+      // FocusTraversalOrder(FocusOrder order, ...) had no variant: FocusOrder is abstract.
+      expect(emitter().sampleReturnFor(cls('FocusOrder').thisType),
+          'NumericFocusOrder.numericFocusOrder(1.0).build()');
+    });
+
+    test('passes a callback that may return null', () {
+      // CallbackAction<T extends Intent>({required Object? Function(T) onInvoke}), generic over
+      // its own type parameter.
+      expect(emitter().sampleReturnFor(cls('CallbackAction').thisType),
+          'CallbackAction.callbackAction((_a0) -> null).build()');
+    });
+  });
+
+  group('a constant of a type Java has no class for', () {
+    test('is not emitted', () {
+      // WidgetsApp._defaultShortcuts is a Map<ShortcutActivator, Intent>.
+      expect(generated('WidgetsApp').genJavaClass(), isNot(contains('_defaultShortcuts')));
+    });
+  });
+
   group('the variants registry (#124)', () {
     // One Stream.of with every variant passed the JVM's 64 KB limit on a method's code.
     test('spreads its entries over methods of a bounded size, in their order', () {

@@ -726,6 +726,12 @@ public class EWT {
     return ListViewSeparatedBuilder.listViewSeparated();
   }
 
+  public static GridViewGridViewBuilder GridView() {
+    return GridViewGridViewBuilder.gridViewGridView();
+  }
+  public static GridViewBuilderBuilder GridView_builder() {
+    return GridViewBuilderBuilder.gridViewBuilder();
+  }
   public static GridViewCountBuilder GridView_count() {
     return GridViewCountBuilder.gridViewCount();
   }
@@ -1452,6 +1458,10 @@ public class EWT {
 
   public static TooltipThemeDataTooltipThemeDataBuilder TooltipThemeData() {
     return TooltipThemeDataTooltipThemeDataBuilder.tooltipThemeDataTooltipThemeData();
+  }
+
+  public static ButtonBarThemeDataButtonBarThemeDataBuilder ButtonBarThemeData() {
+    return ButtonBarThemeDataButtonBarThemeDataBuilder.buttonBarThemeDataButtonBarThemeData();
   }
 
   public static AppBarThemeDataAppBarThemeDataBuilder AppBarThemeData() {
@@ -2360,11 +2370,17 @@ public class EWT {
     return SliverListListBuilder.sliverListList(children);
   }
 
+  public static SliverGridBuilderBuilder SliverGrid_builder(SliverGridDelegateI gridDelegate, BiFunction<BuildContext, Integer, Widget> itemBuilder) {
+    return SliverGridBuilderBuilder.sliverGridBuilder(gridDelegate, itemBuilder);
+  }
   public static SliverGridCountBuilder SliverGrid_count(int crossAxisCount) {
     return SliverGridCountBuilder.sliverGridCount(crossAxisCount);
   }
   public static SliverGridExtentBuilder SliverGrid_extent(double maxCrossAxisExtent) {
     return SliverGridExtentBuilder.sliverGridExtent(maxCrossAxisExtent);
+  }
+  public static SliverGridListBuilder SliverGrid_list(SliverGridDelegateI gridDelegate, List<WidgetI> children) {
+    return SliverGridListBuilder.sliverGridList(gridDelegate, children);
   }
 
   public static SliverAnimatedOpacitySliverAnimatedOpacityBuilder SliverAnimatedOpacity() {
@@ -2715,12 +2731,22 @@ public class EWT {
   public static CupertinoTextSelectionToolbarButtonTextBuilder CupertinoTextSelectionToolbarButton_text() {
     return CupertinoTextSelectionToolbarButtonTextBuilder.cupertinoTextSelectionToolbarButtonText();
   }
+  public static CupertinoTextSelectionToolbarButtonButtonItemBuilder CupertinoTextSelectionToolbarButton_buttonItem(ContextMenuButtonItemI buttonItem) {
+    return CupertinoTextSelectionToolbarButtonButtonItemBuilder.cupertinoTextSelectionToolbarButtonButtonItem(buttonItem);
+  }
+
+  public static ContextMenuButtonItemContextMenuButtonItemBuilder ContextMenuButtonItem() {
+    return ContextMenuButtonItemContextMenuButtonItemBuilder.contextMenuButtonItemContextMenuButtonItem();
+  }
 
   public static CupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButtonBuilder CupertinoDesktopTextSelectionToolbarButton() {
     return CupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButtonBuilder.cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton();
   }
   public static CupertinoDesktopTextSelectionToolbarButtonTextBuilder CupertinoDesktopTextSelectionToolbarButton_text() {
     return CupertinoDesktopTextSelectionToolbarButtonTextBuilder.cupertinoDesktopTextSelectionToolbarButtonText();
+  }
+  public static CupertinoDesktopTextSelectionToolbarButtonButtonItemBuilder CupertinoDesktopTextSelectionToolbarButton_buttonItem(ContextMenuButtonItemI buttonItem) {
+    return CupertinoDesktopTextSelectionToolbarButtonButtonItemBuilder.cupertinoDesktopTextSelectionToolbarButtonButtonItem(buttonItem);
   }
 
   public static CupertinoMenuItemCupertinoMenuItemBuilder CupertinoMenuItem(WidgetI child) {
@@ -2779,6 +2805,72 @@ public class EWT {
 
   public static RawTooltipRawTooltipBuilder RawTooltip() {
     return RawTooltipRawTooltipBuilder.rawTooltipRawTooltip();
+  }
+
+  public static TextSelectionGestureDetectorTextSelectionGestureDetectorBuilder TextSelectionGestureDetector() {
+    return TextSelectionGestureDetectorTextSelectionGestureDetectorBuilder.textSelectionGestureDetectorTextSelectionGestureDetector();
+  }
+
+  public static TextFormFieldTextFormFieldBuilder TextFormField() {
+    return TextFormFieldTextFormFieldBuilder.textFormFieldTextFormField();
+  }
+
+  public static <T extends Intent> CallbackActionCallbackActionBuilder<T> CallbackAction(Function<NativeObj, NativeObj> onInvoke) {
+    return CallbackActionCallbackActionBuilder.callbackActionCallbackAction(onInvoke);
+  }
+
+  public static ActionListenerActionListenerBuilder ActionListener(Consumer<Action> listener, ActionI action, WidgetI child) {
+    return ActionListenerActionListenerBuilder.actionListenerActionListener(listener, action, child);
+  }
+
+  public static TextSelectionToolbarAnchorsTextSelectionToolbarAnchorsBuilder TextSelectionToolbarAnchors(OffsetI primaryAnchor) {
+    return TextSelectionToolbarAnchorsTextSelectionToolbarAnchorsBuilder.textSelectionToolbarAnchorsTextSelectionToolbarAnchors(primaryAnchor);
+  }
+
+  public static CupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbarBuilder CupertinoAdaptiveTextSelectionToolbar() {
+    return CupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbarBuilder.cupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbar();
+  }
+  public static CupertinoAdaptiveTextSelectionToolbarButtonItemsBuilder CupertinoAdaptiveTextSelectionToolbar_buttonItems() {
+    return CupertinoAdaptiveTextSelectionToolbarButtonItemsBuilder.cupertinoAdaptiveTextSelectionToolbarButtonItems();
+  }
+  public static CupertinoAdaptiveTextSelectionToolbarEditableBuilder CupertinoAdaptiveTextSelectionToolbar_editable(ClipboardStatus clipboardStatus) {
+    return CupertinoAdaptiveTextSelectionToolbarEditableBuilder.cupertinoAdaptiveTextSelectionToolbarEditable(clipboardStatus);
+  }
+
+  public static SpellCheckSuggestionsToolbarSpellCheckSuggestionsToolbarBuilder SpellCheckSuggestionsToolbar(OffsetI anchor, List<ContextMenuButtonItemI> buttonItems) {
+    return SpellCheckSuggestionsToolbarSpellCheckSuggestionsToolbarBuilder.spellCheckSuggestionsToolbarSpellCheckSuggestionsToolbar(anchor, buttonItems);
+  }
+
+  public static SliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCountBuilder SliverGridDelegateWithFixedCrossAxisCount(int crossAxisCount) {
+    return SliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCountBuilder.sliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCount(crossAxisCount);
+  }
+
+  public static SliverAnimatedGridSliverAnimatedGridBuilder SliverAnimatedGrid(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, SliverGridDelegateI gridDelegate) {
+    return SliverAnimatedGridSliverAnimatedGridBuilder.sliverAnimatedGridSliverAnimatedGrid(itemBuilder, gridDelegate);
+  }
+
+  public static AnimatedGridAnimatedGridBuilder AnimatedGrid(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, SliverGridDelegateI gridDelegate) {
+    return AnimatedGridAnimatedGridBuilder.animatedGridAnimatedGrid(itemBuilder, gridDelegate);
+  }
+
+  public static ButtonBarThemeButtonBarThemeBuilder ButtonBarTheme(ButtonBarThemeDataI data, WidgetI child) {
+    return ButtonBarThemeButtonBarThemeBuilder.buttonBarThemeButtonBarTheme(data, child);
+  }
+
+  public static DesktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegateBuilder DesktopTextSelectionToolbarLayoutDelegate(OffsetI anchor) {
+    return DesktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegateBuilder.desktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegate(anchor);
+  }
+
+  public static CustomSingleChildLayoutCustomSingleChildLayoutBuilder CustomSingleChildLayout(SingleChildLayoutDelegateI delegate) {
+    return CustomSingleChildLayoutCustomSingleChildLayoutBuilder.customSingleChildLayoutCustomSingleChildLayout(delegate);
+  }
+
+  public static NumericFocusOrderNumericFocusOrderBuilder NumericFocusOrder(double order) {
+    return NumericFocusOrderNumericFocusOrderBuilder.numericFocusOrderNumericFocusOrder(order);
+  }
+
+  public static FocusTraversalOrderFocusTraversalOrderBuilder FocusTraversalOrder(FocusOrderI order, WidgetI child) {
+    return FocusTraversalOrderFocusTraversalOrderBuilder.focusTraversalOrderFocusTraversalOrder(order, child);
   }
 
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}

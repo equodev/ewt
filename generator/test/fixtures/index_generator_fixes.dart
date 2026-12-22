@@ -29,3 +29,8 @@ m.Radio? radio;
 m.DropdownMenuItem? dropdownMenuItem;
 m.DropdownButton? dropdownButton;
 w.Navigator? navigator;
+w.FocusOrder? focusOrder;
+w.NumericFocusOrder? numericFocusOrder;
+w.Intent? intent;
+w.CallbackAction? callbackAction;
+w.WidgetsApp? widgetsApp;

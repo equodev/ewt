@@ -3371,8 +3371,51 @@ ListViewObjSt _createListViewObjSt(ListView? w) {
 }
 
 void _setupGridView(WidgetFactories f) {
+  f.gridView.gridView = ffi.Pointer.fromFunction(gridViewGridView);
+  f.gridView.builder = ffi.Pointer.fromFunction(gridViewBuilder);
   f.gridView.count = ffi.Pointer.fromFunction(gridViewCount);
   f.gridView.extent = ffi.Pointer.fromFunction(gridViewExtent);
+}
+GridViewObjSt gridViewGridView(ffi.Pointer<ffi.Int> scrollDirection, ffi.Pointer<ffi.Int> reverse, ffi.Pointer<ffi.Int> primary, ffi.Pointer<ffi.Int> shrinkWrap, ffi.Pointer<DartObj> padding, DartDartObj gridDelegate, ffi.Pointer<ffi.Int> addAutomaticKeepAlives, ffi.Pointer<ffi.Int> addRepaintBoundaries, ffi.Pointer<ffi.Int> addSemanticIndexes, ffi.Pointer<ffi.Double> cacheExtent, ffi.Pointer<ArrayC> children, ffi.Pointer<ffi.Int> semanticChildCount, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> keyboardDismissBehavior, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> hitTestBehavior) {
+  final w = GridView(scrollDirection: scrollDirection.enumOr(Axis.values, Axis.vertical),
+      reverse: reverse.boolOr(false),
+      primary: primary.boolOrNul(),
+      shrinkWrap: shrinkWrap.boolOr(false),
+      padding: padding.objOrNul(),
+      gridDelegate: _widgetsMap[gridDelegate]! as SliverGridDelegate,
+      addAutomaticKeepAlives: addAutomaticKeepAlives.boolOr(true),
+      addRepaintBoundaries: addRepaintBoundaries.boolOr(true),
+      addSemanticIndexes: addSemanticIndexes.boolOr(true),
+      cacheExtent: cacheExtent.doubleOrNul(),
+      children: children.listOrEmpty(),
+      semanticChildCount: semanticChildCount.intOrNul(),
+      dragStartBehavior: dragStartBehavior.enumOr(DragStartBehavior.values, DragStartBehavior.start),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
+      keyboardDismissBehavior: keyboardDismissBehavior.enumOrNul(ScrollViewKeyboardDismissBehavior.values),
+      restorationId: restorationId.strOrNul(),
+      hitTestBehavior: hitTestBehavior.enumOr(HitTestBehavior.values, HitTestBehavior.opaque));
+  return _createGridViewObjSt(w);
+}
+GridViewObjSt gridViewBuilder(ffi.Pointer<ffi.Int> scrollDirection, ffi.Pointer<ffi.Int> reverse, ffi.Pointer<ffi.Int> primary, ffi.Pointer<ffi.Int> shrinkWrap, ffi.Pointer<DartObj> padding, DartDartObj gridDelegate, NullableIndexedWidgetBuilderFFI itemBuilder, ffi.Pointer<ffi.Int> itemCount, ffi.Pointer<ffi.Int> addAutomaticKeepAlives, ffi.Pointer<ffi.Int> addRepaintBoundaries, ffi.Pointer<ffi.Int> addSemanticIndexes, ffi.Pointer<ffi.Double> cacheExtent, ffi.Pointer<ffi.Int> semanticChildCount, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> keyboardDismissBehavior, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> hitTestBehavior) {
+  final w = GridView.builder(scrollDirection: scrollDirection.enumOr(Axis.values, Axis.vertical),
+      reverse: reverse.boolOr(false),
+      primary: primary.boolOrNul(),
+      shrinkWrap: shrinkWrap.boolOr(false),
+      padding: padding.objOrNul(),
+      gridDelegate: _widgetsMap[gridDelegate]! as SliverGridDelegate,
+      itemBuilder: itemBuilder.toNullableIndexedWidgetBuilderFn(),
+      itemCount: itemCount.intOrNul(),
+      addAutomaticKeepAlives: addAutomaticKeepAlives.boolOr(true),
+      addRepaintBoundaries: addRepaintBoundaries.boolOr(true),
+      addSemanticIndexes: addSemanticIndexes.boolOr(true),
+      cacheExtent: cacheExtent.doubleOrNul(),
+      semanticChildCount: semanticChildCount.intOrNul(),
+      dragStartBehavior: dragStartBehavior.enumOr(DragStartBehavior.values, DragStartBehavior.start),
+      keyboardDismissBehavior: keyboardDismissBehavior.enumOrNul(ScrollViewKeyboardDismissBehavior.values),
+      restorationId: restorationId.strOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
+      hitTestBehavior: hitTestBehavior.enumOr(HitTestBehavior.values, HitTestBehavior.opaque));
+  return _createGridViewObjSt(w);
 }
 GridViewObjSt gridViewCount(ffi.Pointer<ffi.Int> scrollDirection, ffi.Pointer<ffi.Int> reverse, ffi.Pointer<ffi.Int> primary, ffi.Pointer<ffi.Int> shrinkWrap, ffi.Pointer<DartObj> padding, int crossAxisCount, ffi.Pointer<ffi.Double> mainAxisSpacing, ffi.Pointer<ffi.Double> crossAxisSpacing, ffi.Pointer<ffi.Double> childAspectRatio, ffi.Pointer<ffi.Double> mainAxisExtent, ffi.Pointer<ffi.Int> addAutomaticKeepAlives, ffi.Pointer<ffi.Int> addRepaintBoundaries, ffi.Pointer<ffi.Int> addSemanticIndexes, ffi.Pointer<ffi.Double> cacheExtent, ffi.Pointer<ArrayC> children, ffi.Pointer<ffi.Int> semanticChildCount, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> keyboardDismissBehavior, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> hitTestBehavior) {
   final w = GridView.count(scrollDirection: scrollDirection.enumOr(Axis.values, Axis.vertical),
@@ -3426,6 +3469,7 @@ GridViewObjSt _createGridViewObjSt(GridView? w) {
   final GridViewObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.gridDelegate = _addWidget(w.gridDelegate);
   return stObj;
 }
 
@@ -6945,7 +6989,7 @@ void _setupThemeData(WidgetFactories f) {
   f.themeData.estimateBrightnessForColor = ffi.Pointer.fromFunction(themeDataEstimateBrightnessForColor, exception);
   f.themeData.lerp = ffi.Pointer.fromFunction(themeDataLerp);
 }
-ThemeDataObjSt themeDataThemeData(ffi.Pointer<ffi.Int> applyElevationOverlayColor, ffi.Pointer<DartObj> cupertinoOverrideTheme, ffi.Pointer<DartObj> inputDecorationTheme, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<ffi.Int> platform, ffi.Pointer<ffi.Int> useMaterial3, ffi.Pointer<ffi.Int> useSystemColors, ffi.Pointer<DartObj> visualDensity, ffi.Pointer<DartObj> colorScheme, ffi.Pointer<ffi.Int> brightness, ffi.Pointer<DartObj> colorSchemeSeed, ffi.Pointer<DartObj> canvasColor, ffi.Pointer<DartObj> cardColor, ffi.Pointer<DartObj> disabledColor, ffi.Pointer<DartObj> dividerColor, ffi.Pointer<DartObj> focusColor, ffi.Pointer<DartObj> highlightColor, ffi.Pointer<DartObj> hintColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> primaryColor, ffi.Pointer<DartObj> primaryColorDark, ffi.Pointer<DartObj> primaryColorLight, ffi.Pointer<DartObj> primarySwatch, ffi.Pointer<DartObj> scaffoldBackgroundColor, ffi.Pointer<DartObj> secondaryHeaderColor, ffi.Pointer<DartObj> shadowColor, ffi.Pointer<DartObj> splashColor, ffi.Pointer<DartObj> unselectedWidgetColor, ffi.Pointer<ffi.Char> fontFamily, ffi.Pointer<ffi.Pointer<ffi.Pointer<ffi.Char>>> fontFamilyFallback, ffi.Pointer<ffi.Char> package, ffi.Pointer<DartObj> iconTheme, ffi.Pointer<DartObj> primaryIconTheme, ffi.Pointer<DartObj> primaryTextTheme, ffi.Pointer<DartObj> textTheme, ffi.Pointer<DartObj> actionIconTheme, ffi.Pointer<DartObj> appBarTheme, ffi.Pointer<DartObj> badgeTheme, ffi.Pointer<DartObj> bannerTheme, ffi.Pointer<DartObj> bottomAppBarTheme, ffi.Pointer<DartObj> bottomNavigationBarTheme, ffi.Pointer<DartObj> bottomSheetTheme, ffi.Pointer<DartObj> buttonTheme, ffi.Pointer<DartObj> cardTheme, ffi.Pointer<DartObj> carouselViewTheme, ffi.Pointer<DartObj> checkboxTheme, ffi.Pointer<DartObj> chipTheme, ffi.Pointer<DartObj> dataTableTheme, ffi.Pointer<DartObj> datePickerTheme, ffi.Pointer<DartObj> dialogTheme, ffi.Pointer<DartObj> dividerTheme, ffi.Pointer<DartObj> drawerTheme, ffi.Pointer<DartObj> dropdownMenuTheme, ffi.Pointer<DartObj> elevatedButtonTheme, ffi.Pointer<DartObj> expansionTileTheme, ffi.Pointer<DartObj> filledButtonTheme, ffi.Pointer<DartObj> floatingActionButtonTheme, ffi.Pointer<DartObj> iconButtonTheme, ffi.Pointer<DartObj> menuBarTheme, ffi.Pointer<DartObj> menuButtonTheme, ffi.Pointer<DartObj> menuTheme, ffi.Pointer<DartObj> navigationBarTheme, ffi.Pointer<DartObj> navigationDrawerTheme, ffi.Pointer<DartObj> navigationRailTheme, ffi.Pointer<DartObj> outlinedButtonTheme, ffi.Pointer<DartObj> popupMenuTheme, ffi.Pointer<DartObj> progressIndicatorTheme, ffi.Pointer<DartObj> radioTheme, ffi.Pointer<DartObj> searchBarTheme, ffi.Pointer<DartObj> searchViewTheme, ffi.Pointer<DartObj> segmentedButtonTheme, ffi.Pointer<DartObj> sliderTheme, ffi.Pointer<DartObj> snackBarTheme, ffi.Pointer<DartObj> switchTheme, ffi.Pointer<DartObj> tabBarTheme, ffi.Pointer<DartObj> textButtonTheme, ffi.Pointer<DartObj> textSelectionTheme, ffi.Pointer<DartObj> timePickerTheme, ffi.Pointer<DartObj> toggleButtonsTheme, ffi.Pointer<DartObj> tooltipTheme, ffi.Pointer<DartObj> dialogBackgroundColor, ffi.Pointer<DartObj> indicatorColor) {
+ThemeDataObjSt themeDataThemeData(ffi.Pointer<ffi.Int> applyElevationOverlayColor, ffi.Pointer<DartObj> cupertinoOverrideTheme, ffi.Pointer<DartObj> inputDecorationTheme, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<ffi.Int> platform, ffi.Pointer<ffi.Int> useMaterial3, ffi.Pointer<ffi.Int> useSystemColors, ffi.Pointer<DartObj> visualDensity, ffi.Pointer<DartObj> colorScheme, ffi.Pointer<ffi.Int> brightness, ffi.Pointer<DartObj> colorSchemeSeed, ffi.Pointer<DartObj> canvasColor, ffi.Pointer<DartObj> cardColor, ffi.Pointer<DartObj> disabledColor, ffi.Pointer<DartObj> dividerColor, ffi.Pointer<DartObj> focusColor, ffi.Pointer<DartObj> highlightColor, ffi.Pointer<DartObj> hintColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> primaryColor, ffi.Pointer<DartObj> primaryColorDark, ffi.Pointer<DartObj> primaryColorLight, ffi.Pointer<DartObj> primarySwatch, ffi.Pointer<DartObj> scaffoldBackgroundColor, ffi.Pointer<DartObj> secondaryHeaderColor, ffi.Pointer<DartObj> shadowColor, ffi.Pointer<DartObj> splashColor, ffi.Pointer<DartObj> unselectedWidgetColor, ffi.Pointer<ffi.Char> fontFamily, ffi.Pointer<ffi.Pointer<ffi.Pointer<ffi.Char>>> fontFamilyFallback, ffi.Pointer<ffi.Char> package, ffi.Pointer<DartObj> iconTheme, ffi.Pointer<DartObj> primaryIconTheme, ffi.Pointer<DartObj> primaryTextTheme, ffi.Pointer<DartObj> textTheme, ffi.Pointer<DartObj> actionIconTheme, ffi.Pointer<DartObj> appBarTheme, ffi.Pointer<DartObj> badgeTheme, ffi.Pointer<DartObj> bannerTheme, ffi.Pointer<DartObj> bottomAppBarTheme, ffi.Pointer<DartObj> bottomNavigationBarTheme, ffi.Pointer<DartObj> bottomSheetTheme, ffi.Pointer<DartObj> buttonTheme, ffi.Pointer<DartObj> cardTheme, ffi.Pointer<DartObj> carouselViewTheme, ffi.Pointer<DartObj> checkboxTheme, ffi.Pointer<DartObj> chipTheme, ffi.Pointer<DartObj> dataTableTheme, ffi.Pointer<DartObj> datePickerTheme, ffi.Pointer<DartObj> dialogTheme, ffi.Pointer<DartObj> dividerTheme, ffi.Pointer<DartObj> drawerTheme, ffi.Pointer<DartObj> dropdownMenuTheme, ffi.Pointer<DartObj> elevatedButtonTheme, ffi.Pointer<DartObj> expansionTileTheme, ffi.Pointer<DartObj> filledButtonTheme, ffi.Pointer<DartObj> floatingActionButtonTheme, ffi.Pointer<DartObj> iconButtonTheme, ffi.Pointer<DartObj> menuBarTheme, ffi.Pointer<DartObj> menuButtonTheme, ffi.Pointer<DartObj> menuTheme, ffi.Pointer<DartObj> navigationBarTheme, ffi.Pointer<DartObj> navigationDrawerTheme, ffi.Pointer<DartObj> navigationRailTheme, ffi.Pointer<DartObj> outlinedButtonTheme, ffi.Pointer<DartObj> popupMenuTheme, ffi.Pointer<DartObj> progressIndicatorTheme, ffi.Pointer<DartObj> radioTheme, ffi.Pointer<DartObj> searchBarTheme, ffi.Pointer<DartObj> searchViewTheme, ffi.Pointer<DartObj> segmentedButtonTheme, ffi.Pointer<DartObj> sliderTheme, ffi.Pointer<DartObj> snackBarTheme, ffi.Pointer<DartObj> switchTheme, ffi.Pointer<DartObj> tabBarTheme, ffi.Pointer<DartObj> textButtonTheme, ffi.Pointer<DartObj> textSelectionTheme, ffi.Pointer<DartObj> timePickerTheme, ffi.Pointer<DartObj> toggleButtonsTheme, ffi.Pointer<DartObj> tooltipTheme, ffi.Pointer<DartObj> buttonBarTheme, ffi.Pointer<DartObj> dialogBackgroundColor, ffi.Pointer<DartObj> indicatorColor) {
   final w = ThemeData(applyElevationOverlayColor: applyElevationOverlayColor.boolOrNul(),
       cupertinoOverrideTheme: cupertinoOverrideTheme.objOrNul(),
       inputDecorationTheme: inputDecorationTheme.objOrNul(),
@@ -7026,6 +7070,7 @@ ThemeDataObjSt themeDataThemeData(ffi.Pointer<ffi.Int> applyElevationOverlayColo
       timePickerTheme: timePickerTheme.objOrNul(),
       toggleButtonsTheme: toggleButtonsTheme.objOrNul(),
       tooltipTheme: tooltipTheme.objOrNul(),
+      buttonBarTheme: buttonBarTheme.objOrNul(),
       dialogBackgroundColor: dialogBackgroundColor.objOrNul(),
       indicatorColor: indicatorColor.objOrNul());
   return _createThemeDataObjSt(w);
@@ -7142,6 +7187,7 @@ ThemeDataObjSt _createThemeDataObjSt(ThemeData? w) {
   stObj.dialogBackgroundColor = _addWidget(w.dialogBackgroundColor);
   stObj.indicatorColor = _addWidget(w.indicatorColor);
   stObj.brightness = w.brightness.index;
+  stObj.buttonBarTheme = _createButtonBarThemeDataObjSt(w.buttonBarTheme);
   return stObj;
 }
 
@@ -8897,6 +8943,44 @@ TooltipThemeDataObjSt _createTooltipThemeDataObjSt(TooltipThemeData? w) {
   stObj.exitDuration = _addWidget(w.exitDuration);
   stObj.triggerMode = (w.triggerMode != null) ? w.triggerMode!.index : 0;
   stObj.enableFeedback = (w.enableFeedback != null) ? w.enableFeedback!.toInt() : 0;
+  return stObj;
+}
+
+void _setupButtonBarThemeData(WidgetFactories f) {
+  f.buttonBarThemeData.buttonBarThemeData = ffi.Pointer.fromFunction(buttonBarThemeDataButtonBarThemeData);
+  f.buttonBarThemeData.lerp = ffi.Pointer.fromFunction(buttonBarThemeDataLerp);
+}
+ButtonBarThemeDataObjSt buttonBarThemeDataButtonBarThemeData(ffi.Pointer<ffi.Int> alignment, ffi.Pointer<ffi.Int> mainAxisSize, ffi.Pointer<ffi.Int> buttonTextTheme, ffi.Pointer<ffi.Double> buttonMinWidth, ffi.Pointer<ffi.Double> buttonHeight, ffi.Pointer<DartObj> buttonPadding, ffi.Pointer<ffi.Int> buttonAlignedDropdown, ffi.Pointer<ffi.Int> layoutBehavior, ffi.Pointer<ffi.Int> overflowDirection) {
+  final w = ButtonBarThemeData(alignment: alignment.enumOrNul(MainAxisAlignment.values),
+      mainAxisSize: mainAxisSize.enumOrNul(MainAxisSize.values),
+      buttonTextTheme: buttonTextTheme.enumOrNul(ButtonTextTheme.values),
+      buttonMinWidth: buttonMinWidth.doubleOrNul(),
+      buttonHeight: buttonHeight.doubleOrNul(),
+      buttonPadding: buttonPadding.objOrNul(),
+      buttonAlignedDropdown: buttonAlignedDropdown.boolOrNul(),
+      layoutBehavior: layoutBehavior.enumOrNul(ButtonBarLayoutBehavior.values),
+      overflowDirection: overflowDirection.enumOrNul(VerticalDirection.values));
+  return _createButtonBarThemeDataObjSt(w);
+}
+ButtonBarThemeDataObjSt buttonBarThemeDataLerp(DartDartObj a, DartDartObj b, double t) {
+  final w = ButtonBarThemeData.lerp(_widgetsMap[a]! as ButtonBarThemeData?,
+      _widgetsMap[b]! as ButtonBarThemeData?,
+      t);
+  return _createButtonBarThemeDataObjSt(w);
+}
+ButtonBarThemeDataObjSt _createButtonBarThemeDataObjSt(ButtonBarThemeData? w) {
+  final ButtonBarThemeDataObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.alignment = (w.alignment != null) ? w.alignment!.index : 0;
+  stObj.mainAxisSize = (w.mainAxisSize != null) ? w.mainAxisSize!.index : 0;
+  stObj.buttonTextTheme = (w.buttonTextTheme != null) ? w.buttonTextTheme!.index : 0;
+  stObj.buttonMinWidth = (w.buttonMinWidth != null) ? w.buttonMinWidth! : 0;
+  stObj.buttonHeight = (w.buttonHeight != null) ? w.buttonHeight! : 0;
+  stObj.buttonPadding = _addWidget(w.buttonPadding);
+  stObj.buttonAlignedDropdown = (w.buttonAlignedDropdown != null) ? w.buttonAlignedDropdown!.toInt() : 0;
+  stObj.layoutBehavior = (w.layoutBehavior != null) ? w.layoutBehavior!.index : 0;
+  stObj.overflowDirection = (w.overflowDirection != null) ? w.overflowDirection!.index : 0;
   return stObj;
 }
 
@@ -16236,8 +16320,20 @@ SliverListObjSt _createSliverListObjSt(SliverList? w) {
 }
 
 void _setupSliverGrid(WidgetFactories f) {
+  f.sliverGrid.builder = ffi.Pointer.fromFunction(sliverGridBuilder);
   f.sliverGrid.count = ffi.Pointer.fromFunction(sliverGridCount);
   f.sliverGrid.extent = ffi.Pointer.fromFunction(sliverGridExtent);
+  f.sliverGrid.list = ffi.Pointer.fromFunction(sliverGridList);
+}
+SliverGridObjSt sliverGridBuilder(DartDartObj gridDelegate, NullableIndexedWidgetBuilderFFI itemBuilder, ffi.Pointer<ffi.Int> itemCount, ffi.Pointer<ffi.Int> addAutomaticKeepAlives, ffi.Pointer<ffi.Int> addRepaintBoundaries, ffi.Pointer<ffi.Int> addSemanticIndexes, ffi.Pointer<ffi.Int> semanticIndexOffset) {
+  final w = SliverGrid.builder(gridDelegate: _widgetsMap[gridDelegate]! as SliverGridDelegate,
+      itemBuilder: itemBuilder.toNullableIndexedWidgetBuilderFn(),
+      itemCount: itemCount.intOrNul(),
+      addAutomaticKeepAlives: addAutomaticKeepAlives.boolOr(true),
+      addRepaintBoundaries: addRepaintBoundaries.boolOr(true),
+      addSemanticIndexes: addSemanticIndexes.boolOr(true),
+      semanticIndexOffset: semanticIndexOffset.intOr(0));
+  return _createSliverGridObjSt(w);
 }
 SliverGridObjSt sliverGridCount(int crossAxisCount, ffi.Pointer<ffi.Double> mainAxisSpacing, ffi.Pointer<ffi.Double> crossAxisSpacing, ffi.Pointer<ffi.Double> childAspectRatio, ffi.Pointer<ArrayC> children) {
   final w = SliverGrid.count(crossAxisCount: crossAxisCount,
@@ -16255,10 +16351,20 @@ SliverGridObjSt sliverGridExtent(double maxCrossAxisExtent, ffi.Pointer<ffi.Doub
       children: children.listOrEmpty());
   return _createSliverGridObjSt(w);
 }
+SliverGridObjSt sliverGridList(DartDartObj gridDelegate, ArrayC children, ffi.Pointer<ffi.Int> addAutomaticKeepAlives, ffi.Pointer<ffi.Int> addRepaintBoundaries, ffi.Pointer<ffi.Int> addSemanticIndexes, ffi.Pointer<ffi.Int> semanticIndexOffset) {
+  final w = SliverGrid.list(gridDelegate: _widgetsMap[gridDelegate]! as SliverGridDelegate,
+      children: children.listOrEmpty(),
+      addAutomaticKeepAlives: addAutomaticKeepAlives.boolOr(true),
+      addRepaintBoundaries: addRepaintBoundaries.boolOr(true),
+      addSemanticIndexes: addSemanticIndexes.boolOr(true),
+      semanticIndexOffset: semanticIndexOffset.intOr(0));
+  return _createSliverGridObjSt(w);
+}
 SliverGridObjSt _createSliverGridObjSt(SliverGrid? w) {
   final SliverGridObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
+  stObj.gridDelegate = _addWidget(w.gridDelegate);
   return stObj;
 }
 
@@ -18456,6 +18562,8 @@ OffstageObjSt _createOffstageObjSt(Offstage? w) {
 void _setupCupertinoTextSelectionToolbarButton(WidgetFactories f) {
   f.cupertinoTextSelectionToolbarButton.cupertinoTextSelectionToolbarButton = ffi.Pointer.fromFunction(cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton);
   f.cupertinoTextSelectionToolbarButton.text = ffi.Pointer.fromFunction(cupertinoTextSelectionToolbarButtonText);
+  f.cupertinoTextSelectionToolbarButton.buttonItem = ffi.Pointer.fromFunction(cupertinoTextSelectionToolbarButtonButtonItem);
+  f.cupertinoTextSelectionToolbarButton.getButtonLabel = ffi.Pointer.fromFunction(cupertinoTextSelectionToolbarButtonGetButtonLabel);
 }
 CupertinoTextSelectionToolbarButtonObjSt cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton(ffi.Pointer<VoidCallbackFFI> onPressed, DartDartObj child) {
   final w = CupertinoTextSelectionToolbarButton(onPressed: onPressed.toVoidCallbackFn(),
@@ -18467,18 +18575,47 @@ CupertinoTextSelectionToolbarButtonObjSt cupertinoTextSelectionToolbarButtonText
       text: text.strOrNul());
   return _createCupertinoTextSelectionToolbarButtonObjSt(w);
 }
+CupertinoTextSelectionToolbarButtonObjSt cupertinoTextSelectionToolbarButtonButtonItem(DartDartObj buttonItem) {
+  final w = CupertinoTextSelectionToolbarButton.buttonItem(buttonItem: _widgetsMap[buttonItem]! as ContextMenuButtonItem);
+  return _createCupertinoTextSelectionToolbarButtonObjSt(w);
+}
+ffi.Pointer<ffi.Char> cupertinoTextSelectionToolbarButtonGetButtonLabel(DartDartObj context, DartDartObj buttonItem) {
+  final w = CupertinoTextSelectionToolbarButton.getButtonLabel(_widgetsMap[context]! as BuildContext,
+      _widgetsMap[buttonItem]! as ContextMenuButtonItem);
+  return w.toNativeUtf8().cast<ffi.Char>();
+}
 CupertinoTextSelectionToolbarButtonObjSt _createCupertinoTextSelectionToolbarButtonObjSt(CupertinoTextSelectionToolbarButton? w) {
   final CupertinoTextSelectionToolbarButtonObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
   stObj.child = _addWidget(w.child);
+  stObj.buttonItem = _createContextMenuButtonItemObjSt(w.buttonItem);
   stObj.text = (w.text != null) ? w.text!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  return stObj;
+}
+
+void _setupContextMenuButtonItem(WidgetFactories f) {
+  f.contextMenuButtonItem.contextMenuButtonItem = ffi.Pointer.fromFunction(contextMenuButtonItemContextMenuButtonItem);
+}
+ContextMenuButtonItemObjSt contextMenuButtonItemContextMenuButtonItem(ffi.Pointer<VoidCallbackFFI> onPressed, ffi.Pointer<ffi.Int> type, ffi.Pointer<ffi.Char> label) {
+  final w = ContextMenuButtonItem(onPressed: onPressed.toVoidCallbackFn(),
+      type: type.enumOrNul(ContextMenuButtonType.values),
+      label: label.strOrNul());
+  return _createContextMenuButtonItemObjSt(w);
+}
+ContextMenuButtonItemObjSt _createContextMenuButtonItemObjSt(ContextMenuButtonItem? w) {
+  final ContextMenuButtonItemObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.label = (w.label != null) ? w.label!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.type = w.type.index;
   return stObj;
 }
 
 void _setupCupertinoDesktopTextSelectionToolbarButton(WidgetFactories f) {
   f.cupertinoDesktopTextSelectionToolbarButton.cupertinoDesktopTextSelectionToolbarButton = ffi.Pointer.fromFunction(cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton);
   f.cupertinoDesktopTextSelectionToolbarButton.text = ffi.Pointer.fromFunction(cupertinoDesktopTextSelectionToolbarButtonText);
+  f.cupertinoDesktopTextSelectionToolbarButton.buttonItem = ffi.Pointer.fromFunction(cupertinoDesktopTextSelectionToolbarButtonButtonItem);
 }
 CupertinoDesktopTextSelectionToolbarButtonObjSt cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(ffi.Pointer<VoidCallbackFFI> onPressed, DartDartObj child) {
   final w = CupertinoDesktopTextSelectionToolbarButton(onPressed: onPressed.toVoidCallbackFn(),
@@ -18490,11 +18627,16 @@ CupertinoDesktopTextSelectionToolbarButtonObjSt cupertinoDesktopTextSelectionToo
       text: text.strOrNul());
   return _createCupertinoDesktopTextSelectionToolbarButtonObjSt(w);
 }
+CupertinoDesktopTextSelectionToolbarButtonObjSt cupertinoDesktopTextSelectionToolbarButtonButtonItem(DartDartObj buttonItem) {
+  final w = CupertinoDesktopTextSelectionToolbarButton.buttonItem(buttonItem: _widgetsMap[buttonItem]! as ContextMenuButtonItem);
+  return _createCupertinoDesktopTextSelectionToolbarButtonObjSt(w);
+}
 CupertinoDesktopTextSelectionToolbarButtonObjSt _createCupertinoDesktopTextSelectionToolbarButtonObjSt(CupertinoDesktopTextSelectionToolbarButton? w) {
   final CupertinoDesktopTextSelectionToolbarButtonObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
   stObj.child = _addWidget(w.child);
+  stObj.buttonItem = _createContextMenuButtonItemObjSt(w.buttonItem);
   stObj.text = (w.text != null) ? w.text!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
   return stObj;
 }
@@ -19071,6 +19213,351 @@ RawTooltipObjSt _createRawTooltipObjSt(RawTooltip? w) {
   stObj.enableFeedback = w.enableFeedback.toInt();
   stObj.ignorePointer = w.ignorePointer.toInt();
   stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupTextSelectionGestureDetector(WidgetFactories f) {
+  f.textSelectionGestureDetector.textSelectionGestureDetector = ffi.Pointer.fromFunction(textSelectionGestureDetectorTextSelectionGestureDetector);
+}
+TextSelectionGestureDetectorObjSt textSelectionGestureDetectorTextSelectionGestureDetector(ffi.Pointer<VoidCallbackFFI> onTapTrackStart, ffi.Pointer<VoidCallbackFFI> onTapTrackReset, ffi.Pointer<GestureForcePressStartCallbackFFI> onForcePressStart, ffi.Pointer<GestureForcePressEndCallbackFFI> onForcePressEnd, ffi.Pointer<GestureTapCallbackFFI> onSecondaryTap, ffi.Pointer<GestureTapDownCallbackFFI> onSecondaryTapDown, ffi.Pointer<GestureCancelCallbackFFI> onSingleTapCancel, ffi.Pointer<GestureTapCallbackFFI> onUserTap, ffi.Pointer<GestureLongPressStartCallbackFFI> onSingleLongTapStart, ffi.Pointer<GestureLongPressMoveUpdateCallbackFFI> onSingleLongTapMoveUpdate, ffi.Pointer<GestureLongPressEndCallbackFFI> onSingleLongTapEnd, ffi.Pointer<GestureLongPressCancelCallbackFFI> onSingleLongTapCancel, ffi.Pointer<ffi.Int> onUserTapAlwaysCalled, ffi.Pointer<ffi.Int> behavior, DartDartObj child) {
+  final w = TextSelectionGestureDetector(onTapTrackStart: onTapTrackStart.toVoidCallbackFn(),
+      onTapTrackReset: onTapTrackReset.toVoidCallbackFn(),
+      onForcePressStart: onForcePressStart.toGestureForcePressStartCallbackFn(),
+      onForcePressEnd: onForcePressEnd.toGestureForcePressEndCallbackFn(),
+      onSecondaryTap: onSecondaryTap.toGestureTapCallbackFn(),
+      onSecondaryTapDown: onSecondaryTapDown.toGestureTapDownCallbackFn(),
+      onSingleTapCancel: onSingleTapCancel.toGestureCancelCallbackFn(),
+      onUserTap: onUserTap.toGestureTapCallbackFn(),
+      onSingleLongTapStart: onSingleLongTapStart.toGestureLongPressStartCallbackFn(),
+      onSingleLongTapMoveUpdate: onSingleLongTapMoveUpdate.toGestureLongPressMoveUpdateCallbackFn(),
+      onSingleLongTapEnd: onSingleLongTapEnd.toGestureLongPressEndCallbackFn(),
+      onSingleLongTapCancel: onSingleLongTapCancel.toGestureLongPressCancelCallbackFn(),
+      onUserTapAlwaysCalled: onUserTapAlwaysCalled.boolOr(false),
+      behavior: behavior.enumOrNul(HitTestBehavior.values),
+      child: _widgetsMap[child]! as Widget);
+  return _createTextSelectionGestureDetectorObjSt(w);
+}
+TextSelectionGestureDetectorObjSt _createTextSelectionGestureDetectorObjSt(TextSelectionGestureDetector? w) {
+  final TextSelectionGestureDetectorObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.onUserTapAlwaysCalled = w.onUserTapAlwaysCalled.toInt();
+  stObj.behavior = (w.behavior != null) ? w.behavior!.index : 0;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupTextFormField(WidgetFactories f) {
+  f.textFormField.textFormField = ffi.Pointer.fromFunction(textFormFieldTextFormField);
+}
+TextFormFieldObjSt textFormFieldTextFormField(ffi.Pointer<DartObj> groupId, ffi.Pointer<ffi.Char> initialValue, ffi.Pointer<ffi.Char> forceErrorText, ffi.Pointer<DartObj> decoration, ffi.Pointer<ffi.Int> textCapitalization, ffi.Pointer<ffi.Int> textInputAction, ffi.Pointer<DartObj> style, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> readOnly, ffi.Pointer<ffi.Int> showCursor, ffi.Pointer<ffi.Char> obscuringCharacter, ffi.Pointer<ffi.Int> obscureText, ffi.Pointer<ffi.Int> autocorrect, ffi.Pointer<ffi.Int> smartDashesType, ffi.Pointer<ffi.Int> smartQuotesType, ffi.Pointer<ffi.Int> enableSuggestions, ffi.Pointer<ffi.Int> maxLengthEnforcement, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Int> minLines, ffi.Pointer<ffi.Int> expands, ffi.Pointer<ffi.Int> maxLength, ffi.Pointer<ValueChangedForStringFFI> onChanged, ffi.Pointer<GestureTapCallbackFFI> onTap, ffi.Pointer<ffi.Int> onTapAlwaysCalled, ffi.Pointer<TapRegionCallbackFFI> onTapOutside, ffi.Pointer<TapRegionUpCallbackFFI> onTapUpOutside, ffi.Pointer<VoidCallbackFFI> onEditingComplete, ffi.Pointer<ValueChangedForStringFFI> onFieldSubmitted, ffi.Pointer<FormFieldSetterForStringFFI> onSaved, ffi.Pointer<FormFieldValidatorForStringFFI> validator, ffi.Pointer<FormFieldErrorBuilderFFI> errorBuilder, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<ffi.Int> ignorePointers, ffi.Pointer<ffi.Double> cursorWidth, ffi.Pointer<ffi.Double> cursorHeight, ffi.Pointer<DartObj> cursorRadius, ffi.Pointer<DartObj> cursorColor, ffi.Pointer<DartObj> cursorErrorColor, ffi.Pointer<ffi.Int> keyboardAppearance, ffi.Pointer<DartObj> scrollPadding, ffi.Pointer<ffi.Int> enableInteractiveSelection, ffi.Pointer<ffi.Int> selectAllOnFocus, ffi.Pointer<InputCounterWidgetBuilderFFI> buildCounter, ffi.Pointer<ffi.Pointer<ffi.Pointer<ffi.Char>>> autofillHints, ffi.Pointer<ffi.Int> autovalidateMode, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> enableIMEPersonalizedLearning, ffi.Pointer<ffi.Int> cursorOpacityAnimates, ffi.Pointer<ffi.Int> selectionHeightStyle, ffi.Pointer<ffi.Int> selectionWidthStyle, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> scribbleEnabled, ffi.Pointer<ffi.Int> stylusHandwritingEnabled, ffi.Pointer<ffi.Int> canRequestFocus) {
+  final w = TextFormField(groupId: groupId.objOr(EditableText),
+      initialValue: initialValue.strOrNul(),
+      forceErrorText: forceErrorText.strOrNul(),
+      decoration: decoration.objOrNul(),
+      textCapitalization: textCapitalization.enumOr(TextCapitalization.values, TextCapitalization.none),
+      textInputAction: textInputAction.enumOrNul(TextInputAction.values),
+      style: style.objOrNul(),
+      textDirection: textDirection.enumOrNul(TextDirection.values),
+      textAlign: textAlign.enumOr(TextAlign.values, TextAlign.start),
+      autofocus: autofocus.boolOr(false),
+      readOnly: readOnly.boolOr(false),
+      showCursor: showCursor.boolOrNul(),
+      obscuringCharacter: obscuringCharacter.strOr('•'),
+      obscureText: obscureText.boolOr(false),
+      autocorrect: autocorrect.boolOr(true),
+      smartDashesType: smartDashesType.enumOrNul(SmartDashesType.values),
+      smartQuotesType: smartQuotesType.enumOrNul(SmartQuotesType.values),
+      enableSuggestions: enableSuggestions.boolOr(true),
+      maxLengthEnforcement: maxLengthEnforcement.enumOrNul(MaxLengthEnforcement.values),
+      maxLines: maxLines.intOrNul(),
+      minLines: minLines.intOrNul(),
+      expands: expands.boolOr(false),
+      maxLength: maxLength.intOrNul(),
+      onChanged: onChanged.toValueChangedForStringFn(),
+      onTap: onTap.toGestureTapCallbackFn(),
+      onTapAlwaysCalled: onTapAlwaysCalled.boolOr(false),
+      onTapOutside: onTapOutside.toTapRegionCallbackFn(),
+      onTapUpOutside: onTapUpOutside.toTapRegionUpCallbackFn(),
+      onEditingComplete: onEditingComplete.toVoidCallbackFn(),
+      onFieldSubmitted: onFieldSubmitted.toValueChangedForStringFn(),
+      onSaved: onSaved.toFormFieldSetterForStringFn(),
+      validator: validator.toFormFieldValidatorForStringFn(),
+      errorBuilder: errorBuilder.toFormFieldErrorBuilderFn(),
+      enabled: enabled.boolOrNul(),
+      ignorePointers: ignorePointers.boolOrNul(),
+      cursorWidth: cursorWidth.doubleOr(2.0),
+      cursorHeight: cursorHeight.doubleOrNul(),
+      cursorRadius: cursorRadius.objOrNul(),
+      cursorColor: cursorColor.objOrNul(),
+      cursorErrorColor: cursorErrorColor.objOrNul(),
+      keyboardAppearance: keyboardAppearance.enumOrNul(Brightness.values),
+      scrollPadding: scrollPadding.objOr(const EdgeInsets.all(20.0)),
+      enableInteractiveSelection: enableInteractiveSelection.boolOrNul(),
+      selectAllOnFocus: selectAllOnFocus.boolOrNul(),
+      buildCounter: buildCounter.toInputCounterWidgetBuilderFn(),
+      autofillHints: autofillHints.listOrNul(),
+      autovalidateMode: autovalidateMode.enumOrNul(AutovalidateMode.values),
+      restorationId: restorationId.strOrNul(),
+      enableIMEPersonalizedLearning: enableIMEPersonalizedLearning.boolOr(true),
+      cursorOpacityAnimates: cursorOpacityAnimates.boolOrNul(),
+      selectionHeightStyle: selectionHeightStyle.enumOrNul(BoxHeightStyle.values),
+      selectionWidthStyle: selectionWidthStyle.enumOrNul(BoxWidthStyle.values),
+      dragStartBehavior: dragStartBehavior.enumOr(DragStartBehavior.values, DragStartBehavior.start),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
+      scribbleEnabled: scribbleEnabled.boolOr(true),
+      stylusHandwritingEnabled: stylusHandwritingEnabled.boolOr(EditableText.defaultStylusHandwritingEnabled),
+      canRequestFocus: canRequestFocus.boolOr(true));
+  return _createTextFormFieldObjSt(w);
+}
+TextFormFieldObjSt _createTextFormFieldObjSt(TextFormField? w) {
+  final TextFormFieldObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.forceErrorText = (w.forceErrorText != null) ? w.forceErrorText!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.enabled = w.enabled.toInt();
+  stObj.autovalidateMode = w.autovalidateMode.index;
+  stObj.restorationId = (w.restorationId != null) ? w.restorationId!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  return stObj;
+}
+
+void _setupIntent(WidgetFactories f) {
+}
+
+void _setupCallbackAction(WidgetFactories f) {
+  f.callbackAction.callbackAction = ffi.Pointer.fromFunction(callbackActionCallbackAction, exception);
+}
+int callbackActionCallbackAction(OnInvokeCallbackForTFFI onInvoke) {
+  final w = CallbackAction(onInvoke: onInvoke.toOnInvokeCallbackForTFn());
+  return _addWidget(w);
+}
+
+void _setupActionListener(WidgetFactories f) {
+  f.actionListener.actionListener = ffi.Pointer.fromFunction(actionListenerActionListener);
+}
+ActionListenerObjSt actionListenerActionListener(ActionListenerCallbackFFI listener, DartDartObj action, DartDartObj child) {
+  final w = ActionListener(listener: listener.toActionListenerCallbackFn(),
+      action: _widgetsMap[action]! as Action<Intent>,
+      child: _widgetsMap[child]! as Widget);
+  return _createActionListenerObjSt(w);
+}
+ActionListenerObjSt _createActionListenerObjSt(ActionListener? w) {
+  final ActionListenerObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.action = _addWidget(w.action);
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupTextSelectionToolbarAnchors(WidgetFactories f) {
+  f.textSelectionToolbarAnchors.textSelectionToolbarAnchors = ffi.Pointer.fromFunction(textSelectionToolbarAnchorsTextSelectionToolbarAnchors);
+}
+TextSelectionToolbarAnchorsObjSt textSelectionToolbarAnchorsTextSelectionToolbarAnchors(DartDartObj primaryAnchor, ffi.Pointer<DartObj> secondaryAnchor) {
+  final w = TextSelectionToolbarAnchors(primaryAnchor: _widgetsMap[primaryAnchor]! as Offset,
+      secondaryAnchor: secondaryAnchor.objOrNul());
+  return _createTextSelectionToolbarAnchorsObjSt(w);
+}
+TextSelectionToolbarAnchorsObjSt _createTextSelectionToolbarAnchorsObjSt(TextSelectionToolbarAnchors? w) {
+  final TextSelectionToolbarAnchorsObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.primaryAnchor = _addWidget(w.primaryAnchor);
+  stObj.secondaryAnchor = _addWidget(w.secondaryAnchor);
+  return stObj;
+}
+
+void _setupCupertinoAdaptiveTextSelectionToolbar(WidgetFactories f) {
+  f.cupertinoAdaptiveTextSelectionToolbar.cupertinoAdaptiveTextSelectionToolbar = ffi.Pointer.fromFunction(cupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbar);
+  f.cupertinoAdaptiveTextSelectionToolbar.buttonItems = ffi.Pointer.fromFunction(cupertinoAdaptiveTextSelectionToolbarButtonItems);
+  f.cupertinoAdaptiveTextSelectionToolbar.editable = ffi.Pointer.fromFunction(cupertinoAdaptiveTextSelectionToolbarEditable);
+}
+CupertinoAdaptiveTextSelectionToolbarObjSt cupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbar(ffi.Pointer<ArrayC> children, DartDartObj anchors) {
+  final w = CupertinoAdaptiveTextSelectionToolbar(children: children.listOrNul(),
+      anchors: _widgetsMap[anchors]! as TextSelectionToolbarAnchors);
+  return _createCupertinoAdaptiveTextSelectionToolbarObjSt(w);
+}
+CupertinoAdaptiveTextSelectionToolbarObjSt cupertinoAdaptiveTextSelectionToolbarButtonItems(ffi.Pointer<ArrayC> buttonItems, DartDartObj anchors) {
+  final w = CupertinoAdaptiveTextSelectionToolbar.buttonItems(buttonItems: buttonItems.listOrNul(),
+      anchors: _widgetsMap[anchors]! as TextSelectionToolbarAnchors);
+  return _createCupertinoAdaptiveTextSelectionToolbarObjSt(w);
+}
+CupertinoAdaptiveTextSelectionToolbarObjSt cupertinoAdaptiveTextSelectionToolbarEditable(int clipboardStatus, ffi.Pointer<VoidCallbackFFI> onCopy, ffi.Pointer<VoidCallbackFFI> onCut, ffi.Pointer<VoidCallbackFFI> onPaste, ffi.Pointer<VoidCallbackFFI> onSelectAll, ffi.Pointer<VoidCallbackFFI> onLookUp, ffi.Pointer<VoidCallbackFFI> onSearchWeb, ffi.Pointer<VoidCallbackFFI> onShare, ffi.Pointer<VoidCallbackFFI> onLiveTextInput, DartDartObj anchors) {
+  final w = CupertinoAdaptiveTextSelectionToolbar.editable(clipboardStatus: ClipboardStatus.values[clipboardStatus],
+      onCopy: onCopy.toVoidCallbackFn(),
+      onCut: onCut.toVoidCallbackFn(),
+      onPaste: onPaste.toVoidCallbackFn(),
+      onSelectAll: onSelectAll.toVoidCallbackFn(),
+      onLookUp: onLookUp.toVoidCallbackFn(),
+      onSearchWeb: onSearchWeb.toVoidCallbackFn(),
+      onShare: onShare.toVoidCallbackFn(),
+      onLiveTextInput: onLiveTextInput.toVoidCallbackFn(),
+      anchors: _widgetsMap[anchors]! as TextSelectionToolbarAnchors);
+  return _createCupertinoAdaptiveTextSelectionToolbarObjSt(w);
+}
+CupertinoAdaptiveTextSelectionToolbarObjSt _createCupertinoAdaptiveTextSelectionToolbarObjSt(CupertinoAdaptiveTextSelectionToolbar? w) {
+  final CupertinoAdaptiveTextSelectionToolbarObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.anchors = _createTextSelectionToolbarAnchorsObjSt(w.anchors);
+  return stObj;
+}
+
+void _setupSpellCheckSuggestionsToolbar(WidgetFactories f) {
+  f.spellCheckSuggestionsToolbar.spellCheckSuggestionsToolbar = ffi.Pointer.fromFunction(spellCheckSuggestionsToolbarSpellCheckSuggestionsToolbar);
+  f.spellCheckSuggestionsToolbar.getToolbarAnchor = ffi.Pointer.fromFunction(spellCheckSuggestionsToolbarGetToolbarAnchor, exception);
+}
+SpellCheckSuggestionsToolbarObjSt spellCheckSuggestionsToolbarSpellCheckSuggestionsToolbar(DartDartObj anchor, ArrayC buttonItems) {
+  final w = SpellCheckSuggestionsToolbar(anchor: _widgetsMap[anchor]! as Offset,
+      buttonItems: buttonItems.listOrEmpty());
+  return _createSpellCheckSuggestionsToolbarObjSt(w);
+}
+int spellCheckSuggestionsToolbarGetToolbarAnchor(DartDartObj anchors) {
+  final w = SpellCheckSuggestionsToolbar.getToolbarAnchor(_widgetsMap[anchors]! as TextSelectionToolbarAnchors);
+  return _addWidget(w);
+}
+SpellCheckSuggestionsToolbarObjSt _createSpellCheckSuggestionsToolbarObjSt(SpellCheckSuggestionsToolbar? w) {
+  final SpellCheckSuggestionsToolbarObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.anchor = _addWidget(w.anchor);
+  return stObj;
+}
+
+void _setupSliverGridDelegateWithFixedCrossAxisCount(WidgetFactories f) {
+  f.sliverGridDelegateWithFixedCrossAxisCount.sliverGridDelegateWithFixedCrossAxisCount = ffi.Pointer.fromFunction(sliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCount, exception);
+}
+int sliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCount(int crossAxisCount, ffi.Pointer<ffi.Double> mainAxisSpacing, ffi.Pointer<ffi.Double> crossAxisSpacing, ffi.Pointer<ffi.Double> childAspectRatio, ffi.Pointer<ffi.Double> mainAxisExtent) {
+  final w = SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: crossAxisCount,
+      mainAxisSpacing: mainAxisSpacing.doubleOr(0.0),
+      crossAxisSpacing: crossAxisSpacing.doubleOr(0.0),
+      childAspectRatio: childAspectRatio.doubleOr(1.0),
+      mainAxisExtent: mainAxisExtent.doubleOrNul());
+  return _addWidget(w);
+}
+
+void _setupSliverAnimatedGrid(WidgetFactories f) {
+  f.sliverAnimatedGrid.sliverAnimatedGrid = ffi.Pointer.fromFunction(sliverAnimatedGridSliverAnimatedGrid);
+}
+SliverAnimatedGridObjSt sliverAnimatedGridSliverAnimatedGrid(AnimatedItemBuilderFFI itemBuilder, DartDartObj gridDelegate, ffi.Pointer<ffi.Int> initialItemCount) {
+  final w = SliverAnimatedGrid(itemBuilder: itemBuilder.toAnimatedItemBuilderFn(),
+      gridDelegate: _widgetsMap[gridDelegate]! as SliverGridDelegate,
+      initialItemCount: initialItemCount.intOr(0));
+  return _createSliverAnimatedGridObjSt(w);
+}
+SliverAnimatedGridObjSt _createSliverAnimatedGridObjSt(SliverAnimatedGrid? w) {
+  final SliverAnimatedGridObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.gridDelegate = _addWidget(w.gridDelegate);
+  return stObj;
+}
+
+void _setupAnimatedGrid(WidgetFactories f) {
+  f.animatedGrid.animatedGrid = ffi.Pointer.fromFunction(animatedGridAnimatedGrid);
+}
+AnimatedGridObjSt animatedGridAnimatedGrid(AnimatedItemBuilderFFI itemBuilder, DartDartObj gridDelegate, ffi.Pointer<ffi.Int> initialItemCount, ffi.Pointer<ffi.Int> scrollDirection, ffi.Pointer<ffi.Int> reverse, ffi.Pointer<ffi.Int> primary, ffi.Pointer<DartObj> padding, ffi.Pointer<ffi.Int> clipBehavior) {
+  final w = AnimatedGrid(itemBuilder: itemBuilder.toAnimatedItemBuilderFn(),
+      gridDelegate: _widgetsMap[gridDelegate]! as SliverGridDelegate,
+      initialItemCount: initialItemCount.intOr(0),
+      scrollDirection: scrollDirection.enumOr(Axis.values, Axis.vertical),
+      reverse: reverse.boolOr(false),
+      primary: primary.boolOrNul(),
+      padding: padding.objOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge));
+  return _createAnimatedGridObjSt(w);
+}
+AnimatedGridObjSt _createAnimatedGridObjSt(AnimatedGrid? w) {
+  final AnimatedGridObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.gridDelegate = _addWidget(w.gridDelegate);
+  return stObj;
+}
+
+void _setupButtonBarTheme(WidgetFactories f) {
+  f.buttonBarTheme.buttonBarTheme = ffi.Pointer.fromFunction(buttonBarThemeButtonBarTheme);
+  f.buttonBarTheme.of = ffi.Pointer.fromFunction(buttonBarThemeOf);
+}
+ButtonBarThemeObjSt buttonBarThemeButtonBarTheme(DartDartObj data, DartDartObj child) {
+  final w = ButtonBarTheme(data: _widgetsMap[data]! as ButtonBarThemeData,
+      child: _widgetsMap[child]! as Widget);
+  return _createButtonBarThemeObjSt(w);
+}
+ButtonBarThemeDataObjSt buttonBarThemeOf(DartDartObj context) {
+  final w = ButtonBarTheme.of(_widgetsMap[context]! as BuildContext);
+  return _createButtonBarThemeDataObjSt(w);
+}
+ButtonBarThemeObjSt _createButtonBarThemeObjSt(ButtonBarTheme? w) {
+  final ButtonBarThemeObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.data = _createButtonBarThemeDataObjSt(w.data);
+  return stObj;
+}
+
+void _setupDesktopTextSelectionToolbarLayoutDelegate(WidgetFactories f) {
+  f.desktopTextSelectionToolbarLayoutDelegate.desktopTextSelectionToolbarLayoutDelegate = ffi.Pointer.fromFunction(desktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegate, exception);
+}
+int desktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegate(DartDartObj anchor) {
+  final w = DesktopTextSelectionToolbarLayoutDelegate(anchor: _widgetsMap[anchor]! as Offset);
+  return _addWidget(w);
+}
+
+void _setupCustomSingleChildLayout(WidgetFactories f) {
+  f.customSingleChildLayout.customSingleChildLayout = ffi.Pointer.fromFunction(customSingleChildLayoutCustomSingleChildLayout);
+}
+CustomSingleChildLayoutObjSt customSingleChildLayoutCustomSingleChildLayout(DartDartObj delegate, ffi.Pointer<DartObj> child) {
+  final w = CustomSingleChildLayout(delegate: _widgetsMap[delegate]! as SingleChildLayoutDelegate,
+      child: child.objOrNul());
+  return _createCustomSingleChildLayoutObjSt(w);
+}
+CustomSingleChildLayoutObjSt _createCustomSingleChildLayoutObjSt(CustomSingleChildLayout? w) {
+  final CustomSingleChildLayoutObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.delegate = _addWidget(w.delegate);
+  return stObj;
+}
+
+void _setupNumericFocusOrder(WidgetFactories f) {
+  f.numericFocusOrder.numericFocusOrder = ffi.Pointer.fromFunction(numericFocusOrderNumericFocusOrder);
+}
+NumericFocusOrderObjSt numericFocusOrderNumericFocusOrder(double order) {
+  final w = NumericFocusOrder(order);
+  return _createNumericFocusOrderObjSt(w);
+}
+NumericFocusOrderObjSt _createNumericFocusOrderObjSt(NumericFocusOrder? w) {
+  final NumericFocusOrderObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.order = w.order;
+  return stObj;
+}
+
+void _setupFocusTraversalOrder(WidgetFactories f) {
+  f.focusTraversalOrder.focusTraversalOrder = ffi.Pointer.fromFunction(focusTraversalOrderFocusTraversalOrder);
+  f.focusTraversalOrder.of = ffi.Pointer.fromFunction(focusTraversalOrderOf, exception);
+  f.focusTraversalOrder.maybeOf = ffi.Pointer.fromFunction(focusTraversalOrderMaybeOf, exception);
+}
+FocusTraversalOrderObjSt focusTraversalOrderFocusTraversalOrder(DartDartObj order, DartDartObj child) {
+  final w = FocusTraversalOrder(order: _widgetsMap[order]! as FocusOrder,
+      child: _widgetsMap[child]! as Widget);
+  return _createFocusTraversalOrderObjSt(w);
+}
+int focusTraversalOrderOf(DartDartObj context) {
+  final w = FocusTraversalOrder.of(_widgetsMap[context]! as BuildContext);
+  return _addWidget(w);
+}
+int focusTraversalOrderMaybeOf(DartDartObj context) {
+  final w = FocusTraversalOrder.maybeOf(_widgetsMap[context]! as BuildContext);
+  return _addWidget(w);
+}
+FocusTraversalOrderObjSt _createFocusTraversalOrderObjSt(FocusTraversalOrder? w) {
+  final FocusTraversalOrderObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.order = _addWidget(w.order);
   return stObj;
 }
 
@@ -19700,6 +20187,24 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupAnimatedList(f);
   _setupSliverAnimatedList(f);
   _setupRawTooltip(f);
+  _setupTextSelectionGestureDetector(f);
+  _setupTextFormField(f);
+  _setupIntent(f);
+  _setupCallbackAction(f);
+  _setupActionListener(f);
+  _setupTextSelectionToolbarAnchors(f);
+  _setupCupertinoAdaptiveTextSelectionToolbar(f);
+  _setupContextMenuButtonItem(f);
+  _setupSpellCheckSuggestionsToolbar(f);
+  _setupSliverGridDelegateWithFixedCrossAxisCount(f);
+  _setupSliverAnimatedGrid(f);
+  _setupAnimatedGrid(f);
+  _setupButtonBarThemeData(f);
+  _setupButtonBarTheme(f);
+  _setupDesktopTextSelectionToolbarLayoutDelegate(f);
+  _setupCustomSingleChildLayout(f);
+  _setupNumericFocusOrder(f);
+  _setupFocusTraversalOrder(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);
@@ -20027,7 +20532,7 @@ extension on ffi.Pointer<DragTargetBuilderForTFFI> {
 }
 
 extension on DragTargetWillAcceptForTFFI {
-  DragTargetWillAccept<T> toDragTargetWillAcceptForTFn<T>() {
+  DragTargetWillAccept<T> toDragTargetWillAcceptForTFn<T extends Object>() {
     return (T? data) {
       DartDragTargetWillAcceptForTFFIFunction dFn = asFunction();
       final dFnRet = dFn(_addWidget(data));
@@ -20036,7 +20541,7 @@ extension on DragTargetWillAcceptForTFFI {
   }
 }
 extension on ffi.Pointer<DragTargetWillAcceptForTFFI> {
-  DragTargetWillAccept<T>? toDragTargetWillAcceptForTFn<T>() => (this != ffi.nullptr) ? this.value.toDragTargetWillAcceptForTFn() : null;
+  DragTargetWillAccept<T>? toDragTargetWillAcceptForTFn<T extends Object>() => (this != ffi.nullptr) ? this.value.toDragTargetWillAcceptForTFn() : null;
 }
 
 extension on DragTargetWillAcceptWithDetailsForTFFI {
@@ -20053,7 +20558,7 @@ extension on ffi.Pointer<DragTargetWillAcceptWithDetailsForTFFI> {
 }
 
 extension on DragTargetAcceptForTFFI {
-  DragTargetAccept<T> toDragTargetAcceptForTFn<T>() {
+  DragTargetAccept<T> toDragTargetAcceptForTFn<T extends Object>() {
     return (T? data) {
       DartDragTargetAcceptForTFFIFunction dFn = asFunction();
       dFn(_addWidget(data));
@@ -20061,7 +20566,7 @@ extension on DragTargetAcceptForTFFI {
   }
 }
 extension on ffi.Pointer<DragTargetAcceptForTFFI> {
-  DragTargetAccept<T>? toDragTargetAcceptForTFn<T>() => (this != ffi.nullptr) ? this.value.toDragTargetAcceptForTFn() : null;
+  DragTargetAccept<T>? toDragTargetAcceptForTFn<T extends Object>() => (this != ffi.nullptr) ? this.value.toDragTargetAcceptForTFn() : null;
 }
 
 extension on DragTargetAcceptWithDetailsForTFFI {
@@ -20077,7 +20582,7 @@ extension on ffi.Pointer<DragTargetAcceptWithDetailsForTFFI> {
 }
 
 extension on DragTargetLeaveForTFFI {
-  DragTargetLeave<T> toDragTargetLeaveForTFn<T>() {
+  DragTargetLeave<T> toDragTargetLeaveForTFn<T extends Object>() {
     return (T? data) {
       DartDragTargetLeaveForTFFIFunction dFn = asFunction();
       dFn(_addWidget(data));
@@ -20085,7 +20590,7 @@ extension on DragTargetLeaveForTFFI {
   }
 }
 extension on ffi.Pointer<DragTargetLeaveForTFFI> {
-  DragTargetLeave<T>? toDragTargetLeaveForTFn<T>() => (this != ffi.nullptr) ? this.value.toDragTargetLeaveForTFn() : null;
+  DragTargetLeave<T>? toDragTargetLeaveForTFn<T extends Object>() => (this != ffi.nullptr) ? this.value.toDragTargetLeaveForTFn() : null;
 }
 
 extension on DragTargetMoveForTFFI {
@@ -21175,8 +21680,45 @@ extension on ffi.Pointer<TooltipComponentBuilderFFI> {
   TooltipComponentBuilder? toTooltipComponentBuilderFn() => (this != ffi.nullptr) ? this.value.toTooltipComponentBuilderFn() : null;
 }
 
+extension on GestureCancelCallbackFFI {
+  GestureCancelCallback toGestureCancelCallbackFn() {
+    return () {
+      DartGestureCancelCallbackFFIFunction dFn = asFunction();
+      dFn();
+    };
+  }
+}
+extension on ffi.Pointer<GestureCancelCallbackFFI> {
+  GestureCancelCallback? toGestureCancelCallbackFn() => (this != ffi.nullptr) ? this.value.toGestureCancelCallbackFn() : null;
+}
+
+extension on OnInvokeCallbackForTFFI {
+  OnInvokeCallback<T> toOnInvokeCallbackForTFn<T extends Intent>() {
+    return (T? intent) => _runBuildScope(() {
+      DartOnInvokeCallbackForTFFIFunction dFn = asFunction();
+      final dFnRet = dFn(_addWidget(intent));
+      return dFnRet.objOrNul();
+    });
+  }
+}
+extension on ffi.Pointer<OnInvokeCallbackForTFFI> {
+  OnInvokeCallback<T>? toOnInvokeCallbackForTFn<T extends Intent>() => (this != ffi.nullptr) ? this.value.toOnInvokeCallbackForTFn() : null;
+}
+
+extension on ActionListenerCallbackFFI {
+  ActionListenerCallback toActionListenerCallbackFn() {
+    return (Action<Intent> action) {
+      DartActionListenerCallbackFFIFunction dFn = asFunction();
+      dFn(_addWidget(action));
+    };
+  }
+}
+extension on ffi.Pointer<ActionListenerCallbackFFI> {
+  ActionListenerCallback? toActionListenerCallbackFn() => (this != ffi.nullptr) ? this.value.toActionListenerCallbackFn() : null;
+}
+
 extension on VoidCallbackDartObjFFI {
-  void Function(T) toVoidCallbackDartObjFn<T>() {
+  void Function(T) toVoidCallbackDartObjFn<T extends StatefulWidget>() {
     return (T? t) {
       DartVoidCallbackDartObjFFIFunction dFn = asFunction();
       dFn(_addWidget(t));
@@ -21184,7 +21726,7 @@ extension on VoidCallbackDartObjFFI {
   }
 }
 extension on ffi.Pointer<VoidCallbackDartObjFFI> {
-  void Function(T)? toVoidCallbackDartObjFn<T>() => (this != ffi.nullptr) ? this.value.toVoidCallbackDartObjFn() : null;
+  void Function(T)? toVoidCallbackDartObjFn<T extends StatefulWidget>() => (this != ffi.nullptr) ? this.value.toVoidCallbackDartObjFn() : null;
 }
 
 extension on DartObjCallbackDartObjFFI {

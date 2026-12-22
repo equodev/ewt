@@ -3554,6 +3554,49 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Widget(ListViewObjSt.prototypeItem(st)) {};
   }
 
+  public int gridViewGridView(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, SliverGridDelegate gridDelegate, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalDouble cacheExtent, Optional<List<Widget>> children, OptionalInt semanticChildCount, Optional<DragStartBehavior> dragStartBehavior, Optional<Clip> clipBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<HitTestBehavior> hitTestBehavior) {
+    var st = WidgetFactories.gridView(factories);
+    var fn = WidgetFactories.GridViewSt.gridView(st);
+    return retain(WidgetFactories.GridViewSt.gridView.invoke(fn, arena, ptrEnum(scrollDirection),
+      ptrBool(reverse),
+      ptrBool(primary),
+      ptrBool(shrinkWrap),
+      ptrObj(padding),
+      gridDelegate.build().getId(),
+      ptrBool(addAutomaticKeepAlives),
+      ptrBool(addRepaintBoundaries),
+      ptrBool(addSemanticIndexes),
+      ptr(cacheExtent),
+      ptrList(children),
+      ptr(semanticChildCount),
+      ptrEnum(dragStartBehavior),
+      ptrEnum(clipBehavior),
+      ptrEnum(keyboardDismissBehavior),
+      ptrStr(restorationId),
+      ptrEnum(hitTestBehavior)), GridViewObjSt::id);
+  }
+  public int gridViewBuilder(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, SliverGridDelegate gridDelegate, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalDouble cacheExtent, OptionalInt semanticChildCount, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior) {
+    var st = WidgetFactories.gridView(factories);
+    var fn = WidgetFactories.GridViewSt.builder(st);
+    return retain(WidgetFactories.GridViewSt.builder.invoke(fn, arena, ptrEnum(scrollDirection),
+      ptrBool(reverse),
+      ptrBool(primary),
+      ptrBool(shrinkWrap),
+      ptrObj(padding),
+      gridDelegate.build().getId(),
+      ptrNullableIndexedWidgetBuilderFn(itemBuilder),
+      ptr(itemCount),
+      ptrBool(addAutomaticKeepAlives),
+      ptrBool(addRepaintBoundaries),
+      ptrBool(addSemanticIndexes),
+      ptr(cacheExtent),
+      ptr(semanticChildCount),
+      ptrEnum(dragStartBehavior),
+      ptrEnum(keyboardDismissBehavior),
+      ptrStr(restorationId),
+      ptrEnum(clipBehavior),
+      ptrEnum(hitTestBehavior)), GridViewObjSt::id);
+  }
   public int gridViewCount(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, int crossAxisCount, OptionalDouble mainAxisSpacing, OptionalDouble crossAxisSpacing, OptionalDouble childAspectRatio, OptionalDouble mainAxisExtent, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalDouble cacheExtent, Optional<List<Widget>> children, OptionalInt semanticChildCount, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior) {
     var st = WidgetFactories.gridView(factories);
     var fn = WidgetFactories.GridViewSt.count(st);
@@ -3603,6 +3646,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrStr(restorationId),
       ptrEnum(clipBehavior),
       ptrEnum(hitTestBehavior)), GridViewObjSt::id);
+  }
+  public SliverGridDelegate GridView_readBack_gridDelegate(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new SliverGridDelegate() { public int getId() { return GridViewObjSt.gridDelegate(st); } };
   }
 
   public int pageViewPageView(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> pageSnapping, Optional<Consumer<Integer>> onPageChanged, Optional<List<Widget>> children, Optional<DragStartBehavior> dragStartBehavior, Optional<Boolean> allowImplicitScrolling, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior, Optional<Boolean> padEnds) {
@@ -8091,7 +8138,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new TextStyle(retain(TextThemeObjSt.labelSmall(st), TextStyleObjSt::id));
   }
 
-  public int themeDataThemeData(Optional<Boolean> applyElevationOverlayColor, Optional<NoDefaultCupertinoThemeData> cupertinoOverrideTheme, Optional<NativeObj> inputDecorationTheme, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<TargetPlatform> platform, Optional<Boolean> useMaterial3, Optional<Boolean> useSystemColors, Optional<VisualDensity> visualDensity, Optional<ColorScheme> colorScheme, Optional<Brightness> brightness, Optional<Color> colorSchemeSeed, Optional<Color> canvasColor, Optional<Color> cardColor, Optional<Color> disabledColor, Optional<Color> dividerColor, Optional<Color> focusColor, Optional<Color> highlightColor, Optional<Color> hintColor, Optional<Color> hoverColor, Optional<Color> primaryColor, Optional<Color> primaryColorDark, Optional<Color> primaryColorLight, Optional<MaterialColor> primarySwatch, Optional<Color> scaffoldBackgroundColor, Optional<Color> secondaryHeaderColor, Optional<Color> shadowColor, Optional<Color> splashColor, Optional<Color> unselectedWidgetColor, Optional<String> fontFamily, Optional<List<String>> fontFamilyFallback, Optional<String> _package, Optional<IconThemeData> iconTheme, Optional<IconThemeData> primaryIconTheme, Optional<TextTheme> primaryTextTheme, Optional<TextTheme> textTheme, Optional<ActionIconThemeData> actionIconTheme, Optional<NativeObj> appBarTheme, Optional<BadgeThemeData> badgeTheme, Optional<MaterialBannerThemeData> bannerTheme, Optional<BottomAppBarThemeData> bottomAppBarTheme, Optional<BottomNavigationBarThemeData> bottomNavigationBarTheme, Optional<BottomSheetThemeData> bottomSheetTheme, Optional<ButtonThemeData> buttonTheme, Optional<CardThemeData> cardTheme, Optional<CarouselViewThemeData> carouselViewTheme, Optional<CheckboxThemeData> checkboxTheme, Optional<ChipThemeData> chipTheme, Optional<DataTableThemeData> dataTableTheme, Optional<DatePickerThemeData> datePickerTheme, Optional<DialogThemeData> dialogTheme, Optional<DividerThemeData> dividerTheme, Optional<DrawerThemeData> drawerTheme, Optional<DropdownMenuThemeData> dropdownMenuTheme, Optional<ElevatedButtonThemeData> elevatedButtonTheme, Optional<ExpansionTileThemeData> expansionTileTheme, Optional<FilledButtonThemeData> filledButtonTheme, Optional<FloatingActionButtonThemeData> floatingActionButtonTheme, Optional<IconButtonThemeData> iconButtonTheme, Optional<MenuBarThemeData> menuBarTheme, Optional<MenuButtonThemeData> menuButtonTheme, Optional<MenuThemeData> menuTheme, Optional<NavigationBarThemeData> navigationBarTheme, Optional<NavigationDrawerThemeData> navigationDrawerTheme, Optional<NavigationRailThemeData> navigationRailTheme, Optional<OutlinedButtonThemeData> outlinedButtonTheme, Optional<PopupMenuThemeData> popupMenuTheme, Optional<ProgressIndicatorThemeData> progressIndicatorTheme, Optional<RadioThemeData> radioTheme, Optional<SearchBarThemeData> searchBarTheme, Optional<SearchViewThemeData> searchViewTheme, Optional<SegmentedButtonThemeData> segmentedButtonTheme, Optional<SliderThemeData> sliderTheme, Optional<SnackBarThemeData> snackBarTheme, Optional<SwitchThemeData> switchTheme, Optional<TabBarThemeData> tabBarTheme, Optional<TextButtonThemeData> textButtonTheme, Optional<TextSelectionThemeData> textSelectionTheme, Optional<TimePickerThemeData> timePickerTheme, Optional<ToggleButtonsThemeData> toggleButtonsTheme, Optional<TooltipThemeData> tooltipTheme, Optional<Color> dialogBackgroundColor, Optional<Color> indicatorColor) {
+  public int themeDataThemeData(Optional<Boolean> applyElevationOverlayColor, Optional<NoDefaultCupertinoThemeData> cupertinoOverrideTheme, Optional<NativeObj> inputDecorationTheme, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<TargetPlatform> platform, Optional<Boolean> useMaterial3, Optional<Boolean> useSystemColors, Optional<VisualDensity> visualDensity, Optional<ColorScheme> colorScheme, Optional<Brightness> brightness, Optional<Color> colorSchemeSeed, Optional<Color> canvasColor, Optional<Color> cardColor, Optional<Color> disabledColor, Optional<Color> dividerColor, Optional<Color> focusColor, Optional<Color> highlightColor, Optional<Color> hintColor, Optional<Color> hoverColor, Optional<Color> primaryColor, Optional<Color> primaryColorDark, Optional<Color> primaryColorLight, Optional<MaterialColor> primarySwatch, Optional<Color> scaffoldBackgroundColor, Optional<Color> secondaryHeaderColor, Optional<Color> shadowColor, Optional<Color> splashColor, Optional<Color> unselectedWidgetColor, Optional<String> fontFamily, Optional<List<String>> fontFamilyFallback, Optional<String> _package, Optional<IconThemeData> iconTheme, Optional<IconThemeData> primaryIconTheme, Optional<TextTheme> primaryTextTheme, Optional<TextTheme> textTheme, Optional<ActionIconThemeData> actionIconTheme, Optional<NativeObj> appBarTheme, Optional<BadgeThemeData> badgeTheme, Optional<MaterialBannerThemeData> bannerTheme, Optional<BottomAppBarThemeData> bottomAppBarTheme, Optional<BottomNavigationBarThemeData> bottomNavigationBarTheme, Optional<BottomSheetThemeData> bottomSheetTheme, Optional<ButtonThemeData> buttonTheme, Optional<CardThemeData> cardTheme, Optional<CarouselViewThemeData> carouselViewTheme, Optional<CheckboxThemeData> checkboxTheme, Optional<ChipThemeData> chipTheme, Optional<DataTableThemeData> dataTableTheme, Optional<DatePickerThemeData> datePickerTheme, Optional<DialogThemeData> dialogTheme, Optional<DividerThemeData> dividerTheme, Optional<DrawerThemeData> drawerTheme, Optional<DropdownMenuThemeData> dropdownMenuTheme, Optional<ElevatedButtonThemeData> elevatedButtonTheme, Optional<ExpansionTileThemeData> expansionTileTheme, Optional<FilledButtonThemeData> filledButtonTheme, Optional<FloatingActionButtonThemeData> floatingActionButtonTheme, Optional<IconButtonThemeData> iconButtonTheme, Optional<MenuBarThemeData> menuBarTheme, Optional<MenuButtonThemeData> menuButtonTheme, Optional<MenuThemeData> menuTheme, Optional<NavigationBarThemeData> navigationBarTheme, Optional<NavigationDrawerThemeData> navigationDrawerTheme, Optional<NavigationRailThemeData> navigationRailTheme, Optional<OutlinedButtonThemeData> outlinedButtonTheme, Optional<PopupMenuThemeData> popupMenuTheme, Optional<ProgressIndicatorThemeData> progressIndicatorTheme, Optional<RadioThemeData> radioTheme, Optional<SearchBarThemeData> searchBarTheme, Optional<SearchViewThemeData> searchViewTheme, Optional<SegmentedButtonThemeData> segmentedButtonTheme, Optional<SliderThemeData> sliderTheme, Optional<SnackBarThemeData> snackBarTheme, Optional<SwitchThemeData> switchTheme, Optional<TabBarThemeData> tabBarTheme, Optional<TextButtonThemeData> textButtonTheme, Optional<TextSelectionThemeData> textSelectionTheme, Optional<TimePickerThemeData> timePickerTheme, Optional<ToggleButtonsThemeData> toggleButtonsTheme, Optional<TooltipThemeData> tooltipTheme, Optional<ButtonBarThemeData> buttonBarTheme, Optional<Color> dialogBackgroundColor, Optional<Color> indicatorColor) {
     var st = WidgetFactories.themeData(factories);
     var fn = WidgetFactories.ThemeDataSt.themeData(st);
     return retain(WidgetFactories.ThemeDataSt.themeData.invoke(fn, arena, ptrBool(applyElevationOverlayColor),
@@ -8174,6 +8221,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(timePickerTheme),
       ptrObj(toggleButtonsTheme),
       ptrObj(tooltipTheme),
+      ptrObj(buttonBarTheme),
       ptrObj(dialogBackgroundColor),
       ptrObj(indicatorColor)), ThemeDataObjSt::id);
   }
@@ -8516,6 +8564,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public Brightness ThemeData_readBack_brightness(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return Brightness.values()[ThemeDataObjSt.brightness(st)];
+  }
+  public ButtonBarThemeData ThemeData_readBack_buttonBarTheme(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new ButtonBarThemeData(retain(ThemeDataObjSt.buttonBarTheme(st), ButtonBarThemeDataObjSt::id));
   }
 
   public int noDefaultCupertinoThemeDataNoDefaultCupertinoThemeData(Optional<Brightness> brightness, Optional<Color> primaryColor, Optional<Color> primaryContrastingColor, Optional<CupertinoTextThemeData> textTheme, Optional<Color> barBackgroundColor, Optional<Color> scaffoldBackgroundColor, Optional<Color> selectionHandleColor, Optional<Boolean> applyThemeToAll) {
@@ -11087,6 +11139,63 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public boolean TooltipThemeData_readBack_enableFeedback(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return intToBool(TooltipThemeDataObjSt.enableFeedback(st));
+  }
+
+  public int buttonBarThemeDataButtonBarThemeData(Optional<MainAxisAlignment> alignment, Optional<MainAxisSize> mainAxisSize, Optional<ButtonTextTheme> buttonTextTheme, OptionalDouble buttonMinWidth, OptionalDouble buttonHeight, Optional<EdgeInsetsGeometry> buttonPadding, Optional<Boolean> buttonAlignedDropdown, Optional<ButtonBarLayoutBehavior> layoutBehavior, Optional<VerticalDirection> overflowDirection) {
+    var st = WidgetFactories.buttonBarThemeData(factories);
+    var fn = WidgetFactories.ButtonBarThemeDataSt.buttonBarThemeData(st);
+    return retain(WidgetFactories.ButtonBarThemeDataSt.buttonBarThemeData.invoke(fn, arena, ptrEnum(alignment),
+      ptrEnum(mainAxisSize),
+      ptrEnum(buttonTextTheme),
+      ptr(buttonMinWidth),
+      ptr(buttonHeight),
+      ptrObj(buttonPadding),
+      ptrBool(buttonAlignedDropdown),
+      ptrEnum(layoutBehavior),
+      ptrEnum(overflowDirection)), ButtonBarThemeDataObjSt::id);
+  }
+  public int buttonBarThemeDataLerp(ButtonBarThemeData a, ButtonBarThemeData b, double t) {
+    var st = WidgetFactories.buttonBarThemeData(factories);
+    var fn = WidgetFactories.ButtonBarThemeDataSt.lerp(st);
+    return retain(WidgetFactories.ButtonBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
+      b != null ? b.build().getId() : null,
+      t), ButtonBarThemeDataObjSt::id);
+  }
+  public MainAxisAlignment ButtonBarThemeData_readBack_alignment(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return MainAxisAlignment.values()[ButtonBarThemeDataObjSt.alignment(st)];
+  }
+  public MainAxisSize ButtonBarThemeData_readBack_mainAxisSize(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return MainAxisSize.values()[ButtonBarThemeDataObjSt.mainAxisSize(st)];
+  }
+  public ButtonTextTheme ButtonBarThemeData_readBack_buttonTextTheme(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ButtonTextTheme.values()[ButtonBarThemeDataObjSt.buttonTextTheme(st)];
+  }
+  public double ButtonBarThemeData_readBack_buttonMinWidth(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ButtonBarThemeDataObjSt.buttonMinWidth(st);
+  }
+  public double ButtonBarThemeData_readBack_buttonHeight(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ButtonBarThemeDataObjSt.buttonHeight(st);
+  }
+  public EdgeInsetsGeometry ButtonBarThemeData_readBack_buttonPadding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new EdgeInsetsGeometry(ButtonBarThemeDataObjSt.buttonPadding(st)) {};
+  }
+  public boolean ButtonBarThemeData_readBack_buttonAlignedDropdown(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ButtonBarThemeDataObjSt.buttonAlignedDropdown(st));
+  }
+  public ButtonBarLayoutBehavior ButtonBarThemeData_readBack_layoutBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ButtonBarLayoutBehavior.values()[ButtonBarThemeDataObjSt.layoutBehavior(st)];
+  }
+  public VerticalDirection ButtonBarThemeData_readBack_overflowDirection(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return VerticalDirection.values()[ButtonBarThemeDataObjSt.overflowDirection(st)];
   }
 
   public int appBarThemeDataAppBarThemeData(Optional<Color> backgroundColor, Optional<Color> foregroundColor, Optional<Color> color, OptionalDouble elevation, OptionalDouble scrolledUnderElevation, Optional<Color> shadowColor, Optional<Color> surfaceTintColor, Optional<ShapeBorder> shape, Optional<IconThemeData> iconTheme, Optional<IconThemeData> actionsIconTheme, Optional<Boolean> centerTitle, OptionalDouble titleSpacing, OptionalDouble leadingWidth, OptionalDouble toolbarHeight, Optional<TextStyle> toolbarTextStyle, Optional<TextStyle> titleTextStyle, Optional<EdgeInsetsGeometry> actionsPadding) {
@@ -21012,6 +21121,17 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(addSemanticIndexes)), SliverListObjSt::id);
   }
 
+  public int sliverGridBuilder(SliverGridDelegate gridDelegate, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalInt semanticIndexOffset) {
+    var st = WidgetFactories.sliverGrid(factories);
+    var fn = WidgetFactories.SliverGridSt.builder(st);
+    return retain(WidgetFactories.SliverGridSt.builder.invoke(fn, arena, gridDelegate.build().getId(),
+      ptrNullableIndexedWidgetBuilderFn(itemBuilder),
+      ptr(itemCount),
+      ptrBool(addAutomaticKeepAlives),
+      ptrBool(addRepaintBoundaries),
+      ptrBool(addSemanticIndexes),
+      ptr(semanticIndexOffset)), SliverGridObjSt::id);
+  }
   public int sliverGridCount(int crossAxisCount, OptionalDouble mainAxisSpacing, OptionalDouble crossAxisSpacing, OptionalDouble childAspectRatio, Optional<List<Widget>> children) {
     var st = WidgetFactories.sliverGrid(factories);
     var fn = WidgetFactories.SliverGridSt.count(st);
@@ -21029,6 +21149,20 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptr(crossAxisSpacing),
       ptr(childAspectRatio),
       ptrList(children)), SliverGridObjSt::id);
+  }
+  public int sliverGridList(SliverGridDelegate gridDelegate, List<Widget> children, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalInt semanticIndexOffset) {
+    var st = WidgetFactories.sliverGrid(factories);
+    var fn = WidgetFactories.SliverGridSt.list(st);
+    return retain(WidgetFactories.SliverGridSt.list.invoke(fn, arena, gridDelegate.build().getId(),
+      ptrList(children),
+      ptrBool(addAutomaticKeepAlives),
+      ptrBool(addRepaintBoundaries),
+      ptrBool(addSemanticIndexes),
+      ptr(semanticIndexOffset)), SliverGridObjSt::id);
+  }
+  public SliverGridDelegate SliverGrid_readBack_gridDelegate(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new SliverGridDelegate() { public int getId() { return SliverGridObjSt.gridDelegate(st); } };
   }
 
   public double SliverFillViewport_readBack_viewportFraction(Object __stObj) {
@@ -23746,13 +23880,44 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return retain(WidgetFactories.CupertinoTextSelectionToolbarButtonSt.text.invoke(fn, arena, onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL,
       ptrStr(text)), CupertinoTextSelectionToolbarButtonObjSt::id);
   }
+  public int cupertinoTextSelectionToolbarButtonButtonItem(ContextMenuButtonItem buttonItem) {
+    var st = WidgetFactories.cupertinoTextSelectionToolbarButton(factories);
+    var fn = WidgetFactories.CupertinoTextSelectionToolbarButtonSt.buttonItem(st);
+    return retain(WidgetFactories.CupertinoTextSelectionToolbarButtonSt.buttonItem.invoke(fn, arena, buttonItem.build().getId()), CupertinoTextSelectionToolbarButtonObjSt::id);
+  }
+  public String cupertinoTextSelectionToolbarButtonGetButtonLabel(BuildContext context, ContextMenuButtonItem buttonItem) {
+    var st = WidgetFactories.cupertinoTextSelectionToolbarButton(factories);
+    var fn = WidgetFactories.CupertinoTextSelectionToolbarButtonSt.getButtonLabel(st);
+    return memToStr(WidgetFactories.CupertinoTextSelectionToolbarButtonSt.getButtonLabel.invoke(fn, context.build().getId(),
+      buttonItem.build().getId()));
+  }
   public Widget CupertinoTextSelectionToolbarButton_readBack_child(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Widget(CupertinoTextSelectionToolbarButtonObjSt.child(st)) {};
   }
+  public ContextMenuButtonItem CupertinoTextSelectionToolbarButton_readBack_buttonItem(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new ContextMenuButtonItem(retain(CupertinoTextSelectionToolbarButtonObjSt.buttonItem(st), ContextMenuButtonItemObjSt::id));
+  }
   public String CupertinoTextSelectionToolbarButton_readBack_text(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return memToStr(CupertinoTextSelectionToolbarButtonObjSt.text(st));
+  }
+
+  public int contextMenuButtonItemContextMenuButtonItem(Optional<Runnable> onPressed, Optional<ContextMenuButtonType> type, Optional<String> label) {
+    var st = WidgetFactories.contextMenuButtonItem(factories);
+    var fn = WidgetFactories.ContextMenuButtonItemSt.contextMenuButtonItem(st);
+    return retain(WidgetFactories.ContextMenuButtonItemSt.contextMenuButtonItem.invoke(fn, arena, onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL,
+      ptrEnum(type),
+      ptrStr(label)), ContextMenuButtonItemObjSt::id);
+  }
+  public String ContextMenuButtonItem_readBack_label(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(ContextMenuButtonItemObjSt.label(st));
+  }
+  public ContextMenuButtonType ContextMenuButtonItem_readBack_type(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ContextMenuButtonType.values()[ContextMenuButtonItemObjSt.type(st)];
   }
 
   public int cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(Optional<Runnable> onPressed, Widget child) {
@@ -23767,9 +23932,18 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return retain(WidgetFactories.CupertinoDesktopTextSelectionToolbarButtonSt.text.invoke(fn, arena, onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL,
       ptrStr(text)), CupertinoDesktopTextSelectionToolbarButtonObjSt::id);
   }
+  public int cupertinoDesktopTextSelectionToolbarButtonButtonItem(ContextMenuButtonItem buttonItem) {
+    var st = WidgetFactories.cupertinoDesktopTextSelectionToolbarButton(factories);
+    var fn = WidgetFactories.CupertinoDesktopTextSelectionToolbarButtonSt.buttonItem(st);
+    return retain(WidgetFactories.CupertinoDesktopTextSelectionToolbarButtonSt.buttonItem.invoke(fn, arena, buttonItem.build().getId()), CupertinoDesktopTextSelectionToolbarButtonObjSt::id);
+  }
   public Widget CupertinoDesktopTextSelectionToolbarButton_readBack_child(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new Widget(CupertinoDesktopTextSelectionToolbarButtonObjSt.child(st)) {};
+  }
+  public ContextMenuButtonItem CupertinoDesktopTextSelectionToolbarButton_readBack_buttonItem(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new ContextMenuButtonItem(retain(CupertinoDesktopTextSelectionToolbarButtonObjSt.buttonItem(st), ContextMenuButtonItemObjSt::id));
   }
   public String CupertinoDesktopTextSelectionToolbarButton_readBack_text(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -24624,6 +24798,287 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Widget(RawTooltipObjSt.child(st)) {};
   }
 
+  public int textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, Widget child) {
+    var st = WidgetFactories.textSelectionGestureDetector(factories);
+    var fn = WidgetFactories.TextSelectionGestureDetectorSt.textSelectionGestureDetector(st);
+    return retain(WidgetFactories.TextSelectionGestureDetectorSt.textSelectionGestureDetector.invoke(fn, arena, onTapTrackStart.isPresent() ? ptrHolder(ptrVoidCallbackFn(onTapTrackStart.get())) : MemorySegment.NULL,
+      onTapTrackReset.isPresent() ? ptrHolder(ptrVoidCallbackFn(onTapTrackReset.get())) : MemorySegment.NULL,
+      onForcePressStart.isPresent() ? ptrHolder(ptrGestureForcePressStartCallbackFn(onForcePressStart.get())) : MemorySegment.NULL,
+      onForcePressEnd.isPresent() ? ptrHolder(ptrGestureForcePressEndCallbackFn(onForcePressEnd.get())) : MemorySegment.NULL,
+      onSecondaryTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onSecondaryTap.get())) : MemorySegment.NULL,
+      onSecondaryTapDown.isPresent() ? ptrHolder(ptrGestureTapDownCallbackFn(onSecondaryTapDown.get())) : MemorySegment.NULL,
+      onSingleTapCancel.isPresent() ? ptrHolder(ptrGestureCancelCallbackFn(onSingleTapCancel.get())) : MemorySegment.NULL,
+      onUserTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onUserTap.get())) : MemorySegment.NULL,
+      onSingleLongTapStart.isPresent() ? ptrHolder(ptrGestureLongPressStartCallbackFn(onSingleLongTapStart.get())) : MemorySegment.NULL,
+      onSingleLongTapMoveUpdate.isPresent() ? ptrHolder(ptrGestureLongPressMoveUpdateCallbackFn(onSingleLongTapMoveUpdate.get())) : MemorySegment.NULL,
+      onSingleLongTapEnd.isPresent() ? ptrHolder(ptrGestureLongPressEndCallbackFn(onSingleLongTapEnd.get())) : MemorySegment.NULL,
+      onSingleLongTapCancel.isPresent() ? ptrHolder(ptrGestureLongPressCancelCallbackFn(onSingleLongTapCancel.get())) : MemorySegment.NULL,
+      ptrBool(onUserTapAlwaysCalled),
+      ptrEnum(behavior),
+      child.build().getId()), TextSelectionGestureDetectorObjSt::id);
+  }
+  public boolean TextSelectionGestureDetector_readBack_onUserTapAlwaysCalled(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(TextSelectionGestureDetectorObjSt.onUserTapAlwaysCalled(st));
+  }
+  public HitTestBehavior TextSelectionGestureDetector_readBack_behavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return HitTestBehavior.values()[TextSelectionGestureDetectorObjSt.behavior(st)];
+  }
+  public Widget TextSelectionGestureDetector_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(TextSelectionGestureDetectorObjSt.child(st)) {};
+  }
+
+  public int textFormFieldTextFormField(Optional<NativeObj> groupId, Optional<String> initialValue, Optional<String> forceErrorText, Optional<InputDecoration> decoration, Optional<TextCapitalization> textCapitalization, Optional<TextInputAction> textInputAction, Optional<TextStyle> style, Optional<TextDirection> textDirection, Optional<TextAlign> textAlign, Optional<Boolean> autofocus, Optional<Boolean> readOnly, Optional<Boolean> showCursor, Optional<String> obscuringCharacter, Optional<Boolean> obscureText, Optional<Boolean> autocorrect, Optional<SmartDashesType> smartDashesType, Optional<SmartQuotesType> smartQuotesType, Optional<Boolean> enableSuggestions, Optional<MaxLengthEnforcement> maxLengthEnforcement, OptionalInt maxLines, OptionalInt minLines, Optional<Boolean> expands, OptionalInt maxLength, Optional<Consumer<String>> onChanged, Optional<Runnable> onTap, Optional<Boolean> onTapAlwaysCalled, Optional<Consumer<PointerDownEvent>> onTapOutside, Optional<Consumer<PointerUpEvent>> onTapUpOutside, Optional<Runnable> onEditingComplete, Optional<Consumer<String>> onFieldSubmitted, Optional<Consumer<String>> onSaved, Optional<Function<String, String>> validator, Optional<BiFunction<BuildContext, String, Widget>> errorBuilder, Optional<Boolean> enabled, Optional<Boolean> ignorePointers, OptionalDouble cursorWidth, OptionalDouble cursorHeight, Optional<Radius> cursorRadius, Optional<Color> cursorColor, Optional<Color> cursorErrorColor, Optional<Brightness> keyboardAppearance, Optional<EdgeInsets> scrollPadding, Optional<Boolean> enableInteractiveSelection, Optional<Boolean> selectAllOnFocus, Optional<QuadFunction<BuildContext, Integer, Boolean, Integer, Widget>> buildCounter, Optional<List<String>> autofillHints, Optional<AutovalidateMode> autovalidateMode, Optional<String> restorationId, Optional<Boolean> enableIMEPersonalizedLearning, Optional<Boolean> cursorOpacityAnimates, Optional<BoxHeightStyle> selectionHeightStyle, Optional<BoxWidthStyle> selectionWidthStyle, Optional<DragStartBehavior> dragStartBehavior, Optional<Clip> clipBehavior, Optional<Boolean> scribbleEnabled, Optional<Boolean> stylusHandwritingEnabled, Optional<Boolean> canRequestFocus) {
+    var st = WidgetFactories.textFormField(factories);
+    var fn = WidgetFactories.TextFormFieldSt.textFormField(st);
+    return retain(WidgetFactories.TextFormFieldSt.textFormField.invoke(fn, arena, ptrObj(groupId),
+      ptrStr(initialValue),
+      ptrStr(forceErrorText),
+      ptrObj(decoration),
+      ptrEnum(textCapitalization),
+      ptrEnum(textInputAction),
+      ptrObj(style),
+      ptrEnum(textDirection),
+      ptrEnum(textAlign),
+      ptrBool(autofocus),
+      ptrBool(readOnly),
+      ptrBool(showCursor),
+      ptrStr(obscuringCharacter),
+      ptrBool(obscureText),
+      ptrBool(autocorrect),
+      ptrEnum(smartDashesType),
+      ptrEnum(smartQuotesType),
+      ptrBool(enableSuggestions),
+      ptrEnum(maxLengthEnforcement),
+      ptr(maxLines),
+      ptr(minLines),
+      ptrBool(expands),
+      ptr(maxLength),
+      onChanged.isPresent() ? ptrHolder(ptrValueChangedForStringFn(onChanged.get())) : MemorySegment.NULL,
+      onTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onTap.get())) : MemorySegment.NULL,
+      ptrBool(onTapAlwaysCalled),
+      onTapOutside.isPresent() ? ptrHolder(ptrTapRegionCallbackFn(onTapOutside.get())) : MemorySegment.NULL,
+      onTapUpOutside.isPresent() ? ptrHolder(ptrTapRegionUpCallbackFn(onTapUpOutside.get())) : MemorySegment.NULL,
+      onEditingComplete.isPresent() ? ptrHolder(ptrVoidCallbackFn(onEditingComplete.get())) : MemorySegment.NULL,
+      onFieldSubmitted.isPresent() ? ptrHolder(ptrValueChangedForStringFn(onFieldSubmitted.get())) : MemorySegment.NULL,
+      onSaved.isPresent() ? ptrHolder(ptrFormFieldSetterForStringFn(onSaved.get())) : MemorySegment.NULL,
+      validator.isPresent() ? ptrHolder(ptrFormFieldValidatorForStringFn(validator.get())) : MemorySegment.NULL,
+      errorBuilder.isPresent() ? ptrHolder(ptrFormFieldErrorBuilderFn(errorBuilder.get())) : MemorySegment.NULL,
+      ptrBool(enabled),
+      ptrBool(ignorePointers),
+      ptr(cursorWidth),
+      ptr(cursorHeight),
+      ptrObj(cursorRadius),
+      ptrObj(cursorColor),
+      ptrObj(cursorErrorColor),
+      ptrEnum(keyboardAppearance),
+      ptrObj(scrollPadding),
+      ptrBool(enableInteractiveSelection),
+      ptrBool(selectAllOnFocus),
+      buildCounter.isPresent() ? ptrHolder(ptrInputCounterWidgetBuilderFn(buildCounter.get())) : MemorySegment.NULL,
+      ptrStrList(autofillHints),
+      ptrEnum(autovalidateMode),
+      ptrStr(restorationId),
+      ptrBool(enableIMEPersonalizedLearning),
+      ptrBool(cursorOpacityAnimates),
+      ptrEnum(selectionHeightStyle),
+      ptrEnum(selectionWidthStyle),
+      ptrEnum(dragStartBehavior),
+      ptrEnum(clipBehavior),
+      ptrBool(scribbleEnabled),
+      ptrBool(stylusHandwritingEnabled),
+      ptrBool(canRequestFocus)), TextFormFieldObjSt::id);
+  }
+
+  public <T extends Intent> int callbackActionCallbackAction(Function<NativeObj, NativeObj> onInvoke) {
+    var st = WidgetFactories.callbackAction(factories);
+    var fn = WidgetFactories.CallbackActionSt.callbackAction(st);
+    return WidgetFactories.CallbackActionSt.callbackAction.invoke(fn, ptrOnInvokeCallbackForTFn(onInvoke));
+  }
+
+  public int actionListenerActionListener(Consumer<Action> listener, Action action, Widget child) {
+    var st = WidgetFactories.actionListener(factories);
+    var fn = WidgetFactories.ActionListenerSt.actionListener(st);
+    return retain(WidgetFactories.ActionListenerSt.actionListener.invoke(fn, arena, ptrActionListenerCallbackFn(listener),
+      action.build().getId(),
+      child.build().getId()), ActionListenerObjSt::id);
+  }
+  public Action ActionListener_readBack_action(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Action(ActionListenerObjSt.action(st)) {};
+  }
+  public Widget ActionListener_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(ActionListenerObjSt.child(st)) {};
+  }
+
+  public int textSelectionToolbarAnchorsTextSelectionToolbarAnchors(Offset primaryAnchor, Optional<Offset> secondaryAnchor) {
+    var st = WidgetFactories.textSelectionToolbarAnchors(factories);
+    var fn = WidgetFactories.TextSelectionToolbarAnchorsSt.textSelectionToolbarAnchors(st);
+    return retain(WidgetFactories.TextSelectionToolbarAnchorsSt.textSelectionToolbarAnchors.invoke(fn, arena, primaryAnchor.build().getId(),
+      ptrObj(secondaryAnchor)), TextSelectionToolbarAnchorsObjSt::id);
+  }
+  public Offset TextSelectionToolbarAnchors_readBack_primaryAnchor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Offset(TextSelectionToolbarAnchorsObjSt.primaryAnchor(st));
+  }
+  public Offset TextSelectionToolbarAnchors_readBack_secondaryAnchor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Offset(TextSelectionToolbarAnchorsObjSt.secondaryAnchor(st));
+  }
+
+  public int cupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbar(Optional<List<Widget>> children, TextSelectionToolbarAnchors anchors) {
+    var st = WidgetFactories.cupertinoAdaptiveTextSelectionToolbar(factories);
+    var fn = WidgetFactories.CupertinoAdaptiveTextSelectionToolbarSt.cupertinoAdaptiveTextSelectionToolbar(st);
+    return retain(WidgetFactories.CupertinoAdaptiveTextSelectionToolbarSt.cupertinoAdaptiveTextSelectionToolbar.invoke(fn, arena, ptrList(children),
+      anchors.build().getId()), CupertinoAdaptiveTextSelectionToolbarObjSt::id);
+  }
+  public int cupertinoAdaptiveTextSelectionToolbarButtonItems(Optional<List<ContextMenuButtonItem>> buttonItems, TextSelectionToolbarAnchors anchors) {
+    var st = WidgetFactories.cupertinoAdaptiveTextSelectionToolbar(factories);
+    var fn = WidgetFactories.CupertinoAdaptiveTextSelectionToolbarSt.buttonItems(st);
+    return retain(WidgetFactories.CupertinoAdaptiveTextSelectionToolbarSt.buttonItems.invoke(fn, arena, ptrList(buttonItems),
+      anchors.build().getId()), CupertinoAdaptiveTextSelectionToolbarObjSt::id);
+  }
+  public int cupertinoAdaptiveTextSelectionToolbarEditable(ClipboardStatus clipboardStatus, Optional<Runnable> onCopy, Optional<Runnable> onCut, Optional<Runnable> onPaste, Optional<Runnable> onSelectAll, Optional<Runnable> onLookUp, Optional<Runnable> onSearchWeb, Optional<Runnable> onShare, Optional<Runnable> onLiveTextInput, TextSelectionToolbarAnchors anchors) {
+    var st = WidgetFactories.cupertinoAdaptiveTextSelectionToolbar(factories);
+    var fn = WidgetFactories.CupertinoAdaptiveTextSelectionToolbarSt.editable(st);
+    return retain(WidgetFactories.CupertinoAdaptiveTextSelectionToolbarSt.editable.invoke(fn, arena, clipboardStatus.ordinal(),
+      onCopy.isPresent() ? ptrHolder(ptrVoidCallbackFn(onCopy.get())) : MemorySegment.NULL,
+      onCut.isPresent() ? ptrHolder(ptrVoidCallbackFn(onCut.get())) : MemorySegment.NULL,
+      onPaste.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPaste.get())) : MemorySegment.NULL,
+      onSelectAll.isPresent() ? ptrHolder(ptrVoidCallbackFn(onSelectAll.get())) : MemorySegment.NULL,
+      onLookUp.isPresent() ? ptrHolder(ptrVoidCallbackFn(onLookUp.get())) : MemorySegment.NULL,
+      onSearchWeb.isPresent() ? ptrHolder(ptrVoidCallbackFn(onSearchWeb.get())) : MemorySegment.NULL,
+      onShare.isPresent() ? ptrHolder(ptrVoidCallbackFn(onShare.get())) : MemorySegment.NULL,
+      onLiveTextInput.isPresent() ? ptrHolder(ptrVoidCallbackFn(onLiveTextInput.get())) : MemorySegment.NULL,
+      anchors.build().getId()), CupertinoAdaptiveTextSelectionToolbarObjSt::id);
+  }
+  public TextSelectionToolbarAnchors CupertinoAdaptiveTextSelectionToolbar_readBack_anchors(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextSelectionToolbarAnchors(retain(CupertinoAdaptiveTextSelectionToolbarObjSt.anchors(st), TextSelectionToolbarAnchorsObjSt::id));
+  }
+
+  public int spellCheckSuggestionsToolbarSpellCheckSuggestionsToolbar(Offset anchor, List<ContextMenuButtonItem> buttonItems) {
+    var st = WidgetFactories.spellCheckSuggestionsToolbar(factories);
+    var fn = WidgetFactories.SpellCheckSuggestionsToolbarSt.spellCheckSuggestionsToolbar(st);
+    return retain(WidgetFactories.SpellCheckSuggestionsToolbarSt.spellCheckSuggestionsToolbar.invoke(fn, arena, anchor.build().getId(),
+      ptrList(buttonItems)), SpellCheckSuggestionsToolbarObjSt::id);
+  }
+  public int spellCheckSuggestionsToolbarGetToolbarAnchor(TextSelectionToolbarAnchors anchors) {
+    var st = WidgetFactories.spellCheckSuggestionsToolbar(factories);
+    var fn = WidgetFactories.SpellCheckSuggestionsToolbarSt.getToolbarAnchor(st);
+    return WidgetFactories.SpellCheckSuggestionsToolbarSt.getToolbarAnchor.invoke(fn, anchors.build().getId());
+  }
+  public Offset SpellCheckSuggestionsToolbar_readBack_anchor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Offset(SpellCheckSuggestionsToolbarObjSt.anchor(st));
+  }
+
+  public int sliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCount(int crossAxisCount, OptionalDouble mainAxisSpacing, OptionalDouble crossAxisSpacing, OptionalDouble childAspectRatio, OptionalDouble mainAxisExtent) {
+    var st = WidgetFactories.sliverGridDelegateWithFixedCrossAxisCount(factories);
+    var fn = WidgetFactories.SliverGridDelegateWithFixedCrossAxisCountSt.sliverGridDelegateWithFixedCrossAxisCount(st);
+    return WidgetFactories.SliverGridDelegateWithFixedCrossAxisCountSt.sliverGridDelegateWithFixedCrossAxisCount.invoke(fn, crossAxisCount,
+      ptr(mainAxisSpacing),
+      ptr(crossAxisSpacing),
+      ptr(childAspectRatio),
+      ptr(mainAxisExtent));
+  }
+
+  public int sliverAnimatedGridSliverAnimatedGrid(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, SliverGridDelegate gridDelegate, OptionalInt initialItemCount) {
+    var st = WidgetFactories.sliverAnimatedGrid(factories);
+    var fn = WidgetFactories.SliverAnimatedGridSt.sliverAnimatedGrid(st);
+    return retain(WidgetFactories.SliverAnimatedGridSt.sliverAnimatedGrid.invoke(fn, arena, ptrAnimatedItemBuilderFn(itemBuilder),
+      gridDelegate.build().getId(),
+      ptr(initialItemCount)), SliverAnimatedGridObjSt::id);
+  }
+  public SliverGridDelegate SliverAnimatedGrid_readBack_gridDelegate(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new SliverGridDelegate() { public int getId() { return SliverAnimatedGridObjSt.gridDelegate(st); } };
+  }
+
+  public int animatedGridAnimatedGrid(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, SliverGridDelegate gridDelegate, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<EdgeInsetsGeometry> padding, Optional<Clip> clipBehavior) {
+    var st = WidgetFactories.animatedGrid(factories);
+    var fn = WidgetFactories.AnimatedGridSt.animatedGrid(st);
+    return retain(WidgetFactories.AnimatedGridSt.animatedGrid.invoke(fn, arena, ptrAnimatedItemBuilderFn(itemBuilder),
+      gridDelegate.build().getId(),
+      ptr(initialItemCount),
+      ptrEnum(scrollDirection),
+      ptrBool(reverse),
+      ptrBool(primary),
+      ptrObj(padding),
+      ptrEnum(clipBehavior)), AnimatedGridObjSt::id);
+  }
+  public SliverGridDelegate AnimatedGrid_readBack_gridDelegate(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new SliverGridDelegate() { public int getId() { return AnimatedGridObjSt.gridDelegate(st); } };
+  }
+
+  public int buttonBarThemeButtonBarTheme(ButtonBarThemeData data, Widget child) {
+    var st = WidgetFactories.buttonBarTheme(factories);
+    var fn = WidgetFactories.ButtonBarThemeSt.buttonBarTheme(st);
+    return retain(WidgetFactories.ButtonBarThemeSt.buttonBarTheme.invoke(fn, arena, data.build().getId(),
+      child.build().getId()), ButtonBarThemeObjSt::id);
+  }
+  public int buttonBarThemeOf(BuildContext context) {
+    var st = WidgetFactories.buttonBarTheme(factories);
+    var fn = WidgetFactories.ButtonBarThemeSt.of(st);
+    return retain(WidgetFactories.ButtonBarThemeSt.of.invoke(fn, arena, context.build().getId()), ButtonBarThemeDataObjSt::id);
+  }
+  public ButtonBarThemeData ButtonBarTheme_readBack_data(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new ButtonBarThemeData(retain(ButtonBarThemeObjSt.data(st), ButtonBarThemeDataObjSt::id));
+  }
+
+  public int desktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegate(Offset anchor) {
+    var st = WidgetFactories.desktopTextSelectionToolbarLayoutDelegate(factories);
+    var fn = WidgetFactories.DesktopTextSelectionToolbarLayoutDelegateSt.desktopTextSelectionToolbarLayoutDelegate(st);
+    return WidgetFactories.DesktopTextSelectionToolbarLayoutDelegateSt.desktopTextSelectionToolbarLayoutDelegate.invoke(fn, anchor.build().getId());
+  }
+
+  public int customSingleChildLayoutCustomSingleChildLayout(SingleChildLayoutDelegate delegate, Optional<Widget> child) {
+    var st = WidgetFactories.customSingleChildLayout(factories);
+    var fn = WidgetFactories.CustomSingleChildLayoutSt.customSingleChildLayout(st);
+    return retain(WidgetFactories.CustomSingleChildLayoutSt.customSingleChildLayout.invoke(fn, arena, delegate.build().getId(),
+      ptrObj(child)), CustomSingleChildLayoutObjSt::id);
+  }
+  public SingleChildLayoutDelegate CustomSingleChildLayout_readBack_delegate(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new SingleChildLayoutDelegate(CustomSingleChildLayoutObjSt.delegate(st)) {};
+  }
+
+  public int numericFocusOrderNumericFocusOrder(double order) {
+    var st = WidgetFactories.numericFocusOrder(factories);
+    var fn = WidgetFactories.NumericFocusOrderSt.numericFocusOrder(st);
+    return retain(WidgetFactories.NumericFocusOrderSt.numericFocusOrder.invoke(fn, arena, order), NumericFocusOrderObjSt::id);
+  }
+  public double NumericFocusOrder_readBack_order(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return NumericFocusOrderObjSt.order(st);
+  }
+
+  public int focusTraversalOrderFocusTraversalOrder(FocusOrder order, Widget child) {
+    var st = WidgetFactories.focusTraversalOrder(factories);
+    var fn = WidgetFactories.FocusTraversalOrderSt.focusTraversalOrder(st);
+    return retain(WidgetFactories.FocusTraversalOrderSt.focusTraversalOrder.invoke(fn, arena, order.build().getId(),
+      child.build().getId()), FocusTraversalOrderObjSt::id);
+  }
+  public int focusTraversalOrderOf(BuildContext context) {
+    var st = WidgetFactories.focusTraversalOrder(factories);
+    var fn = WidgetFactories.FocusTraversalOrderSt.of(st);
+    return WidgetFactories.FocusTraversalOrderSt.of.invoke(fn, context.build().getId());
+  }
+  public int focusTraversalOrderMaybeOf(BuildContext context) {
+    var st = WidgetFactories.focusTraversalOrder(factories);
+    var fn = WidgetFactories.FocusTraversalOrderSt.maybeOf(st);
+    return WidgetFactories.FocusTraversalOrderSt.maybeOf.invoke(fn, context.build().getId());
+  }
+  public FocusOrder FocusTraversalOrder_readBack_order(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new FocusOrder() { public int getId() { return FocusTraversalOrderObjSt.order(st); } };
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);
@@ -25328,6 +25783,22 @@ MemorySegment ptrTooltipComponentBuilderFn(BiFunction<BuildContext, Animation, W
   return TooltipComponentBuilderFFI.allocate((context, animation) -> {
     final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, new Animation() { public int getId() { return animation; } });
     return jFnRet.build().getId();
+  }, arena);
+}
+MemorySegment ptrGestureCancelCallbackFn(Runnable jFn) {
+  return GestureCancelCallbackFFI.allocate(() -> {
+    jFn.run();
+  }, arena);
+}
+<T extends Intent> MemorySegment ptrOnInvokeCallbackForTFn(Function<NativeObj, NativeObj> jFn) {
+  return OnInvokeCallbackForTFFI.allocate((intent) -> {
+    final var jFnRet = jFn.apply(NativeObj.byIdAndType(intent, dev.equo.ewt.EWT.widgetTypeOf(intent)));
+    return jFnRet != null ? jFnRet.build().getId() : null;
+  }, arena);
+}
+MemorySegment ptrActionListenerCallbackFn(Consumer<Action> jFn) {
+  return ActionListenerCallbackFFI.allocate((action) -> {
+    jFn.accept(new Action(action) {});
   }, arena);
 }
 <T extends StatefulWidget> MemorySegment ptrVoidCallbackDartObjFn(Consumer<NativeObj> jFn) {

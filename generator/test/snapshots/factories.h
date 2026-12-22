@@ -659,6 +659,8 @@ typedef struct {
   } listView;
 
   struct GridViewSt {
+    GridViewObjSt (*gridView)(int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, DartObj* padding, DartObj gridDelegate, int* addAutomaticKeepAlives, int* addRepaintBoundaries, int* addSemanticIndexes, double* cacheExtent, ArrayC* children, int* semanticChildCount, int* dragStartBehavior, int* clipBehavior, int* keyboardDismissBehavior, char* restorationId, int* hitTestBehavior);
+    GridViewObjSt (*builder)(int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, DartObj* padding, DartObj gridDelegate, NullableIndexedWidgetBuilderFFI itemBuilder, int* itemCount, int* addAutomaticKeepAlives, int* addRepaintBoundaries, int* addSemanticIndexes, double* cacheExtent, int* semanticChildCount, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, int* hitTestBehavior);
     GridViewObjSt (*count)(int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, DartObj* padding, int crossAxisCount, double* mainAxisSpacing, double* crossAxisSpacing, double* childAspectRatio, double* mainAxisExtent, int* addAutomaticKeepAlives, int* addRepaintBoundaries, int* addSemanticIndexes, double* cacheExtent, ArrayC* children, int* semanticChildCount, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, int* hitTestBehavior);
     GridViewObjSt (*extent)(int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, DartObj* padding, double maxCrossAxisExtent, double* mainAxisSpacing, double* crossAxisSpacing, double* childAspectRatio, double* mainAxisExtent, int* addAutomaticKeepAlives, int* addRepaintBoundaries, int* addSemanticIndexes, double* cacheExtent, ArrayC* children, int* semanticChildCount, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, int* hitTestBehavior);
   } gridView;
@@ -1161,7 +1163,7 @@ typedef struct {
   } textTheme;
 
   struct ThemeDataSt {
-    ThemeDataObjSt (*themeData)(int* applyElevationOverlayColor, DartObj* cupertinoOverrideTheme, DartObj* inputDecorationTheme, int* materialTapTargetSize, int* platform, int* useMaterial3, int* useSystemColors, DartObj* visualDensity, DartObj* colorScheme, int* brightness, DartObj* colorSchemeSeed, DartObj* canvasColor, DartObj* cardColor, DartObj* disabledColor, DartObj* dividerColor, DartObj* focusColor, DartObj* highlightColor, DartObj* hintColor, DartObj* hoverColor, DartObj* primaryColor, DartObj* primaryColorDark, DartObj* primaryColorLight, DartObj* primarySwatch, DartObj* scaffoldBackgroundColor, DartObj* secondaryHeaderColor, DartObj* shadowColor, DartObj* splashColor, DartObj* unselectedWidgetColor, char* fontFamily, char*** fontFamilyFallback, char* package, DartObj* iconTheme, DartObj* primaryIconTheme, DartObj* primaryTextTheme, DartObj* textTheme, DartObj* actionIconTheme, DartObj* appBarTheme, DartObj* badgeTheme, DartObj* bannerTheme, DartObj* bottomAppBarTheme, DartObj* bottomNavigationBarTheme, DartObj* bottomSheetTheme, DartObj* buttonTheme, DartObj* cardTheme, DartObj* carouselViewTheme, DartObj* checkboxTheme, DartObj* chipTheme, DartObj* dataTableTheme, DartObj* datePickerTheme, DartObj* dialogTheme, DartObj* dividerTheme, DartObj* drawerTheme, DartObj* dropdownMenuTheme, DartObj* elevatedButtonTheme, DartObj* expansionTileTheme, DartObj* filledButtonTheme, DartObj* floatingActionButtonTheme, DartObj* iconButtonTheme, DartObj* menuBarTheme, DartObj* menuButtonTheme, DartObj* menuTheme, DartObj* navigationBarTheme, DartObj* navigationDrawerTheme, DartObj* navigationRailTheme, DartObj* outlinedButtonTheme, DartObj* popupMenuTheme, DartObj* progressIndicatorTheme, DartObj* radioTheme, DartObj* searchBarTheme, DartObj* searchViewTheme, DartObj* segmentedButtonTheme, DartObj* sliderTheme, DartObj* snackBarTheme, DartObj* switchTheme, DartObj* tabBarTheme, DartObj* textButtonTheme, DartObj* textSelectionTheme, DartObj* timePickerTheme, DartObj* toggleButtonsTheme, DartObj* tooltipTheme, DartObj* dialogBackgroundColor, DartObj* indicatorColor);
+    ThemeDataObjSt (*themeData)(int* applyElevationOverlayColor, DartObj* cupertinoOverrideTheme, DartObj* inputDecorationTheme, int* materialTapTargetSize, int* platform, int* useMaterial3, int* useSystemColors, DartObj* visualDensity, DartObj* colorScheme, int* brightness, DartObj* colorSchemeSeed, DartObj* canvasColor, DartObj* cardColor, DartObj* disabledColor, DartObj* dividerColor, DartObj* focusColor, DartObj* highlightColor, DartObj* hintColor, DartObj* hoverColor, DartObj* primaryColor, DartObj* primaryColorDark, DartObj* primaryColorLight, DartObj* primarySwatch, DartObj* scaffoldBackgroundColor, DartObj* secondaryHeaderColor, DartObj* shadowColor, DartObj* splashColor, DartObj* unselectedWidgetColor, char* fontFamily, char*** fontFamilyFallback, char* package, DartObj* iconTheme, DartObj* primaryIconTheme, DartObj* primaryTextTheme, DartObj* textTheme, DartObj* actionIconTheme, DartObj* appBarTheme, DartObj* badgeTheme, DartObj* bannerTheme, DartObj* bottomAppBarTheme, DartObj* bottomNavigationBarTheme, DartObj* bottomSheetTheme, DartObj* buttonTheme, DartObj* cardTheme, DartObj* carouselViewTheme, DartObj* checkboxTheme, DartObj* chipTheme, DartObj* dataTableTheme, DartObj* datePickerTheme, DartObj* dialogTheme, DartObj* dividerTheme, DartObj* drawerTheme, DartObj* dropdownMenuTheme, DartObj* elevatedButtonTheme, DartObj* expansionTileTheme, DartObj* filledButtonTheme, DartObj* floatingActionButtonTheme, DartObj* iconButtonTheme, DartObj* menuBarTheme, DartObj* menuButtonTheme, DartObj* menuTheme, DartObj* navigationBarTheme, DartObj* navigationDrawerTheme, DartObj* navigationRailTheme, DartObj* outlinedButtonTheme, DartObj* popupMenuTheme, DartObj* progressIndicatorTheme, DartObj* radioTheme, DartObj* searchBarTheme, DartObj* searchViewTheme, DartObj* segmentedButtonTheme, DartObj* sliderTheme, DartObj* snackBarTheme, DartObj* switchTheme, DartObj* tabBarTheme, DartObj* textButtonTheme, DartObj* textSelectionTheme, DartObj* timePickerTheme, DartObj* toggleButtonsTheme, DartObj* tooltipTheme, DartObj* buttonBarTheme, DartObj* dialogBackgroundColor, DartObj* indicatorColor);
     ThemeDataObjSt (*from)(DartObj colorScheme, DartObj* textTheme, int* useMaterial3);
     ThemeDataObjSt (*light)(int* useMaterial3);
     ThemeDataObjSt (*dark)(int* useMaterial3);
@@ -1395,6 +1397,11 @@ typedef struct {
     TooltipThemeDataObjSt (*tooltipThemeData)(double* height, DartObj* constraints, DartObj* padding, DartObj* margin, double* verticalOffset, int* preferBelow, int* excludeFromSemantics, DartObj* decoration, DartObj* textStyle, int* textAlign, DartObj* waitDuration, DartObj* showDuration, DartObj* exitDuration, int* triggerMode, int* enableFeedback);
     TooltipThemeDataObjSt (*lerp)(DartObj a, DartObj b, double t);
   } tooltipThemeData;
+
+  struct ButtonBarThemeDataSt {
+    ButtonBarThemeDataObjSt (*buttonBarThemeData)(int* alignment, int* mainAxisSize, int* buttonTextTheme, double* buttonMinWidth, double* buttonHeight, DartObj* buttonPadding, int* buttonAlignedDropdown, int* layoutBehavior, int* overflowDirection);
+    ButtonBarThemeDataObjSt (*lerp)(DartObj a, DartObj b, double t);
+  } buttonBarThemeData;
 
   struct AppBarThemeDataSt {
     AppBarThemeDataObjSt (*appBarThemeData)(DartObj* backgroundColor, DartObj* foregroundColor, DartObj* color, double* elevation, double* scrolledUnderElevation, DartObj* shadowColor, DartObj* surfaceTintColor, DartObj* shape, DartObj* iconTheme, DartObj* actionsIconTheme, int* centerTitle, double* titleSpacing, double* leadingWidth, double* toolbarHeight, DartObj* toolbarTextStyle, DartObj* titleTextStyle, DartObj* actionsPadding);
@@ -2303,8 +2310,10 @@ typedef struct {
   } sliverList;
 
   struct SliverGridSt {
+    SliverGridObjSt (*builder)(DartObj gridDelegate, NullableIndexedWidgetBuilderFFI itemBuilder, int* itemCount, int* addAutomaticKeepAlives, int* addRepaintBoundaries, int* addSemanticIndexes, int* semanticIndexOffset);
     SliverGridObjSt (*count)(int crossAxisCount, double* mainAxisSpacing, double* crossAxisSpacing, double* childAspectRatio, ArrayC* children);
     SliverGridObjSt (*extent)(double maxCrossAxisExtent, double* mainAxisSpacing, double* crossAxisSpacing, double* childAspectRatio, ArrayC* children);
+    SliverGridObjSt (*list)(DartObj gridDelegate, ArrayC children, int* addAutomaticKeepAlives, int* addRepaintBoundaries, int* addSemanticIndexes, int* semanticIndexOffset);
   } sliverGrid;
 
   struct SliverAnimatedOpacitySt {
@@ -2638,11 +2647,18 @@ typedef struct {
   struct CupertinoTextSelectionToolbarButtonSt {
     CupertinoTextSelectionToolbarButtonObjSt (*cupertinoTextSelectionToolbarButton)(VoidCallbackFFI* onPressed, DartObj child);
     CupertinoTextSelectionToolbarButtonObjSt (*text)(VoidCallbackFFI* onPressed, char* text);
+    CupertinoTextSelectionToolbarButtonObjSt (*buttonItem)(DartObj buttonItem);
+    char* (*getButtonLabel)(DartObj context, DartObj buttonItem);
   } cupertinoTextSelectionToolbarButton;
+
+  struct ContextMenuButtonItemSt {
+    ContextMenuButtonItemObjSt (*contextMenuButtonItem)(VoidCallbackFFI* onPressed, int* type, char* label);
+  } contextMenuButtonItem;
 
   struct CupertinoDesktopTextSelectionToolbarButtonSt {
     CupertinoDesktopTextSelectionToolbarButtonObjSt (*cupertinoDesktopTextSelectionToolbarButton)(VoidCallbackFFI* onPressed, DartObj child);
     CupertinoDesktopTextSelectionToolbarButtonObjSt (*text)(VoidCallbackFFI* onPressed, char* text);
+    CupertinoDesktopTextSelectionToolbarButtonObjSt (*buttonItem)(DartObj buttonItem);
   } cupertinoDesktopTextSelectionToolbarButton;
 
   struct CupertinoMenuItemSt {
@@ -2701,6 +2717,72 @@ typedef struct {
     RawTooltipObjSt (*rawTooltip)(char* semanticsTooltip, TooltipComponentBuilderFFI tooltipBuilder, DartObj* hoverDelay, DartObj* touchDelay, DartObj* dismissDelay, int* enableTapToDismiss, int* triggerMode, int* enableFeedback, TooltipTriggeredCallbackFFI* onTriggered, int* ignorePointer, DartObj child);
     int (*dismissAllToolTips)(void);
   } rawTooltip;
+
+  struct TextSelectionGestureDetectorSt {
+    TextSelectionGestureDetectorObjSt (*textSelectionGestureDetector)(VoidCallbackFFI* onTapTrackStart, VoidCallbackFFI* onTapTrackReset, GestureForcePressStartCallbackFFI* onForcePressStart, GestureForcePressEndCallbackFFI* onForcePressEnd, GestureTapCallbackFFI* onSecondaryTap, GestureTapDownCallbackFFI* onSecondaryTapDown, GestureCancelCallbackFFI* onSingleTapCancel, GestureTapCallbackFFI* onUserTap, GestureLongPressStartCallbackFFI* onSingleLongTapStart, GestureLongPressMoveUpdateCallbackFFI* onSingleLongTapMoveUpdate, GestureLongPressEndCallbackFFI* onSingleLongTapEnd, GestureLongPressCancelCallbackFFI* onSingleLongTapCancel, int* onUserTapAlwaysCalled, int* behavior, DartObj child);
+  } textSelectionGestureDetector;
+
+  struct TextFormFieldSt {
+    TextFormFieldObjSt (*textFormField)(DartObj* groupId, char* initialValue, char* forceErrorText, DartObj* decoration, int* textCapitalization, int* textInputAction, DartObj* style, int* textDirection, int* textAlign, int* autofocus, int* readOnly, int* showCursor, char* obscuringCharacter, int* obscureText, int* autocorrect, int* smartDashesType, int* smartQuotesType, int* enableSuggestions, int* maxLengthEnforcement, int* maxLines, int* minLines, int* expands, int* maxLength, ValueChangedForStringFFI* onChanged, GestureTapCallbackFFI* onTap, int* onTapAlwaysCalled, TapRegionCallbackFFI* onTapOutside, TapRegionUpCallbackFFI* onTapUpOutside, VoidCallbackFFI* onEditingComplete, ValueChangedForStringFFI* onFieldSubmitted, FormFieldSetterForStringFFI* onSaved, FormFieldValidatorForStringFFI* validator, FormFieldErrorBuilderFFI* errorBuilder, int* enabled, int* ignorePointers, double* cursorWidth, double* cursorHeight, DartObj* cursorRadius, DartObj* cursorColor, DartObj* cursorErrorColor, int* keyboardAppearance, DartObj* scrollPadding, int* enableInteractiveSelection, int* selectAllOnFocus, InputCounterWidgetBuilderFFI* buildCounter, char*** autofillHints, int* autovalidateMode, char* restorationId, int* enableIMEPersonalizedLearning, int* cursorOpacityAnimates, int* selectionHeightStyle, int* selectionWidthStyle, int* dragStartBehavior, int* clipBehavior, int* scribbleEnabled, int* stylusHandwritingEnabled, int* canRequestFocus);
+  } textFormField;
+
+  struct CallbackActionSt {
+    DartObj (*callbackAction)(OnInvokeCallbackForTFFI onInvoke);
+  } callbackAction;
+
+  struct ActionListenerSt {
+    ActionListenerObjSt (*actionListener)(ActionListenerCallbackFFI listener, DartObj action, DartObj child);
+  } actionListener;
+
+  struct TextSelectionToolbarAnchorsSt {
+    TextSelectionToolbarAnchorsObjSt (*textSelectionToolbarAnchors)(DartObj primaryAnchor, DartObj* secondaryAnchor);
+  } textSelectionToolbarAnchors;
+
+  struct CupertinoAdaptiveTextSelectionToolbarSt {
+    CupertinoAdaptiveTextSelectionToolbarObjSt (*cupertinoAdaptiveTextSelectionToolbar)(ArrayC* children, DartObj anchors);
+    CupertinoAdaptiveTextSelectionToolbarObjSt (*buttonItems)(ArrayC* buttonItems, DartObj anchors);
+    CupertinoAdaptiveTextSelectionToolbarObjSt (*editable)(int clipboardStatus, VoidCallbackFFI* onCopy, VoidCallbackFFI* onCut, VoidCallbackFFI* onPaste, VoidCallbackFFI* onSelectAll, VoidCallbackFFI* onLookUp, VoidCallbackFFI* onSearchWeb, VoidCallbackFFI* onShare, VoidCallbackFFI* onLiveTextInput, DartObj anchors);
+  } cupertinoAdaptiveTextSelectionToolbar;
+
+  struct SpellCheckSuggestionsToolbarSt {
+    SpellCheckSuggestionsToolbarObjSt (*spellCheckSuggestionsToolbar)(DartObj anchor, ArrayC buttonItems);
+    DartObj (*getToolbarAnchor)(DartObj anchors);
+  } spellCheckSuggestionsToolbar;
+
+  struct SliverGridDelegateWithFixedCrossAxisCountSt {
+    DartObj (*sliverGridDelegateWithFixedCrossAxisCount)(int crossAxisCount, double* mainAxisSpacing, double* crossAxisSpacing, double* childAspectRatio, double* mainAxisExtent);
+  } sliverGridDelegateWithFixedCrossAxisCount;
+
+  struct SliverAnimatedGridSt {
+    SliverAnimatedGridObjSt (*sliverAnimatedGrid)(AnimatedItemBuilderFFI itemBuilder, DartObj gridDelegate, int* initialItemCount);
+  } sliverAnimatedGrid;
+
+  struct AnimatedGridSt {
+    AnimatedGridObjSt (*animatedGrid)(AnimatedItemBuilderFFI itemBuilder, DartObj gridDelegate, int* initialItemCount, int* scrollDirection, int* reverse, int* primary, DartObj* padding, int* clipBehavior);
+  } animatedGrid;
+
+  struct ButtonBarThemeSt {
+    ButtonBarThemeObjSt (*buttonBarTheme)(DartObj data, DartObj child);
+    ButtonBarThemeDataObjSt (*of)(DartObj context);
+  } buttonBarTheme;
+
+  struct DesktopTextSelectionToolbarLayoutDelegateSt {
+    DartObj (*desktopTextSelectionToolbarLayoutDelegate)(DartObj anchor);
+  } desktopTextSelectionToolbarLayoutDelegate;
+
+  struct CustomSingleChildLayoutSt {
+    CustomSingleChildLayoutObjSt (*customSingleChildLayout)(DartObj delegate, DartObj* child);
+  } customSingleChildLayout;
+
+  struct NumericFocusOrderSt {
+    NumericFocusOrderObjSt (*numericFocusOrder)(double order);
+  } numericFocusOrder;
+
+  struct FocusTraversalOrderSt {
+    FocusTraversalOrderObjSt (*focusTraversalOrder)(DartObj order, DartObj child);
+    DartObj (*of)(DartObj context);
+    DartObj (*maybeOf)(DartObj context);
+  } focusTraversalOrder;
 
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);
