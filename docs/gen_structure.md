@@ -667,6 +667,21 @@ functional param is unusable. `PopScope` covers the use.
 **To enable:** a Java-constructible `Future.value(T)` and a null check on the
 upcall's return; the same fixes `BackButtonListener` and `Form.onWillPop`.
 
+### `Localizations`
+
+Issue #121.
+
+**Why:** the default constructor needs `Locale` (not in the index) and a
+`List<LocalizationsDelegate>`, which Java cannot build: Flutter's public
+delegates are static fields whose values are private classes. Only
+`Localizations.override(context)` is emitted, and it gets no native variant
+because the variants have no `BuildContext` sample; with `locale` and
+`delegates` dropped it would also change nothing.
+
+**To enable:** `w.Locale? locale;`, the default delegates as Java statics, and
+a variant scaffold that hands the widget a context (or the default constructor
+once the first two exist).
+
 ---
 
 ## 5. When to regenerate
