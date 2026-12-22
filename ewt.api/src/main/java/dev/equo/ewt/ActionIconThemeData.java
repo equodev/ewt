@@ -26,7 +26,8 @@ public class ActionIconThemeData extends NativeObj.Base implements ActionIconThe
     int id = factories.actionIconThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget ActionIconThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget ActionIconThemeData");
     return new ActionIconThemeData(id);
   }
   @Override

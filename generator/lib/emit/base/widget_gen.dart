@@ -585,7 +585,7 @@ class WidgetGen implements AGen {
       final retFFM = types.type4FFMRet(ret);
       ctx.javaFile.writeln('    var id = factories.$factoryName(${jParamsCall.names});'); // java-11 split: int handle (or String for niche String-returns)
       if (retFFM == 'int') {
-        ctx.javaFile.writeln('    if (id <= 0) throw new RuntimeException("Failed to call $factory");');
+        writeJavaReturnCheck(ret, 'Failed to call $factory');
       }
       // java-11 split: String-returning factories already yield a Java String (id); skip getString.
       ctx.javaFile.writeln('    return ${retFFM == 'MemorySegment' ? 'id' : types.paramValueFFMtoJ(types, paramElement('id', ret))};');
@@ -631,7 +631,7 @@ class WidgetGen implements AGen {
     } else if (retGen.objType().endsWith('ObjSt')) {
       ctx.dartFns.writeln('  return _create${retGen.objType()}(w);');
     } else {
-      ctx.dartFns.writeln('  return ${Params.paramValueDtoC(types, paramElement('w', ret))};');
+      ctx.dartFns.writeln('  return ${dartReturnValue(ret)};');
     }
     ctx.dartFns.writeln('}');
   }
@@ -658,7 +658,7 @@ class WidgetGen implements AGen {
       ctx.dartFns.writeln('  return _create${gen.objType()}(w);');
     }
     else {
-      ctx.dartFns.writeln('  return ${Params.paramValueDtoC(types, paramElement('w', node.returnType))};');
+      ctx.dartFns.writeln('  return ${dartReturnValue(node.returnType)};');
     }
     ctx.dartFns .writeln('}');
   }
@@ -723,7 +723,9 @@ class WidgetGen implements AGen {
         .writeln('  }');
     if (node is ConstructorElement) {
       ctx.javaFile
-        ..writeln('  public static $tpp$builderClass$retTpp $factory(${jParamsDecl.required}) {')
+        ..writeln('  public static $tpp$builderClass$retTpp '
+            '${inClassFactoryName(javaGetterNames(), factory, takesArguments: jParamsDecl.required.isNotEmpty)}'
+            '(${jParamsDecl.required}) {')
         ..writeln('    return $builderClass.$builderFactory(${jParams.requiredNames});')
         ..writeln('  }');
     }
@@ -738,6 +740,43 @@ class WidgetGen implements AGen {
 
 
 
+  /// Emits the check on `id`, the int a factory, static or instance accessor
+  /// returned for a result of type [rt], before it is converted. Only a
+  /// non-nullable handle may reject 0:
+  ///
+  ///  * int: every value is an answer, nothing is left to signal a failure;
+  ///  * bool, enum: 0 is an answer (false, the first constant). A failed call
+  ///    returns `exception` (-1); a null enum returns `nullValue` (-2), sent
+  ///    by [dartReturnValue];
+  ///  * nullable handle: 0 is Dart's null.
+  void writeJavaReturnCheck(DartType rt, String message) {
+    final nullable = rt.nullabilitySuffix == NullabilitySuffix.question;
+    final failed = 'throw new RuntimeException("$message");';
+    if (rt.isDartCoreInt) return;
+    if (rt.isDartCoreBool || rt.element is EnumElement) {
+      if (nullable && rt.element is EnumElement) {
+        ctx.javaFile.writeln('    if (id == -2) return null;');
+      }
+      ctx.javaFile.writeln('    if (id < 0) $failed');
+    } else if (nullable) {
+      ctx.javaFile
+        ..writeln('    if (id == 0) return null;')
+        ..writeln('    if (id < 0) $failed');
+    } else {
+      ctx.javaFile.writeln('    if (id <= 0) $failed');
+    }
+  }
+
+  /// The Dart expression that sends `w`, the result of a static or instance
+  /// method, to C. A nullable enum sends `nullValue` for null: index 0 is its
+  /// first constant, so [writeJavaInstanceBody] could not tell them apart.
+  String dartReturnValue(DartType ret) {
+    if (ret.element is EnumElement && ret.nullabilitySuffix == NullabilitySuffix.question) {
+      return '(w != null) ? w.index : nullValue';
+    }
+    return Params.paramValueDtoC(types, paramElement('w', ret));
+  }
+
   void writeJavaInstanceBody(String factoryName, Params jParams, FunctionTypedElement node) {
     final retType = types.type4FFMRet(node.returnType);
     if (node.returnType is VoidType) {
@@ -746,8 +785,7 @@ class WidgetGen implements AGen {
       ctx.javaFile.writeln('    var id = factories.$factoryName(${jParams.names});'); // java-11 split: int handle
     }
     if (retType == 'int') {
-      ctx.javaFile
-        .writeln('    if (id <= 0) throw new RuntimeException("Failed to created widget ${node.returnType}");');
+      writeJavaReturnCheck(node.returnType, 'Failed to created widget ${node.returnType}');
     }
     if (node.returnType is! VoidType) {
       // java-11 split: String-returning factories already yield a Java String (id); skip getString.
@@ -757,6 +795,11 @@ class WidgetGen implements AGen {
   }
 
 
+
+  /// Names of the instance getters the emitted Java class has, its own and
+  /// inherited. None here; the shapes that write field accessors
+  /// (ImmutableGen, SubclassGen) answer with the fields they write them for.
+  Set<String> javaGetterNames() => const {};
 
   bool isPrivateConst(FieldElement fld) {
     var initializer = fld.constantInitializer;
@@ -768,7 +811,27 @@ class WidgetGen implements AGen {
     return false;
   }
 
+  /// The type a const's Java helper returns: the declared one, unless the
+  /// initializer builds a class that only `implements` it. Java has no such
+  /// relation between the two emitted classes, so the helper returns what its
+  /// body builds: `static const Color _kDefaultTextColor =
+  /// CupertinoDynamicColor.withBrightness(...)` (CupertinoMenuItem) returns a
+  /// CupertinoDynamicColor, which is not a Color in Java.
+  DartType constJavaType(FieldElement fld) {
+    final declared = fld.type;
+    final built = fld.constantInitializer?.staticType;
+    if (declared is! InterfaceType || built is! InterfaceType) return declared;
+    for (InterfaceType? s = built; s != null; s = s.element.supertype) {
+      if (s.element == declared.element) return declared;
+    }
+    // Only a class that implements the declared one stands in for it: a const
+    // initialised with `null` (type Null) keeps its declared type.
+    final implementsDeclared = built.element.allSupertypes.any((s) => s.element == declared.element);
+    return implementsDeclared ? built : declared;
+  }
+
   void writeConst(FieldElement fld, int constId) {
+    final javaType = constJavaType(fld);
     String factory = _escape4D(fld.name!);
     var initializer = fld.constantInitializer;
     // Dart `int` is unbounded but Java `int` is 32-bit; large numeric consts
@@ -808,7 +871,7 @@ class WidgetGen implements AGen {
     if (initializer is InstanceCreationExpression && !isPrivateConst(fld)) {
       var body = dartExptrToJava(initializer as Expression);
       if (body.contains(_unresolvable)) return;
-      ctx.javaFile.writeln('  ${fld.isPublic ? 'public' : 'private'} static ${fld.type} $factory() {');
+      ctx.javaFile.writeln('  ${fld.isPublic ? 'public' : 'private'} static $javaType $factory() {');
       ctx.javaFile.writeln('    return $body;');
       ctx.javaFile.writeln('  }');
       return;
@@ -816,14 +879,14 @@ class WidgetGen implements AGen {
     if (initializer != null && initializer is! InstanceCreationExpression && initializer is! ListLiteral) {
       var body = dartExptrToJava(initializer);
       if (body.contains(_unresolvable)) return;
-      ctx.javaFile.writeln('  ${fld.isPublic ? 'public' : 'private'} static ${fld.type} $factory() {');
+      ctx.javaFile.writeln('  ${fld.isPublic ? 'public' : 'private'} static $javaType $factory() {');
       ctx.javaFile.writeln('    return $body;');
       ctx.javaFile.writeln('  }');
       return;
     }
 
     ctx.javaFile
-        .writeln('  ${fld.isPublic ? 'public' : 'private'} static ${fld.type} $factory() {');
+        .writeln('  ${fld.isPublic ? 'public' : 'private'} static $javaType $factory() {');
     if (initializer is InstanceCreationExpression) {
       // isPrivateConst must be true here (non-private was handled above)
       String factoryName = '$widgetField${fld.name!.firstUpper()}';
@@ -859,24 +922,27 @@ class WidgetGen implements AGen {
   String dartExptrToJava(Expression e) {
     if (e is InstanceCreationExpression) {
       var nodeList = e.argumentList.arguments;
-      // The emitted static factory's @Builder.Parameter slots are the leading
-      // required params in constructor-declaration order (see Params.mandatory
-      // in params.dart, `takeWhile((p) => p.isRequired)`). Both required
-      // positional and required-named args land there and must be forwarded
-      // positionally; only optional named args become builder chain calls.
-      var requiredPositional = nodeList
-          .where((a) => a.correspondingParameter?.isRequiredPositional == true)
+      // The emitted static factory takes positionally only the leading run of
+      // required params, in declaration order (Params.positionalNames). A
+      // required param declared after an optional one is a builder setter,
+      // like every other named arg.
+      final ctor = e.constructorName.element;
+      final positional =
+          ctor == null ? const <String>[] : Params.positionalNames(types, ctor.formalParameters);
+      int slot(dynamic a) => positional.indexOf(a.correspondingParameter?.name ?? '');
+      // A positional argument the factory has no slot for (its param is
+      // unsupported or has a private default) cannot be written as a setter
+      // either: leaving it out would build a different value from the Dart
+      // constant, so the constant is not emitted.
+      if (nodeList.any((a) => a is! NamedArgument && slot(a) < 0)) return _unresolvable;
+      final leading = nodeList.where((a) => slot(a) >= 0).toList()
+        ..sort((a, b) => slot(a).compareTo(slot(b)));
+      var requiredArgs = leading
           .map((a) => dartExptrToJava(a.argumentExpression.unParenthesized))
-          .toList();
-      var requiredNamed = nodeList
-          .whereType<NamedArgument>()
-          .where((a) => a.correspondingParameter?.isRequiredNamed == true)
-          .map((a) => dartExptrToJava(a.argumentExpression.unParenthesized))
-          .toList();
-      var requiredArgs = [...requiredPositional, ...requiredNamed].join(', ');
+          .join(', ');
       var otherArgs = nodeList
           .whereType<NamedArgument>()
-          .where((a) => a.correspondingParameter?.isRequiredNamed != true)
+          .where((a) => slot(a) < 0)
           .map((a) => '.${a.name.lexeme}(${dartExptrToJava(a.argumentExpression)})')
           .join('');
 

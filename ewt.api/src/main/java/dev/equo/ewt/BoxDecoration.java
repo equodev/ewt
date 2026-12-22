@@ -28,7 +28,8 @@ public class BoxDecoration extends Decoration implements BoxDecorationI {
     int id = factories.boxDecorationLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget BoxDecoration");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget BoxDecoration");
     return new BoxDecoration(id);
   }
   public Color color() {

@@ -11,7 +11,7 @@ public class NavigationDrawerThemeData extends NativeObj.Base implements Navigat
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static NavigationDrawerThemeData navigationDrawerThemeDataNavigationDrawerThemeData(OptionalDouble tileHeight, Optional<ColorI> backgroundColor, OptionalDouble elevation, Optional<ColorI> shadowColor, Optional<ColorI> surfaceTintColor, Optional<ColorI> indicatorColor, Optional<ShapeBorderI> indicatorShape, Optional<TextStyleI> labelTextStyle, Optional<IconThemeDataI> iconTheme) {
+  static NavigationDrawerThemeData navigationDrawerThemeDataNavigationDrawerThemeData(OptionalDouble tileHeight, Optional<ColorI> backgroundColor, OptionalDouble elevation, Optional<ColorI> shadowColor, Optional<ColorI> surfaceTintColor, Optional<ColorI> indicatorColor, Optional<ShapeBorderI> indicatorShape, Optional<SizeI> indicatorSize, Optional<TextStyleI> labelTextStyle, Optional<IconThemeDataI> iconTheme) {
     int id = factories.navigationDrawerThemeDataNavigationDrawerThemeData(tileHeight,
       backgroundColor.map(ColorI::build),
       elevation,
@@ -19,6 +19,7 @@ public class NavigationDrawerThemeData extends NativeObj.Base implements Navigat
       surfaceTintColor.map(ColorI::build),
       indicatorColor.map(ColorI::build),
       indicatorShape.map(ShapeBorderI::build),
+      indicatorSize.map(SizeI::build),
       labelTextStyle.map(TextStyleI::build),
       iconTheme.map(IconThemeDataI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationDrawerThemeData");
@@ -31,7 +32,8 @@ public class NavigationDrawerThemeData extends NativeObj.Base implements Navigat
     int id = factories.navigationDrawerThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget NavigationDrawerThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget NavigationDrawerThemeData");
     return new NavigationDrawerThemeData(id);
   }
   public double tileHeight() {
@@ -77,6 +79,14 @@ public class NavigationDrawerThemeData extends NativeObj.Base implements Navigat
   public ShapeBorder indicatorShape() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationDrawerThemeDataIndicatorShape not supported on web");
     return factories.NavigationDrawerThemeData_readBack_indicatorShape(nativeStruct);
+  }
+  public Size indicatorSize() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      int __nid = __s.recordAccessor("navigationDrawerThemeDataIndicatorSize", this);
+      return new Size(__nid);
+    }
+    return factories.NavigationDrawerThemeData_readBack_indicatorSize(nativeStruct);
   }
   @Override
   public NavigationDrawerThemeData build() {

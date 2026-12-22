@@ -12,8 +12,8 @@ public final class UserAccountsDrawerHeaderVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("userAccountsDrawerHeader_allSet", List.of(PropExpectation.notNull("decoration"), PropExpectation.notNull("margin"), PropExpectation.notNull("currentAccountPicture"), PropExpectation.notNull("accountName"), PropExpectation.notNull("accountEmail"), PropExpectation.notNull("arrowColor"))),
-          Map.entry("userAccountsDrawerHeader_boundary", List.of(PropExpectation.notNull("decoration"), PropExpectation.notNull("margin"), PropExpectation.notNull("currentAccountPicture"), PropExpectation.notNull("accountName"), PropExpectation.notNull("accountEmail"), PropExpectation.notNull("arrowColor")))
+          Map.entry("userAccountsDrawerHeader_allSet", List.of(PropExpectation.notNull("decoration"), PropExpectation.notNull("margin"), PropExpectation.notNull("currentAccountPicture"), PropExpectation.notNull("currentAccountPictureSize"), PropExpectation.notNull("otherAccountsPicturesSize"), PropExpectation.notNull("accountName"), PropExpectation.notNull("accountEmail"), PropExpectation.notNull("arrowColor"))),
+          Map.entry("userAccountsDrawerHeader_boundary", List.of(PropExpectation.notNull("decoration"), PropExpectation.notNull("margin"), PropExpectation.notNull("currentAccountPicture"), PropExpectation.notNull("currentAccountPictureSize"), PropExpectation.notNull("otherAccountsPicturesSize"), PropExpectation.notNull("accountName"), PropExpectation.notNull("accountEmail"), PropExpectation.notNull("arrowColor")))
       );
 
   public static Widget userAccountsDrawerHeader_required() {
@@ -21,11 +21,11 @@ public final class UserAccountsDrawerHeaderVariants {
   }
 
   public static Widget userAccountsDrawerHeader_allSet() {
-    return UserAccountsDrawerHeader.userAccountsDrawerHeader().decoration(BoxDecoration.boxDecoration().build()).margin(EdgeInsets_all(8.0).build()).currentAccountPicture(SizedBox().width(1.0).height(1.0).build()).accountName(SizedBox().width(1.0).height(1.0).build()).accountEmail(SizedBox().width(1.0).height(1.0).build()).onDetailsPressed(() -> {}).arrowColor(Color(0xff0000ff).build()).build();
+    return UserAccountsDrawerHeader.userAccountsDrawerHeader().decoration(BoxDecoration.boxDecoration().build()).margin(EdgeInsets_all(8.0).build()).currentAccountPicture(SizedBox().width(1.0).height(1.0).build()).currentAccountPictureSize(Size(100.0, 100.0).build()).otherAccountsPicturesSize(Size(100.0, 100.0).build()).accountName(SizedBox().width(1.0).height(1.0).build()).accountEmail(SizedBox().width(1.0).height(1.0).build()).onDetailsPressed(() -> {}).arrowColor(Color(0xff0000ff).build()).build();
   }
 
   public static Widget userAccountsDrawerHeader_boundary() {
-    return UserAccountsDrawerHeader.userAccountsDrawerHeader().decoration(BoxDecoration.boxDecoration().build()).margin(EdgeInsets_all(8.0).build()).currentAccountPicture(SizedBox().width(1.0).height(1.0).build()).accountName(SizedBox().width(1.0).height(1.0).build()).accountEmail(SizedBox().width(1.0).height(1.0).build()).onDetailsPressed(() -> {}).arrowColor(Color(0xff0000ff).build()).build();
+    return UserAccountsDrawerHeader.userAccountsDrawerHeader().decoration(BoxDecoration.boxDecoration().build()).margin(EdgeInsets_all(8.0).build()).currentAccountPicture(SizedBox().width(1.0).height(1.0).build()).currentAccountPictureSize(Size(100.0, 100.0).build()).otherAccountsPicturesSize(Size(100.0, 100.0).build()).accountName(SizedBox().width(1.0).height(1.0).build()).accountEmail(SizedBox().width(1.0).height(1.0).build()).onDetailsPressed(() -> {}).arrowColor(Color(0xff0000ff).build()).build();
   }
 
   public static Widget userAccountsDrawerHeader_callbackWired() {

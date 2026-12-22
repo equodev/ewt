@@ -22,12 +22,13 @@ public class Directionality extends InheritedWidget implements DirectionalityI {
   }
   public static TextDirection of(BuildContextI context) {
     var id = factories.directionalityOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget TextDirection");
+    if (id < 0) throw new RuntimeException("Failed to created widget TextDirection");
     return TextDirection.values()[id];
   }
   public static TextDirection maybeOf(BuildContextI context) {
     var id = factories.directionalityMaybeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget TextDirection?");
+    if (id == -2) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget TextDirection?");
     return TextDirection.values()[id];
   }
   public TextDirection textDirection() {

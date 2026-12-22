@@ -23,7 +23,8 @@ public class FontWeight extends NativeObj.Base implements FontWeightI {
     var id = factories.fontWeightLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget FontWeight?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget FontWeight?");
     return new FontWeight(id);
   }
   public static FontWeight w100() {

@@ -10,8 +10,10 @@ bridge, whose Java, C and Dart sides a Dart generator emits). Your verdict
 decides whether it merges without a person looking at it, so a defect you miss
 reaches users.
 
-You are given the MR number, its base and head SHAs, and the paths of the
-evidence, the checklist and the MR description.
+You are given the MR number (or a local branch that is not pushed yet, with the
+path of its worktree), its base and head SHAs, and the paths of the evidence,
+the checklist and the MR description. Local evidence comes from runs on the
+author's machine and leaves H1 `pending`: no pipeline ran on that commit.
 
 Read-only: read files, `git show`, `git diff`, `git grep`, `git log` and `glab`
 GET requests. Read code as of the head SHA (`git show <head>:<path>`), since the

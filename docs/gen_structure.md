@@ -460,6 +460,261 @@ in `FunctionHandler`.
 matches the widest signature in the stable Flutter API (`Hero.flightShuttleBuilder`,
 5 args) — but note this shape is not extensible today.
 
+### `ConstraintsTransformBox`
+
+Issue #100.
+
+**Why:** required `constraintsTransform: BoxConstraints Function(BoxConstraints)`.
+The C emitter writes the callback typedef with the value class as its return
+type (`typedef BoxConstraintsObjSt (*BoxConstraintsTransformFFI)(DartObj constraints);`)
+in `typedefs.h`, which is included before `objects.h` declares the struct, so
+ffigen rejects the header and every later struct field of that type with it.
+
+**To enable:** a callback that returns a value class has to cross as a
+`DartObj` handle (as `Widget`-returning callbacks do) and be rebuilt on the
+Dart side, in `FunctionHandler` for both transports.
+
+### `AnnotatedRegion`
+
+Issue #105.
+
+**Why:** required `T value` with an unbounded type parameter. The factory is
+emitted (`AnnotatedRegion(WidgetI child, NativeObj value)`), but there is no
+sample for `T`, so it gets no native variant and has never rendered. Same gap
+as the `Radio` family.
+
+**To enable:** a sample for a bare type parameter in `type_samples.dart`,
+chosen per widget (for `AnnotatedRegion`, a `SystemUiOverlayStyle`).
+
+### `CupertinoFullscreenDialogTransition`
+
+Issue #104.
+
+**Why:** required `Animation<double>` arguments. The factory is emitted and
+compiles, but the variants emitter has no sample for `Animation` (it needs a
+live `AnimationController`, which needs a vsync from a `SubAnimatedState`
+host), so the widget gets no native variant.
+
+**To enable:** a variants scaffold that owns an `AnimationController` and
+passes it as the sample. That one sample also gives the eleven transition
+widgets already in the index their first variant.
+
+### `CupertinoPageTransition`
+
+Issue #104.
+
+**Why / To enable:** same as `CupertinoFullscreenDialogTransition` above.
+
+### `CupertinoSheetTransition`
+
+Issue #104.
+
+**Why / To enable:** required `Animation<double>` arguments; same as
+`CupertinoFullscreenDialogTransition` above. Not yet run through the
+generator.
+
+### `DefaultTextStyleTransition`
+
+Issue #104.
+
+**Why / To enable:** required `Animation<TextStyle> style`; same as
+`CupertinoFullscreenDialogTransition` above. Not yet run through the
+generator.
+
+### `DualTransitionBuilder`
+
+Issue #104.
+
+**Why / To enable:** required `Animation<double> animation`; same as
+`CupertinoFullscreenDialogTransition` above. Not yet run through the
+generator.
+
+### `NavigationIndicator`
+
+Issue #104.
+
+**Why / To enable:** required `Animation<double> animation`; same as
+`CupertinoFullscreenDialogTransition` above. The factory is emitted and
+compiles.
+
+### `NotificationListener`
+
+Issue #107.
+
+**Why:** `NotificationListener<T extends Notification>` is emitted with its
+bound, but no `Notification.java` is: javac reports `cannot find symbol: class
+Notification`. The callback is emitted as `Function<NativeObj, Boolean>`, so
+Java could not read the notification either.
+
+**To enable:** emit the bound of a class type parameter as a dependency, with
+the concrete notifications (`ScrollNotification`, ...) readable from Java.
+
+### `ListenableBuilder`
+
+Issue #108.
+
+**Why:** generated as a dependency and compiles, but there is no sample for
+the required `Listenable listenable`, so it has no native variant.
+
+**To enable:** a `Listenable` sample; the scaffold of issue #104 (an owned
+`AnimationController`) provides one.
+
+### `LayoutId`
+
+Issue #108.
+
+**Why:** required `Object id` has no sample (same as `Hero.tag`), and the
+widget only mounts inside a `CustomMultiChildLayout`, which is not generated.
+
+**To enable:** an `Object` sample, `CustomMultiChildLayout` with a delegate
+shape, and a scaffold that wraps the variant in one.
+
+### `MediaQuery`
+
+Issue #108.
+
+**Why:** the default constructor needs `MediaQueryData`, which is not in the
+index, so only the three `remove*` factories are emitted, and those need a
+`BuildContext` sample. No native variant.
+
+**To enable:** `MediaQueryData` in the index (with its sample) and a scaffold
+that supplies a `BuildContext`.
+
+### `PlatformSelectableRegionContextMenu`
+
+**Why:** web only. On every other platform Flutter's implementation throws
+(`UnimplementedError` from `_DeferringMouseCursor.createSession`) as soon as it
+builds, so the native variant fails. Left out with the platform views.
+
+**To enable:** nothing to do in the generator; it would need a web-only
+variant suite.
+
+### `RadioGroup`
+
+Issue #115.
+
+**Why:** it generates, compiles and renders (the variant mismatch of #112 is
+fixed), but it cannot work: `groupValue` is a type-parameter value and reaches
+Flutter as the raw FFI pointer, so Dart infers `RadioGroup<Pointer<DartObj>>`,
+no `Radio` built from Java finds the group, and `onChanged` never fires.
+
+**To enable:** #115 (decode type-parameter values on both `RadioGroup` and
+`Radio`), with a test that taps a radio under a group.
+
+### `ValueListenableBuilder`
+
+Issue #113.
+
+**Why:** `valueListenable` is required and Java cannot make a
+`ValueListenable`: no native variant
+(`no sample for required ValueListenable<T> valueListenable`).
+
+**To enable:** the `ValueNotifier` shape (controller-or-state), with its sample.
+
+### `WidgetToRenderBoxAdapter`
+
+Issue #113.
+
+**Why:** its only param is a `RenderBox`, which Java cannot build: no native
+variant.
+
+**To enable:** render objects exposed to Java. Nothing smaller helps.
+
+### `RootWidget`
+
+Issue #114.
+
+**Why:** it is the root of a multi-view app (`runWidget`), not a widget of the
+tree EWT mounts: every variant fails with `has no RenderObject size`.
+
+**To enable:** a `FlutterView` in Java (no public constructor today) and a
+multi-view entry point.
+
+### `ViewCollection`
+
+Issue #114. Same gap as `RootWidget`: it holds `View`s at the root of a
+multi-view app, and does not render inside a tree.
+
+### `ViewAnchor`
+
+Issue #114.
+
+**Why:** it renders with only a `child`, but its `view` param needs a `View`,
+which needs a `FlutterView`: the `allSet` and `boundary` variants fail with
+`has no RenderObject size`.
+
+**To enable:** the same as `RootWidget`.
+
+### `AnimatedModalBarrier`
+
+Issue #104.
+
+**Why:** `color` is a required `Animation<Color?>`, and there is no sample for
+an `Animation`: no native variant.
+
+**To enable:** the `Animation` sample of #104 (a stopped animation whose value
+Java can set).
+
+### `WillPopScope`
+
+Issue #118.
+
+**Why:** `onWillPop` returns a `Future<bool>`, and Java cannot build a
+completed `Future` (`Future.java` has only `then`): returning null crashes the
+upcall, any other Future fails the Dart cast. The widget renders, but its only
+functional param is unusable. `PopScope` covers the use.
+
+**To enable:** a Java-constructible `Future.value(T)` and a null check on the
+upcall's return; the same fixes `BackButtonListener` and `Form.onWillPop`.
+
+### `Localizations`
+
+Issue #121.
+
+**Why:** the default constructor needs `Locale` (not in the index) and a
+`List<LocalizationsDelegate>`, which Java cannot build: Flutter's public
+delegates are static fields whose values are private classes. Only
+`Localizations.override(context)` is emitted, and it gets no native variant
+because the variants have no `BuildContext` sample; with `locale` and
+`delegates` dropped it would also change nothing.
+
+**To enable:** `w.Locale? locale;`, the default delegates as Java statics, and
+a variant scaffold that hands the widget a context (or the default constructor
+once the first two exist).
+
+### `HtmlElementView`
+
+Issue #123. The same holds for `Texture`, `AndroidView`, `AppKitView` and
+`UiKitView` (sections below).
+
+**Why:** a platform view shows content the host creates outside Flutter: a DOM
+element registered with `platformViewRegistry` (web), a native view registered
+by a platform plugin (Android, iOS, macOS), or an external texture registered
+with the engine's texture registry (`textureId`). Java has no way to register
+any of them, so the factory would compile and show nothing. Their params also
+need a `MessageCodec` (`creationParamsCodec`) and gesture recognizer factories
+(`gestureRecognizers`), which Java cannot build.
+
+**To enable:** an API on the native side of the embedder (and on the web host)
+that registers a platform view factory or an external texture from Java and
+returns its id; then the index lines.
+
+### `Texture`
+
+Issue #123: see `HtmlElementView`.
+
+### `AndroidView`
+
+Issue #123: see `HtmlElementView`.
+
+### `AppKitView`
+
+Issue #123: see `HtmlElementView`.
+
+### `UiKitView`
+
+Issue #123: see `HtmlElementView`.
+
 ---
 
 ## 5. When to regenerate

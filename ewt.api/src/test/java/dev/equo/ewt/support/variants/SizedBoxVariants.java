@@ -65,11 +65,11 @@ public final class SizedBoxVariants {
   }
 
   public static Widget fromSize_allSet() {
-    return SizedBox.fromSize().child(SizedBox().width(1.0).height(1.0).build()).build();
+    return SizedBox.fromSize().child(SizedBox().width(1.0).height(1.0).build()).size(Size(100.0, 100.0).build()).build();
   }
 
   public static Widget fromSize_boundary() {
-    return SizedBox.fromSize().child(SizedBox().width(1.0).height(1.0).build()).build();
+    return SizedBox.fromSize().child(SizedBox().width(1.0).height(1.0).build()).size(Size(100.0, 100.0).build()).build();
   }
 
   public static Widget square_required() {

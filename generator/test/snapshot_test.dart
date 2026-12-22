@@ -27,6 +27,9 @@ const _monolithicSnapshots = <_SnapshotFile>[
   _SnapshotFile('../widgets/lib/factories_gen.dart', 'factories_gen.dart'),
   _SnapshotFile('../widgets/lib/subwidgets.dart', 'subwidgets_widgets.dart'),
   _SnapshotFile('./lib/subwidgets.dart', 'subwidgets_generator.dart'),
+  // Not emitted code: the params that lose their Flutter default when unset
+  // (lib/report/default_parity.dart). Frozen so a change cannot add one unseen.
+  _SnapshotFile('./build/default_parity.txt', 'default_parity.txt'),
 ];
 
 // Paths relative to the project root (generator/..).

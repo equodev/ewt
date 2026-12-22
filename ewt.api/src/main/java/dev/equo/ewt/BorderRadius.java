@@ -64,7 +64,8 @@ public class BorderRadius extends BorderRadiusGeometry implements BorderRadiusI 
     int id = factories.borderRadiusLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget BorderRadius");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget BorderRadius");
     return new BorderRadius(id);
   }
   public Radius topLeft() {

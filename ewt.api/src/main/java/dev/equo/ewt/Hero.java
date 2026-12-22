@@ -11,9 +11,10 @@ public class Hero extends StatefulWidget implements HeroI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static Hero heroHero(@Builder.Parameter NativeObj.I tag, Optional<PentaFunction<BuildContext, Animation, HeroFlightDirection, BuildContext, BuildContext, Widget>> flightShuttleBuilder, Optional<Boolean> transitionOnUserGestures, Optional<CurveI> curve, Optional<CurveI> reverseCurve, WidgetI child) {
+  static Hero heroHero(@Builder.Parameter NativeObj.I tag, Optional<PentaFunction<BuildContext, Animation, HeroFlightDirection, BuildContext, BuildContext, Widget>> flightShuttleBuilder, Optional<TriFunction<BuildContext, Size, Widget, Widget>> placeholderBuilder, Optional<Boolean> transitionOnUserGestures, Optional<CurveI> curve, Optional<CurveI> reverseCurve, WidgetI child) {
     int id = factories.heroHero(tag.build(),
       flightShuttleBuilder,
+      placeholderBuilder,
       transitionOnUserGestures,
       curve.map(CurveI::build),
       reverseCurve.map(CurveI::build),

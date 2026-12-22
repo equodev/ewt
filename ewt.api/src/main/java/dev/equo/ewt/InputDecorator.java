@@ -28,7 +28,8 @@ public class InputDecorator extends StatefulWidget implements InputDecoratorI {
   }
   public static RenderBox containerOf(BuildContextI context) {
     var id = factories.inputDecoratorContainerOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget RenderBox?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget RenderBox?");
     return new RenderBox(id) {};
   }
   public InputDecoration decoration() {

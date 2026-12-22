@@ -1,0 +1,175 @@
+// One group per generator fix, each on the Flutter class that showed the
+// defect. The snapshot test only proves that today's output did not move; these
+// say what the output has to be.
+
+import 'package:analyzer/dart/element/element.dart';
+import 'package:analyzer/dart/element/type.dart';
+import 'package:analyzer/src/generated/utilities_dart.dart' show ParameterKind;
+import 'package:generator/gen.dart';
+import 'package:generator/types.dart';
+import 'package:test/test.dart';
+
+import '../bin/generator.dart' show widgetsToGenerate;
+
+Future<void> main() async {
+  late Types types;
+  late List<ClassElement> widgets;
+
+  ClassElement cls(String name) => widgets.firstWhere((w) => w.name == name);
+  WidgetGen generated(String name) => types.getGen(cls(name)) as WidgetGen..gen();
+  String dartFactory(String name, String function) {
+    final all = generated(name).genDartFactories();
+    final start = all.indexOf(' $function(');
+    return all.substring(start, all.indexOf('\n}', start));
+  }
+
+  setUpAll(() async {
+    final (classes, _) = await widgetsToGenerate('test/fixtures/index_generator_fixes.dart');
+    widgets = classes.toList();
+    types = Types(widgets);
+  });
+
+  group('positional params of a factory (#102, #112)', () {
+    test('the leading required params are positional', () {
+      expect(
+          Params.positionalNames(types, cls('TextSelectionToolbar').unnamedConstructor!.formalParameters),
+          ['anchorAbove', 'anchorBelow']);
+    });
+
+    test('a required param after an optional one is not', () {
+      // RadioGroup({super.key, this.groupValue, required this.onChanged, required this.child})
+      expect(Params.positionalNames(types, cls('RadioGroup').unnamedConstructor!.formalParameters), isEmpty);
+      // CupertinoDynamicColor.withBrightness({String? debugLabel, required color, required darkColor})
+      final withBrightness =
+          cls('CupertinoDynamicColor').constructors.firstWhere((c) => c.name == 'withBrightness');
+      expect(Params.positionalNames(types, withBrightness.formalParameters), isEmpty);
+    });
+
+    test('an inlined constant passes such params as setters', () {
+      final java = generated('CupertinoMenuDivider').genJavaClass();
+      expect(java, contains('CupertinoDynamicColor.withBrightness().color('));
+      expect(java, contains(').darkColor('));
+    });
+  });
+
+  group('an unset callback whose default is private (#103)', () {
+    test('is left out of the call when its return type cannot be null', () {
+      final dart = dartFactory('TextSelectionToolbar', 'textSelectionToolbarTextSelectionToolbar');
+      expect(dart, contains('final w = toolbarBuilder == ffi.nullptr'));
+      // One call without the argument, one with it.
+      expect('anchorAbove: '.allMatches(dart).length, 2);
+      expect('toolbarBuilder: '.allMatches(dart).length, 1);
+      expect(dart, isNot(contains('=> null')));
+    });
+
+    test('is left out too when it may return null, so Flutter builds its own', () {
+      final dart = dartFactory('Scaffold', 'scaffoldScaffold');
+      expect(dart, contains('bottomSheetScrimBuilder == ffi.nullptr'));
+      expect('bottomSheetScrimBuilder: '.allMatches(dart).length, 1);
+    });
+  });
+
+  group('a no-argument factory that shares its name with a getter (#101)', () {
+    test('is named create<Name>, and the getter keeps the Flutter name', () {
+      // Offstage({super.key, this.offstage = true, super.child})
+      final java = generated('Offstage').genJavaClass();
+      expect(java, contains('public static OffstageOffstageBuilder createOffstage() {'));
+      expect(java, contains('public boolean offstage() {'));
+      expect(java, isNot(contains('OffstageOffstageBuilder offstage()')));
+    });
+
+    test('keeps its name when the Java class has no such getter', () {
+      // SizedBox has no `sizedBox` member.
+      expect(generated('SizedBox').genJavaClass(), contains('SizedBoxSizedBoxBuilder sizedBox() {'));
+      // LinearBorder.start() next to a Dart field `start` that gets no Java
+      // getter: a Dart member of that name is not enough to rename.
+      expect(generated('LinearBorder').genJavaClass(), contains('LinearBorderStartBuilder start() {'));
+      expect(inClassFactoryName({'width'}, 'sizedBox', takesArguments: false), 'sizedBox');
+    });
+
+    test('keeps its name when it takes arguments: the signatures differ', () {
+      expect(inClassFactoryName({'text'}, 'text', takesArguments: true), 'text');
+      expect(inClassFactoryName({'text'}, 'text', takesArguments: false), 'createText');
+    });
+  });
+
+  group('a const whose value only implements its declared type', () {
+    test('its helper returns the class it builds', () {
+      // static const Color _kDefaultTextColor = CupertinoDynamicColor.withBrightness(...);
+      // CupertinoDynamicColor implements Color in Dart; in Java it is no Color.
+      final java = generated('CupertinoMenuItem').genJavaClass();
+      expect(java, contains('static CupertinoDynamicColor _kDefaultTextColor() {'));
+      expect(java, isNot(contains('static Color _kDefaultTextColor() {')));
+    });
+
+    test('a const of its declared class keeps that type', () {
+      // static const CupertinoDynamicColor kDefaultColor = CupertinoDynamicColor.withBrightness(...);
+      expect(generated('CupertinoMenuDivider').genJavaClass(),
+          contains('public static CupertinoDynamicColor kDefaultColor() {'));
+      // static const int _kDefaultMaxLines = 2;
+      expect(generated('CupertinoMenuItem').genJavaClass(), contains('static int _kDefaultMaxLines() {'));
+    });
+  });
+
+  group('callbacks the variants sample (#117)', () {
+    DartType paramType(String widget, String param) => cls(widget)
+        .unnamedConstructor!
+        .formalParameters
+        .firstWhere((p) => p.name == param)
+        .type;
+
+    test('the generator rule decides: a builder that takes an Animation is supported', () {
+      // Widget Function(BuildContext, int, Animation<double>), once off the
+      // variants emitter's own allowlist.
+      expect(types.supportsQuietly(paramType('AnimatedList', 'itemBuilder')), isTrue);
+    });
+
+    test('asking records no warn line and queues no type', () {
+      final unsupported = Set.of(types.unsupportedTypes);
+      final required = Set.of(types.requiredTypes);
+      expect(types.supportsQuietly(paramType('AnimatedList', 'controller')), isFalse);
+      expect(types.supportsQuietly(paramType('AnimatedList', 'itemBuilder')), isTrue);
+      expect(types.unsupportedTypes, unsupported);
+      expect(types.requiredTypes, required);
+    });
+  });
+
+  group('a callback that returns a String Java may leave null', () {
+    // What the Java upcall hands back to Flutter for a callback's return value.
+    String returned(String widget, String param) {
+      final callback = cls(widget)
+          .unnamedConstructor!
+          .formalParameters
+          .firstWhere((p) => p.name == param)
+          .type as FunctionType;
+      return types.paramValue4FFM(
+          types, paramElement('jFnRet', callback.returnType, ParameterKind.REQUIRED));
+    }
+
+    test('returns a null pointer for null when the type is String?', () {
+      // FormFieldValidator<T>: String? Function(T?); null is the "valid" answer, and
+      // arena.allocateFrom(null) throws inside the upcall, which ends the JVM.
+      expect(returned('DropdownButtonFormField', 'validator'),
+          'jFnRet == null ? MemorySegment.NULL : arena.allocateFrom(jFnRet)');
+    });
+
+    test('passes a String that cannot be null as is', () {
+      // SemanticFormatterCallback: String Function(double)
+      expect(returned('Slider', 'semanticFormatterCallback'), 'arena.allocateFrom(jFnRet)');
+    });
+  });
+
+  group('enum constants (#116)', () {
+    test('a trailing private constant is not offered to Java', () {
+      final sensitivity = cls('SensitiveContent')
+          .unnamedConstructor!
+          .formalParameters
+          .firstWhere((p) => p.name == 'sensitivity')
+          .type
+          .element as EnumElement;
+      final java = EnumGen(types, sensitivity).genJavaClass();
+      expect(java, contains('autoSensitive, sensitive, notSensitive'));
+      expect(java, isNot(contains('_unknown')));
+    });
+  });
+}

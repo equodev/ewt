@@ -60,6 +60,7 @@ class ParamGroup {
 ///   * `a == null || b == null`             → at most one
 ///   * `!(a != null && b != null)`          → at most one
 ///   * `(a == null) != (b == null)`         → exactly one
+///   * `(a != null && b == null) || (a == null && b != null)` → exactly one
 ///   * `a == null || (b ?? c ?? …) == null` → `a` excludes the rest
 ///
 /// A condition joined with `&&` is read as one constraint per operand.
@@ -180,6 +181,26 @@ ParamGroup? _groupOf(Expression condition) {
     if (first != null && first.$2 && rest != null) {
       return ParamGroup([first.$1, ...rest],
           atLeastOne: false, atMostOne: false, firstExcludesRest: true);
+    }
+  }
+
+  // (a != null && b == null) || (a == null && b != null)
+  if (disjuncts.length == 2) {
+    final cases = [
+      for (final d in disjuncts) _operands(d, TokenType.AMPERSAND_AMPERSAND).map(_nullTest).toList()
+    ];
+    // The param a case gives: its only `!= null` test, next to one `== null`.
+    String? given(List<(String, bool)?> tests) {
+      if (tests.length != 2 || tests.any((t) => t == null)) return null;
+      final set = [for (final t in tests) if (!t!.$2) t.$1];
+      final unset = [for (final t in tests) if (t!.$2) t.$1];
+      return set.length == 1 && unset.length == 1 && set.single != unset.single ? set.single : null;
+    }
+
+    final a = given(cases[0]), b = given(cases[1]);
+    if (a != null && b != null && a != b) {
+      final names = {for (final c in cases) for (final t in c) t!.$1};
+      if (names.length == 2) return ParamGroup([a, b], atLeastOne: true, atMostOne: true);
     }
   }
 

@@ -262,14 +262,39 @@ public class EWT {
   public static BoxConstraintsBoxConstraintsBuilder BoxConstraints() {
     return BoxConstraintsBoxConstraintsBuilder.boxConstraintsBoxConstraints();
   }
+  public static BoxConstraintsTightBuilder BoxConstraints_tight(SizeI size) {
+    return BoxConstraintsTightBuilder.boxConstraintsTight(size);
+  }
   public static BoxConstraintsTightForBuilder BoxConstraints_tightFor() {
     return BoxConstraintsTightForBuilder.boxConstraintsTightFor();
   }
   public static BoxConstraintsTightForFiniteBuilder BoxConstraints_tightForFinite() {
     return BoxConstraintsTightForFiniteBuilder.boxConstraintsTightForFinite();
   }
+  public static BoxConstraintsLooseBuilder BoxConstraints_loose(SizeI size) {
+    return BoxConstraintsLooseBuilder.boxConstraintsLoose(size);
+  }
   public static BoxConstraintsExpandBuilder BoxConstraints_expand() {
     return BoxConstraintsExpandBuilder.boxConstraintsExpand();
+  }
+
+  public static SizeSizeBuilder Size(double width, double height) {
+    return SizeSizeBuilder.sizeSize(width, height);
+  }
+  public static SizeCopyBuilder Size_copy(SizeI source) {
+    return SizeCopyBuilder.sizeCopy(source);
+  }
+  public static SizeSquareBuilder Size_square(double dimension) {
+    return SizeSquareBuilder.sizeSquare(dimension);
+  }
+  public static SizeFromWidthBuilder Size_fromWidth(double width) {
+    return SizeFromWidthBuilder.sizeFromWidth(width);
+  }
+  public static SizeFromHeightBuilder Size_fromHeight(double height) {
+    return SizeFromHeightBuilder.sizeFromHeight(height);
+  }
+  public static SizeFromRadiusBuilder Size_fromRadius(double radius) {
+    return SizeFromRadiusBuilder.sizeFromRadius(radius);
   }
 
   public static ContainerContainerBuilder Container() {
@@ -840,6 +865,10 @@ public class EWT {
     return ListBodyListBodyBuilder.listBodyListBody();
   }
 
+  public static TitleTitleBuilder Title() {
+    return TitleTitleBuilder.titleTitle();
+  }
+
   public static GridPaperGridPaperBuilder GridPaper() {
     return GridPaperGridPaperBuilder.gridPaperGridPaper();
   }
@@ -1245,6 +1274,10 @@ public class EWT {
 
   public static BadgeThemeDataBadgeThemeDataBuilder BadgeThemeData() {
     return BadgeThemeDataBadgeThemeDataBuilder.badgeThemeDataBadgeThemeData();
+  }
+
+  public static MaterialBannerThemeDataMaterialBannerThemeDataBuilder MaterialBannerThemeData() {
+    return MaterialBannerThemeDataMaterialBannerThemeDataBuilder.materialBannerThemeDataMaterialBannerThemeData();
   }
 
   public static BottomAppBarThemeDataBottomAppBarThemeDataBuilder BottomAppBarThemeData() {
@@ -2004,6 +2037,10 @@ public class EWT {
     return OrientationBuilderOrientationBuilderBuilder.orientationBuilderOrientationBuilder(builder);
   }
 
+  public static PreferredSizePreferredSizeBuilder PreferredSize(SizeI preferredSize, WidgetI child) {
+    return PreferredSizePreferredSizeBuilder.preferredSizePreferredSize(preferredSize, child);
+  }
+
   public static IconThemeIconThemeBuilder IconTheme(IconThemeDataI data, WidgetI child) {
     return IconThemeIconThemeBuilder.iconThemeIconTheme(data, child);
   }
@@ -2297,6 +2334,10 @@ public class EWT {
     return DecoratedBoxTransitionDecoratedBoxTransitionBuilder.decoratedBoxTransitionDecoratedBoxTransition(decoration);
   }
 
+  public static RelativePositionedTransitionRelativePositionedTransitionBuilder RelativePositionedTransition(AnimationI rect, SizeI size, WidgetI child) {
+    return RelativePositionedTransitionRelativePositionedTransitionBuilder.relativePositionedTransitionRelativePositionedTransition(rect, size, child);
+  }
+
   public static DecoratedSliverDecoratedSliverBuilder DecoratedSliver(DecorationI decoration) {
     return DecoratedSliverDecoratedSliverBuilder.decoratedSliverDecoratedSliver(decoration);
   }
@@ -2416,6 +2457,10 @@ public class EWT {
     return DesktopTextSelectionToolbarButtonTextBuilder.desktopTextSelectionToolbarButtonText(context);
   }
 
+  public static TextSelectionToolbarTextSelectionToolbarBuilder TextSelectionToolbar(OffsetI anchorAbove, OffsetI anchorBelow) {
+    return TextSelectionToolbarTextSelectionToolbarBuilder.textSelectionToolbarTextSelectionToolbar(anchorAbove, anchorBelow);
+  }
+
   public static TextSelectionToolbarTextButtonTextSelectionToolbarTextButtonBuilder TextSelectionToolbarTextButton(WidgetI child, EdgeInsetsGeometryI padding) {
     return TextSelectionToolbarTextButtonTextSelectionToolbarTextButtonBuilder.textSelectionToolbarTextButtonTextSelectionToolbarTextButton(child, padding);
   }
@@ -2442,6 +2487,10 @@ public class EWT {
     return HeroControllerScopeNoneBuilder.heroControllerScopeNone(child);
   }
 
+  public static RawMagnifierRawMagnifierBuilder RawMagnifier() {
+    return RawMagnifierRawMagnifierBuilder.rawMagnifierRawMagnifier();
+  }
+
   public static RawScrollbarRawScrollbarBuilder RawScrollbar(WidgetI child) {
     return RawScrollbarRawScrollbarBuilder.rawScrollbarRawScrollbar(child);
   }
@@ -2456,6 +2505,10 @@ public class EWT {
 
   public static CupertinoTextFormFieldRowCupertinoTextFormFieldRowBuilder CupertinoTextFormFieldRow() {
     return CupertinoTextFormFieldRowCupertinoTextFormFieldRowBuilder.cupertinoTextFormFieldRowCupertinoTextFormFieldRow();
+  }
+
+  public static SizedOverflowBoxSizedOverflowBoxBuilder SizedOverflowBox(SizeI size) {
+    return SizedOverflowBoxSizedOverflowBoxBuilder.sizedOverflowBoxSizedOverflowBox(size);
   }
 
   public static CupertinoDynamicColorCupertinoDynamicColorBuilder CupertinoDynamicColor() {
@@ -2478,6 +2531,246 @@ public class EWT {
 
   public static NestedScrollViewNestedScrollViewBuilder NestedScrollView() {
     return NestedScrollViewNestedScrollViewBuilder.nestedScrollViewNestedScrollView();
+  }
+
+  public static AnimatedPhysicalModelAnimatedPhysicalModelBuilder AnimatedPhysicalModel(WidgetI child) {
+    return AnimatedPhysicalModelAnimatedPhysicalModelBuilder.animatedPhysicalModelAnimatedPhysicalModel(child);
+  }
+
+  public static CupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbarBuilder CupertinoDesktopTextSelectionToolbar(OffsetI anchor, List<WidgetI> children) {
+    return CupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbarBuilder.cupertinoDesktopTextSelectionToolbarCupertinoDesktopTextSelectionToolbar(anchor, children);
+  }
+
+  public static CupertinoFocusHaloWithRectBuilder CupertinoFocusHalo_withRect(WidgetI child) {
+    return CupertinoFocusHaloWithRectBuilder.cupertinoFocusHaloWithRect(child);
+  }
+  public static CupertinoFocusHaloWithRRectBuilder CupertinoFocusHalo_withRRect(WidgetI child, BorderRadiusGeometryI borderRadius) {
+    return CupertinoFocusHaloWithRRectBuilder.cupertinoFocusHaloWithRRect(child, borderRadius);
+  }
+  public static CupertinoFocusHaloWithRoundedSuperellipseBuilder CupertinoFocusHalo_withRoundedSuperellipse(WidgetI child, BorderRadiusGeometryI borderRadius) {
+    return CupertinoFocusHaloWithRoundedSuperellipseBuilder.cupertinoFocusHaloWithRoundedSuperellipse(child, borderRadius);
+  }
+
+  public static CupertinoLinearActivityIndicatorCupertinoLinearActivityIndicatorBuilder CupertinoLinearActivityIndicator(double progress) {
+    return CupertinoLinearActivityIndicatorCupertinoLinearActivityIndicatorBuilder.cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator(progress);
+  }
+
+  public static CupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColorBuilder CupertinoPageScaffoldBackgroundColor(WidgetI child, ColorI color) {
+    return CupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColorBuilder.cupertinoPageScaffoldBackgroundColorCupertinoPageScaffoldBackgroundColor(child, color);
+  }
+
+  public static CupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlayBuilder CupertinoPickerDefaultSelectionOverlay() {
+    return CupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlayBuilder.cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay();
+  }
+
+  public static CupertinoUserInterfaceLevelCupertinoUserInterfaceLevelBuilder CupertinoUserInterfaceLevel(CupertinoUserInterfaceLevelData data, WidgetI child) {
+    return CupertinoUserInterfaceLevelCupertinoUserInterfaceLevelBuilder.cupertinoUserInterfaceLevelCupertinoUserInterfaceLevel(data, child);
+  }
+
+  public static DisableWidgetInspectorScopeDisableWidgetInspectorScopeBuilder DisableWidgetInspectorScope(WidgetI child) {
+    return DisableWidgetInspectorScopeDisableWidgetInspectorScopeBuilder.disableWidgetInspectorScopeDisableWidgetInspectorScope(child);
+  }
+
+  public static DragBoundaryDragBoundaryBuilder DragBoundary(WidgetI child) {
+    return DragBoundaryDragBoundaryBuilder.dragBoundaryDragBoundary(child);
+  }
+
+  public static DropdownButtonHideUnderlineDropdownButtonHideUnderlineBuilder DropdownButtonHideUnderline(WidgetI child) {
+    return DropdownButtonHideUnderlineDropdownButtonHideUnderlineBuilder.dropdownButtonHideUnderlineDropdownButtonHideUnderline(child);
+  }
+
+  public static EnableWidgetInspectorScopeEnableWidgetInspectorScopeBuilder EnableWidgetInspectorScope(WidgetI child) {
+    return EnableWidgetInspectorScopeEnableWidgetInspectorScopeBuilder.enableWidgetInspectorScopeEnableWidgetInspectorScope(child);
+  }
+
+  public static FlexibleSpaceBarSettingsFlexibleSpaceBarSettingsBuilder FlexibleSpaceBarSettings(double toolbarOpacity, double minExtent, double maxExtent, double currentExtent, WidgetI child) {
+    return FlexibleSpaceBarSettingsFlexibleSpaceBarSettingsBuilder.flexibleSpaceBarSettingsFlexibleSpaceBarSettings(toolbarOpacity, minExtent, maxExtent, currentExtent, child);
+  }
+
+  public static DeviceOrientationBuilderDeviceOrientationBuilderBuilder DeviceOrientationBuilder(BiFunction<BuildContext, Orientation, Widget> builder) {
+    return DeviceOrientationBuilderDeviceOrientationBuilderBuilder.deviceOrientationBuilderDeviceOrientationBuilder(builder);
+  }
+
+  public static KeyedSubtreeKeyedSubtreeBuilder KeyedSubtree(WidgetI child) {
+    return KeyedSubtreeKeyedSubtreeBuilder.keyedSubtreeKeyedSubtree(child);
+  }
+  public static KeyedSubtreeWrapBuilder KeyedSubtree_wrap(WidgetI child, int childIndex) {
+    return KeyedSubtreeWrapBuilder.keyedSubtreeWrap(child, childIndex);
+  }
+
+  public static LicensePageLicensePageBuilder LicensePage() {
+    return LicensePageLicensePageBuilder.licensePageLicensePage();
+  }
+
+  public static <T extends NativeObj> LongPressDraggableLongPressDraggableBuilder<T> LongPressDraggable(WidgetI child, WidgetI feedback) {
+    return LongPressDraggableLongPressDraggableBuilder.longPressDraggableLongPressDraggable(child, feedback);
+  }
+
+  public static MenuAcceleratorCallbackBindingMenuAcceleratorCallbackBindingBuilder MenuAcceleratorCallbackBinding() {
+    return MenuAcceleratorCallbackBindingMenuAcceleratorCallbackBindingBuilder.menuAcceleratorCallbackBindingMenuAcceleratorCallbackBinding();
+  }
+
+  public static PerformanceOverlayPerformanceOverlayBuilder PerformanceOverlay() {
+    return PerformanceOverlayPerformanceOverlayBuilder.performanceOverlayPerformanceOverlay();
+  }
+  public static PerformanceOverlayAllEnabledBuilder PerformanceOverlay_allEnabled() {
+    return PerformanceOverlayAllEnabledBuilder.performanceOverlayAllEnabled();
+  }
+
+  public static <T extends NativeObj> PopScopePopScopeBuilder<T> PopScope(WidgetI child) {
+    return PopScopePopScopeBuilder.popScopePopScope(child);
+  }
+
+  public static SelectionContainerDisabledBuilder SelectionContainer_disabled(WidgetI child) {
+    return SelectionContainerDisabledBuilder.selectionContainerDisabled(child);
+  }
+
+  public static SensitiveContentSensitiveContentBuilder SensitiveContent(ContentSensitivity sensitivity, WidgetI child) {
+    return SensitiveContentSensitiveContentBuilder.sensitiveContentSensitiveContent(sensitivity, child);
+  }
+
+  public static ShortcutRegistrarShortcutRegistrarBuilder ShortcutRegistrar(WidgetI child) {
+    return ShortcutRegistrarShortcutRegistrarBuilder.shortcutRegistrarShortcutRegistrar(child);
+  }
+
+  public static StretchEffectStretchEffectBuilder StretchEffect() {
+    return StretchEffectStretchEffectBuilder.stretchEffectStretchEffect();
+  }
+
+  public static TooltipVisibilityTooltipVisibilityBuilder TooltipVisibility(boolean visible, WidgetI child) {
+    return TooltipVisibilityTooltipVisibilityBuilder.tooltipVisibilityTooltipVisibility(visible, child);
+  }
+
+  public static BackdropGroupBackdropGroupBuilder BackdropGroup(WidgetI child) {
+    return BackdropGroupBackdropGroupBuilder.backdropGroupBackdropGroup(child);
+  }
+
+  public static BottomNavigationBarBottomNavigationBarBuilder BottomNavigationBar(List<BottomNavigationBarItemI> items) {
+    return BottomNavigationBarBottomNavigationBarBuilder.bottomNavigationBarBottomNavigationBar(items);
+  }
+
+  public static ClipPathClipPathBuilder ClipPath() {
+    return ClipPathClipPathBuilder.clipPathClipPath();
+  }
+
+  public static CupertinoMagnifierCupertinoMagnifierBuilder CupertinoMagnifier() {
+    return CupertinoMagnifierCupertinoMagnifierBuilder.cupertinoMagnifierCupertinoMagnifier();
+  }
+
+  public static GlowingOverscrollIndicatorGlowingOverscrollIndicatorBuilder GlowingOverscrollIndicator() {
+    return GlowingOverscrollIndicatorGlowingOverscrollIndicatorBuilder.glowingOverscrollIndicatorGlowingOverscrollIndicator();
+  }
+
+  public static MagnifierMagnifierBuilder Magnifier() {
+    return MagnifierMagnifierBuilder.magnifierMagnifier();
+  }
+
+  public static MaterialBannerThemeMaterialBannerThemeBuilder MaterialBannerTheme() {
+    return MaterialBannerThemeMaterialBannerThemeBuilder.materialBannerThemeMaterialBannerTheme();
+  }
+
+  public static OverlayOverlayBuilder Overlay() {
+    return OverlayOverlayBuilder.overlayOverlay();
+  }
+
+  public static SliverClipRRectSliverClipRRectBuilder SliverClipRRect(WidgetI sliver) {
+    return SliverClipRRectSliverClipRRectBuilder.sliverClipRRectSliverClipRRect(sliver);
+  }
+
+  public static SliverClipRectSliverClipRectBuilder SliverClipRect(WidgetI sliver) {
+    return SliverClipRectSliverClipRectBuilder.sliverClipRectSliverClipRect(sliver);
+  }
+
+  public static TableRowInkWellTableRowInkWellBuilder TableRowInkWell() {
+    return TableRowInkWellTableRowInkWellBuilder.tableRowInkWellTableRowInkWell();
+  }
+
+  public static UnmanagedRestorationScopeUnmanagedRestorationScopeBuilder UnmanagedRestorationScope(WidgetI child) {
+    return UnmanagedRestorationScopeUnmanagedRestorationScopeBuilder.unmanagedRestorationScopeUnmanagedRestorationScope(child);
+  }
+
+  public static CupertinoMenuDividerCupertinoMenuDividerBuilder CupertinoMenuDivider() {
+    return CupertinoMenuDividerCupertinoMenuDividerBuilder.cupertinoMenuDividerCupertinoMenuDivider();
+  }
+
+  public static CupertinoTextSelectionToolbarCupertinoTextSelectionToolbarBuilder CupertinoTextSelectionToolbar(OffsetI anchorAbove, OffsetI anchorBelow, List<WidgetI> children) {
+    return CupertinoTextSelectionToolbarCupertinoTextSelectionToolbarBuilder.cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(anchorAbove, anchorBelow, children);
+  }
+
+  public static OffstageOffstageBuilder Offstage() {
+    return OffstageOffstageBuilder.offstageOffstage();
+  }
+
+  public static CupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButtonBuilder CupertinoTextSelectionToolbarButton() {
+    return CupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButtonBuilder.cupertinoTextSelectionToolbarButtonCupertinoTextSelectionToolbarButton();
+  }
+  public static CupertinoTextSelectionToolbarButtonTextBuilder CupertinoTextSelectionToolbarButton_text() {
+    return CupertinoTextSelectionToolbarButtonTextBuilder.cupertinoTextSelectionToolbarButtonText();
+  }
+
+  public static CupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButtonBuilder CupertinoDesktopTextSelectionToolbarButton() {
+    return CupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButtonBuilder.cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton();
+  }
+  public static CupertinoDesktopTextSelectionToolbarButtonTextBuilder CupertinoDesktopTextSelectionToolbarButton_text() {
+    return CupertinoDesktopTextSelectionToolbarButtonTextBuilder.cupertinoDesktopTextSelectionToolbarButtonText();
+  }
+
+  public static CupertinoMenuItemCupertinoMenuItemBuilder CupertinoMenuItem(WidgetI child) {
+    return CupertinoMenuItemCupertinoMenuItemBuilder.cupertinoMenuItemCupertinoMenuItem(child);
+  }
+
+  public static CustomPaintCustomPaintBuilder CustomPaint() {
+    return CustomPaintCustomPaintBuilder.customPaintCustomPaint();
+  }
+
+  public static InputDecorationThemeInputDecorationThemeBuilder InputDecorationTheme() {
+    return InputDecorationThemeInputDecorationThemeBuilder.inputDecorationThemeInputDecorationTheme();
+  }
+
+  public static ListTileThemeListTileThemeBuilder ListTileTheme() {
+    return ListTileThemeListTileThemeBuilder.listTileThemeListTileTheme();
+  }
+
+  public static RawGestureDetectorRawGestureDetectorBuilder RawGestureDetector() {
+    return RawGestureDetectorRawGestureDetectorBuilder.rawGestureDetectorRawGestureDetector();
+  }
+
+  public static CupertinoMenuAnchorCupertinoMenuAnchorBuilder CupertinoMenuAnchor() {
+    return CupertinoMenuAnchorCupertinoMenuAnchorBuilder.cupertinoMenuAnchorCupertinoMenuAnchor();
+  }
+
+  public static <T extends NativeObj> DropdownButtonFormFieldDropdownButtonFormFieldBuilder<T> DropdownButtonFormField() {
+    return DropdownButtonFormFieldDropdownButtonFormFieldBuilder.dropdownButtonFormFieldDropdownButtonFormField();
+  }
+
+  public static SliverReorderableListSliverReorderableListBuilder SliverReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount) {
+    return SliverReorderableListSliverReorderableListBuilder.sliverReorderableListSliverReorderableList(itemBuilder, itemCount);
+  }
+
+  public static ReorderableListReorderableListBuilder ReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount) {
+    return ReorderableListReorderableListBuilder.reorderableListReorderableList(itemBuilder, itemCount);
+  }
+
+  public static ReorderableListViewReorderableListViewBuilder ReorderableListView(List<WidgetI> children) {
+    return ReorderableListViewReorderableListViewBuilder.reorderableListViewReorderableListView(children);
+  }
+  public static ReorderableListViewBuilderBuilder ReorderableListView_builder(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount) {
+    return ReorderableListViewBuilderBuilder.reorderableListViewBuilder(itemBuilder, itemCount);
+  }
+
+  public static AnimatedListAnimatedListBuilder AnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder) {
+    return AnimatedListAnimatedListBuilder.animatedListAnimatedList(itemBuilder);
+  }
+  public static AnimatedListSeparatedBuilder AnimatedList_separated(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, TriFunction<BuildContext, Integer, Animation, Widget> separatorBuilder, TriFunction<BuildContext, Integer, Animation, Widget> removedSeparatorBuilder) {
+    return AnimatedListSeparatedBuilder.animatedListSeparated(itemBuilder, separatorBuilder, removedSeparatorBuilder);
+  }
+
+  public static SliverAnimatedListSliverAnimatedListBuilder SliverAnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder) {
+    return SliverAnimatedListSliverAnimatedListBuilder.sliverAnimatedListSliverAnimatedList(itemBuilder);
+  }
+
+  public static RawTooltipRawTooltipBuilder RawTooltip() {
+    return RawTooltipRawTooltipBuilder.rawTooltipRawTooltip();
   }
 
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}

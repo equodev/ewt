@@ -6,16 +6,16 @@ Flutter 3.50.1
 
 | Library | Supported | Total | % |
 |---|---:|---:|---:|
-| Basic widgets | 184 | 297 | 61% |
-| Material | 157 | 189 | 83% |
-| Cupertino | 31 | 58 | 53% |
-| **Total** | **372** | **544** | **68%** |
+| Basic widgets | 213 | 297 | 71% |
+| Material | 172 | 189 | 91% |
+| Cupertino | 44 | 58 | 75% |
+| **Total** | **429** | **544** | **78%** |
 
 ## Basic widgets
 
 _package:flutter/widgets.dart — raw building blocks, no default styling_
 
-**184 of 297 supported**
+**213 of 297 supported**
 
 - [x] AbsorbPointer
 - [x] Align
@@ -26,8 +26,10 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] AnimatedCrossFade
 - [x] AnimatedDefaultTextStyle
 - [x] AnimatedFractionallySizedBox
+- [x] AnimatedList
 - [x] AnimatedOpacity
 - [x] AnimatedPadding
+- [x] AnimatedPhysicalModel
 - [x] AnimatedPositioned
 - [x] AnimatedPositionedDirectional
 - [x] AnimatedRotation
@@ -40,12 +42,14 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] AutomaticKeepAlive
 - [x] BackButtonListener
 - [x] BackdropFilter
+- [x] BackdropGroup
 - [x] Banner
 - [x] Baseline
 - [x] BlockSemantics
 - [x] Center
 - [x] CheckedModeBanner
 - [x] ClipOval
+- [x] ClipPath
 - [x] ClipRRect
 - [x] ClipRSuperellipse
 - [x] ClipRect
@@ -56,6 +60,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] CompositedTransformTarget
 - [x] ConstrainedBox
 - [x] Container
+- [x] CustomPaint
 - [x] CustomScrollView
 - [x] DecoratedBox
 - [x] DecoratedBoxTransition
@@ -64,11 +69,15 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] DefaultSelectionStyle
 - [x] DefaultTextHeightBehavior
 - [x] DefaultTextStyle
+- [x] DeviceOrientationBuilder
 - [x] Directionality
+- [x] DisableWidgetInspectorScope
 - [x] DisplayFeatureSubScreen
+- [x] DragBoundary
 - [x] DragTarget
 - [x] Draggable
 - [x] DraggableScrollableActuator
+- [x] EnableWidgetInspectorScope
 - [x] ErrorWidget
 - [x] ExcludeFocus
 - [x] ExcludeFocusTraversal
@@ -88,6 +97,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] FractionalTranslation
 - [x] FractionallySizedBox
 - [x] GestureDetector
+- [x] GlowingOverscrollIndicator
 - [x] GridPaper
 - [x] GridView
 - [x] Hero
@@ -106,12 +116,14 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] IntrinsicHeight
 - [x] IntrinsicWidth
 - [x] KeyboardListener
+- [x] KeyedSubtree
 - [x] LayoutBuilder
 - [x] LimitedBox
 - [x] ListBody
 - [x] ListView
 - [x] ListWheelScrollView
 - [x] Listener
+- [x] LongPressDraggable
 - [x] LookupBoundary
 - [x] MatrixTransition
 - [x] MergeSemantics
@@ -121,29 +133,36 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] Navigator
 - [x] NavigatorPopHandler
 - [x] NestedScrollView
+- [x] Offstage
 - [x] Opacity
 - [x] OrientationBuilder
 - [x] OverflowBar
 - [x] OverflowBox
+- [x] Overlay
 - [x] OverlayPortal
 - [x] Padding
 - [x] PageStorage
 - [x] PageView
+- [x] PerformanceOverlay
 - [x] PhysicalModel
 - [x] PinnedHeaderSliver
 - [x] Placeholder
+- [x] PopScope
 - [x] Positioned
 - [x] PositionedDirectional
 - [x] PositionedTransition
 - [x] PreferredSize
 - [x] PrimaryScrollController
+- [x] RawGestureDetector
 - [x] RawImage
 - [x] RawKeyboardListener
 - [x] RawMagnifier
 - [x] RawScrollbar
+- [x] RawTooltip
 - [x] RelativePositionedTransition
 - [x] ReorderableDelayedDragStartListener
 - [x] ReorderableDragStartListener
+- [x] ReorderableList
 - [x] RepaintBoundary
 - [x] RestorationScope
 - [x] RichText
@@ -154,8 +173,11 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] SafeArea
 - [x] ScaleTransition
 - [x] ScrollNotificationObserver
+- [x] SelectionContainer
 - [x] SelectionListener
 - [x] SemanticsDebugger
+- [x] SensitiveContent
+- [x] ShortcutRegistrar
 - [x] ShrinkWrappingViewport
 - [x] SingleChildScrollView
 - [x] SizeChangedLayoutNotifier
@@ -163,7 +185,10 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] SizedBox
 - [x] SizedOverflowBox
 - [x] SlideTransition
+- [x] SliverAnimatedList
 - [x] SliverAnimatedOpacity
+- [x] SliverClipRRect
+- [x] SliverClipRect
 - [x] SliverConstrainedCrossAxis
 - [x] SliverCrossAxisGroup
 - [x] SliverEnsureSemantics
@@ -180,6 +205,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] SliverOpacity
 - [x] SliverPadding
 - [x] SliverPrototypeExtentList
+- [x] SliverReorderableList
 - [x] SliverResizingHeader
 - [x] SliverSafeArea
 - [x] SliverSemantics
@@ -190,6 +216,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] Spacer
 - [x] Stack
 - [x] StatefulBuilder
+- [x] StretchEffect
 - [x] StretchingOverscrollIndicator
 - [x] TableCell
 - [x] TapRegion
@@ -197,8 +224,10 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] Text
 - [x] TextFieldTapRegion
 - [x] TickerMode
+- [x] Title
 - [x] Transform
 - [x] UnconstrainedBox
+- [x] UnmanagedRestorationScope
 - [x] Visibility
 - [x] Wrap
 - [ ] ActionListener
@@ -206,67 +235,48 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] AndroidView
 - [ ] AndroidViewSurface
 - [ ] AnimatedGrid
-- [ ] AnimatedList
 - [ ] AnimatedModalBarrier
-- [ ] AnimatedPhysicalModel
 - [ ] AnnotatedRegion
 - [ ] AppKitView
 - [ ] AutocompleteHighlightedOption
-- [ ] BackdropGroup
 - [ ] Builder
 - [ ] CallbackShortcuts
-- [ ] ClipPath
 - [ ] ConstraintsTransformBox
 - [ ] CustomMultiChildLayout
-- [ ] CustomPaint
 - [ ] CustomSingleChildLayout
 - [ ] DefaultTextEditingShortcuts
 - [ ] DefaultTextStyleTransition
-- [ ] DeviceOrientationBuilder
-- [ ] DisableWidgetInspectorScope
 - [ ] Dismissible
-- [ ] DragBoundary
 - [ ] DraggableScrollableSheet
 - [ ] DualTransitionBuilder
 - [ ] EditableText
-- [ ] EnableWidgetInspectorScope
 - [ ] Expansible
 - [ ] Flow
 - [ ] FocusTraversalOrder
 - [ ] FormField
 - [ ] FutureBuilder
-- [ ] GlowingOverscrollIndicator
 - [ ] HtmlElementView
 - [ ] KeepAlive
-- [ ] KeyedSubtree
 - [ ] LayoutId
 - [ ] ListWheelViewport
 - [ ] ListenableBuilder
 - [ ] Localizations
-- [ ] LongPressDraggable
 - [ ] MediaQuery
 - [ ] MetaData
 - [ ] NestedScrollViewViewport
 - [ ] NotificationListener
-- [ ] Offstage
-- [ ] Overlay
-- [ ] PerformanceOverlay
 - [ ] PhysicalShape
 - [ ] PlatformMenuBar
 - [ ] PlatformSelectableRegionContextMenu
 - [ ] PlatformViewLink
 - [ ] PlatformViewSurface
-- [ ] PopScope
 - [ ] RadioGroup
 - [ ] RawAutocomplete
-- [ ] RawGestureDetector
 - [ ] RawMenuAnchor
 - [ ] RawMenuAnchorGroup
 - [ ] RawRadio
-- [ ] RawTooltip
 - [ ] RawView
 - [ ] RenderObjectToWidgetAdapter
-- [ ] ReorderableList
 - [ ] RepeatingAnimationBuilder
 - [ ] RootWidget
 - [ ] Router
@@ -274,37 +284,27 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] Scrollable
 - [ ] SelectableRegion
 - [ ] SelectableRegionSelectionStatusScope
-- [ ] SelectionContainer
 - [ ] SelectionRegistrarScope
 - [ ] Semantics
-- [ ] SensitiveContent
 - [ ] ShaderMask
 - [ ] SharedAppData
-- [ ] ShortcutRegistrar
 - [ ] Shortcuts
 - [ ] SliverAnimatedGrid
-- [ ] SliverAnimatedList
-- [ ] SliverClipRRect
-- [ ] SliverClipRect
 - [ ] SliverCrossAxisExpanded
 - [ ] SliverLayoutBuilder
 - [ ] SliverOverlapAbsorber
 - [ ] SliverOverlapInjector
 - [ ] SliverPersistentHeader
-- [ ] SliverReorderableList
 - [ ] StreamBuilder
-- [ ] StretchEffect
 - [ ] SystemContextMenu
 - [ ] Table
 - [ ] TextSelectionGestureDetector
 - [ ] Texture
-- [ ] Title
 - [ ] TreeSliver
 - [ ] TweenAnimationBuilder
 - [ ] TwoDimensionalScrollable
 - [ ] UiKitView
 - [ ] UndoHistory
-- [ ] UnmanagedRestorationScope
 - [ ] ValueListenableBuilder
 - [ ] View
 - [ ] ViewAnchor
@@ -319,7 +319,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 
 _package:flutter/material.dart — Material Design components (Google)_
 
-**157 of 189 supported**
+**172 of 189 supported**
 
 - [x] AboutDialog
 - [x] AboutListTile
@@ -335,6 +335,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] BadgeTheme
 - [x] BottomAppBar
 - [x] BottomAppBarTheme
+- [x] BottomNavigationBar
 - [x] BottomNavigationBarTheme
 - [x] BottomSheet
 - [x] ButtonBar
@@ -375,6 +376,8 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] DrawerHeader
 - [x] DrawerTheme
 - [x] DropdownButton
+- [x] DropdownButtonFormField
+- [x] DropdownButtonHideUnderline
 - [x] DropdownMenuItem
 - [x] DropdownMenuTheme
 - [x] ElevatedButton
@@ -388,6 +391,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] FilledButton
 - [x] FilledButtonTheme
 - [x] FilterChip
+- [x] FlexibleSpaceBarSettings
 - [x] FloatingActionButton
 - [x] FloatingActionButtonTheme
 - [x] GridTile
@@ -395,16 +399,23 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] IconButton
 - [x] IconButtonTheme
 - [x] Ink
+- [x] InkResponse
 - [x] InkWell
 - [x] InputChip
 - [x] InputDatePickerFormField
+- [x] InputDecorationTheme
 - [x] InputDecorator
+- [x] LicensePage
 - [x] LinearProgressIndicator
 - [x] ListTile
+- [x] ListTileTheme
+- [x] Magnifier
 - [x] Material
 - [x] MaterialApp
 - [x] MaterialBanner
+- [x] MaterialBannerTheme
 - [x] MaterialButton
+- [x] MenuAcceleratorCallbackBinding
 - [x] MenuAnchor
 - [x] MenuBar
 - [x] MenuBarTheme
@@ -435,6 +446,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] RawMaterialButton
 - [x] RefreshIndicator
 - [x] RefreshProgressIndicator
+- [x] ReorderableListView
 - [x] Scaffold
 - [x] ScaffoldMessenger
 - [x] Scrollbar
@@ -464,10 +476,12 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] TabBarView
 - [x] TabPageSelector
 - [x] TabPageSelectorIndicator
+- [x] TableRowInkWell
 - [x] TextButton
 - [x] TextButtonTheme
 - [x] TextField
 - [x] TextSelectionTheme
+- [x] TextSelectionToolbar
 - [x] TextSelectionToolbarTextButton
 - [x] Theme
 - [x] TimePickerDialog
@@ -475,47 +489,33 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] ToggleButtonsTheme
 - [x] Tooltip
 - [x] TooltipTheme
+- [x] TooltipVisibility
 - [x] UserAccountsDrawerHeader
 - [x] VerticalDivider
 - [x] YearPicker
 - [ ] AdaptiveTextSelectionToolbar
 - [ ] AnimatedIcon
 - [ ] Autocomplete
-- [ ] BottomNavigationBar
 - [ ] ButtonBarTheme
-- [ ] DropdownButtonFormField
-- [ ] DropdownButtonHideUnderline
 - [ ] DropdownMenu
 - [ ] DropdownMenuFormField
 - [ ] FlexibleSpaceBar
-- [ ] FlexibleSpaceBarSettings
-- [ ] InkResponse
-- [ ] InputDecorationTheme
-- [ ] LicensePage
-- [ ] ListTileTheme
-- [ ] Magnifier
-- [ ] MaterialBannerTheme
-- [ ] MenuAcceleratorCallbackBinding
 - [ ] MenuAcceleratorLabel
 - [ ] NavigationIndicator
 - [ ] PaginatedDataTable
 - [ ] RangeSlider
-- [ ] ReorderableListView
 - [ ] ScrollbarTheme
 - [ ] SearchAnchor
 - [ ] SpellCheckSuggestionsToolbar
-- [ ] TableRowInkWell
 - [ ] TextFormField
 - [ ] TextMagnifier
-- [ ] TextSelectionToolbar
 - [ ] ToggleButtons
-- [ ] TooltipVisibility
 
 ## Cupertino
 
 _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 
-**31 of 58 supported**
+**44 of 58 supported**
 
 - [x] CupertinoActionSheet
 - [x] CupertinoActionSheetAction
@@ -526,17 +526,27 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoCheckbox
 - [x] CupertinoContextMenu
 - [x] CupertinoContextMenuAction
+- [x] CupertinoDesktopTextSelectionToolbar
+- [x] CupertinoDesktopTextSelectionToolbarButton
 - [x] CupertinoDialogAction
 - [x] CupertinoExpansionTile
+- [x] CupertinoFocusHalo
 - [x] CupertinoFormRow
 - [x] CupertinoFormSection
+- [x] CupertinoLinearActivityIndicator
 - [x] CupertinoListSection
 - [x] CupertinoListTile
 - [x] CupertinoListTileChevron
+- [x] CupertinoMagnifier
+- [x] CupertinoMenuAnchor
+- [x] CupertinoMenuDivider
+- [x] CupertinoMenuItem
 - [x] CupertinoNavigationBar
 - [x] CupertinoNavigationBarBackButton
 - [x] CupertinoPageScaffold
+- [x] CupertinoPageScaffoldBackgroundColor
 - [x] CupertinoPicker
+- [x] CupertinoPickerDefaultSelectionOverlay
 - [x] CupertinoRadio
 - [x] CupertinoSearchTextField
 - [x] CupertinoSlider
@@ -547,21 +557,14 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoTabView
 - [x] CupertinoTextField
 - [x] CupertinoTextFormFieldRow
+- [x] CupertinoTextSelectionToolbar
+- [x] CupertinoTextSelectionToolbarButton
 - [x] CupertinoTimerPicker
+- [x] CupertinoUserInterfaceLevel
 - [ ] CupertinoAdaptiveTextSelectionToolbar
 - [ ] CupertinoDatePicker
-- [ ] CupertinoDesktopTextSelectionToolbar
-- [ ] CupertinoDesktopTextSelectionToolbarButton
-- [ ] CupertinoFocusHalo
 - [ ] CupertinoFullscreenDialogTransition
-- [ ] CupertinoLinearActivityIndicator
-- [ ] CupertinoMagnifier
-- [ ] CupertinoMenuAnchor
-- [ ] CupertinoMenuDivider
-- [ ] CupertinoMenuItem
-- [ ] CupertinoPageScaffoldBackgroundColor
 - [ ] CupertinoPageTransition
-- [ ] CupertinoPickerDefaultSelectionOverlay
 - [ ] CupertinoPopupSurface
 - [ ] CupertinoScrollbar
 - [ ] CupertinoSegmentedControl
@@ -570,10 +573,7 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [ ] CupertinoSliverRefreshControl
 - [ ] CupertinoSpellCheckSuggestionsToolbar
 - [ ] CupertinoTextMagnifier
-- [ ] CupertinoTextSelectionToolbar
-- [ ] CupertinoTextSelectionToolbarButton
 - [ ] CupertinoTheme
-- [ ] CupertinoUserInterfaceLevel
 - [ ] InheritedCupertinoTheme
 
 ## Notes

@@ -33,7 +33,8 @@ public class Radius extends NativeObj.Base implements RadiusI {
     var id = factories.radiusLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget Radius?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget Radius?");
     return new Radius(id);
   }
   public static Radius zero() {

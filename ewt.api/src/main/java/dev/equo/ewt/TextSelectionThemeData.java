@@ -25,7 +25,8 @@ public class TextSelectionThemeData extends NativeObj.Base implements TextSelect
     int id = factories.textSelectionThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget TextSelectionThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget TextSelectionThemeData");
     return new TextSelectionThemeData(id);
   }
   public Color cursorColor() {

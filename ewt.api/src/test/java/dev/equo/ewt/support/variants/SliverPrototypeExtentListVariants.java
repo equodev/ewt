@@ -10,6 +10,18 @@ public final class SliverPrototypeExtentListVariants {
 
   private SliverPrototypeExtentListVariants() {}
 
+  public static Widget builder_required() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverPrototypeExtentList.builder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).build())).build();
+  }
+
+  public static Widget builder_allSet() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverPrototypeExtentList.builder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).itemCount(1).addAutomaticKeepAlives(true).addRepaintBoundaries(true).addSemanticIndexes(true).build())).build();
+  }
+
+  public static Widget builder_boundary() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverPrototypeExtentList.builder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).itemCount(1).addAutomaticKeepAlives(false).addRepaintBoundaries(false).addSemanticIndexes(false).build())).build();
+  }
+
   public static Widget list_required() {
     return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverPrototypeExtentList.list(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build()), SizedBox().width(1.0).height(1.0).build()).build())).build();
   }

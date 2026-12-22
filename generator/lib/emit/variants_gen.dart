@@ -88,6 +88,9 @@ const _notMountable = <String, String>{
 const _collapsingParams = <String, ({String value, bool isDefault})>{
   // An offstage sliver has zero geometry, and `offstage` defaults to true.
   'SliverOffstage.sliverOffstage.offstage': (value: 'true', isDefault: true),
+  // An animated sliver list starts with `initialItemCount` items, 0 by
+  // default, and no item has no extent.
+  'SliverAnimatedList.sliverAnimatedList.initialItemCount': (value: '0', isDefault: true),
 };
 
 /// Param names that state an extent of the widget itself: set to zero, the
@@ -100,6 +103,11 @@ final _extentParam = RegExp(r'^(width|height|size|extent|dimension)$|(Width|Heig
 // Key: `Widget.factory`. Every variant of that factory sets these.
 // ---------------------------------------------------------------------------
 const _runtimeRequiredParams = <String, Set<String>>{
+  // `required this.text` on a `String?` field: nullable in the signature, but
+  // with it null the button falls back to `buttonItem!`, which `.text` never
+  // sets.
+  'CupertinoTextSelectionToolbarButton.text': {'text'},
+  'CupertinoDesktopTextSelectionToolbarButton.text': {'text'},
   // _WidgetsAppState.build: with no home/routes/onGenerateRoute it takes the
   // builder-only path and dereferences `widget.builder!`.
   'CupertinoApp.cupertinoApp': {'home'},
@@ -134,7 +142,7 @@ const _nonWidgetClasses = {
   'DragDownDetailsMethods', 'DragStartDetailsMethods', 'DragUpdateDetailsMethods',
   'DragEndDetailsMethods', 'ScaleStartDetailsMethods', 'ScaleUpdateDetailsMethods',
   'ScaleEndDetailsMethods', 'ForcePressDetailsMethods', 'DraggableDetailsMethods',
-  'PointerEventMethods', 'OffsetMethods',
+  'PointerEventMethods', 'OffsetMethods', 'SizeMethods',
   // abstract type hierarchies that have no concrete factory
   'Curve', 'Animation', 'Animatable', 'Listenable',
   'InlineSpan',
@@ -215,8 +223,7 @@ const _sampleOverrides = <String, String?>{
   // ValueKey does not exist in EWT; Key params just get skipped
   'Key': null,
 
-  // Size, Rect, AssetImage, TextInputType, ImageProvider do not exist in EWT
-  'Size': null,
+  // Rect, AssetImage, TextInputType, ImageProvider do not exist in EWT
   'Rect': null,
   'AssetImage': null,
   'ImageProvider': null,
@@ -244,12 +251,48 @@ const _sampleOverrides = <String, String?>{
       'SizedBox().width(1.0).height(1.0).build()).build()',
 };
 
+const _keyedItemBuilder =
+    '(_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build()';
+
 // ---------------------------------------------------------------------------
 // Per-widget/param sample overrides, for params whose type-level sample is
 // invalid for that widget. Key format: `Widget.factory.param`. A null value
 // leaves the param unset.
 // ---------------------------------------------------------------------------
 const _sampleParamOverrides = <String, String?>{
+  // Both bars need at least two items to lay out.
+  'BottomNavigationBar.bottomNavigationBar.items': 'List.<BottomNavigationBarItemI>of('
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("a").build(), '
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("b").build())',
+  'CupertinoTabBar.cupertinoTabBar.items': 'List.<BottomNavigationBarItemI>of('
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("a").build(), '
+      'BottomNavigationBarItem.bottomNavigationBarItem(SizedBox().width(1.0).height(1.0).build()).label("b").build())',
+
+  // An overlay with no entries has no child to take its size from.
+  'Overlay.overlay.alwaysSizeToContent': 'false',
+
+  // A reorderable list reads every item's key (`item.key!`); Java has no Key,
+  // so each item is wrapped in KeyedSubtree.wrap, which keys it by index.
+  'ReorderableList.reorderableList.itemBuilder': _keyedItemBuilder,
+  'SliverReorderableList.sliverReorderableList.itemBuilder': _keyedItemBuilder,
+  'ReorderableListView.builder.itemBuilder': _keyedItemBuilder,
+  'ReorderableListView.reorderableListView.children':
+      'List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())',
+
+  // A validator that answers "valid" with null, run on the first build: the
+  // null Java returns has to reach Flutter as null. A forced error text would
+  // keep Flutter from calling it.
+  'DropdownButtonFormField.dropdownButtonFormField.validator': '(_a0) -> null',
+  'DropdownButtonFormField.dropdownButtonFormField.autovalidateMode': 'AutovalidateMode.always',
+  'DropdownButtonFormField.dropdownButtonFormField.forceErrorText': null,
+  'CupertinoTextFormFieldRow.cupertinoTextFormFieldRow.validator': '(_a0) -> null',
+  'CupertinoTextFormFieldRow.cupertinoTextFormFieldRow.autovalidateMode': 'AutovalidateMode.always',
+
+  // Without a painter, which Java cannot give yet, CustomPaint asserts
+  // !isComplex && !willChange.
+  'CustomPaint.customPaint.isComplex': 'false',
+  'CustomPaint.customPaint.willChange': 'false',
+
   // The radio list casts every child to ExpansionPanelRadio.
   'ExpansionPanelList.radio.children': 'List.<ExpansionPanelI>of('
       'ExpansionPanelRadio.expansionPanelRadio(Color(0xff0000ff).build(), '
@@ -269,6 +312,11 @@ const _sampleParamOverrides = <String, String?>{
   // Read as the complete set of defaults (`chipDefaults.showCheckmark!`),
   // which a sampled ChipThemeData with nothing set is not.
   'RawChip.rawChip.defaultProperties': null,
+
+  // The header builder's widgets are laid out as slivers of the outer scroll
+  // view; the type-level Widget sample is a box.
+  'NestedScrollView.nestedScrollView.headerSliverBuilder': '(_a0, _a1) -> List.of('
+      'SliverToBoxAdapter.sliverToBoxAdapter().child(SizedBox().width(1.0).height(1.0).build()).build())',
 
   // ListBody needs an unbounded main axis and a bounded cross axis; its
   // scaffold is a vertical scroll view, so only the default vertical axis
@@ -299,7 +347,6 @@ const _boundaryOverrides = <String, String?>{
   'Alignment': 'Alignment.center()',
   'Curve': 'Curves.linear()',
   'Key': null,
-  'Size': null,
   'Rect': null,
   'AssetImage': null,
   'ImageProvider': null,
@@ -365,6 +412,23 @@ const _boundaryParamOverrides = <String, String?>{
   'Slider.adaptive.divisions': '1',
   'CupertinoSlider.cupertinoSlider.divisions': '1',
 
+  // Asserts height > 0, which the release-mode native run does not check.
+  'CupertinoLinearActivityIndicator.cupertinoLinearActivityIndicator.height': '1.0',
+
+  // Asserts `minuteInterval > 0 && 60 % minuteInterval == 0` (and the same for
+  // seconds) and `itemExtent > 0`: with 0 the minute column divides by zero
+  // and the wheel turns a scroll offset into NaN.
+  'CupertinoTimerPicker.cupertinoTimerPicker.minuteInterval': '1',
+  'CupertinoTimerPicker.cupertinoTimerPicker.secondInterval': '1',
+  'CupertinoTimerPicker.cupertinoTimerPicker.itemExtent': '1.0',
+
+  // A lazily built sliver with no items has no extent, and the harness
+  // requires the widget under test to have a size.
+  'SliverList.builder.itemCount': '1',
+  'SliverList.separated.itemCount': '1',
+  'SliverFixedExtentList.builder.itemCount': '1',
+  'SliverPrototypeExtentList.builder.itemCount': '1',
+
   // SliverAppBar height fields: the type-level double boundary (0.0) collapses
   // the sliver's main-axis extent to 0 (also trips Flutter's
   // `collapsedHeight >= toolbarHeight` assert in debug), failing the size
@@ -401,8 +465,35 @@ class VariantsEmitter {
   /// [generated] is every class EWT generates a Java builder for. A param
   /// typed as one of them can be sampled by calling that builder, so the
   /// hand-written sample tables only need the types this cannot build.
-  VariantsEmitter([Iterable<ClassElement> generated = const []])
-      : _generated = {for (final c in generated) c.name!: c};
+  ///
+  /// [positionalNames] answers which params the Java factory of a param list
+  /// takes positionally (`Params.positionalNames`). Variants call that
+  /// factory, so they must not decide it on their own: a param the factory
+  /// keeps and the samples lack (`RadioGroup.groupValue`, a `T?`) moves the
+  /// end of the required run.
+  ///
+  /// [supportedType] is the generator's own rule for a param type
+  /// (`Types.supportsQuietly`). A callback the Java builder has is one it
+  /// supports; the variants sample it with an untyped lambda, whatever its
+  /// param types are.
+  VariantsEmitter(
+      [Iterable<ClassElement> generated = const [],
+      List<String> Function(List<FormalParameterElement>)? positionalNames,
+      Set<String> Function(ClassElement)? javaGetterNames,
+      bool Function(DartType)? supportedType])
+      : _generated = {for (final c in generated) c.name!: c},
+        _positionalNames = positionalNames,
+        _javaGetterNames = javaGetterNames,
+        _supportedType = supportedType ?? ((_) => false);
+
+  /// Whether the Java builder has a param of this type; see the constructor.
+  final bool Function(DartType) _supportedType;
+
+  /// The getters the Java class of a widget has (`WidgetGen.javaGetterNames`),
+  /// which decide the name of a no-argument factory (`inClassFactoryName`).
+  final Set<String> Function(ClassElement)? _javaGetterNames;
+
+  final List<String> Function(List<FormalParameterElement>)? _positionalNames;
 
   final Map<String, ClassElement> _generated;
   final Map<String, String?> _generatedSamples = {};
@@ -506,7 +597,13 @@ class VariantsEmitter {
     final constructors = <ConstructorElement>[];
     for (final c in dartClass.constructors.where((c) => c.isPublic)) {
       final unsupported =
-          c.formalParameters.where((p) => p.isRequired && !_isSupported(p.type)).firstOrNull;
+          c.formalParameters
+              .where((p) =>
+                  p.isRequired &&
+                  !p.isOptionalOnSurface &&
+                  !_isSupported(p.type) &&
+                  !_hasSampleOverride(name, _factoryLabelOf(name, c), p))
+              .firstOrNull;
       if (unsupported == null) {
         constructors.add(c);
       } else {
@@ -549,8 +646,7 @@ class VariantsEmitter {
 
     // Process each factory
     for (final node in allFactories) {
-      final factoryLabel =
-          factoryElementName(node).isEmpty ? widgetField : factoryElementName(node);
+      final factoryLabel = _factoryLabelOf(name, node);
 
       // Skip factories on the deny-list (e.g. DefaultTextStyle.fallback —
       // sentinel-only, asserts on mount).
@@ -574,7 +670,7 @@ class VariantsEmitter {
           .toList();
       String? requiredSkipReason;
       for (final p in allRequiredRaw) {
-        if (_sampleCode(p.type) == null) {
+        if (_sampleCode(p.type, allowReturning: true) == null && !_hasSampleOverride(name, factoryLabel, p)) {
           requiredSkipReason = p.type.element?.name ?? p.type.toString();
           break;
         }
@@ -590,23 +686,37 @@ class VariantsEmitter {
       // positional args — nullable-required ones now flow through the Optional
       // chain like the analyzer-optional params.
       final supportedParams = node.formalParameters
-          .where((p) => _isSupported(p.type))
+          .where((p) => _isSupported(p.type) || _hasSampleOverride(name, factoryLabel, p))
           .where((p) => !hasPrivateDefault(p))
           .toList();
-      final positionalRequired = supportedParams
-          .takeWhile((p) => p.isRequired && !p.isOptionalOnSurface)
-          .toList();
+      final positionalNames = _positionalNames?.call(node.formalParameters) ??
+          supportedParams
+              .takeWhile((p) => p.isRequired && !p.isOptionalOnSurface)
+              .map((p) => p.name!)
+              .toList();
+      final positionalRequired =
+          supportedParams.where((p) => positionalNames.contains(p.name)).toList();
+      if (positionalRequired.length != positionalNames.length) {
+        final missing = positionalNames
+            .where((n) => positionalRequired.every((p) => p.name != n))
+            .join(', ');
+        // Not a missing sample (the check above passed): the factory takes
+        // positionally a param the variants leave out for another reason.
+        skip('$factoryLabel: factory takes $missing positionally, which the variants do not set',
+            factory: factoryLabel);
+        continue;
+      }
       // A trailing non-nullable required param (e.g. SnackBarAction.label,
       // PopupMenuItem.child) is emitted as a raw setter in Immutables, NOT as
       // a positional @Builder.Parameter, because the leading `takeWhile` chain
       // was broken by an earlier optional-on-surface param. Its setter must
       // still be called in every variant or `checkRequiredAttributes` throws.
-      final trailingRequired = supportedParams
-          .skip(positionalRequired.length)
+      final afterPositional =
+          supportedParams.where((p) => !positionalRequired.contains(p)).toList();
+      final trailingRequired = afterPositional
           .where((p) => p.isRequired && !p.isOptionalOnSurface)
           .toList();
-      final allOptionalParams = supportedParams
-          .skip(positionalRequired.length)
+      final allOptionalParams = afterPositional
           .where((p) => !(p.isRequired && !p.isOptionalOnSurface))
           .toList();
       // Sliver-host runtime-required slots are injected into baseCall (see
@@ -650,8 +760,14 @@ class VariantsEmitter {
       final forcedChain = plan.forced.entries
           .map((e) => '.${_escapedName(e.key)}(${e.value})')
           .join('');
+      // The class's own factory for a constructor is renamed when it would
+      // collide with a getter (inClassFactoryName); statics keep their name.
+      final calledFactory = node is ConstructorElement
+          ? inClassFactoryName(_javaGetterNames?.call(dartClass) ?? const {}, publicFactory,
+              takesArguments: positionalRequired.isNotEmpty)
+          : publicFactory;
       final baseCall =
-          '$name.$publicFactory($reqArgs)$trailingReqChain$requiredInjections$forcedChain';
+          '$name.$calledFactory($reqArgs)$trailingReqChain$requiredInjections$forcedChain';
 
       // Collect optional params with samples (forOptionalChain=true to skip List<T>)
       final optsWithSamples = optionalParams
@@ -891,6 +1007,21 @@ class VariantsEmitter {
   // Private helpers
   // ---------------------------------------------------------------------------
 
+  /// True when [_sampleParamOverrides] gives [p] a sample in this factory:
+  /// the type alone has none, but this param does. Same key as
+  /// [_sampleForParam].
+  bool _hasSampleOverride(String widgetName, String factoryLabel, FormalParameterElement p) =>
+      _sampleParamOverrides['$widgetName.$factoryLabel.${p.callName}'] != null;
+
+  /// The label a factory has in override keys and variant names: its own
+  /// name, or the widget's field name for the default constructor.
+  String _factoryLabelOf(String widgetName, FunctionTypedElement node) {
+    final own = factoryElementName(node);
+    return own.isEmpty
+        ? escapeReserved('${widgetName[0].toLowerCase()}${widgetName.substring(1)}')
+        : own;
+  }
+
   /// Apply contextual scaffold if needed.
   String _wrap(String widgetName, String inner) {
     final scaffold = scaffoldFor(widgetName);
@@ -966,7 +1097,10 @@ class VariantsEmitter {
       {String? factory, bool forOptionalChain = false}) {
     final key = '$widgetName.$factory.${p.callName}';
     if (_sampleParamOverrides.containsKey(key)) return _sampleParamOverrides[key];
-    final base = _sampleCode(p.type, forOptionalChain: forOptionalChain);
+    // A required callback has to be passed whatever it returns; in the
+    // optional chain a returning callback stays unset (see [_sampleCode]).
+    final base = _sampleCode(p.type,
+        forOptionalChain: forOptionalChain, allowReturning: !forOptionalChain);
     if (base == null) return null;
     if (!_isSliverHost(widgetName)) return base;
     return _sliverWrapSample(widgetName, p, base);
@@ -1091,14 +1225,12 @@ class VariantsEmitter {
       return 'List.of()';
     }
 
-    // Function types: only synthesize a lambda for void-returning callbacks
-    // whose parameter types all map to safe Java types. Non-void callbacks
-    // (dragAnchorStrategy, builder, etc.) require typed returns that the void
-    // lambda `() -> {}` / `(_a0) -> {}` cannot satisfy. Callbacks with
-    // unsupported param types (StackTrace, Route, Map<String,dynamic>, etc.)
-    // are excluded from the Java builder entirely and must be skipped here too.
+    // Function types: a callback the generator does not support (a param
+    // typed StackTrace, Route, Map<String, dynamic>, …) is not on the Java
+    // builder, so it is skipped. A returning callback needs a sample of what
+    // it returns, and only where [allowReturning] says so.
     if (t is FunctionType) {
-      if (!_callbackParamsSafe(t)) return null;
+      if (!_supportedType(t)) return null;
       if (t.returnType is VoidType) return _samples.sampleCodeFor(t);
       if (!allowReturning) return null;
       final returns = sampleReturnFor(t.returnType);
@@ -1108,7 +1240,7 @@ class VariantsEmitter {
     if (t.alias != null) {
       final aliased = t.alias!.element.aliasedType;
       if (aliased is FunctionType) {
-        if (aliased.returnType is! VoidType || !_callbackParamsSafe(aliased)) return null;
+        if (aliased.returnType is! VoidType || !_supportedType(aliased)) return null;
       }
     }
     final n = t.element?.name;
@@ -1142,7 +1274,9 @@ class VariantsEmitter {
       if (c.formalParameters.skip(leading.length).any(mandatory)) continue;
       final args = leading.map((p) => _sampleCode(p.type)).toList();
       if (args.contains(null)) continue;
-      final factory = factoryElementName(c).isEmpty ? field : factoryElementName(c);
+      final factory = inClassFactoryName(_javaGetterNames?.call(cls) ?? const {},
+          factoryElementName(c).isEmpty ? field : factoryElementName(c),
+          takesArguments: args.isNotEmpty);
       return _generatedSamples[name] = '$name.$factory(${args.join(', ')}).build()';
     }
     return null;
@@ -1221,7 +1355,16 @@ class VariantsEmitter {
 
   /// The Java expression a sampled callback returns for return type [t], or
   /// null when [t] has no sample.
-  String? sampleReturnFor(DartType t) => t is VoidType ? null : _sampleCode(t);
+  String? sampleReturnFor(DartType t) {
+    if (t is VoidType) return null;
+    // A returned list is typed by the callback's own signature (`List<Widget>`,
+    // not the `List<WidgetI>` a builder param takes), so leave it to inference.
+    if (t is InterfaceType && t.isDartCoreList && t.typeArguments.isNotEmpty) {
+      final inner = _sampleCode(t.typeArguments.first);
+      return inner == null ? null : 'List.of($inner)';
+    }
+    return _sampleCode(t);
+  }
 
   /// Works out which optional params every variant of [node] must set and
   /// which none may set, from the constraints its constructor asserts
@@ -1367,58 +1510,3 @@ String _javaString(String s) =>
     s.replaceAll(r'\', r'\\').replaceAll('"', r'\"').replaceAll('\n', ' ');
 
 String _firstUpper(String s) => s.isEmpty ? '' : s[0].toUpperCase() + s.substring(1);
-
-// ---------------------------------------------------------------------------
-// Callback safety check
-//
-// Returns true iff every parameter type of [ft] can be represented in Java
-// as a Consumer<T>/BiConsumer/Runnable lambda. The main generator only wires
-// callbacks whose parameter types are supported by its Types engine. We
-// replicate a conservative subset of that check so the variants emitter
-// doesn't emit `.setter((_a0, _a1) -> {})` for parameters that don't exist
-// on the Java builder (e.g. ImageErrorListener, AppPrivateCommandCallback,
-// onDidRemovePage, onSelectionChanged).
-//
-// Safe parameter types are: void, bool, int, double, String, enums, and
-// widget subtypes (anything whose element name ends in a known widget token).
-// Everything else (StackTrace, Route<T>, Map<K,V>, TextSelection, Page, …)
-// is NOT safe.
-// ---------------------------------------------------------------------------
-bool _callbackParamsSafe(FunctionType ft) {
-  for (final p in ft.formalParameters) {
-    if (!_isCallbackParamSafe(p.type)) return false;
-  }
-  return true;
-}
-
-bool _isCallbackParamSafe(DartType t) {
-  if (t is VoidType) return true;
-  if (t is DynamicType) return true;
-  if (t.isDartCoreBool || t.isDartCoreDouble || t.isDartCoreInt || t.isDartCoreString) return true;
-  // Enums are safe
-  if (t.element is EnumElement) return true;
-  // TypeParameterType (e.g. T?) — allow; the lambda will be un-typed
-  if (t is TypeParameterType) return true;
-  // Widget types — anything that has "Widget" in its name or is a subtype
-  final name = t.element?.name;
-  if (name == null) return false;
-  // Known widget/EWT types that appear as callback parameters
-  if (name == 'Widget' || name.endsWith('Widget')) return true;
-  if (name == 'BuildContext') return true;
-  if (name == 'PointerDownEvent' || name == 'PointerUpEvent' ||
-      name == 'PointerEvent') return true;
-  if (name == 'DragDownDetails' || name == 'DragStartDetails' ||
-      name == 'DragUpdateDetails' || name == 'DragEndDetails') return true;
-  if (name == 'TapDownDetails' || name == 'TapUpDetails') return true;
-  if (name == 'DraggableDetails' || name == 'DragTargetDetails') return true;
-  if (name == 'LongPressDownDetails' || name == 'LongPressStartDetails' ||
-      name == 'LongPressMoveUpdateDetails' || name == 'LongPressEndDetails') return true;
-  if (name == 'ScaleStartDetails' || name == 'ScaleUpdateDetails' ||
-      name == 'ScaleEndDetails') return true;
-  if (name == 'ForcePressDetails') return true;
-  if (name == 'AxisDirection' || name == 'ScrollDirection') return true;
-  // Allow generic Object — maps to NativeObj in EWT
-  if (name == 'Object') return true;
-  // Everything else (StackTrace, Route, Map, TextSelection, Page, etc.) is unsafe
-  return false;
-}

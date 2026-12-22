@@ -23,7 +23,8 @@ public class TextButtonThemeData extends NativeObj.Base implements TextButtonThe
     int id = factories.textButtonThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget TextButtonThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget TextButtonThemeData");
     return new TextButtonThemeData(id);
   }
   @Override

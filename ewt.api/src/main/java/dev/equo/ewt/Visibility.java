@@ -39,7 +39,7 @@ public class Visibility extends StatelessWidget implements VisibilityI {
   }
   public static boolean of(BuildContextI context) {
     var id = factories.visibilityOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget bool");
+    if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public Widget child() {

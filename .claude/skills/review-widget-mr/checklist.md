@@ -1,6 +1,6 @@
 # Widget MR checklist
 
-Hard checks (H1 to H8) come from `evidence.md`. The rest is yours: read the
+Hard checks (H1 to H10) come from `evidence.md`. The rest is yours: read the
 code, at the MR's head, and answer each item with the line that settles it.
 
 ## Generator and native bridge
@@ -42,7 +42,9 @@ changed), because the defect usually shows there and not in the emitter.
 - **J7 Claims.** Each widget the description counts is complete: a factory, its
   own required params usable from Java, variants that pass. Params still dropped
   and callbacks not invoked are declared. Coverage numbers match the gap report.
-- **J8 Proportion.** Snapshot and generated diffs are explained by the change.
+- **J8 Proportion.** Snapshot and generated diffs are explained by the change:
+  for each class in the evidence's "Blast radius", read what changed in its
+  emitted code and check it against the reason the description gives.
   A builder of a widget nobody mentioned that changed is a finding.
 - **J9 Deferrals.** Each deferred widget has a section in `docs/gen_structure.md`
   §4 with the specific gap, and has an issue.

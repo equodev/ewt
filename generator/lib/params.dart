@@ -14,17 +14,41 @@ class Params {
   Params(this.types, List<FormalParameterElement> rawParameters,
       String Function(Types, FormalParameterElement, {bool annotated, bool wrap}) paramDef,
       {this.allTypes = false, String Function(Types, FormalParameterElement) paramValue = _paramName, String Function(Types, FormalParameterElement) escape = _paramName, bool relaxOnSurface = true}) : parameters = relaxOnSurface ? relaxFactoryParams(rawParameters) : List.of(rawParameters) {
-    var filtered = (allTypes ? parameters : parameters.where((p) => types.supportedType(p.type)))
-        .where((p) => !hasPrivateDefault(p));
+    var filtered = _emitted(types, parameters, allTypes: allTypes);
     // Empty string is the "skip" sentinel (see paramValueJson / _paramValueJsonRaw); filter out
     // so that optional value-returning fn params are omitted from the constructor call entirely.
     names = filtered.map((p) => paramValue(types, p)).where((v) => v.isNotEmpty).join(',\n      ');
-    var mandatory = filtered.takeWhile((p) => p.isRequired);
+    var mandatory = _leadingRequired(filtered);
     builderDecl = filtered.map((p) => '${paramDef(types, p, annotated: mandatory.contains(p), wrap: p.isOptional)} ${escape(types, p)}').join(', ');
     decl = filtered.map((p) => '${paramDef(types, p, wrap: p.isOptional)} ${escape(types, p)}').join(', ');
     required = mandatory.map((p) => '${paramDef(types, p)} ${escape(types, p)}').join(', ');
     requiredNames = mandatory.map((p) => paramValue(types, p)).join(', ');
   }
+
+  /// Names of the params a Java factory takes positionally: the leading run
+  /// of required ones, after the unsupported and private-default params are
+  /// taken out. A required param that follows an optional one is a mandatory
+  /// builder setter instead (`CupertinoDynamicColor.withBrightness({String?
+  /// debugLabel, required Color color, ...})` takes no arguments).
+  ///
+  /// For callers that write a call to a factory rather than the factory
+  /// itself; the constructor above takes its `mandatory` from the same rule.
+  static List<String> positionalNames(Types types, List<FormalParameterElement> rawParameters) =>
+      _leadingRequired(_emitted(types, relaxFactoryParams(rawParameters)))
+          .map((p) => p.name!)
+          .toList();
+
+  /// The params a factory is emitted with: the supported ones whose default
+  /// can be written.
+  static Iterable<FormalParameterElement> _emitted(Types types, List<FormalParameterElement> parameters,
+          {bool allTypes = false}) =>
+      (allTypes ? parameters : parameters.where((p) => types.supportedType(p.type)))
+          .where((p) => !hasPrivateDefault(p));
+
+  /// The one rule for "positional in Java": required, and not after an
+  /// optional param.
+  static Iterable<FormalParameterElement> _leadingRequired(Iterable<FormalParameterElement> emitted) =>
+      emitted.takeWhile((p) => p.isRequired);
 
   static String paramDef4J(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) {
     // Value handlers that mirror an inner type (WidgetStatePropertyHandler)
@@ -284,8 +308,32 @@ class Params {
   }
 
   static String? defaultEnumCode(FormalParameterElement param) {
-    var defaultValue = param.defaultValueCode!;
+    var defaultValue = _qualifyDefault(param, param.defaultValueCode!);
     return defaultValue.replaceFirst('ui.', '');
+  }
+
+  /// A default is written for the scope of the class that declares it; the
+  /// generated factory is outside that scope. Names what the declaring class
+  /// could leave implicit:
+  ///
+  ///   * a dot shorthand (`.zero`, `const .all(...)`, `.antiAlias`) reads
+  ///     against the param's declared type;
+  ///   * a bare static of the declaring class (`kDefaultSize` inside
+  ///     `CupertinoMagnifier`) needs the class name.
+  ///
+  /// Shorthands nested inside the expression are left as they are.
+  static final _bareIdentifier = RegExp(r'^[A-Za-z]\w*$');
+  static String _qualifyDefault(FormalParameterElement param, String code) {
+    final type = param.type;
+    if (type is InterfaceType) {
+      if (code.startsWith('.')) return '${type.element.name}$code';
+      if (code.startsWith('const .')) return 'const ${type.element.name}${code.substring('const '.length)}';
+    }
+    if (_bareIdentifier.hasMatch(code)) {
+      final owner = param.thisOrAncestorOfType<ClassElement>();
+      if (owner?.getField(code)?.isStatic ?? false) return '${owner!.name}.$code';
+    }
+    return code;
   }
 
   /// Replaces private identifiers (`_kFoo`) in [defaultValue] with the source
@@ -400,6 +448,12 @@ class Params {
   /// against the theme. There is no expression to pass that means "unset".
   static bool hasNoDefaultToPass(Types types, FormalParameterElement param) {
     final t = param.type;
+    if (t is FunctionType) {
+      return param.isNamed &&
+          param.isOptional &&
+          t.nullabilitySuffix == NullabilitySuffix.none &&
+          callbackDefaultCode(param) == null;
+    }
     return param.isNamed &&
         param.isOptional &&
         t is InterfaceType &&
@@ -411,25 +465,43 @@ class Params {
         defaultObjCode(param) == null;
   }
 
+  /// The default [param] has in Flutter, as declared: the source text on the
+  /// constructor that states it, or null when none does. What the factory
+  /// passes for an unset param is a different question (`defaultObjCode`).
+  static String? declaredDefault(FormalParameterElement param) => _defaultSource(param).defaultValueCode;
+
+  /// The default of an optional callback, when the generated factory can
+  /// name it. Null when there is none, or when it is private to Flutter
+  /// (`_defaultBottomSheetScrimBuilder`).
+  static final _privateName = RegExp(r'\b_[A-Za-z]');
+  static String? callbackDefaultCode(FormalParameterElement param) {
+    final code = param.defaultValueCode;
+    if (code == null || code.isEmpty || code == 'null' || _privateName.hasMatch(code)) return null;
+    return code;
+  }
+
   static String? defaultObjCode(FormalParameterElement param) {
     param = _defaultSource(param);
     if (param.defaultValueCode == null) {
       return null;
     }
-    var defaultValue = param.defaultValueCode!;
-    if (defaultValue.contains('.')) {
-      return defaultValue;
-    }
-    if (defaultValue.contains('_')) {
-      final inlined = _inlinePrivateRefs(param, defaultValue);
-      if (inlined != null) return inlined;
-      // Unresolved private ref — bail rather than paste `_foo` into Dart.
-      return null;
-    }
-    if (!defaultValue.startsWith('const')) {
-      // return '${param.thisOrAncestorOfType<ClassElement>()!.name}.$defaultValue';
-    }
-    return defaultValue;
+    // Private refs are inlined whatever else the expression holds:
+    // `const BorderRadius.all(Radius.circular(_borderRadius))` has both a dot
+    // and a private name. An unresolved one returns null rather than pasting
+    // `_foo` into Dart.
+    return _inlinePrivateRefs(param, _qualifyDefault(param, param.defaultValueCode!));
+  }
+
+  /// The default of an optional non-nullable list, when it is not empty.
+  ///
+  /// An unset list used to arrive as `[]` whatever Flutter declared, which
+  /// is right for `children` and wrong for `Magnifier.shadows` (one shadow by
+  /// default). Null means "empty or none": the caller keeps passing `[]`.
+  static final _emptyList = RegExp(r'^(const\s+)?(<[^>]*>\s*)?\[\s*\]$');
+  static String? defaultListCode(FormalParameterElement param) {
+    final code = defaultObjCode(param)?.trim();
+    if (code == null || _emptyList.hasMatch(code)) return null;
+    return code;
   }
 
   static String paramValue4JCallback(Types types, FormalParameterElement param) {

@@ -11,11 +11,12 @@ public class BottomSheet extends StatefulWidget implements BottomSheetI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static BottomSheet bottomSheetBottomSheet(Optional<AnimationControllerI> animationController, Optional<Boolean> enableDrag, Optional<Boolean> showDragHandle, Optional<ColorI> dragHandleColor, Optional<Consumer<DragStartDetails>> onDragStart, Optional<BiConsumer<DragEndDetails, Boolean>> onDragEnd, Optional<ColorI> backgroundColor, Optional<ColorI> shadowColor, OptionalDouble elevation, Optional<ShapeBorderI> shape, Optional<Clip> clipBehavior, Optional<BoxConstraintsI> constraints, Runnable onClosing, Function<BuildContext, Widget> builder) {
+  static BottomSheet bottomSheetBottomSheet(Optional<AnimationControllerI> animationController, Optional<Boolean> enableDrag, Optional<Boolean> showDragHandle, Optional<ColorI> dragHandleColor, Optional<SizeI> dragHandleSize, Optional<Consumer<DragStartDetails>> onDragStart, Optional<BiConsumer<DragEndDetails, Boolean>> onDragEnd, Optional<ColorI> backgroundColor, Optional<ColorI> shadowColor, OptionalDouble elevation, Optional<ShapeBorderI> shape, Optional<Clip> clipBehavior, Optional<BoxConstraintsI> constraints, Runnable onClosing, Function<BuildContext, Widget> builder) {
     int id = factories.bottomSheetBottomSheet(animationController.map(AnimationControllerI::build),
       enableDrag,
       showDragHandle,
       dragHandleColor.map(ColorI::build),
+      dragHandleSize.map(SizeI::build),
       onDragStart,
       onDragEnd,
       backgroundColor.map(ColorI::build),
@@ -60,6 +61,14 @@ public class BottomSheet extends StatefulWidget implements BottomSheetI {
       return new Color(__nid);
     }
     return factories.BottomSheet_readBack_dragHandleColor(nativeStruct);
+  }
+  public Size dragHandleSize() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      int __nid = __s.recordAccessor("bottomSheetDragHandleSize", this);
+      return new Size(__nid);
+    }
+    return factories.BottomSheet_readBack_dragHandleSize(nativeStruct);
   }
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {

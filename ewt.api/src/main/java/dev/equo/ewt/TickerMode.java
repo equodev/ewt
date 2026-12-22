@@ -23,7 +23,7 @@ public class TickerMode extends StatefulWidget implements TickerModeI {
   }
   public static boolean of(BuildContextI context) {
     var id = factories.tickerModeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget bool");
+    if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public static ValueListenable getNotifier(BuildContextI context) {

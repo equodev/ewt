@@ -49,6 +49,11 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public static AppBarAppBarBuilder appBar() {
     return AppBarAppBarBuilder.appBarAppBar();
   }
+  public static double preferredHeightFor(BuildContextI context, SizeI preferredSize) {
+    var id = factories.appBarPreferredHeightFor(context.build(),
+      preferredSize.build());
+    return id;
+  }
   public Widget leading() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("appBarLeading not supported on web");
     return factories.AppBar_readBack_leading(nativeStruct);
@@ -156,6 +161,14 @@ public class AppBar extends StatefulWidget implements PreferredSizeWidget, AppBa
   public double bottomOpacity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("appBarBottomOpacity not supported on web");
     return factories.AppBar_readBack_bottomOpacity(nativeStruct);
+  }
+  public Size preferredSize() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      int __nid = __s.recordAccessor("appBarPreferredSize", this);
+      return new Size(__nid);
+    }
+    return factories.AppBar_readBack_preferredSize(nativeStruct);
   }
   public double toolbarHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("appBarToolbarHeight not supported on web");

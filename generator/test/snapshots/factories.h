@@ -165,11 +165,25 @@ typedef struct {
 
   struct BoxConstraintsSt {
     BoxConstraintsObjSt (*boxConstraints)(double* minWidth, double* maxWidth, double* minHeight, double* maxHeight);
+    BoxConstraintsObjSt (*tight)(DartObj size);
     BoxConstraintsObjSt (*tightFor)(double* width, double* height);
     BoxConstraintsObjSt (*tightForFinite)(double* width, double* height);
+    BoxConstraintsObjSt (*loose)(DartObj size);
     BoxConstraintsObjSt (*expand)(double* width, double* height);
     BoxConstraintsObjSt (*lerp)(DartObj a, DartObj b, double t);
   } boxConstraints;
+
+  struct SizeSt {
+    DartObj (*size)(double width, double height);
+    DartObj (*copy)(DartObj source);
+    DartObj (*square)(double dimension);
+    DartObj (*fromWidth)(double width);
+    DartObj (*fromHeight)(double height);
+    DartObj (*fromRadius)(double radius);
+    DartObj (*lerp)(DartObj a, DartObj b, double t);
+    double (*width)(DartObj self);
+    double (*height)(DartObj self);
+  } size;
 
   struct ContainerSt {
     ContainerObjSt (*container)(DartObj* alignment, DartObj* padding, DartObj* color, int* isAntiAlias, DartObj* decoration, DartObj* foregroundDecoration, double* width, double* height, DartObj* constraints, DartObj* margin, DartObj* transformAlignment, DartObj* child, int* clipBehavior);
@@ -451,7 +465,7 @@ typedef struct {
     SizedBoxObjSt (*sizedBox)(double* width, double* height, DartObj* child);
     SizedBoxObjSt (*expand)(DartObj* child);
     SizedBoxObjSt (*shrink)(DartObj* child);
-    SizedBoxObjSt (*fromSize)(DartObj* child);
+    SizedBoxObjSt (*fromSize)(DartObj* child, DartObj* size);
     SizedBoxObjSt (*square)(DartObj* child, double* dimension);
   } sizedBox;
 
@@ -698,7 +712,7 @@ typedef struct {
   } dragTarget;
 
   struct HeroSt {
-    HeroObjSt (*hero)(DartObj tag, HeroFlightShuttleBuilderFFI* flightShuttleBuilder, int* transitionOnUserGestures, DartObj* curve, DartObj* reverseCurve, DartObj child);
+    HeroObjSt (*hero)(DartObj tag, HeroFlightShuttleBuilderFFI* flightShuttleBuilder, HeroPlaceholderBuilderFFI* placeholderBuilder, int* transitionOnUserGestures, DartObj* curve, DartObj* reverseCurve, DartObj child);
   } hero;
 
   struct AnimatedSwitcherSt {
@@ -765,6 +779,10 @@ typedef struct {
   struct ListBodySt {
     ListBodyObjSt (*listBody)(int* mainAxis, int* reverse, ArrayC* children);
   } listBody;
+
+  struct TitleSt {
+    TitleObjSt (*title)(char* title, DartObj color, DartObj child);
+  } title;
 
   struct GridPaperSt {
     GridPaperObjSt (*gridPaper)(DartObj* color, double* interval, int* divisions, int* subdivisions, DartObj* child);
@@ -1054,7 +1072,7 @@ typedef struct {
   } inputBorder;
 
   struct UserAccountsDrawerHeaderSt {
-    UserAccountsDrawerHeaderObjSt (*userAccountsDrawerHeader)(DartObj* decoration, DartObj* margin, DartObj* currentAccountPicture, ArrayC* otherAccountsPictures, DartObj* accountName, DartObj* accountEmail, VoidCallbackFFI* onDetailsPressed, DartObj* arrowColor);
+    UserAccountsDrawerHeaderObjSt (*userAccountsDrawerHeader)(DartObj* decoration, DartObj* margin, DartObj* currentAccountPicture, ArrayC* otherAccountsPictures, DartObj* currentAccountPictureSize, DartObj* otherAccountsPicturesSize, DartObj* accountName, DartObj* accountEmail, VoidCallbackFFI* onDetailsPressed, DartObj* arrowColor);
   } userAccountsDrawerHeader;
 
   struct InputChipSt {
@@ -1138,7 +1156,7 @@ typedef struct {
   } textTheme;
 
   struct ThemeDataSt {
-    ThemeDataObjSt (*themeData)(int* applyElevationOverlayColor, DartObj* cupertinoOverrideTheme, DartObj* inputDecorationTheme, int* materialTapTargetSize, int* platform, int* useMaterial3, int* useSystemColors, DartObj* visualDensity, DartObj* colorScheme, int* brightness, DartObj* colorSchemeSeed, DartObj* canvasColor, DartObj* cardColor, DartObj* disabledColor, DartObj* dividerColor, DartObj* focusColor, DartObj* highlightColor, DartObj* hintColor, DartObj* hoverColor, DartObj* primaryColor, DartObj* primaryColorDark, DartObj* primaryColorLight, DartObj* primarySwatch, DartObj* scaffoldBackgroundColor, DartObj* secondaryHeaderColor, DartObj* shadowColor, DartObj* splashColor, DartObj* unselectedWidgetColor, char* fontFamily, char*** fontFamilyFallback, char* package, DartObj* iconTheme, DartObj* primaryIconTheme, DartObj* primaryTextTheme, DartObj* textTheme, DartObj* actionIconTheme, DartObj* appBarTheme, DartObj* badgeTheme, DartObj* bottomAppBarTheme, DartObj* bottomNavigationBarTheme, DartObj* bottomSheetTheme, DartObj* buttonTheme, DartObj* cardTheme, DartObj* carouselViewTheme, DartObj* checkboxTheme, DartObj* chipTheme, DartObj* dataTableTheme, DartObj* datePickerTheme, DartObj* dialogTheme, DartObj* dividerTheme, DartObj* drawerTheme, DartObj* dropdownMenuTheme, DartObj* elevatedButtonTheme, DartObj* expansionTileTheme, DartObj* filledButtonTheme, DartObj* floatingActionButtonTheme, DartObj* iconButtonTheme, DartObj* menuBarTheme, DartObj* menuButtonTheme, DartObj* menuTheme, DartObj* navigationBarTheme, DartObj* navigationDrawerTheme, DartObj* navigationRailTheme, DartObj* outlinedButtonTheme, DartObj* popupMenuTheme, DartObj* progressIndicatorTheme, DartObj* radioTheme, DartObj* searchBarTheme, DartObj* searchViewTheme, DartObj* segmentedButtonTheme, DartObj* sliderTheme, DartObj* snackBarTheme, DartObj* switchTheme, DartObj* tabBarTheme, DartObj* textButtonTheme, DartObj* textSelectionTheme, DartObj* timePickerTheme, DartObj* toggleButtonsTheme, DartObj* tooltipTheme, DartObj* dialogBackgroundColor, DartObj* indicatorColor);
+    ThemeDataObjSt (*themeData)(int* applyElevationOverlayColor, DartObj* cupertinoOverrideTheme, DartObj* inputDecorationTheme, int* materialTapTargetSize, int* platform, int* useMaterial3, int* useSystemColors, DartObj* visualDensity, DartObj* colorScheme, int* brightness, DartObj* colorSchemeSeed, DartObj* canvasColor, DartObj* cardColor, DartObj* disabledColor, DartObj* dividerColor, DartObj* focusColor, DartObj* highlightColor, DartObj* hintColor, DartObj* hoverColor, DartObj* primaryColor, DartObj* primaryColorDark, DartObj* primaryColorLight, DartObj* primarySwatch, DartObj* scaffoldBackgroundColor, DartObj* secondaryHeaderColor, DartObj* shadowColor, DartObj* splashColor, DartObj* unselectedWidgetColor, char* fontFamily, char*** fontFamilyFallback, char* package, DartObj* iconTheme, DartObj* primaryIconTheme, DartObj* primaryTextTheme, DartObj* textTheme, DartObj* actionIconTheme, DartObj* appBarTheme, DartObj* badgeTheme, DartObj* bannerTheme, DartObj* bottomAppBarTheme, DartObj* bottomNavigationBarTheme, DartObj* bottomSheetTheme, DartObj* buttonTheme, DartObj* cardTheme, DartObj* carouselViewTheme, DartObj* checkboxTheme, DartObj* chipTheme, DartObj* dataTableTheme, DartObj* datePickerTheme, DartObj* dialogTheme, DartObj* dividerTheme, DartObj* drawerTheme, DartObj* dropdownMenuTheme, DartObj* elevatedButtonTheme, DartObj* expansionTileTheme, DartObj* filledButtonTheme, DartObj* floatingActionButtonTheme, DartObj* iconButtonTheme, DartObj* menuBarTheme, DartObj* menuButtonTheme, DartObj* menuTheme, DartObj* navigationBarTheme, DartObj* navigationDrawerTheme, DartObj* navigationRailTheme, DartObj* outlinedButtonTheme, DartObj* popupMenuTheme, DartObj* progressIndicatorTheme, DartObj* radioTheme, DartObj* searchBarTheme, DartObj* searchViewTheme, DartObj* segmentedButtonTheme, DartObj* sliderTheme, DartObj* snackBarTheme, DartObj* switchTheme, DartObj* tabBarTheme, DartObj* textButtonTheme, DartObj* textSelectionTheme, DartObj* timePickerTheme, DartObj* toggleButtonsTheme, DartObj* tooltipTheme, DartObj* dialogBackgroundColor, DartObj* indicatorColor);
     ThemeDataObjSt (*from)(DartObj colorScheme, DartObj* textTheme, int* useMaterial3);
     ThemeDataObjSt (*light)(int* useMaterial3);
     ThemeDataObjSt (*dark)(int* useMaterial3);
@@ -1162,6 +1180,11 @@ typedef struct {
     BadgeThemeDataObjSt (*lerp)(DartObj a, DartObj b, double t);
   } badgeThemeData;
 
+  struct MaterialBannerThemeDataSt {
+    MaterialBannerThemeDataObjSt (*materialBannerThemeData)(DartObj* backgroundColor, DartObj* surfaceTintColor, DartObj* shadowColor, DartObj* dividerColor, DartObj* contentTextStyle, double* elevation, DartObj* padding, DartObj* leadingPadding);
+    MaterialBannerThemeDataObjSt (*lerp)(DartObj a, DartObj b, double t);
+  } materialBannerThemeData;
+
   struct BottomAppBarThemeDataSt {
     BottomAppBarThemeDataObjSt (*bottomAppBarThemeData)(DartObj* color, double* elevation, double* height, DartObj* surfaceTintColor, DartObj* shadowColor, DartObj* padding);
     BottomAppBarThemeDataObjSt (*lerp)(DartObj a, DartObj b, double t);
@@ -1173,7 +1196,7 @@ typedef struct {
   } bottomNavigationBarThemeData;
 
   struct BottomSheetThemeDataSt {
-    BottomSheetThemeDataObjSt (*bottomSheetThemeData)(DartObj* backgroundColor, DartObj* surfaceTintColor, double* elevation, DartObj* modalBackgroundColor, DartObj* modalBarrierColor, DartObj* shadowColor, double* modalElevation, DartObj* shape, int* showDragHandle, DartObj* dragHandleColor, int* clipBehavior, DartObj* constraints);
+    BottomSheetThemeDataObjSt (*bottomSheetThemeData)(DartObj* backgroundColor, DartObj* surfaceTintColor, double* elevation, DartObj* modalBackgroundColor, DartObj* modalBarrierColor, DartObj* shadowColor, double* modalElevation, DartObj* shape, int* showDragHandle, DartObj* dragHandleColor, DartObj* dragHandleSize, int* clipBehavior, DartObj* constraints);
     BottomSheetThemeDataObjSt (*lerp)(DartObj a, DartObj b, double t);
   } bottomSheetThemeData;
 
@@ -1278,7 +1301,7 @@ typedef struct {
   } navigationBarThemeData;
 
   struct NavigationDrawerThemeDataSt {
-    NavigationDrawerThemeDataObjSt (*navigationDrawerThemeData)(double* tileHeight, DartObj* backgroundColor, double* elevation, DartObj* shadowColor, DartObj* surfaceTintColor, DartObj* indicatorColor, DartObj* indicatorShape, DartObj* labelTextStyle, DartObj* iconTheme);
+    NavigationDrawerThemeDataObjSt (*navigationDrawerThemeData)(double* tileHeight, DartObj* backgroundColor, double* elevation, DartObj* shadowColor, DartObj* surfaceTintColor, DartObj* indicatorColor, DartObj* indicatorShape, DartObj* indicatorSize, DartObj* labelTextStyle, DartObj* iconTheme);
     NavigationDrawerThemeDataObjSt (*lerp)(DartObj a, DartObj b, double t);
   } navigationDrawerThemeData;
 
@@ -1323,7 +1346,7 @@ typedef struct {
   } segmentedButtonThemeData;
 
   struct SliderThemeDataSt {
-    SliderThemeDataObjSt (*sliderThemeData)(double* trackHeight, DartObj* activeTrackColor, DartObj* inactiveTrackColor, DartObj* secondaryActiveTrackColor, DartObj* disabledActiveTrackColor, DartObj* disabledInactiveTrackColor, DartObj* disabledSecondaryActiveTrackColor, DartObj* activeTickMarkColor, DartObj* inactiveTickMarkColor, DartObj* disabledActiveTickMarkColor, DartObj* disabledInactiveTickMarkColor, DartObj* thumbColor, DartObj* overlappingShapeStrokeColor, DartObj* disabledThumbColor, DartObj* overlayColor, DartObj* valueIndicatorColor, DartObj* valueIndicatorStrokeColor, DartObj* overlayShape, DartObj* thumbShape, DartObj* valueIndicatorShape, int* showValueIndicator, DartObj* valueIndicatorTextStyle, double* minThumbSeparation, int* allowedInteraction, DartObj* padding, double* trackGap, int* year2023);
+    SliderThemeDataObjSt (*sliderThemeData)(double* trackHeight, DartObj* activeTrackColor, DartObj* inactiveTrackColor, DartObj* secondaryActiveTrackColor, DartObj* disabledActiveTrackColor, DartObj* disabledInactiveTrackColor, DartObj* disabledSecondaryActiveTrackColor, DartObj* activeTickMarkColor, DartObj* inactiveTickMarkColor, DartObj* disabledActiveTickMarkColor, DartObj* disabledInactiveTickMarkColor, DartObj* thumbColor, DartObj* overlappingShapeStrokeColor, DartObj* disabledThumbColor, DartObj* overlayColor, DartObj* valueIndicatorColor, DartObj* valueIndicatorStrokeColor, DartObj* overlayShape, DartObj* thumbShape, DartObj* valueIndicatorShape, int* showValueIndicator, DartObj* valueIndicatorTextStyle, double* minThumbSeparation, int* allowedInteraction, DartObj* padding, DartObj* thumbSize, double* trackGap, int* year2023);
     SliderThemeDataObjSt (*fromPrimaryColors)(DartObj primaryColor, DartObj primaryColorDark, DartObj primaryColorLight, DartObj valueIndicatorTextStyle);
     SliderThemeDataObjSt (*lerp)(DartObj a, DartObj b, double t);
   } sliderThemeData;
@@ -1394,6 +1417,7 @@ typedef struct {
 
   struct AppBarSt {
     AppBarObjSt (*appBar)(DartObj* leading, int* automaticallyImplyLeading, DartObj* title, ArrayC* actions, int* automaticallyImplyActions, DartObj* flexibleSpace, DartObj* bottom, double* elevation, double* scrolledUnderElevation, DartObj* shadowColor, DartObj* surfaceTintColor, DartObj* shape, DartObj* backgroundColor, DartObj* foregroundColor, DartObj* iconTheme, DartObj* actionsIconTheme, int* primary, int* centerTitle, int* excludeHeaderSemantics, double* titleSpacing, double* toolbarOpacity, double* bottomOpacity, double* toolbarHeight, double* leadingWidth, DartObj* toolbarTextStyle, DartObj* titleTextStyle, int* forceMaterialTransparency, int* useDefaultSemanticsOrder, int* clipBehavior, DartObj* actionsPadding, int* animateColor);
+    double (*preferredHeightFor)(DartObj context, DartObj preferredSize);
   } appBar;
 
   struct ScaffoldSt {
@@ -1786,9 +1810,9 @@ typedef struct {
   } cupertinoTabView;
 
   struct CupertinoButtonSt {
-    CupertinoButtonObjSt (*cupertinoButton)(DartObj child, int* sizeStyle, DartObj* padding, DartObj* color, DartObj* foregroundColor, DartObj* disabledColor, double* minSize, double* pressedOpacity, DartObj* borderRadius, DartObj* alignment, DartObj* focusColor, ValueChangedForBoolFFI* onFocusChange, int* autofocus, VoidCallbackFFI* onLongPress, VoidCallbackFFI* onPressed);
-    CupertinoButtonObjSt (*tinted)(DartObj child, int* sizeStyle, DartObj* padding, DartObj* color, DartObj* foregroundColor, DartObj* disabledColor, double* minSize, double* pressedOpacity, DartObj* borderRadius, DartObj* alignment, DartObj* focusColor, ValueChangedForBoolFFI* onFocusChange, int* autofocus, VoidCallbackFFI* onLongPress, VoidCallbackFFI* onPressed);
-    CupertinoButtonObjSt (*filled)(DartObj child, int* sizeStyle, DartObj* padding, DartObj* color, DartObj* disabledColor, DartObj* foregroundColor, double* minSize, double* pressedOpacity, DartObj* borderRadius, DartObj* alignment, DartObj* focusColor, ValueChangedForBoolFFI* onFocusChange, int* autofocus, VoidCallbackFFI* onLongPress, VoidCallbackFFI* onPressed);
+    CupertinoButtonObjSt (*cupertinoButton)(DartObj child, int* sizeStyle, DartObj* padding, DartObj* color, DartObj* foregroundColor, DartObj* disabledColor, double* minSize, DartObj* minimumSize, double* pressedOpacity, DartObj* borderRadius, DartObj* alignment, DartObj* focusColor, ValueChangedForBoolFFI* onFocusChange, int* autofocus, VoidCallbackFFI* onLongPress, VoidCallbackFFI* onPressed);
+    CupertinoButtonObjSt (*tinted)(DartObj child, int* sizeStyle, DartObj* padding, DartObj* color, DartObj* foregroundColor, DartObj* disabledColor, double* minSize, DartObj* minimumSize, double* pressedOpacity, DartObj* borderRadius, DartObj* alignment, DartObj* focusColor, ValueChangedForBoolFFI* onFocusChange, int* autofocus, VoidCallbackFFI* onLongPress, VoidCallbackFFI* onPressed);
+    CupertinoButtonObjSt (*filled)(DartObj child, int* sizeStyle, DartObj* padding, DartObj* color, DartObj* disabledColor, DartObj* foregroundColor, double* minSize, DartObj* minimumSize, double* pressedOpacity, DartObj* borderRadius, DartObj* alignment, DartObj* focusColor, ValueChangedForBoolFFI* onFocusChange, int* autofocus, VoidCallbackFFI* onLongPress, VoidCallbackFFI* onPressed);
     double (*tapMoveSlop)(void);
   } cupertinoButton;
 
@@ -1859,7 +1883,7 @@ typedef struct {
   } cupertinoTextField;
 
   struct CupertinoCheckboxSt {
-    CupertinoCheckboxObjSt (*cupertinoCheckbox)(int* value, int* tristate, ValueChangedForBoolOptFFI* onChanged, DartObj* activeColor, DartObj* inactiveColor, DartObj* fillColor, DartObj* checkColor, DartObj* focusColor, int* autofocus, DartObj* side, DartObj* shape, char* semanticLabel);
+    CupertinoCheckboxObjSt (*cupertinoCheckbox)(int* value, int* tristate, ValueChangedForBoolOptFFI* onChanged, DartObj* activeColor, DartObj* inactiveColor, DartObj* fillColor, DartObj* checkColor, DartObj* focusColor, int* autofocus, DartObj* side, DartObj* shape, DartObj* tapTargetSize, char* semanticLabel);
   } cupertinoCheckbox;
 
   struct CupertinoExpansionTileSt {
@@ -1902,6 +1926,10 @@ typedef struct {
   struct OrientationBuilderSt {
     OrientationBuilderObjSt (*orientationBuilder)(OrientationWidgetBuilderFFI builder);
   } orientationBuilder;
+
+  struct PreferredSizeSt {
+    PreferredSizeObjSt (*preferredSize)(DartObj preferredSize, DartObj child);
+  } preferredSize;
 
   struct IconThemeSt {
     IconThemeObjSt (*iconTheme)(DartObj data, DartObj child);
@@ -1986,7 +2014,7 @@ typedef struct {
   } buttonBar;
 
   struct BottomSheetSt {
-    BottomSheetObjSt (*bottomSheet)(DartObj* animationController, int* enableDrag, int* showDragHandle, DartObj* dragHandleColor, BottomSheetDragStartHandlerFFI* onDragStart, BottomSheetDragEndHandlerFFI* onDragEnd, DartObj* backgroundColor, DartObj* shadowColor, double* elevation, DartObj* shape, int* clipBehavior, DartObj* constraints, VoidCallbackFFI onClosing, WidgetBuilderFFI builder);
+    BottomSheetObjSt (*bottomSheet)(DartObj* animationController, int* enableDrag, int* showDragHandle, DartObj* dragHandleColor, DartObj* dragHandleSize, BottomSheetDragStartHandlerFFI* onDragStart, BottomSheetDragEndHandlerFFI* onDragEnd, DartObj* backgroundColor, DartObj* shadowColor, double* elevation, DartObj* shape, int* clipBehavior, DartObj* constraints, VoidCallbackFFI onClosing, WidgetBuilderFFI builder);
     DartObj (*createAnimationController)(DartObj vsync);
   } bottomSheet;
 
@@ -2251,6 +2279,10 @@ typedef struct {
     DecoratedBoxTransitionObjSt (*decoratedBoxTransition)(DartObj decoration, int* position, DartObj child);
   } decoratedBoxTransition;
 
+  struct RelativePositionedTransitionSt {
+    RelativePositionedTransitionObjSt (*relativePositionedTransition)(DartObj rect, DartObj size, DartObj child);
+  } relativePositionedTransition;
+
   struct DecoratedSliverSt {
     DecoratedSliverObjSt (*decoratedSliver)(DartObj decoration, int* position, DartObj* sliver);
   } decoratedSliver;
@@ -2352,6 +2384,10 @@ typedef struct {
     DesktopTextSelectionToolbarButtonObjSt (*text)(DartObj context, VoidCallbackFFI* onPressed, char* text);
   } desktopTextSelectionToolbarButton;
 
+  struct TextSelectionToolbarSt {
+    TextSelectionToolbarObjSt (*textSelectionToolbar)(DartObj anchorAbove, DartObj anchorBelow, ToolbarBuilderFFI* toolbarBuilder, ArrayC children);
+  } textSelectionToolbar;
+
   struct TextSelectionToolbarTextButtonSt {
     TextSelectionToolbarTextButtonObjSt (*textSelectionToolbarTextButton)(DartObj child, DartObj padding, VoidCallbackFFI* onPressed, DartObj* alignment);
     DartObj (*getPadding)(int index, int total);
@@ -2375,6 +2411,10 @@ typedef struct {
     HeroControllerScopeObjSt (*none)(DartObj child);
   } heroControllerScope;
 
+  struct RawMagnifierSt {
+    RawMagnifierObjSt (*rawMagnifier)(DartObj* child, int* clipBehavior, DartObj* focalPointOffset, double* magnificationScale, DartObj size);
+  } rawMagnifier;
+
   struct RawScrollbarSt {
     RawScrollbarObjSt (*rawScrollbar)(DartObj child, int* thumbVisibility, DartObj* shape, DartObj* radius, double* thickness, DartObj* thumbColor, double* minThumbLength, double* minOverscrollLength, int* trackVisibility, DartObj* trackRadius, DartObj* trackColor, DartObj* trackBorderColor, DartObj* fadeDuration, DartObj* timeToFade, DartObj* pressDuration, int* interactive, int* scrollbarOrientation, double* mainAxisMargin, double* crossAxisMargin, DartObj* padding);
   } rawScrollbar;
@@ -2390,6 +2430,10 @@ typedef struct {
   struct CupertinoTextFormFieldRowSt {
     CupertinoTextFormFieldRowObjSt (*cupertinoTextFormFieldRow)(DartObj* prefix, DartObj* padding, char* initialValue, DartObj* decoration, int* textCapitalization, int* textInputAction, DartObj* style, int* textDirection, int* textAlign, int* autofocus, int* readOnly, int* showCursor, char* obscuringCharacter, int* obscureText, int* autocorrect, int* smartDashesType, int* smartQuotesType, int* enableSuggestions, int* maxLines, int* minLines, int* expands, int* maxLength, ValueChangedForStringFFI* onChanged, GestureTapCallbackFFI* onTap, VoidCallbackFFI* onEditingComplete, ValueChangedForStringFFI* onFieldSubmitted, FormFieldSetterForStringFFI* onSaved, FormFieldValidatorForStringFFI* validator, int* enabled, double* cursorWidth, double* cursorHeight, DartObj* cursorColor, int* keyboardAppearance, DartObj* scrollPadding, int* enableInteractiveSelection, char*** autofillHints, int* autovalidateMode, char* placeholder, DartObj* placeholderStyle, int* selectionHeightStyle, int* selectionWidthStyle, char* restorationId);
   } cupertinoTextFormFieldRow;
+
+  struct SizedOverflowBoxSt {
+    SizedOverflowBoxObjSt (*sizedOverflowBox)(DartObj size, DartObj* alignment, DartObj* child);
+  } sizedOverflowBox;
 
   struct CupertinoDynamicColorSt {
     CupertinoDynamicColorObjSt (*cupertinoDynamicColor)(char* debugLabel, DartObj color, DartObj darkColor, DartObj highContrastColor, DartObj darkHighContrastColor, DartObj elevatedColor, DartObj darkElevatedColor, DartObj highContrastElevatedColor, DartObj darkHighContrastElevatedColor);
@@ -2410,6 +2454,244 @@ typedef struct {
   struct NestedScrollViewSt {
     NestedScrollViewObjSt (*nestedScrollView)(int* scrollDirection, int* reverse, NestedScrollViewHeaderSliversBuilderFFI headerSliverBuilder, DartObj body, int* dragStartBehavior, int* floatHeaderSlivers, int* clipBehavior, int* hitTestBehavior, char* restorationId);
   } nestedScrollView;
+
+  struct AnimatedPhysicalModelSt {
+    AnimatedPhysicalModelObjSt (*animatedPhysicalModel)(DartObj child, int* shape, int* clipBehavior, DartObj* borderRadius, double* elevation, DartObj color, int* animateColor, DartObj shadowColor, int* animateShadowColor, DartObj* curve, DartObj duration, VoidCallbackFFI* onEnd);
+  } animatedPhysicalModel;
+
+  struct CupertinoDesktopTextSelectionToolbarSt {
+    CupertinoDesktopTextSelectionToolbarObjSt (*cupertinoDesktopTextSelectionToolbar)(DartObj anchor, ArrayC children);
+  } cupertinoDesktopTextSelectionToolbar;
+
+  struct CupertinoFocusHaloSt {
+    CupertinoFocusHaloObjSt (*withRect)(DartObj child);
+    CupertinoFocusHaloObjSt (*withRRect)(DartObj child, DartObj borderRadius);
+    CupertinoFocusHaloObjSt (*withRoundedSuperellipse)(DartObj child, DartObj borderRadius);
+  } cupertinoFocusHalo;
+
+  struct CupertinoLinearActivityIndicatorSt {
+    CupertinoLinearActivityIndicatorObjSt (*cupertinoLinearActivityIndicator)(double progress, double* height, DartObj* color);
+  } cupertinoLinearActivityIndicator;
+
+  struct CupertinoPageScaffoldBackgroundColorSt {
+    CupertinoPageScaffoldBackgroundColorObjSt (*cupertinoPageScaffoldBackgroundColor)(DartObj child, DartObj color);
+    DartObj (*maybeOf)(DartObj context);
+  } cupertinoPageScaffoldBackgroundColor;
+
+  struct CupertinoPickerDefaultSelectionOverlaySt {
+    CupertinoPickerDefaultSelectionOverlayObjSt (*cupertinoPickerDefaultSelectionOverlay)(DartObj* background, int* capStartEdge, int* capEndEdge);
+  } cupertinoPickerDefaultSelectionOverlay;
+
+  struct CupertinoUserInterfaceLevelSt {
+    CupertinoUserInterfaceLevelObjSt (*cupertinoUserInterfaceLevel)(int data, DartObj child);
+    int (*of)(DartObj context);
+    int (*maybeOf)(DartObj context);
+  } cupertinoUserInterfaceLevel;
+
+  struct DisableWidgetInspectorScopeSt {
+    DisableWidgetInspectorScopeObjSt (*disableWidgetInspectorScope)(DartObj child);
+  } disableWidgetInspectorScope;
+
+  struct DragBoundarySt {
+    DragBoundaryObjSt (*dragBoundary)(DartObj child);
+  } dragBoundary;
+
+  struct DropdownButtonHideUnderlineSt {
+    DropdownButtonHideUnderlineObjSt (*dropdownButtonHideUnderline)(DartObj child);
+    int (*at)(DartObj context);
+  } dropdownButtonHideUnderline;
+
+  struct EnableWidgetInspectorScopeSt {
+    EnableWidgetInspectorScopeObjSt (*enableWidgetInspectorScope)(DartObj child);
+  } enableWidgetInspectorScope;
+
+  struct FlexibleSpaceBarSettingsSt {
+    FlexibleSpaceBarSettingsObjSt (*flexibleSpaceBarSettings)(double toolbarOpacity, double minExtent, double maxExtent, double currentExtent, DartObj child, int* isScrolledUnder, int* hasLeading);
+  } flexibleSpaceBarSettings;
+
+  struct DeviceOrientationBuilderSt {
+    DeviceOrientationBuilderObjSt (*deviceOrientationBuilder)(OrientationWidgetBuilderFFI builder);
+  } deviceOrientationBuilder;
+
+  struct KeyedSubtreeSt {
+    KeyedSubtreeObjSt (*keyedSubtree)(DartObj child);
+    KeyedSubtreeObjSt (*wrap)(DartObj child, int childIndex);
+  } keyedSubtree;
+
+  struct LicensePageSt {
+    LicensePageObjSt (*licensePage)(char* applicationName, char* applicationVersion, DartObj* applicationIcon, char* applicationLegalese);
+  } licensePage;
+
+  struct LongPressDraggableSt {
+    LongPressDraggableObjSt (*longPressDraggable)(DartObj child, DartObj feedback, DartObj* data, int* axis, DartObj* childWhenDragging, DartObj* feedbackOffset, DragAnchorStrategyFFI* dragAnchorStrategy, int* maxSimultaneousDrags, VoidCallbackFFI* onDragStarted, DragUpdateCallbackFFI* onDragUpdate, DraggableCanceledCallbackFFI* onDraggableCanceled, DragEndCallbackFFI* onDragEnd, VoidCallbackFFI* onDragCompleted, int* hapticFeedbackOnStart, int* ignoringFeedbackSemantics, int* ignoringFeedbackPointer, DartObj* delay, AllowedButtonsFilterFFI* allowedButtonsFilter, int* hitTestBehavior, int* rootOverlay);
+  } longPressDraggable;
+
+  struct MenuAcceleratorCallbackBindingSt {
+    MenuAcceleratorCallbackBindingObjSt (*menuAcceleratorCallbackBinding)(VoidCallbackFFI* onInvoke, int* hasSubmenu, DartObj child);
+    MenuAcceleratorCallbackBindingObjSt (*maybeOf)(DartObj context);
+    MenuAcceleratorCallbackBindingObjSt (*of)(DartObj context);
+  } menuAcceleratorCallbackBinding;
+
+  struct PerformanceOverlaySt {
+    PerformanceOverlayObjSt (*performanceOverlay)(int* optionsMask);
+    PerformanceOverlayObjSt (*allEnabled)(void);
+  } performanceOverlay;
+
+  struct PopScopeSt {
+    PopScopeObjSt (*popScope)(DartObj child, int* canPop, PopInvokedWithResultCallbackForTFFI* onPopInvokedWithResult, PopInvokedCallbackFFI* onPopInvoked);
+  } popScope;
+
+  struct SelectionContainerSt {
+    SelectionContainerObjSt (*disabled)(DartObj child);
+  } selectionContainer;
+
+  struct SensitiveContentSt {
+    SensitiveContentObjSt (*sensitiveContent)(int sensitivity, DartObj child);
+  } sensitiveContent;
+
+  struct ShortcutRegistrarSt {
+    ShortcutRegistrarObjSt (*shortcutRegistrar)(DartObj child);
+  } shortcutRegistrar;
+
+  struct StretchEffectSt {
+    StretchEffectObjSt (*stretchEffect)(double* stretchStrength, int axis, DartObj child);
+  } stretchEffect;
+
+  struct TooltipVisibilitySt {
+    TooltipVisibilityObjSt (*tooltipVisibility)(int visible, DartObj child);
+    int (*of)(DartObj context);
+  } tooltipVisibility;
+
+  struct BackdropGroupSt {
+    BackdropGroupObjSt (*backdropGroup)(DartObj child);
+    BackdropGroupObjSt (*of)(DartObj context);
+  } backdropGroup;
+
+  struct BottomNavigationBarSt {
+    BottomNavigationBarObjSt (*bottomNavigationBar)(ArrayC items, ValueChangedForIntFFI* onTap, int* currentIndex, double* elevation, int* type, DartObj* fixedColor, DartObj* backgroundColor, double* iconSize, DartObj* selectedItemColor, DartObj* unselectedItemColor, DartObj* selectedIconTheme, DartObj* unselectedIconTheme, double* selectedFontSize, double* unselectedFontSize, DartObj* selectedLabelStyle, DartObj* unselectedLabelStyle, int* showSelectedLabels, int* showUnselectedLabels, int* enableFeedback, int* landscapeLayout, int* useLegacyColorScheme);
+  } bottomNavigationBar;
+
+  struct ClipPathSt {
+    ClipPathObjSt (*clipPath)(int* clipBehavior, DartObj* child);
+    DartObj (*shape)(DartObj shape, int* clipBehavior, DartObj* child);
+  } clipPath;
+
+  struct CupertinoMagnifierSt {
+    CupertinoMagnifierObjSt (*cupertinoMagnifier)(DartObj* size, DartObj* borderRadius, DartObj* additionalFocalPointOffset, ArrayC* shadows, int* clipBehavior, DartObj* borderSide, DartObj* inOutAnimation, double* magnificationScale);
+  } cupertinoMagnifier;
+
+  struct GlowingOverscrollIndicatorSt {
+    GlowingOverscrollIndicatorObjSt (*glowingOverscrollIndicator)(int* showLeading, int* showTrailing, int axisDirection, DartObj color, DartObj* child);
+  } glowingOverscrollIndicator;
+
+  struct MagnifierSt {
+    MagnifierObjSt (*magnifier)(DartObj* additionalFocalPointOffset, DartObj* borderRadius, DartObj* filmColor, ArrayC* shadows, int* clipBehavior, DartObj* size);
+  } magnifier;
+
+  struct MaterialBannerThemeSt {
+    MaterialBannerThemeObjSt (*materialBannerTheme)(DartObj* data, DartObj child);
+    MaterialBannerThemeDataObjSt (*of)(DartObj context);
+  } materialBannerTheme;
+
+  struct OverlaySt {
+    OverlayObjSt (*overlay)(int* clipBehavior, int* alwaysSizeToContent);
+    DartObj (*wrap)(int* clipBehavior, int* alwaysSizeToContent, DartObj child);
+  } overlay;
+
+  struct SliverClipRRectSt {
+    SliverClipRRectObjSt (*sliverClipRRect)(DartObj sliver, DartObj* borderRadius, int* clipBehavior, int* clipOverlap);
+  } sliverClipRRect;
+
+  struct SliverClipRectSt {
+    SliverClipRectObjSt (*sliverClipRect)(DartObj sliver, int* clipBehavior, int* clipOverlap);
+  } sliverClipRect;
+
+  struct TableRowInkWellSt {
+    TableRowInkWellObjSt (*tableRowInkWell)(DartObj* child, GestureTapCallbackFFI* onTap, GestureTapCallbackFFI* onDoubleTap, GestureLongPressCallbackFFI* onLongPress, ValueChangedForBoolFFI* onHighlightChanged, ValueChangedForBoolFFI* onHover, GestureTapCallbackFFI* onSecondaryTap, GestureTapDownCallbackFFI* onSecondaryTapDown, DartObj* overlayColor);
+  } tableRowInkWell;
+
+  struct UnmanagedRestorationScopeSt {
+    UnmanagedRestorationScopeObjSt (*unmanagedRestorationScope)(DartObj child);
+  } unmanagedRestorationScope;
+
+  struct CupertinoMenuDividerSt {
+    CupertinoMenuDividerObjSt (*cupertinoMenuDivider)(DartObj* color);
+  } cupertinoMenuDivider;
+
+  struct CupertinoTextSelectionToolbarSt {
+    CupertinoTextSelectionToolbarObjSt (*cupertinoTextSelectionToolbar)(DartObj anchorAbove, DartObj anchorBelow, ArrayC children, CupertinoToolbarBuilderFFI* toolbarBuilder);
+  } cupertinoTextSelectionToolbar;
+
+  struct OffstageSt {
+    OffstageObjSt (*offstage)(int* offstage, DartObj* child);
+  } offstage;
+
+  struct CupertinoTextSelectionToolbarButtonSt {
+    CupertinoTextSelectionToolbarButtonObjSt (*cupertinoTextSelectionToolbarButton)(VoidCallbackFFI* onPressed, DartObj child);
+    CupertinoTextSelectionToolbarButtonObjSt (*text)(VoidCallbackFFI* onPressed, char* text);
+  } cupertinoTextSelectionToolbarButton;
+
+  struct CupertinoDesktopTextSelectionToolbarButtonSt {
+    CupertinoDesktopTextSelectionToolbarButtonObjSt (*cupertinoDesktopTextSelectionToolbarButton)(VoidCallbackFFI* onPressed, DartObj child);
+    CupertinoDesktopTextSelectionToolbarButtonObjSt (*text)(VoidCallbackFFI* onPressed, char* text);
+  } cupertinoDesktopTextSelectionToolbarButton;
+
+  struct CupertinoMenuItemSt {
+    CupertinoMenuItemObjSt (*cupertinoMenuItem)(DartObj child, DartObj* subtitle, DartObj* leading, double* leadingWidth, DartObj* leadingMidpointAlignment, DartObj* trailing, double* trailingWidth, DartObj* trailingMidpointAlignment, DartObj* padding, DartObj* constraints, int* autofocus, ValueChangedForBoolFFI* onFocusChange, ValueChangedForBoolFFI* onHover, VoidCallbackFFI* onPressed, DartObj* decoration, int* behavior, int* requestCloseOnActivate, int* requestFocusOnHover, int* isDestructiveAction);
+  } cupertinoMenuItem;
+
+  struct CustomPaintSt {
+    CustomPaintObjSt (*customPaint)(DartObj* size, int* isComplex, int* willChange, DartObj* child);
+  } customPaint;
+
+  struct InputDecorationThemeSt {
+    InputDecorationThemeObjSt (*inputDecorationTheme)(DartObj* labelStyle, DartObj* floatingLabelStyle, DartObj* helperStyle, int* helperMaxLines, DartObj* hintStyle, DartObj* hintFadeDuration, int* hintMaxLines, DartObj* errorStyle, int* errorMaxLines, int* floatingLabelBehavior, int* isDense, DartObj* contentPadding, int* isCollapsed, DartObj* iconColor, DartObj* prefixStyle, DartObj* prefixIconColor, DartObj* prefixIconConstraints, DartObj* suffixStyle, DartObj* suffixIconColor, DartObj* suffixIconConstraints, DartObj* counterStyle, int* filled, DartObj* fillColor, DartObj* activeIndicatorBorder, DartObj* outlineBorder, DartObj* focusColor, DartObj* hoverColor, DartObj* errorBorder, DartObj* focusedBorder, DartObj* focusedErrorBorder, DartObj* disabledBorder, DartObj* enabledBorder, DartObj* border, int* alignLabelWithHint, DartObj* constraints, DartObj* visualDensity, DartObj* child);
+  } inputDecorationTheme;
+
+  struct ListTileThemeSt {
+    ListTileThemeObjSt (*listTileTheme)(int* dense, DartObj* shape, int* style, DartObj* selectedColor, DartObj* iconColor, DartObj* textColor, DartObj* contentPadding, DartObj* tileColor, DartObj* selectedTileColor, int* enableFeedback, double* horizontalTitleGap, double* minVerticalPadding, double* minLeadingWidth, int* controlAffinity, DartObj child);
+    DartObj (*merge)(int* dense, DartObj* shape, int* style, DartObj* selectedColor, DartObj* iconColor, DartObj* textColor, DartObj* titleTextStyle, DartObj* subtitleTextStyle, DartObj* leadingAndTrailingTextStyle, DartObj* contentPadding, DartObj* tileColor, DartObj* selectedTileColor, int* enableFeedback, double* horizontalTitleGap, double* minVerticalPadding, double* minLeadingWidth, double* minTileHeight, int* titleAlignment, DartObj* visualDensity, int* controlAffinity, int* isThreeLine, DartObj child);
+  } listTileTheme;
+
+  struct RawGestureDetectorSt {
+    RawGestureDetectorObjSt (*rawGestureDetector)(DartObj* child, int* behavior, int* excludeFromSemantics);
+  } rawGestureDetector;
+
+  struct CupertinoMenuAnchorSt {
+    CupertinoMenuAnchorObjSt (*cupertinoMenuAnchor)(VoidCallbackFFI* onOpen, VoidCallbackFFI* onClose, CupertinoMenuAnimationStatusChangedCallbackFFI* onAnimationStatusChanged, DartObj* constraints, int* constrainCrossAxis, int* consumeOutsideTaps, int* enableSwipe, int* enableLongPressToOpen, int* useRootOverlay, DartObj* overlayPadding, ArrayC menuChildren, DartObj* child);
+    int (*maybeHasLeadingOf)(DartObj context);
+  } cupertinoMenuAnchor;
+
+  struct DropdownButtonFormFieldSt {
+    DropdownButtonFormFieldObjSt (*dropdownButtonFormField)(ArrayC* items, DropdownButtonBuilderFFI* selectedItemBuilder, DartObj* value, DartObj* initialValue, DartObj* hint, DartObj* disabledHint, ValueChangedForTOptFFI* onChanged, VoidCallbackFFI* onTap, int* elevation, DartObj* style, DartObj* icon, DartObj* iconDisabledColor, DartObj* iconEnabledColor, double* iconSize, int* isDense, int* isExpanded, double* itemHeight, DartObj* focusColor, int* autofocus, DartObj* dropdownColor, DartObj* decoration, FormFieldSetterForTFFI* onSaved, FormFieldValidatorForTFFI* validator, FormFieldErrorBuilderFFI* errorBuilder, char* forceErrorText, int* autovalidateMode, double* menuMaxHeight, int* enableFeedback, DartObj* alignment, DartObj* borderRadius, DartObj* padding, int* barrierDismissible);
+  } dropdownButtonFormField;
+
+  struct SliverReorderableListSt {
+    SliverReorderableListObjSt (*sliverReorderableList)(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ReorderCallbackFFI* onReorder, ReorderCallbackFFI* onReorderItem, VoidCallbackintFFI* onReorderStart, VoidCallbackintFFI* onReorderEnd, double* itemExtent, DartObj* prototypeItem, ReorderItemProxyDecoratorFFI* proxyDecorator, double* autoScrollerVelocityScalar);
+  } sliverReorderableList;
+
+  struct ReorderableListSt {
+    ReorderableListObjSt (*reorderableList)(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ReorderCallbackFFI* onReorder, ReorderCallbackFFI* onReorderItem, VoidCallbackintFFI* onReorderStart, VoidCallbackintFFI* onReorderEnd, double* itemExtent, DartObj* prototypeItem, ReorderItemProxyDecoratorFFI* proxyDecorator, DartObj* padding, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, double* anchor, double* cacheExtent, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, double* autoScrollerVelocityScalar);
+  } reorderableList;
+
+  struct ReorderableListViewSt {
+    ReorderableListViewObjSt (*reorderableListView)(ArrayC children, ReorderCallbackFFI* onReorder, ReorderCallbackFFI* onReorderItem, VoidCallbackintFFI* onReorderStart, VoidCallbackintFFI* onReorderEnd, double* itemExtent, DartObj* prototypeItem, ReorderItemProxyDecoratorFFI* proxyDecorator, int* buildDefaultDragHandles, DartObj* padding, DartObj* header, DartObj* footer, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, double* anchor, double* cacheExtent, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, double* autoScrollerVelocityScalar);
+    ReorderableListViewObjSt (*builder)(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ReorderCallbackFFI* onReorder, ReorderCallbackFFI* onReorderItem, VoidCallbackintFFI* onReorderStart, VoidCallbackintFFI* onReorderEnd, double* itemExtent, DartObj* prototypeItem, ReorderItemProxyDecoratorFFI* proxyDecorator, int* buildDefaultDragHandles, DartObj* padding, DartObj* header, DartObj* footer, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, double* anchor, double* cacheExtent, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, double* autoScrollerVelocityScalar);
+  } reorderableListView;
+
+  struct AnimatedListSt {
+    AnimatedListObjSt (*animatedList)(AnimatedItemBuilderFFI itemBuilder, int* initialItemCount, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, DartObj* padding, int* clipBehavior);
+    AnimatedListObjSt (*separated)(AnimatedItemBuilderFFI itemBuilder, AnimatedItemBuilderFFI separatorBuilder, AnimatedItemBuilderFFI removedSeparatorBuilder, int* initialItemCount, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, DartObj* padding, int* clipBehavior);
+  } animatedList;
+
+  struct SliverAnimatedListSt {
+    SliverAnimatedListObjSt (*sliverAnimatedList)(AnimatedItemBuilderFFI itemBuilder, int* initialItemCount);
+  } sliverAnimatedList;
+
+  struct RawTooltipSt {
+    RawTooltipObjSt (*rawTooltip)(char* semanticsTooltip, TooltipComponentBuilderFFI tooltipBuilder, DartObj* hoverDelay, DartObj* touchDelay, DartObj* dismissDelay, int* enableTapToDismiss, int* triggerMode, int* enableFeedback, TooltipTriggeredCallbackFFI* onTriggered, int* ignorePointer, DartObj child);
+    int (*dismissAllToolTips)(void);
+  } rawTooltip;
 
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);

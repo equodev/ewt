@@ -132,6 +132,22 @@ class Types {
     // }
   }
 
+  /// [supportedType] for a reader that asks after the generation run (the
+  /// variants emitter): the same answer, but nothing it visits is recorded,
+  /// so asking adds no `warn:` line and queues no type.
+  bool supportsQuietly(DartType t) {
+    final unsupported = unsupportedTypes;
+    final required = requiredTypes;
+    unsupportedTypes = {};
+    requiredTypes = {};
+    try {
+      return supportedType(t);
+    } finally {
+      unsupportedTypes = unsupported;
+      requiredTypes = required;
+    }
+  }
+
   bool supportedType(DartType t) {
     if (t.isDartCoreEnum || t is VoidType || isPrimitive(t)) {
       return true;
@@ -331,7 +347,11 @@ class Types {
       }
     } else {
       if (t.isDartCoreString) {
-        value = 'arena.allocateFrom($value)';
+        // A callback's String? return (FormFieldValidator answers "valid" with
+        // null): allocateFrom(null) throws inside the upcall, which ends the JVM.
+        value = t.nullabilitySuffix == NullabilitySuffix.question
+            ? '$value == null ? MemorySegment.NULL : arena.allocateFrom($value)'
+            : 'arena.allocateFrom($value)';
       }
       else if (t.isDartCoreList) {
         final arrayType = (t as InterfaceType).typeArguments[0];
@@ -1028,26 +1048,30 @@ class FunctionHandler with TypeHandler {
       // Flutter treats these callbacks as non-nullable — it INVOKES them itself
       // (e.g. AnimatedSwitcher.layoutBuilder is called every rebuild, Draggable
       // .dragAnchorStrategy every drag start). If the Java caller didn't supply
-      // one, fall back to Flutter's declared default (`param.defaultValueCode`)
-      // so behaviour matches what a plain-Flutter user would see. Only if
-      // there's no default (rare) do we synthesize a lambda that returns null —
-      // acceptable for Widget?-returning builders but wrong for value-returning
-      // ones. `throw` would compile as Never but bombs at first invocation.
-      final defaultCode = param.defaultValueCode;
-      // Skip defaults that reference private identifiers (Flutter's
-      // `_defaultBottomSheetScrimBuilder`, etc.) — they aren't visible from our
-      // widgets library, so we can't emit them. Fall back to a null-returning
-      // lambda; that's safe for Widget?-returning builders (Flutter usually
-      // treats null as "use the framework default").
-      final usableDefault = defaultCode != null &&
-          defaultCode.isNotEmpty &&
-          defaultCode != 'null' &&
-          !RegExp(r'\b_[A-Za-z]').hasMatch(defaultCode);
-      if (usableDefault) {
+      // one, fall back to Flutter's declared default so behaviour matches what
+      // a plain-Flutter user would see.
+      //
+      // A default we cannot name (private: `_defaultToolbarBuilder`) has no
+      // expression at all, so a constructor leaves the argument out when it
+      // is unset (Params.hasNoDefaultToPass) and Flutter applies its own;
+      // this value is then only read when the pointer is set.
+      //
+      // The other emitters (methods, top-level functions, state dispatch)
+      // pass every argument, so the expression still has to stand on its own
+      // there: a builder that returns null where the callback may return
+      // null. Where it may not (`Widget`), no such expression exists and
+      // only the leave-out path is valid, so the value is asserted.
+      final defaultCode = Params.callbackDefaultCode(param);
+      if (defaultCode != null) {
         value = '($value ?? $defaultCode)';
-      } else {
+      } else if (t.returnType is VoidType ||
+          t.returnType is DynamicType ||
+          t.returnType.isDartAsyncFutureOr ||
+          t.returnType.nullabilitySuffix == NullabilitySuffix.question) {
         final lambdaParams = List.generate(t.formalParameters.length, (i) => 'p$i').join(', ');
         value = '($value ?? ($lambdaParams) => null)';
+      } else {
+        value = '$value!';
       }
     }
     return value;

@@ -22,7 +22,8 @@ public class PageStorage extends StatelessWidget implements PageStorageI {
   }
   public static PageStorageBucket maybeOf(BuildContextI context) {
     var id = factories.pageStorageMaybeOf(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget PageStorageBucket?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget PageStorageBucket?");
     return new PageStorageBucket(id);
   }
   public static PageStorageBucket of(BuildContextI context) {

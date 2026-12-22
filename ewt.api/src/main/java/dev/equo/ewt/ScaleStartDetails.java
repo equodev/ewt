@@ -36,7 +36,6 @@ public class ScaleStartDetails extends NativeObj.Base implements ScaleStartDetai
   }
   public int pointerCount() {
     var id = factories.scaleStartDetailsPointerCount(this);
-    if (id <= 0) throw new RuntimeException("Failed to call pointerCount");
     return id;
   }
   @Override

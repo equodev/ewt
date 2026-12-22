@@ -20,15 +20,25 @@ class JsonToDart extends SerializeStrategy {
     if (h != null) {
       // Value handlers (WidgetStatePropertyHandler, etc.) return their own
       // JSON expression. Callback handlers leave it null and drop through to
-      // the inert / wired closure shapes below — a void closure accepting any
-      // arity (optional positional Object? params make it assignable to
-      // VoidCallback / ValueChanged / etc.).
+      // the wired / inert closure shapes below. The inert one is a void closure
+      // accepting any arity (optional positional Object? params make it
+      // assignable to any arg-carrying callback type).
       final custom = h.value4Json(param);
       if (custom != null) return custom;
-      if (_isZeroArgCallback(t)) return 'ewtWireCallback($read)';
-      if (_valueCallbackJavaType(t) != null) return 'ewtWireValueCallback($read)';
-      if (_pointerEventCallbackType(t) != null) return 'ewtWirePointerCallback($read)';
-      return '([Object? a, Object? b, Object? c]) {}';
+      // A nullable callback Java did not set decodes to null, as on desktop: a non-null
+      // stand-in would enable the widget and register its gesture recognizers.
+      final nullable = t.nullabilitySuffix != NullabilitySuffix.none;
+      if (_isZeroArgCallback(t)) {
+        return nullable ? 'ewtWireCallback($read)' : 'ewtWireCallback($read) ?? () {}';
+      }
+      if (_valueCallbackJavaType(t) != null) {
+        return nullable ? 'ewtWireValueCallback($read)' : 'ewtWireValueCallback($read) ?? (_) {}';
+      }
+      if (_pointerEventCallbackType(t) != null) {
+        return nullable ? 'ewtWirePointerCallback($read)' : 'ewtWirePointerCallback($read) ?? (_) {}';
+      }
+      const inert = '([Object? a, Object? b, Object? c]) {}';
+      return nullable ? '$read == null ? null : $inert' : inert;
     }
     if (t is InterfaceType && t.element.name == 'BuildContext') {
       return 'ewtActiveBuildContext!';
@@ -82,8 +92,11 @@ class JsonToDart extends SerializeStrategy {
   }
 
   @override
-  String onList(Types types, FormalParameterElement param, InterfaceType t) =>
-      _jsonListDecode(_read(param), t);
+  String onList(Types types, FormalParameterElement param, InterfaceType t) {
+    final decode = _jsonListDecode(_read(param), t);
+    final def = _nonNullableOptional(t, param) ? Params.defaultListCode(param) : null;
+    return def == null ? decode : '(${_read(param)} == null) ? $def : $decode';
+  }
 
   @override
   String onMap(Types types, FormalParameterElement param, InterfaceType t) =>

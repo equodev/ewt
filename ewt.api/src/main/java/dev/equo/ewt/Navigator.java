@@ -70,7 +70,7 @@ public class Navigator extends StatefulWidget implements NavigatorI {
   }
   public static boolean canPop(BuildContextI context) {
     var id = factories.navigatorCanPop(context.build());
-    if (id <= 0) throw new RuntimeException("Failed to created widget bool");
+    if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public static Future<Boolean> maybePop(BuildContextI context) {
@@ -92,7 +92,8 @@ public class Navigator extends StatefulWidget implements NavigatorI {
   public static NavigatorState maybeOf(BuildContextI context) {
     var id = factories.navigatorMaybeOf(context.build(),
       Optional.empty());
-    if (id <= 0) throw new RuntimeException("Failed to created widget NavigatorState?");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget NavigatorState?");
     return new NavigatorState(id);
   }
   public String initialRoute() {

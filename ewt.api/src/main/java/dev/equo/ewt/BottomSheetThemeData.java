@@ -11,7 +11,7 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static BottomSheetThemeData bottomSheetThemeDataBottomSheetThemeData(Optional<ColorI> backgroundColor, Optional<ColorI> surfaceTintColor, OptionalDouble elevation, Optional<ColorI> modalBackgroundColor, Optional<ColorI> modalBarrierColor, Optional<ColorI> shadowColor, OptionalDouble modalElevation, Optional<ShapeBorderI> shape, Optional<Boolean> showDragHandle, Optional<ColorI> dragHandleColor, Optional<Clip> clipBehavior, Optional<BoxConstraintsI> constraints) {
+  static BottomSheetThemeData bottomSheetThemeDataBottomSheetThemeData(Optional<ColorI> backgroundColor, Optional<ColorI> surfaceTintColor, OptionalDouble elevation, Optional<ColorI> modalBackgroundColor, Optional<ColorI> modalBarrierColor, Optional<ColorI> shadowColor, OptionalDouble modalElevation, Optional<ShapeBorderI> shape, Optional<Boolean> showDragHandle, Optional<ColorI> dragHandleColor, Optional<SizeI> dragHandleSize, Optional<Clip> clipBehavior, Optional<BoxConstraintsI> constraints) {
     int id = factories.bottomSheetThemeDataBottomSheetThemeData(backgroundColor.map(ColorI::build),
       surfaceTintColor.map(ColorI::build),
       elevation,
@@ -22,6 +22,7 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
       shape.map(ShapeBorderI::build),
       showDragHandle,
       dragHandleColor.map(ColorI::build),
+      dragHandleSize.map(SizeI::build),
       clipBehavior,
       constraints.map(BoxConstraintsI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget BottomSheetThemeData");
@@ -34,7 +35,8 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
     int id = factories.bottomSheetThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget BottomSheetThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget BottomSheetThemeData");
     return new BottomSheetThemeData(id);
   }
   public Color backgroundColor() {
@@ -100,6 +102,14 @@ public class BottomSheetThemeData extends NativeObj.Base implements BottomSheetT
       return new Color(__nid);
     }
     return factories.BottomSheetThemeData_readBack_dragHandleColor(nativeStruct);
+  }
+  public Size dragHandleSize() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      int __nid = __s.recordAccessor("bottomSheetThemeDataDragHandleSize", this);
+      return new Size(__nid);
+    }
+    return factories.BottomSheetThemeData_readBack_dragHandleSize(nativeStruct);
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("bottomSheetThemeDataClipBehavior not supported on web");

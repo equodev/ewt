@@ -13,7 +13,9 @@ public final class PageViewVariants {
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
           Map.entry("pageView_allSet", List.of(PropExpectation.equalTo("scrollDirection", Axis.horizontal), PropExpectation.equalTo("reverse", true), PropExpectation.equalTo("pageSnapping", true), PropExpectation.equalTo("dragStartBehavior", DragStartBehavior.down), PropExpectation.equalTo("allowImplicitScrolling", true), PropExpectation.equalTo("restorationId", "hello"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.equalTo("hitTestBehavior", HitTestBehavior.deferToChild), PropExpectation.equalTo("padEnds", true))),
-          Map.entry("pageView_boundary", List.of(PropExpectation.equalTo("scrollDirection", Axis.horizontal), PropExpectation.equalTo("reverse", false), PropExpectation.equalTo("pageSnapping", false), PropExpectation.equalTo("dragStartBehavior", DragStartBehavior.down), PropExpectation.equalTo("allowImplicitScrolling", false), PropExpectation.equalTo("restorationId", ""), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.equalTo("hitTestBehavior", HitTestBehavior.deferToChild), PropExpectation.equalTo("padEnds", false)))
+          Map.entry("pageView_boundary", List.of(PropExpectation.equalTo("scrollDirection", Axis.horizontal), PropExpectation.equalTo("reverse", false), PropExpectation.equalTo("pageSnapping", false), PropExpectation.equalTo("dragStartBehavior", DragStartBehavior.down), PropExpectation.equalTo("allowImplicitScrolling", false), PropExpectation.equalTo("restorationId", ""), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.equalTo("hitTestBehavior", HitTestBehavior.deferToChild), PropExpectation.equalTo("padEnds", false))),
+          Map.entry("builder_allSet", List.of(PropExpectation.equalTo("scrollDirection", Axis.horizontal), PropExpectation.equalTo("reverse", true), PropExpectation.equalTo("pageSnapping", true), PropExpectation.equalTo("dragStartBehavior", DragStartBehavior.down), PropExpectation.equalTo("allowImplicitScrolling", true), PropExpectation.equalTo("restorationId", "hello"), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.equalTo("hitTestBehavior", HitTestBehavior.deferToChild), PropExpectation.equalTo("padEnds", true))),
+          Map.entry("builder_boundary", List.of(PropExpectation.equalTo("scrollDirection", Axis.horizontal), PropExpectation.equalTo("reverse", false), PropExpectation.equalTo("pageSnapping", false), PropExpectation.equalTo("dragStartBehavior", DragStartBehavior.down), PropExpectation.equalTo("allowImplicitScrolling", false), PropExpectation.equalTo("restorationId", ""), PropExpectation.equalTo("clipBehavior", Clip.none), PropExpectation.equalTo("hitTestBehavior", HitTestBehavior.deferToChild), PropExpectation.equalTo("padEnds", false)))
       );
 
   public static Widget pageView_required() {
@@ -30,6 +32,22 @@ public final class PageViewVariants {
 
   public static Widget pageView_callbackWired() {
     return PageView.pageView().children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).onPageChanged((_a0) -> {}).build();
+  }
+
+  public static Widget builder_required() {
+    return PageView.builder().itemBuilder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget builder_allSet() {
+    return PageView.builder().itemBuilder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(true).pageSnapping(true).onPageChanged((_a0) -> {}).itemCount(1).dragStartBehavior(DragStartBehavior.down).allowImplicitScrolling(true).restorationId("hello").clipBehavior(Clip.none).hitTestBehavior(HitTestBehavior.deferToChild).padEnds(true).build();
+  }
+
+  public static Widget builder_boundary() {
+    return PageView.builder().itemBuilder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).scrollDirection(Axis.horizontal).reverse(false).pageSnapping(false).onPageChanged((_a0) -> {}).itemCount(0).dragStartBehavior(DragStartBehavior.down).allowImplicitScrolling(false).restorationId("").clipBehavior(Clip.none).hitTestBehavior(HitTestBehavior.deferToChild).padEnds(false).build();
+  }
+
+  public static Widget builder_callbackWired() {
+    return PageView.builder().itemBuilder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).onPageChanged((_a0) -> {}).build();
   }
 
 }

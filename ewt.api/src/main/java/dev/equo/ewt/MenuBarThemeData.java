@@ -23,7 +23,8 @@ public class MenuBarThemeData extends MenuThemeData implements MenuBarThemeDataI
     int id = factories.menuBarThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget MenuBarThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget MenuBarThemeData");
     return new MenuBarThemeData(id);
   }
   @Override

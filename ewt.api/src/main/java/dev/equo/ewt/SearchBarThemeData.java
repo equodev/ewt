@@ -34,7 +34,8 @@ public class SearchBarThemeData extends NativeObj.Base implements SearchBarTheme
     int id = factories.searchBarThemeDataLerp(a.build(),
       b.build(),
       t);
-    if (id <= 0) throw new RuntimeException("Failed to created widget SearchBarThemeData");
+    if (id == 0) return null;
+    if (id < 0) throw new RuntimeException("Failed to created widget SearchBarThemeData");
     return new SearchBarThemeData(id);
   }
   public BoxConstraints constraints() {

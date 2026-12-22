@@ -56,9 +56,9 @@ class FfiToDart extends SerializeStrategy {
   @override
   String onList(Types types, FormalParameterElement param, InterfaceType t) {
     if (!param.isOptional) return '${param.callName}.listOrEmpty()';
-    return t.nullabilitySuffix == NullabilitySuffix.none
-        ? '${param.callName}.listOrEmpty()'
-        : '${param.callName}.listOrNul()';
+    if (t.nullabilitySuffix != NullabilitySuffix.none) return '${param.callName}.listOrNul()';
+    final def = Params.defaultListCode(param);
+    return def == null ? '${param.callName}.listOrEmpty()' : '${param.callName}.listOr($def)';
   }
 
   @override

@@ -10,6 +10,19 @@ public class RawMagnifier extends StatelessWidget implements RawMagnifierI {
     if (id <= 0) throw new RuntimeException("Failed to created widget RawMagnifier");
     this.nativeStruct = factories.takeLastStruct();
   }
+  @Builder.Factory
+  static RawMagnifier rawMagnifierRawMagnifier(Optional<WidgetI> child, Optional<Clip> clipBehavior, Optional<OffsetI> focalPointOffset, OptionalDouble magnificationScale, SizeI size) {
+    int id = factories.rawMagnifierRawMagnifier(child.map(WidgetI::build),
+      clipBehavior,
+      focalPointOffset.map(OffsetI::build),
+      magnificationScale,
+      size.build());
+    if (id <= 0) throw new RuntimeException("Failed to created widget RawMagnifier");
+    return new RawMagnifier(id);
+  }
+  public static RawMagnifierRawMagnifierBuilder rawMagnifier() {
+    return RawMagnifierRawMagnifierBuilder.rawMagnifierRawMagnifier();
+  }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rawMagnifierChild not supported on web");
     return factories.RawMagnifier_readBack_child(nativeStruct);
@@ -29,6 +42,14 @@ public class RawMagnifier extends StatelessWidget implements RawMagnifierI {
   public double magnificationScale() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rawMagnifierMagnificationScale not supported on web");
     return factories.RawMagnifier_readBack_magnificationScale(nativeStruct);
+  }
+  public Size size() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      int __nid = __s.recordAccessor("rawMagnifierSize", this);
+      return new Size(__nid);
+    }
+    return factories.RawMagnifier_readBack_size(nativeStruct);
   }
   @Override
   public RawMagnifier build() {

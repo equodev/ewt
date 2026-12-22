@@ -41,7 +41,7 @@ public class Tooltip extends StatefulWidget implements TooltipI {
   }
   public static boolean dismissAllToolTips() {
     var id = factories.tooltipDismissAllToolTips();
-    if (id <= 0) throw new RuntimeException("Failed to created widget bool");
+    if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public String message() {

@@ -10,6 +10,18 @@ public final class SliverFixedExtentListVariants {
 
   private SliverFixedExtentListVariants() {}
 
+  public static Widget builder_required() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverFixedExtentList.builder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), 1.0).build())).build();
+  }
+
+  public static Widget builder_allSet() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverFixedExtentList.builder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), 1.0).itemCount(1).addAutomaticKeepAlives(true).addRepaintBoundaries(true).addSemanticIndexes(true).semanticIndexOffset(1).build())).build();
+  }
+
+  public static Widget builder_boundary() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverFixedExtentList.builder((_a0, _a1) -> SizedBox().width(1.0).height(1.0).build(), 1.0).itemCount(1).addAutomaticKeepAlives(false).addRepaintBoundaries(false).addSemanticIndexes(false).semanticIndexOffset(0).build())).build();
+  }
+
   public static Widget list_required() {
     return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverFixedExtentList.list(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build()), 1.0).build())).build();
   }

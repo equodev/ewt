@@ -11,7 +11,7 @@ public class CupertinoCheckbox extends StatefulWidget implements CupertinoCheckb
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static CupertinoCheckbox cupertinoCheckboxCupertinoCheckbox(Optional<Boolean> value, Optional<Boolean> tristate, Optional<Consumer<Boolean>> onChanged, Optional<ColorI> activeColor, Optional<ColorI> inactiveColor, Optional<ColorI> fillColor, Optional<ColorI> checkColor, Optional<ColorI> focusColor, Optional<Boolean> autofocus, Optional<BorderSideI> side, Optional<OutlinedBorderI> shape, Optional<String> semanticLabel) {
+  static CupertinoCheckbox cupertinoCheckboxCupertinoCheckbox(Optional<Boolean> value, Optional<Boolean> tristate, Optional<Consumer<Boolean>> onChanged, Optional<ColorI> activeColor, Optional<ColorI> inactiveColor, Optional<ColorI> fillColor, Optional<ColorI> checkColor, Optional<ColorI> focusColor, Optional<Boolean> autofocus, Optional<BorderSideI> side, Optional<OutlinedBorderI> shape, Optional<SizeI> tapTargetSize, Optional<String> semanticLabel) {
     int id = factories.cupertinoCheckboxCupertinoCheckbox(value,
       tristate,
       onChanged,
@@ -23,6 +23,7 @@ public class CupertinoCheckbox extends StatefulWidget implements CupertinoCheckb
       autofocus,
       side.map(BorderSideI::build),
       shape.map(OutlinedBorderI::build),
+      tapTargetSize.map(SizeI::build),
       semanticLabel);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoCheckbox");
     return new CupertinoCheckbox(id);
@@ -85,6 +86,14 @@ public class CupertinoCheckbox extends StatefulWidget implements CupertinoCheckb
   public OutlinedBorder shape() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoCheckboxShape not supported on web");
     return factories.CupertinoCheckbox_readBack_shape(nativeStruct);
+  }
+  public Size tapTargetSize() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      int __nid = __s.recordAccessor("cupertinoCheckboxTapTargetSize", this);
+      return new Size(__nid);
+    }
+    return factories.CupertinoCheckbox_readBack_tapTargetSize(nativeStruct);
   }
   public String semanticLabel() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoCheckboxSemanticLabel not supported on web");
