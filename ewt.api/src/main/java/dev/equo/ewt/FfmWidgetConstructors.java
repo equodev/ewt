@@ -24496,6 +24496,97 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return ReorderableListViewObjSt.autoScrollerVelocityScalar(st);
   }
 
+  public int animatedListAnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, Optional<Clip> clipBehavior) {
+    var st = WidgetFactories.animatedList(factories);
+    var fn = WidgetFactories.AnimatedListSt.animatedList(st);
+    return retain(WidgetFactories.AnimatedListSt.animatedList.invoke(fn, arena, ptrAnimatedItemBuilderFn(itemBuilder),
+      ptr(initialItemCount),
+      ptrEnum(scrollDirection),
+      ptrBool(reverse),
+      ptrBool(primary),
+      ptrBool(shrinkWrap),
+      ptrObj(padding),
+      ptrEnum(clipBehavior)), AnimatedListObjSt::id);
+  }
+  public int animatedListSeparated(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, TriFunction<BuildContext, Integer, Animation, Widget> separatorBuilder, TriFunction<BuildContext, Integer, Animation, Widget> removedSeparatorBuilder, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, Optional<Clip> clipBehavior) {
+    var st = WidgetFactories.animatedList(factories);
+    var fn = WidgetFactories.AnimatedListSt.separated(st);
+    return retain(WidgetFactories.AnimatedListSt.separated.invoke(fn, arena, ptrAnimatedItemBuilderFn(itemBuilder),
+      ptrAnimatedItemBuilderFn(separatorBuilder),
+      ptrAnimatedItemBuilderFn(removedSeparatorBuilder),
+      ptr(initialItemCount),
+      ptrEnum(scrollDirection),
+      ptrBool(reverse),
+      ptrBool(primary),
+      ptrBool(shrinkWrap),
+      ptrObj(padding),
+      ptrEnum(clipBehavior)), AnimatedListObjSt::id);
+  }
+
+  public int sliverAnimatedListSliverAnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, OptionalInt initialItemCount) {
+    var st = WidgetFactories.sliverAnimatedList(factories);
+    var fn = WidgetFactories.SliverAnimatedListSt.sliverAnimatedList(st);
+    return retain(WidgetFactories.SliverAnimatedListSt.sliverAnimatedList.invoke(fn, arena, ptrAnimatedItemBuilderFn(itemBuilder),
+      ptr(initialItemCount)), SliverAnimatedListObjSt::id);
+  }
+
+  public int rawTooltipRawTooltip(Optional<String> semanticsTooltip, BiFunction<BuildContext, Animation, Widget> tooltipBuilder, Optional<Duration> hoverDelay, Optional<Duration> touchDelay, Optional<Duration> dismissDelay, Optional<Boolean> enableTapToDismiss, Optional<TooltipTriggerMode> triggerMode, Optional<Boolean> enableFeedback, Optional<Runnable> onTriggered, Optional<Boolean> ignorePointer, Widget child) {
+    var st = WidgetFactories.rawTooltip(factories);
+    var fn = WidgetFactories.RawTooltipSt.rawTooltip(st);
+    return retain(WidgetFactories.RawTooltipSt.rawTooltip.invoke(fn, arena, ptrStr(semanticsTooltip),
+      ptrTooltipComponentBuilderFn(tooltipBuilder),
+      ptrObj(hoverDelay),
+      ptrObj(touchDelay),
+      ptrObj(dismissDelay),
+      ptrBool(enableTapToDismiss),
+      ptrEnum(triggerMode),
+      ptrBool(enableFeedback),
+      onTriggered.isPresent() ? ptrHolder(ptrTooltipTriggeredCallbackFn(onTriggered.get())) : MemorySegment.NULL,
+      ptrBool(ignorePointer),
+      child.build().getId()), RawTooltipObjSt::id);
+  }
+  public int rawTooltipDismissAllToolTips() {
+    var st = WidgetFactories.rawTooltip(factories);
+    var fn = WidgetFactories.RawTooltipSt.dismissAllToolTips(st);
+    return WidgetFactories.RawTooltipSt.dismissAllToolTips.invoke(fn);
+  }
+  public String RawTooltip_readBack_semanticsTooltip(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(RawTooltipObjSt.semanticsTooltip(st));
+  }
+  public Duration RawTooltip_readBack_hoverDelay(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Duration(RawTooltipObjSt.hoverDelay(st));
+  }
+  public Duration RawTooltip_readBack_touchDelay(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Duration(RawTooltipObjSt.touchDelay(st));
+  }
+  public Duration RawTooltip_readBack_dismissDelay(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Duration(RawTooltipObjSt.dismissDelay(st));
+  }
+  public boolean RawTooltip_readBack_enableTapToDismiss(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(RawTooltipObjSt.enableTapToDismiss(st));
+  }
+  public TooltipTriggerMode RawTooltip_readBack_triggerMode(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return TooltipTriggerMode.values()[RawTooltipObjSt.triggerMode(st)];
+  }
+  public boolean RawTooltip_readBack_enableFeedback(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(RawTooltipObjSt.enableFeedback(st));
+  }
+  public boolean RawTooltip_readBack_ignorePointer(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(RawTooltipObjSt.ignorePointer(st));
+  }
+  public Widget RawTooltip_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(RawTooltipObjSt.child(st)) {};
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);
@@ -25187,6 +25278,18 @@ MemorySegment ptrVoidCallbackintFn(Consumer<Integer> jFn) {
 MemorySegment ptrReorderItemProxyDecoratorFn(TriFunction<Widget, Integer, Animation, Widget> jFn) {
   return ReorderItemProxyDecoratorFFI.allocate((child, index, animation) -> {
     final var jFnRet = jFn.apply(new Widget(child) {}, index, new Animation() { public int getId() { return animation; } });
+    return jFnRet.build().getId();
+  }, arena);
+}
+MemorySegment ptrAnimatedItemBuilderFn(TriFunction<BuildContext, Integer, Animation, Widget> jFn) {
+  return AnimatedItemBuilderFFI.allocate((context, index, animation) -> {
+    final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, index, new Animation() { public int getId() { return animation; } });
+    return jFnRet.build().getId();
+  }, arena);
+}
+MemorySegment ptrTooltipComponentBuilderFn(BiFunction<BuildContext, Animation, Widget> jFn) {
+  return TooltipComponentBuilderFFI.allocate((context, animation) -> {
+    final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, new Animation() { public int getId() { return animation; } });
     return jFnRet.build().getId();
   }, arena);
 }

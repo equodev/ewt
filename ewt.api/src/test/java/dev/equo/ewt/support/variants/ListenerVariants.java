@@ -21,15 +21,15 @@ public final class ListenerVariants {
   }
 
   public static Widget listener_allSet() {
-    return Listener.listener().onPointerDown((_a0) -> {}).onPointerUp((_a0) -> {}).behavior(HitTestBehavior.deferToChild).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return Listener.listener().onPointerDown((_a0) -> {}).onPointerUp((_a0) -> {}).onPointerHover((_a0) -> {}).behavior(HitTestBehavior.deferToChild).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget listener_boundary() {
-    return Listener.listener().onPointerDown((_a0) -> {}).onPointerUp((_a0) -> {}).behavior(HitTestBehavior.deferToChild).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return Listener.listener().onPointerDown((_a0) -> {}).onPointerUp((_a0) -> {}).onPointerHover((_a0) -> {}).behavior(HitTestBehavior.deferToChild).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget listener_callbackWired() {
-    return Listener.listener().onPointerDown((_a0) -> {}).onPointerUp((_a0) -> {}).build();
+    return Listener.listener().onPointerDown((_a0) -> {}).onPointerUp((_a0) -> {}).onPointerHover((_a0) -> {}).build();
   }
 
 }

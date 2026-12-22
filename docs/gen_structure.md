@@ -667,16 +667,6 @@ functional param is unusable. `PopScope` covers the use.
 **To enable:** a Java-constructible `Future.value(T)` and a null check on the
 upcall's return; the same fixes `BackButtonListener` and `Form.onWillPop`.
 
-### `SliverAnimatedList`
-
-Issue #117.
-
-**Why:** the required `itemBuilder` takes an `Animation<double>`, and the
-variants emitter has no sample for that callback: no native variant. Items are
-inserted through `SliverAnimatedListState`, which Java cannot reach.
-
-**To enable:** the callback sample, and a `GlobalKey` shape to reach the state.
-
 ---
 
 ## 5. When to regenerate

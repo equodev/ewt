@@ -3,6 +3,7 @@
 // say what the output has to be.
 
 import 'package:analyzer/dart/element/element.dart';
+import 'package:analyzer/dart/element/type.dart';
 import 'package:generator/gen.dart';
 import 'package:generator/types.dart';
 import 'package:test/test.dart';
@@ -106,6 +107,29 @@ Future<void> main() async {
           contains('public static CupertinoDynamicColor kDefaultColor() {'));
       // static const int _kDefaultMaxLines = 2;
       expect(generated('CupertinoMenuItem').genJavaClass(), contains('static int _kDefaultMaxLines() {'));
+    });
+  });
+
+  group('callbacks the variants sample (#117)', () {
+    DartType paramType(String widget, String param) => cls(widget)
+        .unnamedConstructor!
+        .formalParameters
+        .firstWhere((p) => p.name == param)
+        .type;
+
+    test('the generator rule decides: a builder that takes an Animation is supported', () {
+      // Widget Function(BuildContext, int, Animation<double>), once off the
+      // variants emitter's own allowlist.
+      expect(types.supportsQuietly(paramType('AnimatedList', 'itemBuilder')), isTrue);
+    });
+
+    test('asking records no warn line and queues no type', () {
+      final unsupported = Set.of(types.unsupportedTypes);
+      final required = Set.of(types.requiredTypes);
+      expect(types.supportsQuietly(paramType('AnimatedList', 'controller')), isFalse);
+      expect(types.supportsQuietly(paramType('AnimatedList', 'itemBuilder')), isTrue);
+      expect(types.unsupportedTypes, unsupported);
+      expect(types.requiredTypes, required);
     });
   });
 

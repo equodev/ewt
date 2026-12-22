@@ -113,6 +113,8 @@ typedef DartObj (*FormFieldErrorBuilderFFI)(DartObj context, char* errorText);
 typedef void (*ReorderCallbackFFI)(int oldIndex, int newIndex);
 typedef void (*VoidCallbackintFFI)(int );
 typedef DartObj (*ReorderItemProxyDecoratorFFI)(DartObj child, int index, DartObj animation);
+typedef DartObj (*AnimatedItemBuilderFFI)(DartObj context, int index, DartObj animation);
+typedef DartObj (*TooltipComponentBuilderFFI)(DartObj context, DartObj animation);
 typedef void (*VoidCallbackDartObjFFI)(DartObj );
 typedef DartObj (*DartObjCallbackDartObjFFI)(DartObj );
 typedef DartObj (*DartObjCallbackFFI)(void);

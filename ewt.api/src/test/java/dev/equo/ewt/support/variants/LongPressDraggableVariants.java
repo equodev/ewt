@@ -21,15 +21,15 @@ public final class LongPressDraggableVariants {
   }
 
   public static Widget longPressDraggable_allSet() {
-    return LongPressDraggable.longPressDraggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).axis(Axis.horizontal).childWhenDragging(SizedBox().width(1.0).height(1.0).build()).feedbackOffset(Offset.zero()).maxSimultaneousDrags(1).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).hapticFeedbackOnStart(true).ignoringFeedbackSemantics(true).ignoringFeedbackPointer(true).delay(Duration.duration().milliseconds(200).build()).hitTestBehavior(HitTestBehavior.deferToChild).rootOverlay(true).build();
+    return LongPressDraggable.longPressDraggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).axis(Axis.horizontal).childWhenDragging(SizedBox().width(1.0).height(1.0).build()).feedbackOffset(Offset.zero()).maxSimultaneousDrags(1).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDraggableCanceled((_a0, _a1) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).hapticFeedbackOnStart(true).ignoringFeedbackSemantics(true).ignoringFeedbackPointer(true).delay(Duration.duration().milliseconds(200).build()).hitTestBehavior(HitTestBehavior.deferToChild).rootOverlay(true).build();
   }
 
   public static Widget longPressDraggable_boundary() {
-    return LongPressDraggable.longPressDraggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).axis(Axis.horizontal).childWhenDragging(SizedBox().width(1.0).height(1.0).build()).feedbackOffset(Offset.zero()).maxSimultaneousDrags(0).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).hapticFeedbackOnStart(false).ignoringFeedbackSemantics(false).ignoringFeedbackPointer(false).delay(Duration.duration().build()).hitTestBehavior(HitTestBehavior.deferToChild).rootOverlay(false).build();
+    return LongPressDraggable.longPressDraggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).axis(Axis.horizontal).childWhenDragging(SizedBox().width(1.0).height(1.0).build()).feedbackOffset(Offset.zero()).maxSimultaneousDrags(0).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDraggableCanceled((_a0, _a1) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).hapticFeedbackOnStart(false).ignoringFeedbackSemantics(false).ignoringFeedbackPointer(false).delay(Duration.duration().build()).hitTestBehavior(HitTestBehavior.deferToChild).rootOverlay(false).build();
   }
 
   public static Widget longPressDraggable_callbackWired() {
-    return LongPressDraggable.longPressDraggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).build();
+    return LongPressDraggable.longPressDraggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDraggableCanceled((_a0, _a1) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).build();
   }
 
 }

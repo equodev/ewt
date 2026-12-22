@@ -228,6 +228,7 @@ const Map<String, ScaffoldEntry> _scaffolds = {
   'SliverAppBar': ScaffoldEntry(_sliverScaffold),
   // Its state reads `Scrollable.of(context)` in didChangeDependencies.
   'SliverReorderableList': ScaffoldEntry(_sliverScaffold),
+  'SliverAnimatedList': ScaffoldEntry(_sliverScaffold),
   // Cupertino version of a scroll-sliver navbar has the same host requirement.
   'CupertinoSliverNavigationBar': ScaffoldEntry(_sliverScaffold),
 };

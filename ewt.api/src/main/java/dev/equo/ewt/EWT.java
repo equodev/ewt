@@ -2758,6 +2758,21 @@ public class EWT {
     return ReorderableListViewBuilderBuilder.reorderableListViewBuilder(itemBuilder, itemCount);
   }
 
+  public static AnimatedListAnimatedListBuilder AnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder) {
+    return AnimatedListAnimatedListBuilder.animatedListAnimatedList(itemBuilder);
+  }
+  public static AnimatedListSeparatedBuilder AnimatedList_separated(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, TriFunction<BuildContext, Integer, Animation, Widget> separatorBuilder, TriFunction<BuildContext, Integer, Animation, Widget> removedSeparatorBuilder) {
+    return AnimatedListSeparatedBuilder.animatedListSeparated(itemBuilder, separatorBuilder, removedSeparatorBuilder);
+  }
+
+  public static SliverAnimatedListSliverAnimatedListBuilder SliverAnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder) {
+    return SliverAnimatedListSliverAnimatedListBuilder.sliverAnimatedListSliverAnimatedList(itemBuilder);
+  }
+
+  public static RawTooltipRawTooltipBuilder RawTooltip() {
+    return RawTooltipRawTooltipBuilder.rawTooltipRawTooltip();
+  }
+
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}
    *  driven by {@code parent}. Web-only; see {@link OffsetAnimation}. */
   public static OffsetAnimation OffsetTween(OffsetI begin, OffsetI end, AnimationI parent) {

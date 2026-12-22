@@ -13470,6 +13470,51 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("ReorderableListView_readBack_autoScrollerVelocityScalar read-back requires FFM/java22");
   }
 
+  default int animatedListAnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, Optional<Clip> clipBehavior) {
+    throw new UnsupportedOperationException("animatedListAnimatedList has no default (FFM/comm impl required)");
+  }
+  default int animatedListSeparated(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, TriFunction<BuildContext, Integer, Animation, Widget> separatorBuilder, TriFunction<BuildContext, Integer, Animation, Widget> removedSeparatorBuilder, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, Optional<Clip> clipBehavior) {
+    throw new UnsupportedOperationException("animatedListSeparated has no default (FFM/comm impl required)");
+  }
+
+  default int sliverAnimatedListSliverAnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, OptionalInt initialItemCount) {
+    throw new UnsupportedOperationException("sliverAnimatedListSliverAnimatedList has no default (FFM/comm impl required)");
+  }
+
+  default int rawTooltipRawTooltip(Optional<String> semanticsTooltip, BiFunction<BuildContext, Animation, Widget> tooltipBuilder, Optional<Duration> hoverDelay, Optional<Duration> touchDelay, Optional<Duration> dismissDelay, Optional<Boolean> enableTapToDismiss, Optional<TooltipTriggerMode> triggerMode, Optional<Boolean> enableFeedback, Optional<Runnable> onTriggered, Optional<Boolean> ignorePointer, Widget child) {
+    throw new UnsupportedOperationException("rawTooltipRawTooltip has no default (FFM/comm impl required)");
+  }
+  default int rawTooltipDismissAllToolTips() {
+    throw new UnsupportedOperationException("rawTooltipDismissAllToolTips has no default (FFM/comm impl required)");
+  }
+  default String RawTooltip_readBack_semanticsTooltip(Object st) {
+    throw new UnsupportedOperationException("RawTooltip_readBack_semanticsTooltip read-back requires FFM/java22");
+  }
+  default Duration RawTooltip_readBack_hoverDelay(Object st) {
+    throw new UnsupportedOperationException("RawTooltip_readBack_hoverDelay read-back requires FFM/java22");
+  }
+  default Duration RawTooltip_readBack_touchDelay(Object st) {
+    throw new UnsupportedOperationException("RawTooltip_readBack_touchDelay read-back requires FFM/java22");
+  }
+  default Duration RawTooltip_readBack_dismissDelay(Object st) {
+    throw new UnsupportedOperationException("RawTooltip_readBack_dismissDelay read-back requires FFM/java22");
+  }
+  default boolean RawTooltip_readBack_enableTapToDismiss(Object st) {
+    throw new UnsupportedOperationException("RawTooltip_readBack_enableTapToDismiss read-back requires FFM/java22");
+  }
+  default TooltipTriggerMode RawTooltip_readBack_triggerMode(Object st) {
+    throw new UnsupportedOperationException("RawTooltip_readBack_triggerMode read-back requires FFM/java22");
+  }
+  default boolean RawTooltip_readBack_enableFeedback(Object st) {
+    throw new UnsupportedOperationException("RawTooltip_readBack_enableFeedback read-back requires FFM/java22");
+  }
+  default boolean RawTooltip_readBack_ignorePointer(Object st) {
+    throw new UnsupportedOperationException("RawTooltip_readBack_ignorePointer read-back requires FFM/java22");
+  }
+  default Widget RawTooltip_readBack_child(Object st) {
+    throw new UnsupportedOperationException("RawTooltip_readBack_child read-back requires FFM/java22");
+  }
+
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     throw new UnsupportedOperationException("subStateSubState has no default (FFM/comm impl required)");
   }

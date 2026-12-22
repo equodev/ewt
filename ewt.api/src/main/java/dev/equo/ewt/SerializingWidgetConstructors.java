@@ -14153,6 +14153,75 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int animatedListAnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, Optional<Clip> clipBehavior) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("itemBuilder", nextCallbackId++);
+    if (initialItemCount.isPresent()) { p.put("initialItemCount", initialItemCount.getAsInt()); }
+    scrollDirection.ifPresent(v -> p.put("scrollDirection", v.ordinal()));
+    reverse.ifPresent(v -> p.put("reverse", v));
+    primary.ifPresent(v -> p.put("primary", v));
+    shrinkWrap.ifPresent(v -> p.put("shrinkWrap", v));
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    record(id, "animatedListAnimatedList", p);
+    return id;
+  }
+  @Override
+  public int animatedListSeparated(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, TriFunction<BuildContext, Integer, Animation, Widget> separatorBuilder, TriFunction<BuildContext, Integer, Animation, Widget> removedSeparatorBuilder, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, Optional<Clip> clipBehavior) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("itemBuilder", nextCallbackId++);
+    p.put("separatorBuilder", nextCallbackId++);
+    p.put("removedSeparatorBuilder", nextCallbackId++);
+    if (initialItemCount.isPresent()) { p.put("initialItemCount", initialItemCount.getAsInt()); }
+    scrollDirection.ifPresent(v -> p.put("scrollDirection", v.ordinal()));
+    reverse.ifPresent(v -> p.put("reverse", v));
+    primary.ifPresent(v -> p.put("primary", v));
+    shrinkWrap.ifPresent(v -> p.put("shrinkWrap", v));
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    record(id, "animatedListSeparated", p);
+    return id;
+  }
+
+  @Override
+  public int sliverAnimatedListSliverAnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, OptionalInt initialItemCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("itemBuilder", nextCallbackId++);
+    if (initialItemCount.isPresent()) { p.put("initialItemCount", initialItemCount.getAsInt()); }
+    record(id, "sliverAnimatedListSliverAnimatedList", p);
+    return id;
+  }
+
+  @Override
+  public int rawTooltipRawTooltip(Optional<String> semanticsTooltip, BiFunction<BuildContext, Animation, Widget> tooltipBuilder, Optional<Duration> hoverDelay, Optional<Duration> touchDelay, Optional<Duration> dismissDelay, Optional<Boolean> enableTapToDismiss, Optional<TooltipTriggerMode> triggerMode, Optional<Boolean> enableFeedback, Optional<Runnable> onTriggered, Optional<Boolean> ignorePointer, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    semanticsTooltip.ifPresent(v -> p.put("semanticsTooltip", v));
+    p.put("tooltipBuilder", nextCallbackId++);
+    hoverDelay.ifPresent(v -> p.put("hoverDelay", node(v)));
+    touchDelay.ifPresent(v -> p.put("touchDelay", node(v)));
+    dismissDelay.ifPresent(v -> p.put("dismissDelay", node(v)));
+    enableTapToDismiss.ifPresent(v -> p.put("enableTapToDismiss", v));
+    triggerMode.ifPresent(v -> p.put("triggerMode", v.ordinal()));
+    enableFeedback.ifPresent(v -> p.put("enableFeedback", v));
+    if (onTriggered.isPresent()) { int __cb_onTriggered = nextCallbackId++; p.put("onTriggered", __cb_onTriggered); callbacks.put(__cb_onTriggered, onTriggered.get()); }
+    ignorePointer.ifPresent(v -> p.put("ignorePointer", v));
+    p.put("child", node(child));
+    record(id, "rawTooltipRawTooltip", p);
+    return id;
+  }
+  @Override
+  public int rawTooltipDismissAllToolTips() {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    record(id, "rawTooltipDismissAllToolTips", p);
+    return id;
+  }
+
+  @Override
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();

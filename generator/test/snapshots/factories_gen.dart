@@ -18956,6 +18956,94 @@ ReorderableListViewObjSt _createReorderableListViewObjSt(ReorderableListView? w)
   return stObj;
 }
 
+void _setupAnimatedList(WidgetFactories f) {
+  f.animatedList.animatedList = ffi.Pointer.fromFunction(animatedListAnimatedList);
+  f.animatedList.separated = ffi.Pointer.fromFunction(animatedListSeparated);
+}
+AnimatedListObjSt animatedListAnimatedList(AnimatedItemBuilderFFI itemBuilder, ffi.Pointer<ffi.Int> initialItemCount, ffi.Pointer<ffi.Int> scrollDirection, ffi.Pointer<ffi.Int> reverse, ffi.Pointer<ffi.Int> primary, ffi.Pointer<ffi.Int> shrinkWrap, ffi.Pointer<DartObj> padding, ffi.Pointer<ffi.Int> clipBehavior) {
+  final w = AnimatedList(itemBuilder: itemBuilder.toAnimatedItemBuilderFn(),
+      initialItemCount: initialItemCount.intOr(0),
+      scrollDirection: scrollDirection.enumOr(Axis.values, Axis.vertical),
+      reverse: reverse.boolOr(false),
+      primary: primary.boolOrNul(),
+      shrinkWrap: shrinkWrap.boolOr(false),
+      padding: padding.objOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge));
+  return _createAnimatedListObjSt(w);
+}
+AnimatedListObjSt animatedListSeparated(AnimatedItemBuilderFFI itemBuilder, AnimatedItemBuilderFFI separatorBuilder, AnimatedItemBuilderFFI removedSeparatorBuilder, ffi.Pointer<ffi.Int> initialItemCount, ffi.Pointer<ffi.Int> scrollDirection, ffi.Pointer<ffi.Int> reverse, ffi.Pointer<ffi.Int> primary, ffi.Pointer<ffi.Int> shrinkWrap, ffi.Pointer<DartObj> padding, ffi.Pointer<ffi.Int> clipBehavior) {
+  final w = AnimatedList.separated(itemBuilder: itemBuilder.toAnimatedItemBuilderFn(),
+      separatorBuilder: separatorBuilder.toAnimatedItemBuilderFn(),
+      removedSeparatorBuilder: removedSeparatorBuilder.toAnimatedItemBuilderFn(),
+      initialItemCount: initialItemCount.intOr(0),
+      scrollDirection: scrollDirection.enumOr(Axis.values, Axis.vertical),
+      reverse: reverse.boolOr(false),
+      primary: primary.boolOrNul(),
+      shrinkWrap: shrinkWrap.boolOr(false),
+      padding: padding.objOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge));
+  return _createAnimatedListObjSt(w);
+}
+AnimatedListObjSt _createAnimatedListObjSt(AnimatedList? w) {
+  final AnimatedListObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  return stObj;
+}
+
+void _setupSliverAnimatedList(WidgetFactories f) {
+  f.sliverAnimatedList.sliverAnimatedList = ffi.Pointer.fromFunction(sliverAnimatedListSliverAnimatedList);
+}
+SliverAnimatedListObjSt sliverAnimatedListSliverAnimatedList(AnimatedItemBuilderFFI itemBuilder, ffi.Pointer<ffi.Int> initialItemCount) {
+  final w = SliverAnimatedList(itemBuilder: itemBuilder.toAnimatedItemBuilderFn(),
+      initialItemCount: initialItemCount.intOr(0));
+  return _createSliverAnimatedListObjSt(w);
+}
+SliverAnimatedListObjSt _createSliverAnimatedListObjSt(SliverAnimatedList? w) {
+  final SliverAnimatedListObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  return stObj;
+}
+
+void _setupRawTooltip(WidgetFactories f) {
+  f.rawTooltip.rawTooltip = ffi.Pointer.fromFunction(rawTooltipRawTooltip);
+  f.rawTooltip.dismissAllToolTips = ffi.Pointer.fromFunction(rawTooltipDismissAllToolTips, exception);
+}
+RawTooltipObjSt rawTooltipRawTooltip(ffi.Pointer<ffi.Char> semanticsTooltip, TooltipComponentBuilderFFI tooltipBuilder, ffi.Pointer<DartObj> hoverDelay, ffi.Pointer<DartObj> touchDelay, ffi.Pointer<DartObj> dismissDelay, ffi.Pointer<ffi.Int> enableTapToDismiss, ffi.Pointer<ffi.Int> triggerMode, ffi.Pointer<ffi.Int> enableFeedback, ffi.Pointer<TooltipTriggeredCallbackFFI> onTriggered, ffi.Pointer<ffi.Int> ignorePointer, DartDartObj child) {
+  final w = RawTooltip(semanticsTooltip: semanticsTooltip.strOrNul(),
+      tooltipBuilder: tooltipBuilder.toTooltipComponentBuilderFn(),
+      hoverDelay: hoverDelay.objOr(Duration.zero),
+      touchDelay: touchDelay.objOr(const Duration(milliseconds: 1500)),
+      dismissDelay: dismissDelay.objOr(const Duration(milliseconds: 100)),
+      enableTapToDismiss: enableTapToDismiss.boolOr(true),
+      triggerMode: triggerMode.enumOr(TooltipTriggerMode.values, TooltipTriggerMode.longPress),
+      enableFeedback: enableFeedback.boolOr(true),
+      onTriggered: onTriggered.toTooltipTriggeredCallbackFn(),
+      ignorePointer: ignorePointer.boolOr(false),
+      child: _widgetsMap[child]! as Widget);
+  return _createRawTooltipObjSt(w);
+}
+int rawTooltipDismissAllToolTips() {
+  final w = RawTooltip.dismissAllToolTips();
+  return w.toInt();
+}
+RawTooltipObjSt _createRawTooltipObjSt(RawTooltip? w) {
+  final RawTooltipObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.semanticsTooltip = (w.semanticsTooltip != null) ? w.semanticsTooltip!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.hoverDelay = _addWidget(w.hoverDelay);
+  stObj.touchDelay = _addWidget(w.touchDelay);
+  stObj.dismissDelay = _addWidget(w.dismissDelay);
+  stObj.enableTapToDismiss = w.enableTapToDismiss.toInt();
+  stObj.triggerMode = w.triggerMode.index;
+  stObj.enableFeedback = w.enableFeedback.toInt();
+  stObj.ignorePointer = w.ignorePointer.toInt();
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -19577,6 +19665,9 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupInkResponse(f);
   _setupReorderableList(f);
   _setupReorderableListView(f);
+  _setupAnimatedList(f);
+  _setupSliverAnimatedList(f);
+  _setupRawTooltip(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);
@@ -21024,6 +21115,32 @@ extension on ReorderItemProxyDecoratorFFI {
 }
 extension on ffi.Pointer<ReorderItemProxyDecoratorFFI> {
   ReorderItemProxyDecorator? toReorderItemProxyDecoratorFn() => (this != ffi.nullptr) ? this.value.toReorderItemProxyDecoratorFn() : null;
+}
+
+extension on AnimatedItemBuilderFFI {
+  AnimatedItemBuilder toAnimatedItemBuilderFn() {
+    return (BuildContext context, int index, Animation<double> animation) => _runBuildScope(() {
+      DartAnimatedItemBuilderFFIFunction dFn = asFunction();
+      final dFnRet = dFn(_addWidget(context), index, _addWidget(animation));
+      return _widgetsMap[dFnRet]! as Widget;
+    });
+  }
+}
+extension on ffi.Pointer<AnimatedItemBuilderFFI> {
+  AnimatedItemBuilder? toAnimatedItemBuilderFn() => (this != ffi.nullptr) ? this.value.toAnimatedItemBuilderFn() : null;
+}
+
+extension on TooltipComponentBuilderFFI {
+  TooltipComponentBuilder toTooltipComponentBuilderFn() {
+    return (BuildContext context, Animation<double> animation) => _runBuildScope(() {
+      DartTooltipComponentBuilderFFIFunction dFn = asFunction();
+      final dFnRet = dFn(_addWidget(context), _addWidget(animation));
+      return _widgetsMap[dFnRet]! as Widget;
+    });
+  }
+}
+extension on ffi.Pointer<TooltipComponentBuilderFFI> {
+  TooltipComponentBuilder? toTooltipComponentBuilderFn() => (this != ffi.nullptr) ? this.value.toTooltipComponentBuilderFn() : null;
 }
 
 extension on VoidCallbackDartObjFFI {

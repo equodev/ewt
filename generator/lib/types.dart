@@ -130,6 +130,22 @@ class Types {
     // }
   }
 
+  /// [supportedType] for a reader that asks after the generation run (the
+  /// variants emitter): the same answer, but nothing it visits is recorded,
+  /// so asking adds no `warn:` line and queues no type.
+  bool supportsQuietly(DartType t) {
+    final unsupported = unsupportedTypes;
+    final required = requiredTypes;
+    unsupportedTypes = {};
+    requiredTypes = {};
+    try {
+      return supportedType(t);
+    } finally {
+      unsupportedTypes = unsupported;
+      requiredTypes = required;
+    }
+  }
+
   bool supportedType(DartType t) {
     if (t.isDartCoreEnum || t is VoidType || isPrimitive(t)) {
       return true;

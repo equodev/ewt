@@ -5073,6 +5073,24 @@ typedef struct {
 } ReorderableListViewObjSt;
 typedef struct {
   int id;
+} AnimatedListObjSt;
+typedef struct {
+  int id;
+} SliverAnimatedListObjSt;
+typedef struct {
+  int id;
+  char* semanticsTooltip;
+  DartObj hoverDelay;
+  DartObj touchDelay;
+  DartObj dismissDelay;
+  int enableTapToDismiss;
+  int triggerMode;
+  int enableFeedback;
+  int ignorePointer;
+  DartObj child;
+} RawTooltipObjSt;
+typedef struct {
+  int id;
   DartObj (*context)(void);
   int (*mounted)(void);
   void (*setState)(VoidCallbackFFI fn);

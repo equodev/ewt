@@ -21,11 +21,15 @@ public final class InputDatePickerFormFieldVariants {
   }
 
   public static Widget inputDatePickerFormField_allSet() {
-    return InputDatePickerFormField.inputDatePickerFormField().firstDate(DateTime.dateTime(1).build()).lastDate(DateTime.dateTime(1).build()).initialDate(DateTime.dateTime(1).build()).errorFormatText("hello").errorInvalidText("hello").fieldHintText("hello").fieldLabelText("hello").autofocus(true).acceptEmptyDate(true).build();
+    return InputDatePickerFormField.inputDatePickerFormField().firstDate(DateTime.dateTime(1).build()).lastDate(DateTime.dateTime(1).build()).initialDate(DateTime.dateTime(1).build()).onDateSubmitted((_a0) -> {}).onDateSaved((_a0) -> {}).errorFormatText("hello").errorInvalidText("hello").fieldHintText("hello").fieldLabelText("hello").autofocus(true).acceptEmptyDate(true).build();
   }
 
   public static Widget inputDatePickerFormField_boundary() {
-    return InputDatePickerFormField.inputDatePickerFormField().firstDate(DateTime.dateTime(1).build()).lastDate(DateTime.dateTime(1).build()).errorFormatText("").errorInvalidText("").fieldHintText("").fieldLabelText("").autofocus(false).acceptEmptyDate(false).build();
+    return InputDatePickerFormField.inputDatePickerFormField().firstDate(DateTime.dateTime(1).build()).lastDate(DateTime.dateTime(1).build()).onDateSubmitted((_a0) -> {}).onDateSaved((_a0) -> {}).errorFormatText("").errorInvalidText("").fieldHintText("").fieldLabelText("").autofocus(false).acceptEmptyDate(false).build();
+  }
+
+  public static Widget inputDatePickerFormField_callbackWired() {
+    return InputDatePickerFormField.inputDatePickerFormField().firstDate(DateTime.dateTime(1).build()).lastDate(DateTime.dateTime(1).build()).onDateSubmitted((_a0) -> {}).onDateSaved((_a0) -> {}).build();
   }
 
 }

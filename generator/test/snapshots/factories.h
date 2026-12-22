@@ -2679,6 +2679,20 @@ typedef struct {
     ReorderableListViewObjSt (*builder)(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ReorderCallbackFFI* onReorder, ReorderCallbackFFI* onReorderItem, VoidCallbackintFFI* onReorderStart, VoidCallbackintFFI* onReorderEnd, double* itemExtent, DartObj* prototypeItem, ReorderItemProxyDecoratorFFI* proxyDecorator, int* buildDefaultDragHandles, DartObj* padding, DartObj* header, DartObj* footer, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, double* anchor, double* cacheExtent, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, double* autoScrollerVelocityScalar);
   } reorderableListView;
 
+  struct AnimatedListSt {
+    AnimatedListObjSt (*animatedList)(AnimatedItemBuilderFFI itemBuilder, int* initialItemCount, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, DartObj* padding, int* clipBehavior);
+    AnimatedListObjSt (*separated)(AnimatedItemBuilderFFI itemBuilder, AnimatedItemBuilderFFI separatorBuilder, AnimatedItemBuilderFFI removedSeparatorBuilder, int* initialItemCount, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, DartObj* padding, int* clipBehavior);
+  } animatedList;
+
+  struct SliverAnimatedListSt {
+    SliverAnimatedListObjSt (*sliverAnimatedList)(AnimatedItemBuilderFFI itemBuilder, int* initialItemCount);
+  } sliverAnimatedList;
+
+  struct RawTooltipSt {
+    RawTooltipObjSt (*rawTooltip)(char* semanticsTooltip, TooltipComponentBuilderFFI tooltipBuilder, DartObj* hoverDelay, DartObj* touchDelay, DartObj* dismissDelay, int* enableTapToDismiss, int* triggerMode, int* enableFeedback, TooltipTriggeredCallbackFFI* onTriggered, int* ignorePointer, DartObj child);
+    int (*dismissAllToolTips)(void);
+  } rawTooltip;
+
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);
   } subState;

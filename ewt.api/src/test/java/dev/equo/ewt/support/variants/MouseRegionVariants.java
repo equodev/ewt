@@ -21,11 +21,15 @@ public final class MouseRegionVariants {
   }
 
   public static Widget mouseRegion_allSet() {
-    return MouseRegion.mouseRegion().opaque(true).hitTestBehavior(HitTestBehavior.deferToChild).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return MouseRegion.mouseRegion().onEnter((_a0) -> {}).onExit((_a0) -> {}).onHover((_a0) -> {}).opaque(true).hitTestBehavior(HitTestBehavior.deferToChild).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget mouseRegion_boundary() {
-    return MouseRegion.mouseRegion().opaque(false).hitTestBehavior(HitTestBehavior.deferToChild).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return MouseRegion.mouseRegion().onEnter((_a0) -> {}).onExit((_a0) -> {}).onHover((_a0) -> {}).opaque(false).hitTestBehavior(HitTestBehavior.deferToChild).child(SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget mouseRegion_callbackWired() {
+    return MouseRegion.mouseRegion().onEnter((_a0) -> {}).onExit((_a0) -> {}).onHover((_a0) -> {}).build();
   }
 
 }

@@ -7167,6 +7167,8 @@ final Map<String, Object? Function(Map<String, dynamic> p)> webFactories = {
       clipBehavior: p['clipBehavior'] == null ? Clip.hardEdge : Clip.values[p['clipBehavior'] as int],
       autoScrollerVelocityScalar: (p['autoScrollerVelocityScalar'] as num?)?.toDouble()),
 
+  'rawTooltipDismissAllToolTips': (p) => RawTooltip.dismissAllToolTips(),
+
 
   // SubmenuButton and PopupMenuButton are excluded from auto web decoding
   // (MenuController + itemBuilder returns a value); hand-maintained here.

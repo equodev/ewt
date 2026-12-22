@@ -541,6 +541,12 @@ public final class WidgetBuilderCatalog {
         w("reorderableList", () -> ReorderableList((c, i) -> SizedBox().build(), 1).build()),
         w("reorderableListView", () -> ReorderableListView(List.<WidgetI>of(SizedBox().build())).build()),
         w("reorderableListView_builder", () -> ReorderableListView_builder((c, i) -> SizedBox().build(), 1).build()),
+        w("animatedList", () -> AnimatedList((c, i, a) -> SizedBox().build()).initialItemCount(2).build()),
+        w("animatedList_separated", () -> AnimatedList_separated((c, i, a) -> SizedBox().build(),
+            (c, i, a) -> SizedBox().build(), (c, i, a) -> SizedBox().build()).build()),
+        w("sliverAnimatedList", () -> SliverAnimatedList((c, i, a) -> SizedBox().build()).build()),
+        w("rawTooltip", () -> RawTooltip().tooltipBuilder((c, a) -> Text("tip").build())
+            .child(SizedBox().build()).build()),
         w("performanceOverlay_allEnabled", () -> PerformanceOverlay_allEnabled().build())
     );
   }

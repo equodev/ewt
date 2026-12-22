@@ -710,6 +710,9 @@ w.SliverReorderableList? sliverReorderableList;
 m.InkResponse? inkResponse;
 w.ReorderableList? reorderableList;
 m.ReorderableListView? reorderableListView;
+w.AnimatedList? animatedList;
+w.SliverAnimatedList? sliverAnimatedList;
+w.RawTooltip? rawTooltip;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;

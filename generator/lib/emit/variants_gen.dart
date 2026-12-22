@@ -88,6 +88,9 @@ const _notMountable = <String, String>{
 const _collapsingParams = <String, ({String value, bool isDefault})>{
   // An offstage sliver has zero geometry, and `offstage` defaults to true.
   'SliverOffstage.sliverOffstage.offstage': (value: 'true', isDefault: true),
+  // An animated sliver list starts with `initialItemCount` items, 0 by
+  // default, and no item has no extent.
+  'SliverAnimatedList.sliverAnimatedList.initialItemCount': (value: '0', isDefault: true),
 };
 
 /// Param names that state an extent of the widget itself: set to zero, the
@@ -398,6 +401,13 @@ const _boundaryParamOverrides = <String, String?>{
   // Asserts height > 0, which the release-mode native run does not check.
   'CupertinoLinearActivityIndicator.cupertinoLinearActivityIndicator.height': '1.0',
 
+  // Asserts `minuteInterval > 0 && 60 % minuteInterval == 0` (and the same for
+  // seconds) and `itemExtent > 0`: with 0 the minute column divides by zero
+  // and the wheel turns a scroll offset into NaN.
+  'CupertinoTimerPicker.cupertinoTimerPicker.minuteInterval': '1',
+  'CupertinoTimerPicker.cupertinoTimerPicker.secondInterval': '1',
+  'CupertinoTimerPicker.cupertinoTimerPicker.itemExtent': '1.0',
+
   // A lazily built sliver with no items has no extent, and the harness
   // requires the widget under test to have a size.
   'SliverList.builder.itemCount': '1',
@@ -447,13 +457,23 @@ class VariantsEmitter {
   /// factory, so they must not decide it on their own: a param the factory
   /// keeps and the samples lack (`RadioGroup.groupValue`, a `T?`) moves the
   /// end of the required run.
+  ///
+  /// [supportedType] is the generator's own rule for a param type
+  /// (`Types.supportsQuietly`). A callback the Java builder has is one it
+  /// supports; the variants sample it with an untyped lambda, whatever its
+  /// param types are.
   VariantsEmitter(
       [Iterable<ClassElement> generated = const [],
       List<String> Function(List<FormalParameterElement>)? positionalNames,
-      Set<String> Function(ClassElement)? javaGetterNames])
+      Set<String> Function(ClassElement)? javaGetterNames,
+      bool Function(DartType)? supportedType])
       : _generated = {for (final c in generated) c.name!: c},
         _positionalNames = positionalNames,
-        _javaGetterNames = javaGetterNames;
+        _javaGetterNames = javaGetterNames,
+        _supportedType = supportedType ?? ((_) => false);
+
+  /// Whether the Java builder has a param of this type; see the constructor.
+  final bool Function(DartType) _supportedType;
 
   /// The getters the Java class of a widget has (`WidgetGen.javaGetterNames`),
   /// which decide the name of a no-argument factory (`inClassFactoryName`).
@@ -1191,14 +1211,12 @@ class VariantsEmitter {
       return 'List.of()';
     }
 
-    // Function types: only synthesize a lambda for void-returning callbacks
-    // whose parameter types all map to safe Java types. Non-void callbacks
-    // (dragAnchorStrategy, builder, etc.) require typed returns that the void
-    // lambda `() -> {}` / `(_a0) -> {}` cannot satisfy. Callbacks with
-    // unsupported param types (StackTrace, Route, Map<String,dynamic>, etc.)
-    // are excluded from the Java builder entirely and must be skipped here too.
+    // Function types: a callback the generator does not support (a param
+    // typed StackTrace, Route, Map<String, dynamic>, …) is not on the Java
+    // builder, so it is skipped. A returning callback needs a sample of what
+    // it returns, and only where [allowReturning] says so.
     if (t is FunctionType) {
-      if (!_callbackParamsSafe(t)) return null;
+      if (!_supportedType(t)) return null;
       if (t.returnType is VoidType) return _samples.sampleCodeFor(t);
       if (!allowReturning) return null;
       final returns = sampleReturnFor(t.returnType);
@@ -1208,7 +1226,7 @@ class VariantsEmitter {
     if (t.alias != null) {
       final aliased = t.alias!.element.aliasedType;
       if (aliased is FunctionType) {
-        if (aliased.returnType is! VoidType || !_callbackParamsSafe(aliased)) return null;
+        if (aliased.returnType is! VoidType || !_supportedType(aliased)) return null;
       }
     }
     final n = t.element?.name;
@@ -1478,58 +1496,3 @@ String _javaString(String s) =>
     s.replaceAll(r'\', r'\\').replaceAll('"', r'\"').replaceAll('\n', ' ');
 
 String _firstUpper(String s) => s.isEmpty ? '' : s[0].toUpperCase() + s.substring(1);
-
-// ---------------------------------------------------------------------------
-// Callback safety check
-//
-// Returns true iff every parameter type of [ft] can be represented in Java
-// as a Consumer<T>/BiConsumer/Runnable lambda. The main generator only wires
-// callbacks whose parameter types are supported by its Types engine. We
-// replicate a conservative subset of that check so the variants emitter
-// doesn't emit `.setter((_a0, _a1) -> {})` for parameters that don't exist
-// on the Java builder (e.g. ImageErrorListener, AppPrivateCommandCallback,
-// onDidRemovePage, onSelectionChanged).
-//
-// Safe parameter types are: void, bool, int, double, String, enums, and
-// widget subtypes (anything whose element name ends in a known widget token).
-// Everything else (StackTrace, Route<T>, Map<K,V>, TextSelection, Page, …)
-// is NOT safe.
-// ---------------------------------------------------------------------------
-bool _callbackParamsSafe(FunctionType ft) {
-  for (final p in ft.formalParameters) {
-    if (!_isCallbackParamSafe(p.type)) return false;
-  }
-  return true;
-}
-
-bool _isCallbackParamSafe(DartType t) {
-  if (t is VoidType) return true;
-  if (t is DynamicType) return true;
-  if (t.isDartCoreBool || t.isDartCoreDouble || t.isDartCoreInt || t.isDartCoreString) return true;
-  // Enums are safe
-  if (t.element is EnumElement) return true;
-  // TypeParameterType (e.g. T?) — allow; the lambda will be un-typed
-  if (t is TypeParameterType) return true;
-  // Widget types — anything that has "Widget" in its name or is a subtype
-  final name = t.element?.name;
-  if (name == null) return false;
-  // Known widget/EWT types that appear as callback parameters
-  if (name == 'Widget' || name.endsWith('Widget')) return true;
-  if (name == 'BuildContext') return true;
-  if (name == 'PointerDownEvent' || name == 'PointerUpEvent' ||
-      name == 'PointerEvent') return true;
-  if (name == 'DragDownDetails' || name == 'DragStartDetails' ||
-      name == 'DragUpdateDetails' || name == 'DragEndDetails') return true;
-  if (name == 'TapDownDetails' || name == 'TapUpDetails') return true;
-  if (name == 'DraggableDetails' || name == 'DragTargetDetails') return true;
-  if (name == 'LongPressDownDetails' || name == 'LongPressStartDetails' ||
-      name == 'LongPressMoveUpdateDetails' || name == 'LongPressEndDetails') return true;
-  if (name == 'ScaleStartDetails' || name == 'ScaleUpdateDetails' ||
-      name == 'ScaleEndDetails') return true;
-  if (name == 'ForcePressDetails') return true;
-  if (name == 'AxisDirection' || name == 'ScrollDirection') return true;
-  // Allow generic Object — maps to NativeObj in EWT
-  if (name == 'Object') return true;
-  // Everything else (StackTrace, Route, Map, TextSelection, Page, etc.) is unsafe
-  return false;
-}
