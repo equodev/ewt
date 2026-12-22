@@ -943,7 +943,36 @@ class VariantsEmitter {
     return n == null || n.isEmpty || n == 'new' ? 'default constructor' : n;
   }
 
-  /// Emit the monolithic WidgetVariantsRegistry.java
+  /// The most `Arguments` one method of the registry returns. One `Stream.of` with every variant
+  /// passed the JVM's limit of 64 KB of code a method (#124); this many take about 9 KB.
+  static const registryChunk = 200;
+
+  /// Java source of `public static Stream<Arguments> [name]()`, returning the Java expressions
+  /// [entries] in their order, spread over private methods `[name]0()`, `[name]1()`... of at most
+  /// [chunk] entries each.
+  static String chunkedStream(String name, List<String> entries, {int chunk = registryChunk}) {
+    final parts = [
+      for (var i = 0; i < entries.length; i += chunk)
+        entries.sublist(i, i + chunk < entries.length ? i + chunk : entries.length),
+    ];
+    final buf = StringBuffer()
+      ..writeln('  public static Stream<Arguments> $name() {')
+      ..writeln('    return Stream.<Stream<Arguments>>of('
+          '${[for (var i = 0; i < parts.length; i++) '$name$i()'].join(', ')}).flatMap(s -> s);')
+      ..writeln('  }');
+    for (var i = 0; i < parts.length; i++) {
+      buf
+        ..writeln()
+        ..writeln('  private static Stream<Arguments> $name$i() {')
+        ..writeln('    return Stream.of(')
+        ..writeln(parts[i].map((e) => '        $e').join(',\n'))
+        ..writeln('    );')
+        ..writeln('  }');
+    }
+    return buf.toString();
+  }
+
+  /// Emit WidgetVariantsRegistry.java
   void emitRegistry() {
     if (_registryEntries.isEmpty) return;
 
@@ -968,21 +997,12 @@ class VariantsEmitter {
     buf.writeln('   * entry exists; the fifth is true when a zero-size render is a valid');
     buf.writeln('   * outcome for the variant.');
     buf.writeln('   */');
-    buf.writeln('  public static Stream<Arguments> allVariants() {');
-    buf.writeln('    return Stream.of(');
-
-    for (var i = 0; i < _registryEntries.length; i++) {
-      final e = _registryEntries[i];
-      final comma = i < _registryEntries.length - 1 ? ',' : '';
-      final expArg = e.expectations != null
-          ? '${e.widgetName}Variants.EXPECTATIONS.get("${e.variantLabel}")'
-          : 'null';
-      buf.writeln(
-          '        Arguments.of("${e.widgetName}", "${e.variantLabel}", (Callable<Widget>) ${e.methodRef}, $expArg, ${e.sizeMayBeZero})$comma');
-    }
-
-    buf.writeln('    );');
-    buf.writeln('  }');
+    buf.write(chunkedStream('allVariants', [
+      for (final e in _registryEntries)
+        'Arguments.of("${e.widgetName}", "${e.variantLabel}", (Callable<Widget>) ${e.methodRef}, '
+            '${e.expectations != null ? '${e.widgetName}Variants.EXPECTATIONS.get("${e.variantLabel}")' : 'null'}, '
+            '${e.sizeMayBeZero})',
+    ]));
     buf.writeln();
     buf.writeln('  /**');
     buf.writeln('   * Returns (widgetName, reason) for every concrete widget EWT generates');

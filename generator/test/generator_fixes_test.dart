@@ -7,6 +7,7 @@ import 'package:analyzer/dart/element/type.dart';
 import 'package:analyzer/src/generated/utilities_dart.dart' show ParameterKind;
 import 'package:generator/gen.dart';
 import 'package:generator/types.dart';
+import 'package:generator/emit/variants_gen.dart';
 import 'package:test/test.dart';
 
 import '../bin/generator.dart' show widgetsToGenerate;
@@ -197,6 +198,20 @@ Future<void> main() async {
       expect(web, contains("Radio<Object>(value: decodeEwtNode(p['value'] as Map<String,dynamic>)!,"));
       expect(web,
           contains("groupValue: p['groupValue'] == null ? null : decodeEwtNode(p['groupValue'] as Map<String,dynamic>),"));
+    });
+  });
+
+  group('the variants registry (#124)', () {
+    // One Stream.of with every variant passed the JVM's 64 KB limit on a method's code.
+    test('spreads its entries over methods of a bounded size, in their order', () {
+      final java = VariantsEmitter.chunkedStream('allVariants', ['a', 'b', 'c', 'd', 'e'], chunk: 2);
+      expect(java, contains('return Stream.<Stream<Arguments>>of(allVariants0(), allVariants1(), allVariants2())'
+          '.flatMap(s -> s);'));
+      expect(java, contains('private static Stream<Arguments> allVariants0() {\n    return Stream.of(\n'
+          '        a,\n        b\n    );'));
+      expect(java, contains('private static Stream<Arguments> allVariants2() {\n    return Stream.of(\n'
+          '        e\n    );'));
+      expect(java, isNot(contains('allVariants3')));
     });
   });
 
