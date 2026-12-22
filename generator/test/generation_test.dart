@@ -389,8 +389,7 @@ Future<void> main() async {
       test('MouseRegion.$key decodes to a closure that reaches the callback sink', () {
         final web = genFor('MouseRegion').ctx.dartWebDecoders.toString();
         expect(web, contains("'mouseRegionMouseRegion': (p) => MouseRegion("));
-        expect(web, isNot(contains('$key: ([Object? a, Object? b, Object? c]) {}')));
-        expect(web, contains("p['$key']"));
+        expect(web, contains("$key: ewtWirePointerCallback(p['$key'])"));
       });
 
       test('MouseRegion.$key keeps its Java handler under the id it sends', () {
