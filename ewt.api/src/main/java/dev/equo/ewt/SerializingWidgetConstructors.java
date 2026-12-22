@@ -13829,6 +13829,330 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int cupertinoMenuItemCupertinoMenuItem(Widget child, Optional<Widget> subtitle, Optional<Widget> leading, OptionalDouble leadingWidth, Optional<AlignmentGeometry> leadingMidpointAlignment, Optional<Widget> trailing, OptionalDouble trailingWidth, Optional<AlignmentGeometry> trailingMidpointAlignment, Optional<EdgeInsetsGeometry> padding, Optional<BoxConstraints> constraints, Optional<Boolean> autofocus, Optional<Consumer<Boolean>> onFocusChange, Optional<Consumer<Boolean>> onHover, Optional<Runnable> onPressed, Optional<BoxDecoration> decoration, Optional<HitTestBehavior> behavior, Optional<Boolean> requestCloseOnActivate, Optional<Boolean> requestFocusOnHover, Optional<Boolean> isDestructiveAction) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("child", node(child));
+    subtitle.ifPresent(v -> p.put("subtitle", node(v)));
+    leading.ifPresent(v -> p.put("leading", node(v)));
+    if (leadingWidth.isPresent()) { p.put("leadingWidth", leadingWidth.getAsDouble()); }
+    leadingMidpointAlignment.ifPresent(v -> p.put("leadingMidpointAlignment", node(v)));
+    trailing.ifPresent(v -> p.put("trailing", node(v)));
+    if (trailingWidth.isPresent()) { p.put("trailingWidth", trailingWidth.getAsDouble()); }
+    trailingMidpointAlignment.ifPresent(v -> p.put("trailingMidpointAlignment", node(v)));
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    constraints.ifPresent(v -> p.put("constraints", node(v)));
+    autofocus.ifPresent(v -> p.put("autofocus", v));
+    if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
+    if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
+    if (onPressed.isPresent()) { int __cb_onPressed = nextCallbackId++; p.put("onPressed", __cb_onPressed); callbacks.put(__cb_onPressed, onPressed.get()); }
+    decoration.ifPresent(v -> p.put("decoration", node(v)));
+    behavior.ifPresent(v -> p.put("behavior", v.ordinal()));
+    requestCloseOnActivate.ifPresent(v -> p.put("requestCloseOnActivate", v));
+    requestFocusOnHover.ifPresent(v -> p.put("requestFocusOnHover", v));
+    isDestructiveAction.ifPresent(v -> p.put("isDestructiveAction", v));
+    record(id, "cupertinoMenuItemCupertinoMenuItem", p);
+    return id;
+  }
+
+  @Override
+  public int customPaintCustomPaint(Optional<Size> size, Optional<Boolean> isComplex, Optional<Boolean> willChange, Optional<Widget> child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    size.ifPresent(v -> p.put("size", node(v)));
+    isComplex.ifPresent(v -> p.put("isComplex", v));
+    willChange.ifPresent(v -> p.put("willChange", v));
+    child.ifPresent(v -> p.put("child", node(v)));
+    record(id, "customPaintCustomPaint", p);
+    return id;
+  }
+
+  @Override
+  public int inputDecorationThemeInputDecorationTheme(Optional<TextStyle> labelStyle, Optional<TextStyle> floatingLabelStyle, Optional<TextStyle> helperStyle, OptionalInt helperMaxLines, Optional<TextStyle> hintStyle, Optional<Duration> hintFadeDuration, OptionalInt hintMaxLines, Optional<TextStyle> errorStyle, OptionalInt errorMaxLines, Optional<FloatingLabelBehavior> floatingLabelBehavior, Optional<Boolean> isDense, Optional<EdgeInsetsGeometry> contentPadding, Optional<Boolean> isCollapsed, Optional<Color> iconColor, Optional<TextStyle> prefixStyle, Optional<Color> prefixIconColor, Optional<BoxConstraints> prefixIconConstraints, Optional<TextStyle> suffixStyle, Optional<Color> suffixIconColor, Optional<BoxConstraints> suffixIconConstraints, Optional<TextStyle> counterStyle, Optional<Boolean> filled, Optional<Color> fillColor, Optional<BorderSide> activeIndicatorBorder, Optional<BorderSide> outlineBorder, Optional<Color> focusColor, Optional<Color> hoverColor, Optional<InputBorder> errorBorder, Optional<InputBorder> focusedBorder, Optional<InputBorder> focusedErrorBorder, Optional<InputBorder> disabledBorder, Optional<InputBorder> enabledBorder, Optional<InputBorder> border, Optional<Boolean> alignLabelWithHint, Optional<BoxConstraints> constraints, Optional<VisualDensity> visualDensity, Optional<Widget> child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    labelStyle.ifPresent(v -> p.put("labelStyle", node(v)));
+    floatingLabelStyle.ifPresent(v -> p.put("floatingLabelStyle", node(v)));
+    helperStyle.ifPresent(v -> p.put("helperStyle", node(v)));
+    if (helperMaxLines.isPresent()) { p.put("helperMaxLines", helperMaxLines.getAsInt()); }
+    hintStyle.ifPresent(v -> p.put("hintStyle", node(v)));
+    hintFadeDuration.ifPresent(v -> p.put("hintFadeDuration", node(v)));
+    if (hintMaxLines.isPresent()) { p.put("hintMaxLines", hintMaxLines.getAsInt()); }
+    errorStyle.ifPresent(v -> p.put("errorStyle", node(v)));
+    if (errorMaxLines.isPresent()) { p.put("errorMaxLines", errorMaxLines.getAsInt()); }
+    floatingLabelBehavior.ifPresent(v -> p.put("floatingLabelBehavior", v.ordinal()));
+    isDense.ifPresent(v -> p.put("isDense", v));
+    contentPadding.ifPresent(v -> p.put("contentPadding", node(v)));
+    isCollapsed.ifPresent(v -> p.put("isCollapsed", v));
+    iconColor.ifPresent(v -> p.put("iconColor", node(v)));
+    prefixStyle.ifPresent(v -> p.put("prefixStyle", node(v)));
+    prefixIconColor.ifPresent(v -> p.put("prefixIconColor", node(v)));
+    prefixIconConstraints.ifPresent(v -> p.put("prefixIconConstraints", node(v)));
+    suffixStyle.ifPresent(v -> p.put("suffixStyle", node(v)));
+    suffixIconColor.ifPresent(v -> p.put("suffixIconColor", node(v)));
+    suffixIconConstraints.ifPresent(v -> p.put("suffixIconConstraints", node(v)));
+    counterStyle.ifPresent(v -> p.put("counterStyle", node(v)));
+    filled.ifPresent(v -> p.put("filled", v));
+    fillColor.ifPresent(v -> p.put("fillColor", node(v)));
+    activeIndicatorBorder.ifPresent(v -> p.put("activeIndicatorBorder", node(v)));
+    outlineBorder.ifPresent(v -> p.put("outlineBorder", node(v)));
+    focusColor.ifPresent(v -> p.put("focusColor", node(v)));
+    hoverColor.ifPresent(v -> p.put("hoverColor", node(v)));
+    errorBorder.ifPresent(v -> p.put("errorBorder", node(v)));
+    focusedBorder.ifPresent(v -> p.put("focusedBorder", node(v)));
+    focusedErrorBorder.ifPresent(v -> p.put("focusedErrorBorder", node(v)));
+    disabledBorder.ifPresent(v -> p.put("disabledBorder", node(v)));
+    enabledBorder.ifPresent(v -> p.put("enabledBorder", node(v)));
+    border.ifPresent(v -> p.put("border", node(v)));
+    alignLabelWithHint.ifPresent(v -> p.put("alignLabelWithHint", v));
+    constraints.ifPresent(v -> p.put("constraints", node(v)));
+    visualDensity.ifPresent(v -> p.put("visualDensity", node(v)));
+    child.ifPresent(v -> p.put("child", node(v)));
+    record(id, "inputDecorationThemeInputDecorationTheme", p);
+    return id;
+  }
+
+  @Override
+  public int listTileThemeListTileTheme(Optional<Boolean> dense, Optional<ShapeBorder> shape, Optional<ListTileStyle> style, Optional<Color> selectedColor, Optional<Color> iconColor, Optional<Color> textColor, Optional<EdgeInsetsGeometry> contentPadding, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, Optional<ListTileControlAffinity> controlAffinity, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    dense.ifPresent(v -> p.put("dense", v));
+    shape.ifPresent(v -> p.put("shape", node(v)));
+    style.ifPresent(v -> p.put("style", v.ordinal()));
+    selectedColor.ifPresent(v -> p.put("selectedColor", node(v)));
+    iconColor.ifPresent(v -> p.put("iconColor", node(v)));
+    textColor.ifPresent(v -> p.put("textColor", node(v)));
+    contentPadding.ifPresent(v -> p.put("contentPadding", node(v)));
+    tileColor.ifPresent(v -> p.put("tileColor", node(v)));
+    selectedTileColor.ifPresent(v -> p.put("selectedTileColor", node(v)));
+    enableFeedback.ifPresent(v -> p.put("enableFeedback", v));
+    if (horizontalTitleGap.isPresent()) { p.put("horizontalTitleGap", horizontalTitleGap.getAsDouble()); }
+    if (minVerticalPadding.isPresent()) { p.put("minVerticalPadding", minVerticalPadding.getAsDouble()); }
+    if (minLeadingWidth.isPresent()) { p.put("minLeadingWidth", minLeadingWidth.getAsDouble()); }
+    controlAffinity.ifPresent(v -> p.put("controlAffinity", v.ordinal()));
+    p.put("child", node(child));
+    record(id, "listTileThemeListTileTheme", p);
+    return id;
+  }
+  @Override
+  public int listTileThemeMerge(Optional<Boolean> dense, Optional<ShapeBorder> shape, Optional<ListTileStyle> style, Optional<Color> selectedColor, Optional<Color> iconColor, Optional<Color> textColor, Optional<TextStyle> titleTextStyle, Optional<TextStyle> subtitleTextStyle, Optional<TextStyle> leadingAndTrailingTextStyle, Optional<EdgeInsetsGeometry> contentPadding, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, Optional<ListTileTitleAlignment> titleAlignment, Optional<VisualDensity> visualDensity, Optional<ListTileControlAffinity> controlAffinity, Optional<Boolean> isThreeLine, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    dense.ifPresent(v -> p.put("dense", v));
+    shape.ifPresent(v -> p.put("shape", node(v)));
+    style.ifPresent(v -> p.put("style", v.ordinal()));
+    selectedColor.ifPresent(v -> p.put("selectedColor", node(v)));
+    iconColor.ifPresent(v -> p.put("iconColor", node(v)));
+    textColor.ifPresent(v -> p.put("textColor", node(v)));
+    titleTextStyle.ifPresent(v -> p.put("titleTextStyle", node(v)));
+    subtitleTextStyle.ifPresent(v -> p.put("subtitleTextStyle", node(v)));
+    leadingAndTrailingTextStyle.ifPresent(v -> p.put("leadingAndTrailingTextStyle", node(v)));
+    contentPadding.ifPresent(v -> p.put("contentPadding", node(v)));
+    tileColor.ifPresent(v -> p.put("tileColor", node(v)));
+    selectedTileColor.ifPresent(v -> p.put("selectedTileColor", node(v)));
+    enableFeedback.ifPresent(v -> p.put("enableFeedback", v));
+    if (horizontalTitleGap.isPresent()) { p.put("horizontalTitleGap", horizontalTitleGap.getAsDouble()); }
+    if (minVerticalPadding.isPresent()) { p.put("minVerticalPadding", minVerticalPadding.getAsDouble()); }
+    if (minLeadingWidth.isPresent()) { p.put("minLeadingWidth", minLeadingWidth.getAsDouble()); }
+    if (minTileHeight.isPresent()) { p.put("minTileHeight", minTileHeight.getAsDouble()); }
+    titleAlignment.ifPresent(v -> p.put("titleAlignment", v.ordinal()));
+    visualDensity.ifPresent(v -> p.put("visualDensity", node(v)));
+    controlAffinity.ifPresent(v -> p.put("controlAffinity", v.ordinal()));
+    isThreeLine.ifPresent(v -> p.put("isThreeLine", v));
+    p.put("child", node(child));
+    record(id, "listTileThemeMerge", p);
+    return id;
+  }
+
+  @Override
+  public int rawGestureDetectorRawGestureDetector(Optional<Widget> child, Optional<HitTestBehavior> behavior, Optional<Boolean> excludeFromSemantics) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    child.ifPresent(v -> p.put("child", node(v)));
+    behavior.ifPresent(v -> p.put("behavior", v.ordinal()));
+    excludeFromSemantics.ifPresent(v -> p.put("excludeFromSemantics", v));
+    record(id, "rawGestureDetectorRawGestureDetector", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoMenuAnchorCupertinoMenuAnchor(Optional<Runnable> onOpen, Optional<Runnable> onClose, Optional<Consumer<AnimationStatus>> onAnimationStatusChanged, Optional<BoxConstraints> constraints, Optional<Boolean> constrainCrossAxis, Optional<Boolean> consumeOutsideTaps, Optional<Boolean> enableSwipe, Optional<Boolean> enableLongPressToOpen, Optional<Boolean> useRootOverlay, Optional<EdgeInsetsGeometry> overlayPadding, List<Widget> menuChildren, Optional<Widget> child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (onOpen.isPresent()) { int __cb_onOpen = nextCallbackId++; p.put("onOpen", __cb_onOpen); callbacks.put(__cb_onOpen, onOpen.get()); }
+    if (onClose.isPresent()) { int __cb_onClose = nextCallbackId++; p.put("onClose", __cb_onClose); callbacks.put(__cb_onClose, onClose.get()); }
+    if (onAnimationStatusChanged.isPresent()) { p.put("onAnimationStatusChanged", nextCallbackId++); }
+    constraints.ifPresent(v -> p.put("constraints", node(v)));
+    constrainCrossAxis.ifPresent(v -> p.put("constrainCrossAxis", v));
+    consumeOutsideTaps.ifPresent(v -> p.put("consumeOutsideTaps", v));
+    enableSwipe.ifPresent(v -> p.put("enableSwipe", v));
+    enableLongPressToOpen.ifPresent(v -> p.put("enableLongPressToOpen", v));
+    useRootOverlay.ifPresent(v -> p.put("useRootOverlay", v));
+    overlayPadding.ifPresent(v -> p.put("overlayPadding", node(v)));
+    p.put("menuChildren", menuChildren.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
+    child.ifPresent(v -> p.put("child", node(v)));
+    record(id, "cupertinoMenuAnchorCupertinoMenuAnchor", p);
+    return id;
+  }
+  @Override
+  public int cupertinoMenuAnchorMaybeHasLeadingOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "cupertinoMenuAnchorMaybeHasLeadingOf", p);
+    return id;
+  }
+
+  @Override
+  public <T> int dropdownButtonFormFieldDropdownButtonFormField(Optional<List<DropdownMenuItem>> items, Optional<Function<BuildContext, List<Widget>>> selectedItemBuilder, Optional<NativeObj> value, Optional<NativeObj> initialValue, Optional<Widget> hint, Optional<Widget> disabledHint, Optional<Consumer<NativeObj>> onChanged, Optional<Runnable> onTap, OptionalInt elevation, Optional<TextStyle> style, Optional<Widget> icon, Optional<Color> iconDisabledColor, Optional<Color> iconEnabledColor, OptionalDouble iconSize, Optional<Boolean> isDense, Optional<Boolean> isExpanded, OptionalDouble itemHeight, Optional<Color> focusColor, Optional<Boolean> autofocus, Optional<Color> dropdownColor, Optional<InputDecoration> decoration, Optional<Consumer<NativeObj>> onSaved, Optional<Function<NativeObj, String>> validator, Optional<BiFunction<BuildContext, String, Widget>> errorBuilder, Optional<String> forceErrorText, Optional<AutovalidateMode> autovalidateMode, OptionalDouble menuMaxHeight, Optional<Boolean> enableFeedback, Optional<AlignmentGeometry> alignment, Optional<BorderRadius> borderRadius, Optional<EdgeInsetsGeometry> padding, Optional<Boolean> barrierDismissible) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    items.ifPresent(v -> p.put("items", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
+    if (selectedItemBuilder.isPresent()) { p.put("selectedItemBuilder", nextCallbackId++); }
+    p.put("value", value);
+    p.put("initialValue", initialValue);
+    hint.ifPresent(v -> p.put("hint", node(v)));
+    disabledHint.ifPresent(v -> p.put("disabledHint", node(v)));
+    if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
+    if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
+    if (elevation.isPresent()) { p.put("elevation", elevation.getAsInt()); }
+    style.ifPresent(v -> p.put("style", node(v)));
+    icon.ifPresent(v -> p.put("icon", node(v)));
+    iconDisabledColor.ifPresent(v -> p.put("iconDisabledColor", node(v)));
+    iconEnabledColor.ifPresent(v -> p.put("iconEnabledColor", node(v)));
+    if (iconSize.isPresent()) { p.put("iconSize", iconSize.getAsDouble()); }
+    isDense.ifPresent(v -> p.put("isDense", v));
+    isExpanded.ifPresent(v -> p.put("isExpanded", v));
+    if (itemHeight.isPresent()) { p.put("itemHeight", itemHeight.getAsDouble()); }
+    focusColor.ifPresent(v -> p.put("focusColor", node(v)));
+    autofocus.ifPresent(v -> p.put("autofocus", v));
+    dropdownColor.ifPresent(v -> p.put("dropdownColor", node(v)));
+    decoration.ifPresent(v -> p.put("decoration", node(v)));
+    if (onSaved.isPresent()) { p.put("onSaved", nextCallbackId++); }
+    if (validator.isPresent()) { p.put("validator", nextCallbackId++); }
+    if (errorBuilder.isPresent()) { p.put("errorBuilder", nextCallbackId++); }
+    forceErrorText.ifPresent(v -> p.put("forceErrorText", v));
+    autovalidateMode.ifPresent(v -> p.put("autovalidateMode", v.ordinal()));
+    if (menuMaxHeight.isPresent()) { p.put("menuMaxHeight", menuMaxHeight.getAsDouble()); }
+    enableFeedback.ifPresent(v -> p.put("enableFeedback", v));
+    alignment.ifPresent(v -> p.put("alignment", node(v)));
+    borderRadius.ifPresent(v -> p.put("borderRadius", node(v)));
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    barrierDismissible.ifPresent(v -> p.put("barrierDismissible", v));
+    record(id, "dropdownButtonFormFieldDropdownButtonFormField", p);
+    return id;
+  }
+
+  @Override
+  public int sliverReorderableListSliverReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, OptionalDouble autoScrollerVelocityScalar) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("itemBuilder", nextCallbackId++);
+    p.put("itemCount", itemCount);
+    if (onReorder.isPresent()) { p.put("onReorder", nextCallbackId++); }
+    if (onReorderItem.isPresent()) { p.put("onReorderItem", nextCallbackId++); }
+    if (onReorderStart.isPresent()) { int __cb_onReorderStart = nextCallbackId++; p.put("onReorderStart", __cb_onReorderStart); java.util.function.Consumer<Integer> __h_onReorderStart = onReorderStart.get(); callbacks.put(__cb_onReorderStart, (java.util.function.Consumer<Object>)(v -> __h_onReorderStart.accept(((Number) v).intValue()))); }
+    if (onReorderEnd.isPresent()) { int __cb_onReorderEnd = nextCallbackId++; p.put("onReorderEnd", __cb_onReorderEnd); java.util.function.Consumer<Integer> __h_onReorderEnd = onReorderEnd.get(); callbacks.put(__cb_onReorderEnd, (java.util.function.Consumer<Object>)(v -> __h_onReorderEnd.accept(((Number) v).intValue()))); }
+    if (itemExtent.isPresent()) { p.put("itemExtent", itemExtent.getAsDouble()); }
+    prototypeItem.ifPresent(v -> p.put("prototypeItem", node(v)));
+    if (proxyDecorator.isPresent()) { p.put("proxyDecorator", nextCallbackId++); }
+    if (autoScrollerVelocityScalar.isPresent()) { p.put("autoScrollerVelocityScalar", autoScrollerVelocityScalar.getAsDouble()); }
+    record(id, "sliverReorderableListSliverReorderableList", p);
+    return id;
+  }
+
+  @Override
+  public int reorderableListReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, Optional<EdgeInsetsGeometry> padding, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, OptionalDouble autoScrollerVelocityScalar) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("itemBuilder", nextCallbackId++);
+    p.put("itemCount", itemCount);
+    if (onReorder.isPresent()) { p.put("onReorder", nextCallbackId++); }
+    if (onReorderItem.isPresent()) { p.put("onReorderItem", nextCallbackId++); }
+    if (onReorderStart.isPresent()) { int __cb_onReorderStart = nextCallbackId++; p.put("onReorderStart", __cb_onReorderStart); java.util.function.Consumer<Integer> __h_onReorderStart = onReorderStart.get(); callbacks.put(__cb_onReorderStart, (java.util.function.Consumer<Object>)(v -> __h_onReorderStart.accept(((Number) v).intValue()))); }
+    if (onReorderEnd.isPresent()) { int __cb_onReorderEnd = nextCallbackId++; p.put("onReorderEnd", __cb_onReorderEnd); java.util.function.Consumer<Integer> __h_onReorderEnd = onReorderEnd.get(); callbacks.put(__cb_onReorderEnd, (java.util.function.Consumer<Object>)(v -> __h_onReorderEnd.accept(((Number) v).intValue()))); }
+    if (itemExtent.isPresent()) { p.put("itemExtent", itemExtent.getAsDouble()); }
+    prototypeItem.ifPresent(v -> p.put("prototypeItem", node(v)));
+    if (proxyDecorator.isPresent()) { p.put("proxyDecorator", nextCallbackId++); }
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    scrollDirection.ifPresent(v -> p.put("scrollDirection", v.ordinal()));
+    reverse.ifPresent(v -> p.put("reverse", v));
+    primary.ifPresent(v -> p.put("primary", v));
+    shrinkWrap.ifPresent(v -> p.put("shrinkWrap", v));
+    if (anchor.isPresent()) { p.put("anchor", anchor.getAsDouble()); }
+    if (cacheExtent.isPresent()) { p.put("cacheExtent", cacheExtent.getAsDouble()); }
+    dragStartBehavior.ifPresent(v -> p.put("dragStartBehavior", v.ordinal()));
+    keyboardDismissBehavior.ifPresent(v -> p.put("keyboardDismissBehavior", v.ordinal()));
+    restorationId.ifPresent(v -> p.put("restorationId", v));
+    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    if (autoScrollerVelocityScalar.isPresent()) { p.put("autoScrollerVelocityScalar", autoScrollerVelocityScalar.getAsDouble()); }
+    record(id, "reorderableListReorderableList", p);
+    return id;
+  }
+
+  @Override
+  public int reorderableListViewReorderableListView(List<Widget> children, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, Optional<Boolean> buildDefaultDragHandles, Optional<EdgeInsets> padding, Optional<Widget> header, Optional<Widget> footer, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, OptionalDouble autoScrollerVelocityScalar) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("children", children.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
+    if (onReorder.isPresent()) { p.put("onReorder", nextCallbackId++); }
+    if (onReorderItem.isPresent()) { p.put("onReorderItem", nextCallbackId++); }
+    if (onReorderStart.isPresent()) { int __cb_onReorderStart = nextCallbackId++; p.put("onReorderStart", __cb_onReorderStart); java.util.function.Consumer<Integer> __h_onReorderStart = onReorderStart.get(); callbacks.put(__cb_onReorderStart, (java.util.function.Consumer<Object>)(v -> __h_onReorderStart.accept(((Number) v).intValue()))); }
+    if (onReorderEnd.isPresent()) { int __cb_onReorderEnd = nextCallbackId++; p.put("onReorderEnd", __cb_onReorderEnd); java.util.function.Consumer<Integer> __h_onReorderEnd = onReorderEnd.get(); callbacks.put(__cb_onReorderEnd, (java.util.function.Consumer<Object>)(v -> __h_onReorderEnd.accept(((Number) v).intValue()))); }
+    if (itemExtent.isPresent()) { p.put("itemExtent", itemExtent.getAsDouble()); }
+    prototypeItem.ifPresent(v -> p.put("prototypeItem", node(v)));
+    if (proxyDecorator.isPresent()) { p.put("proxyDecorator", nextCallbackId++); }
+    buildDefaultDragHandles.ifPresent(v -> p.put("buildDefaultDragHandles", v));
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    header.ifPresent(v -> p.put("header", node(v)));
+    footer.ifPresent(v -> p.put("footer", node(v)));
+    scrollDirection.ifPresent(v -> p.put("scrollDirection", v.ordinal()));
+    reverse.ifPresent(v -> p.put("reverse", v));
+    primary.ifPresent(v -> p.put("primary", v));
+    shrinkWrap.ifPresent(v -> p.put("shrinkWrap", v));
+    if (anchor.isPresent()) { p.put("anchor", anchor.getAsDouble()); }
+    if (cacheExtent.isPresent()) { p.put("cacheExtent", cacheExtent.getAsDouble()); }
+    dragStartBehavior.ifPresent(v -> p.put("dragStartBehavior", v.ordinal()));
+    keyboardDismissBehavior.ifPresent(v -> p.put("keyboardDismissBehavior", v.ordinal()));
+    restorationId.ifPresent(v -> p.put("restorationId", v));
+    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    if (autoScrollerVelocityScalar.isPresent()) { p.put("autoScrollerVelocityScalar", autoScrollerVelocityScalar.getAsDouble()); }
+    record(id, "reorderableListViewReorderableListView", p);
+    return id;
+  }
+  @Override
+  public int reorderableListViewBuilder(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, Optional<Boolean> buildDefaultDragHandles, Optional<EdgeInsets> padding, Optional<Widget> header, Optional<Widget> footer, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, OptionalDouble autoScrollerVelocityScalar) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("itemBuilder", nextCallbackId++);
+    p.put("itemCount", itemCount);
+    if (onReorder.isPresent()) { p.put("onReorder", nextCallbackId++); }
+    if (onReorderItem.isPresent()) { p.put("onReorderItem", nextCallbackId++); }
+    if (onReorderStart.isPresent()) { int __cb_onReorderStart = nextCallbackId++; p.put("onReorderStart", __cb_onReorderStart); java.util.function.Consumer<Integer> __h_onReorderStart = onReorderStart.get(); callbacks.put(__cb_onReorderStart, (java.util.function.Consumer<Object>)(v -> __h_onReorderStart.accept(((Number) v).intValue()))); }
+    if (onReorderEnd.isPresent()) { int __cb_onReorderEnd = nextCallbackId++; p.put("onReorderEnd", __cb_onReorderEnd); java.util.function.Consumer<Integer> __h_onReorderEnd = onReorderEnd.get(); callbacks.put(__cb_onReorderEnd, (java.util.function.Consumer<Object>)(v -> __h_onReorderEnd.accept(((Number) v).intValue()))); }
+    if (itemExtent.isPresent()) { p.put("itemExtent", itemExtent.getAsDouble()); }
+    prototypeItem.ifPresent(v -> p.put("prototypeItem", node(v)));
+    if (proxyDecorator.isPresent()) { p.put("proxyDecorator", nextCallbackId++); }
+    buildDefaultDragHandles.ifPresent(v -> p.put("buildDefaultDragHandles", v));
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    header.ifPresent(v -> p.put("header", node(v)));
+    footer.ifPresent(v -> p.put("footer", node(v)));
+    scrollDirection.ifPresent(v -> p.put("scrollDirection", v.ordinal()));
+    reverse.ifPresent(v -> p.put("reverse", v));
+    primary.ifPresent(v -> p.put("primary", v));
+    shrinkWrap.ifPresent(v -> p.put("shrinkWrap", v));
+    if (anchor.isPresent()) { p.put("anchor", anchor.getAsDouble()); }
+    if (cacheExtent.isPresent()) { p.put("cacheExtent", cacheExtent.getAsDouble()); }
+    dragStartBehavior.ifPresent(v -> p.put("dragStartBehavior", v.ordinal()));
+    keyboardDismissBehavior.ifPresent(v -> p.put("keyboardDismissBehavior", v.ordinal()));
+    restorationId.ifPresent(v -> p.put("restorationId", v));
+    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    if (autoScrollerVelocityScalar.isPresent()) { p.put("autoScrollerVelocityScalar", autoScrollerVelocityScalar.getAsDouble()); }
+    record(id, "reorderableListViewBuilder", p);
+    return id;
+  }
+
+  @Override
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();

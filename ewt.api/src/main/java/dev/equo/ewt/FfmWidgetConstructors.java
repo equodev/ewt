@@ -23739,6 +23739,763 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return memToStr(CupertinoDesktopTextSelectionToolbarButtonObjSt.text(st));
   }
 
+  public int cupertinoMenuItemCupertinoMenuItem(Widget child, Optional<Widget> subtitle, Optional<Widget> leading, OptionalDouble leadingWidth, Optional<AlignmentGeometry> leadingMidpointAlignment, Optional<Widget> trailing, OptionalDouble trailingWidth, Optional<AlignmentGeometry> trailingMidpointAlignment, Optional<EdgeInsetsGeometry> padding, Optional<BoxConstraints> constraints, Optional<Boolean> autofocus, Optional<Consumer<Boolean>> onFocusChange, Optional<Consumer<Boolean>> onHover, Optional<Runnable> onPressed, Optional<BoxDecoration> decoration, Optional<HitTestBehavior> behavior, Optional<Boolean> requestCloseOnActivate, Optional<Boolean> requestFocusOnHover, Optional<Boolean> isDestructiveAction) {
+    var st = WidgetFactories.cupertinoMenuItem(factories);
+    var fn = WidgetFactories.CupertinoMenuItemSt.cupertinoMenuItem(st);
+    return retain(WidgetFactories.CupertinoMenuItemSt.cupertinoMenuItem.invoke(fn, arena, child.build().getId(),
+      ptrObj(subtitle),
+      ptrObj(leading),
+      ptr(leadingWidth),
+      ptrObj(leadingMidpointAlignment),
+      ptrObj(trailing),
+      ptr(trailingWidth),
+      ptrObj(trailingMidpointAlignment),
+      ptrObj(padding),
+      ptrObj(constraints),
+      ptrBool(autofocus),
+      onFocusChange.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onFocusChange.get())) : MemorySegment.NULL,
+      onHover.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onHover.get())) : MemorySegment.NULL,
+      onPressed.isPresent() ? ptrHolder(ptrVoidCallbackFn(onPressed.get())) : MemorySegment.NULL,
+      ptrObj(decoration),
+      ptrEnum(behavior),
+      ptrBool(requestCloseOnActivate),
+      ptrBool(requestFocusOnHover),
+      ptrBool(isDestructiveAction)), CupertinoMenuItemObjSt::id);
+  }
+  public Widget CupertinoMenuItem_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(CupertinoMenuItemObjSt.child(st)) {};
+  }
+  public EdgeInsetsGeometry CupertinoMenuItem_readBack_padding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new EdgeInsetsGeometry(CupertinoMenuItemObjSt.padding(st)) {};
+  }
+  public Widget CupertinoMenuItem_readBack_leading(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(CupertinoMenuItemObjSt.leading(st)) {};
+  }
+  public Widget CupertinoMenuItem_readBack_trailing(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(CupertinoMenuItemObjSt.trailing(st)) {};
+  }
+  public Widget CupertinoMenuItem_readBack_subtitle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(CupertinoMenuItemObjSt.subtitle(st)) {};
+  }
+  public boolean CupertinoMenuItem_readBack_requestFocusOnHover(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CupertinoMenuItemObjSt.requestFocusOnHover(st));
+  }
+  public boolean CupertinoMenuItem_readBack_autofocus(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CupertinoMenuItemObjSt.autofocus(st));
+  }
+  public HitTestBehavior CupertinoMenuItem_readBack_behavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return HitTestBehavior.values()[CupertinoMenuItemObjSt.behavior(st)];
+  }
+  public boolean CupertinoMenuItem_readBack_requestCloseOnActivate(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CupertinoMenuItemObjSt.requestCloseOnActivate(st));
+  }
+  public boolean CupertinoMenuItem_readBack_isDestructiveAction(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CupertinoMenuItemObjSt.isDestructiveAction(st));
+  }
+  public double CupertinoMenuItem_readBack_leadingWidth(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return CupertinoMenuItemObjSt.leadingWidth(st);
+  }
+  public double CupertinoMenuItem_readBack_trailingWidth(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return CupertinoMenuItemObjSt.trailingWidth(st);
+  }
+  public AlignmentGeometry CupertinoMenuItem_readBack_leadingMidpointAlignment(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new AlignmentGeometry(CupertinoMenuItemObjSt.leadingMidpointAlignment(st)) {};
+  }
+  public AlignmentGeometry CupertinoMenuItem_readBack_trailingMidpointAlignment(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new AlignmentGeometry(CupertinoMenuItemObjSt.trailingMidpointAlignment(st)) {};
+  }
+  public BoxConstraints CupertinoMenuItem_readBack_constraints(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BoxConstraints(retain(CupertinoMenuItemObjSt.constraints(st), BoxConstraintsObjSt::id));
+  }
+
+  public int customPaintCustomPaint(Optional<Size> size, Optional<Boolean> isComplex, Optional<Boolean> willChange, Optional<Widget> child) {
+    var st = WidgetFactories.customPaint(factories);
+    var fn = WidgetFactories.CustomPaintSt.customPaint(st);
+    return retain(WidgetFactories.CustomPaintSt.customPaint.invoke(fn, arena, ptrObj(size),
+      ptrBool(isComplex),
+      ptrBool(willChange),
+      ptrObj(child)), CustomPaintObjSt::id);
+  }
+  public Size CustomPaint_readBack_size(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Size(CustomPaintObjSt.size(st));
+  }
+  public boolean CustomPaint_readBack_isComplex(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CustomPaintObjSt.isComplex(st));
+  }
+  public boolean CustomPaint_readBack_willChange(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CustomPaintObjSt.willChange(st));
+  }
+
+  public int inputDecorationThemeInputDecorationTheme(Optional<TextStyle> labelStyle, Optional<TextStyle> floatingLabelStyle, Optional<TextStyle> helperStyle, OptionalInt helperMaxLines, Optional<TextStyle> hintStyle, Optional<Duration> hintFadeDuration, OptionalInt hintMaxLines, Optional<TextStyle> errorStyle, OptionalInt errorMaxLines, Optional<FloatingLabelBehavior> floatingLabelBehavior, Optional<Boolean> isDense, Optional<EdgeInsetsGeometry> contentPadding, Optional<Boolean> isCollapsed, Optional<Color> iconColor, Optional<TextStyle> prefixStyle, Optional<Color> prefixIconColor, Optional<BoxConstraints> prefixIconConstraints, Optional<TextStyle> suffixStyle, Optional<Color> suffixIconColor, Optional<BoxConstraints> suffixIconConstraints, Optional<TextStyle> counterStyle, Optional<Boolean> filled, Optional<Color> fillColor, Optional<BorderSide> activeIndicatorBorder, Optional<BorderSide> outlineBorder, Optional<Color> focusColor, Optional<Color> hoverColor, Optional<InputBorder> errorBorder, Optional<InputBorder> focusedBorder, Optional<InputBorder> focusedErrorBorder, Optional<InputBorder> disabledBorder, Optional<InputBorder> enabledBorder, Optional<InputBorder> border, Optional<Boolean> alignLabelWithHint, Optional<BoxConstraints> constraints, Optional<VisualDensity> visualDensity, Optional<Widget> child) {
+    var st = WidgetFactories.inputDecorationTheme(factories);
+    var fn = WidgetFactories.InputDecorationThemeSt.inputDecorationTheme(st);
+    return retain(WidgetFactories.InputDecorationThemeSt.inputDecorationTheme.invoke(fn, arena, ptrObj(labelStyle),
+      ptrObj(floatingLabelStyle),
+      ptrObj(helperStyle),
+      ptr(helperMaxLines),
+      ptrObj(hintStyle),
+      ptrObj(hintFadeDuration),
+      ptr(hintMaxLines),
+      ptrObj(errorStyle),
+      ptr(errorMaxLines),
+      ptrEnum(floatingLabelBehavior),
+      ptrBool(isDense),
+      ptrObj(contentPadding),
+      ptrBool(isCollapsed),
+      ptrObj(iconColor),
+      ptrObj(prefixStyle),
+      ptrObj(prefixIconColor),
+      ptrObj(prefixIconConstraints),
+      ptrObj(suffixStyle),
+      ptrObj(suffixIconColor),
+      ptrObj(suffixIconConstraints),
+      ptrObj(counterStyle),
+      ptrBool(filled),
+      ptrObj(fillColor),
+      ptrObj(activeIndicatorBorder),
+      ptrObj(outlineBorder),
+      ptrObj(focusColor),
+      ptrObj(hoverColor),
+      ptrObj(errorBorder),
+      ptrObj(focusedBorder),
+      ptrObj(focusedErrorBorder),
+      ptrObj(disabledBorder),
+      ptrObj(enabledBorder),
+      ptrObj(border),
+      ptrBool(alignLabelWithHint),
+      ptrObj(constraints),
+      ptrObj(visualDensity),
+      ptrObj(child)), InputDecorationThemeObjSt::id);
+  }
+  public TextStyle InputDecorationTheme_readBack_labelStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(InputDecorationThemeObjSt.labelStyle(st), TextStyleObjSt::id));
+  }
+  public TextStyle InputDecorationTheme_readBack_floatingLabelStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(InputDecorationThemeObjSt.floatingLabelStyle(st), TextStyleObjSt::id));
+  }
+  public TextStyle InputDecorationTheme_readBack_helperStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(InputDecorationThemeObjSt.helperStyle(st), TextStyleObjSt::id));
+  }
+  public int InputDecorationTheme_readBack_helperMaxLines(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return InputDecorationThemeObjSt.helperMaxLines(st);
+  }
+  public TextStyle InputDecorationTheme_readBack_hintStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(InputDecorationThemeObjSt.hintStyle(st), TextStyleObjSt::id));
+  }
+  public Duration InputDecorationTheme_readBack_hintFadeDuration(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Duration(InputDecorationThemeObjSt.hintFadeDuration(st));
+  }
+  public int InputDecorationTheme_readBack_hintMaxLines(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return InputDecorationThemeObjSt.hintMaxLines(st);
+  }
+  public TextStyle InputDecorationTheme_readBack_errorStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(InputDecorationThemeObjSt.errorStyle(st), TextStyleObjSt::id));
+  }
+  public int InputDecorationTheme_readBack_errorMaxLines(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return InputDecorationThemeObjSt.errorMaxLines(st);
+  }
+  public FloatingLabelBehavior InputDecorationTheme_readBack_floatingLabelBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return FloatingLabelBehavior.values()[InputDecorationThemeObjSt.floatingLabelBehavior(st)];
+  }
+  public boolean InputDecorationTheme_readBack_isDense(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(InputDecorationThemeObjSt.isDense(st));
+  }
+  public EdgeInsetsGeometry InputDecorationTheme_readBack_contentPadding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new EdgeInsetsGeometry(InputDecorationThemeObjSt.contentPadding(st)) {};
+  }
+  public boolean InputDecorationTheme_readBack_isCollapsed(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(InputDecorationThemeObjSt.isCollapsed(st));
+  }
+  public Color InputDecorationTheme_readBack_iconColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(InputDecorationThemeObjSt.iconColor(st));
+  }
+  public TextStyle InputDecorationTheme_readBack_prefixStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(InputDecorationThemeObjSt.prefixStyle(st), TextStyleObjSt::id));
+  }
+  public Color InputDecorationTheme_readBack_prefixIconColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(InputDecorationThemeObjSt.prefixIconColor(st));
+  }
+  public BoxConstraints InputDecorationTheme_readBack_prefixIconConstraints(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BoxConstraints(retain(InputDecorationThemeObjSt.prefixIconConstraints(st), BoxConstraintsObjSt::id));
+  }
+  public TextStyle InputDecorationTheme_readBack_suffixStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(InputDecorationThemeObjSt.suffixStyle(st), TextStyleObjSt::id));
+  }
+  public Color InputDecorationTheme_readBack_suffixIconColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(InputDecorationThemeObjSt.suffixIconColor(st));
+  }
+  public BoxConstraints InputDecorationTheme_readBack_suffixIconConstraints(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BoxConstraints(retain(InputDecorationThemeObjSt.suffixIconConstraints(st), BoxConstraintsObjSt::id));
+  }
+  public TextStyle InputDecorationTheme_readBack_counterStyle(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new TextStyle(retain(InputDecorationThemeObjSt.counterStyle(st), TextStyleObjSt::id));
+  }
+  public boolean InputDecorationTheme_readBack_filled(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(InputDecorationThemeObjSt.filled(st));
+  }
+  public Color InputDecorationTheme_readBack_fillColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(InputDecorationThemeObjSt.fillColor(st));
+  }
+  public BorderSide InputDecorationTheme_readBack_activeIndicatorBorder(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BorderSide(retain(InputDecorationThemeObjSt.activeIndicatorBorder(st), BorderSideObjSt::id));
+  }
+  public BorderSide InputDecorationTheme_readBack_outlineBorder(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BorderSide(retain(InputDecorationThemeObjSt.outlineBorder(st), BorderSideObjSt::id));
+  }
+  public Color InputDecorationTheme_readBack_focusColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(InputDecorationThemeObjSt.focusColor(st));
+  }
+  public Color InputDecorationTheme_readBack_hoverColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(InputDecorationThemeObjSt.hoverColor(st));
+  }
+  public InputBorder InputDecorationTheme_readBack_errorBorder(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new InputBorder(InputDecorationThemeObjSt.errorBorder(st)) {};
+  }
+  public InputBorder InputDecorationTheme_readBack_focusedBorder(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new InputBorder(InputDecorationThemeObjSt.focusedBorder(st)) {};
+  }
+  public InputBorder InputDecorationTheme_readBack_focusedErrorBorder(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new InputBorder(InputDecorationThemeObjSt.focusedErrorBorder(st)) {};
+  }
+  public InputBorder InputDecorationTheme_readBack_disabledBorder(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new InputBorder(InputDecorationThemeObjSt.disabledBorder(st)) {};
+  }
+  public InputBorder InputDecorationTheme_readBack_enabledBorder(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new InputBorder(InputDecorationThemeObjSt.enabledBorder(st)) {};
+  }
+  public InputBorder InputDecorationTheme_readBack_border(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new InputBorder(InputDecorationThemeObjSt.border(st)) {};
+  }
+  public boolean InputDecorationTheme_readBack_alignLabelWithHint(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(InputDecorationThemeObjSt.alignLabelWithHint(st));
+  }
+  public BoxConstraints InputDecorationTheme_readBack_constraints(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BoxConstraints(retain(InputDecorationThemeObjSt.constraints(st), BoxConstraintsObjSt::id));
+  }
+  public VisualDensity InputDecorationTheme_readBack_visualDensity(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new VisualDensity(retain(InputDecorationThemeObjSt.visualDensity(st), VisualDensityObjSt::id));
+  }
+
+  public int listTileThemeListTileTheme(Optional<Boolean> dense, Optional<ShapeBorder> shape, Optional<ListTileStyle> style, Optional<Color> selectedColor, Optional<Color> iconColor, Optional<Color> textColor, Optional<EdgeInsetsGeometry> contentPadding, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, Optional<ListTileControlAffinity> controlAffinity, Widget child) {
+    var st = WidgetFactories.listTileTheme(factories);
+    var fn = WidgetFactories.ListTileThemeSt.listTileTheme(st);
+    return retain(WidgetFactories.ListTileThemeSt.listTileTheme.invoke(fn, arena, ptrBool(dense),
+      ptrObj(shape),
+      ptrEnum(style),
+      ptrObj(selectedColor),
+      ptrObj(iconColor),
+      ptrObj(textColor),
+      ptrObj(contentPadding),
+      ptrObj(tileColor),
+      ptrObj(selectedTileColor),
+      ptrBool(enableFeedback),
+      ptr(horizontalTitleGap),
+      ptr(minVerticalPadding),
+      ptr(minLeadingWidth),
+      ptrEnum(controlAffinity),
+      child.build().getId()), ListTileThemeObjSt::id);
+  }
+  public int listTileThemeMerge(Optional<Boolean> dense, Optional<ShapeBorder> shape, Optional<ListTileStyle> style, Optional<Color> selectedColor, Optional<Color> iconColor, Optional<Color> textColor, Optional<TextStyle> titleTextStyle, Optional<TextStyle> subtitleTextStyle, Optional<TextStyle> leadingAndTrailingTextStyle, Optional<EdgeInsetsGeometry> contentPadding, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, Optional<ListTileTitleAlignment> titleAlignment, Optional<VisualDensity> visualDensity, Optional<ListTileControlAffinity> controlAffinity, Optional<Boolean> isThreeLine, Widget child) {
+    var st = WidgetFactories.listTileTheme(factories);
+    var fn = WidgetFactories.ListTileThemeSt.merge(st);
+    return WidgetFactories.ListTileThemeSt.merge.invoke(fn, ptrBool(dense),
+      ptrObj(shape),
+      ptrEnum(style),
+      ptrObj(selectedColor),
+      ptrObj(iconColor),
+      ptrObj(textColor),
+      ptrObj(titleTextStyle),
+      ptrObj(subtitleTextStyle),
+      ptrObj(leadingAndTrailingTextStyle),
+      ptrObj(contentPadding),
+      ptrObj(tileColor),
+      ptrObj(selectedTileColor),
+      ptrBool(enableFeedback),
+      ptr(horizontalTitleGap),
+      ptr(minVerticalPadding),
+      ptr(minLeadingWidth),
+      ptr(minTileHeight),
+      ptrEnum(titleAlignment),
+      ptrObj(visualDensity),
+      ptrEnum(controlAffinity),
+      ptrBool(isThreeLine),
+      child.build().getId());
+  }
+  public boolean ListTileTheme_readBack_dense(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ListTileThemeObjSt.dense(st));
+  }
+  public ShapeBorder ListTileTheme_readBack_shape(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new ShapeBorder(ListTileThemeObjSt.shape(st)) {};
+  }
+  public ListTileStyle ListTileTheme_readBack_style(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ListTileStyle.values()[ListTileThemeObjSt.style(st)];
+  }
+  public Color ListTileTheme_readBack_selectedColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(ListTileThemeObjSt.selectedColor(st));
+  }
+  public Color ListTileTheme_readBack_iconColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(ListTileThemeObjSt.iconColor(st));
+  }
+  public Color ListTileTheme_readBack_textColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(ListTileThemeObjSt.textColor(st));
+  }
+  public EdgeInsetsGeometry ListTileTheme_readBack_contentPadding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new EdgeInsetsGeometry(ListTileThemeObjSt.contentPadding(st)) {};
+  }
+  public Color ListTileTheme_readBack_tileColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(ListTileThemeObjSt.tileColor(st));
+  }
+  public Color ListTileTheme_readBack_selectedTileColor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Color(ListTileThemeObjSt.selectedTileColor(st));
+  }
+  public double ListTileTheme_readBack_horizontalTitleGap(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ListTileThemeObjSt.horizontalTitleGap(st);
+  }
+  public double ListTileTheme_readBack_minVerticalPadding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ListTileThemeObjSt.minVerticalPadding(st);
+  }
+  public double ListTileTheme_readBack_minLeadingWidth(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ListTileThemeObjSt.minLeadingWidth(st);
+  }
+  public boolean ListTileTheme_readBack_enableFeedback(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ListTileThemeObjSt.enableFeedback(st));
+  }
+  public ListTileControlAffinity ListTileTheme_readBack_controlAffinity(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ListTileControlAffinity.values()[ListTileThemeObjSt.controlAffinity(st)];
+  }
+
+  public int rawGestureDetectorRawGestureDetector(Optional<Widget> child, Optional<HitTestBehavior> behavior, Optional<Boolean> excludeFromSemantics) {
+    var st = WidgetFactories.rawGestureDetector(factories);
+    var fn = WidgetFactories.RawGestureDetectorSt.rawGestureDetector(st);
+    return retain(WidgetFactories.RawGestureDetectorSt.rawGestureDetector.invoke(fn, arena, ptrObj(child),
+      ptrEnum(behavior),
+      ptrBool(excludeFromSemantics)), RawGestureDetectorObjSt::id);
+  }
+  public Widget RawGestureDetector_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(RawGestureDetectorObjSt.child(st)) {};
+  }
+  public HitTestBehavior RawGestureDetector_readBack_behavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return HitTestBehavior.values()[RawGestureDetectorObjSt.behavior(st)];
+  }
+  public boolean RawGestureDetector_readBack_excludeFromSemantics(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(RawGestureDetectorObjSt.excludeFromSemantics(st));
+  }
+
+  public int cupertinoMenuAnchorCupertinoMenuAnchor(Optional<Runnable> onOpen, Optional<Runnable> onClose, Optional<Consumer<AnimationStatus>> onAnimationStatusChanged, Optional<BoxConstraints> constraints, Optional<Boolean> constrainCrossAxis, Optional<Boolean> consumeOutsideTaps, Optional<Boolean> enableSwipe, Optional<Boolean> enableLongPressToOpen, Optional<Boolean> useRootOverlay, Optional<EdgeInsetsGeometry> overlayPadding, List<Widget> menuChildren, Optional<Widget> child) {
+    var st = WidgetFactories.cupertinoMenuAnchor(factories);
+    var fn = WidgetFactories.CupertinoMenuAnchorSt.cupertinoMenuAnchor(st);
+    return retain(WidgetFactories.CupertinoMenuAnchorSt.cupertinoMenuAnchor.invoke(fn, arena, onOpen.isPresent() ? ptrHolder(ptrVoidCallbackFn(onOpen.get())) : MemorySegment.NULL,
+      onClose.isPresent() ? ptrHolder(ptrVoidCallbackFn(onClose.get())) : MemorySegment.NULL,
+      onAnimationStatusChanged.isPresent() ? ptrHolder(ptrCupertinoMenuAnimationStatusChangedCallbackFn(onAnimationStatusChanged.get())) : MemorySegment.NULL,
+      ptrObj(constraints),
+      ptrBool(constrainCrossAxis),
+      ptrBool(consumeOutsideTaps),
+      ptrBool(enableSwipe),
+      ptrBool(enableLongPressToOpen),
+      ptrBool(useRootOverlay),
+      ptrObj(overlayPadding),
+      ptrList(menuChildren),
+      ptrObj(child)), CupertinoMenuAnchorObjSt::id);
+  }
+  public int cupertinoMenuAnchorMaybeHasLeadingOf(BuildContext context) {
+    var st = WidgetFactories.cupertinoMenuAnchor(factories);
+    var fn = WidgetFactories.CupertinoMenuAnchorSt.maybeHasLeadingOf(st);
+    return WidgetFactories.CupertinoMenuAnchorSt.maybeHasLeadingOf.invoke(fn, context.build().getId());
+  }
+  public BoxConstraints CupertinoMenuAnchor_readBack_constraints(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new BoxConstraints(retain(CupertinoMenuAnchorObjSt.constraints(st), BoxConstraintsObjSt::id));
+  }
+  public boolean CupertinoMenuAnchor_readBack_constrainCrossAxis(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CupertinoMenuAnchorObjSt.constrainCrossAxis(st));
+  }
+  public boolean CupertinoMenuAnchor_readBack_consumeOutsideTaps(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CupertinoMenuAnchorObjSt.consumeOutsideTaps(st));
+  }
+  public boolean CupertinoMenuAnchor_readBack_enableSwipe(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CupertinoMenuAnchorObjSt.enableSwipe(st));
+  }
+  public boolean CupertinoMenuAnchor_readBack_enableLongPressToOpen(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CupertinoMenuAnchorObjSt.enableLongPressToOpen(st));
+  }
+  public boolean CupertinoMenuAnchor_readBack_useRootOverlay(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(CupertinoMenuAnchorObjSt.useRootOverlay(st));
+  }
+  public EdgeInsetsGeometry CupertinoMenuAnchor_readBack_overlayPadding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new EdgeInsetsGeometry(CupertinoMenuAnchorObjSt.overlayPadding(st)) {};
+  }
+  public Widget CupertinoMenuAnchor_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(CupertinoMenuAnchorObjSt.child(st)) {};
+  }
+
+  public <T> int dropdownButtonFormFieldDropdownButtonFormField(Optional<List<DropdownMenuItem>> items, Optional<Function<BuildContext, List<Widget>>> selectedItemBuilder, Optional<NativeObj> value, Optional<NativeObj> initialValue, Optional<Widget> hint, Optional<Widget> disabledHint, Optional<Consumer<NativeObj>> onChanged, Optional<Runnable> onTap, OptionalInt elevation, Optional<TextStyle> style, Optional<Widget> icon, Optional<Color> iconDisabledColor, Optional<Color> iconEnabledColor, OptionalDouble iconSize, Optional<Boolean> isDense, Optional<Boolean> isExpanded, OptionalDouble itemHeight, Optional<Color> focusColor, Optional<Boolean> autofocus, Optional<Color> dropdownColor, Optional<InputDecoration> decoration, Optional<Consumer<NativeObj>> onSaved, Optional<Function<NativeObj, String>> validator, Optional<BiFunction<BuildContext, String, Widget>> errorBuilder, Optional<String> forceErrorText, Optional<AutovalidateMode> autovalidateMode, OptionalDouble menuMaxHeight, Optional<Boolean> enableFeedback, Optional<AlignmentGeometry> alignment, Optional<BorderRadius> borderRadius, Optional<EdgeInsetsGeometry> padding, Optional<Boolean> barrierDismissible) {
+    var st = WidgetFactories.dropdownButtonFormField(factories);
+    var fn = WidgetFactories.DropdownButtonFormFieldSt.dropdownButtonFormField(st);
+    return retain(WidgetFactories.DropdownButtonFormFieldSt.dropdownButtonFormField.invoke(fn, arena, ptrList(items),
+      selectedItemBuilder.isPresent() ? ptrHolder(ptrDropdownButtonBuilderFn(selectedItemBuilder.get())) : MemorySegment.NULL,
+      ptrObj(value),
+      ptrObj(initialValue),
+      ptrObj(hint),
+      ptrObj(disabledHint),
+      onChanged.isPresent() ? ptrHolder(ptrValueChangedForTOptFn(onChanged.get())) : MemorySegment.NULL,
+      onTap.isPresent() ? ptrHolder(ptrVoidCallbackFn(onTap.get())) : MemorySegment.NULL,
+      ptr(elevation),
+      ptrObj(style),
+      ptrObj(icon),
+      ptrObj(iconDisabledColor),
+      ptrObj(iconEnabledColor),
+      ptr(iconSize),
+      ptrBool(isDense),
+      ptrBool(isExpanded),
+      ptr(itemHeight),
+      ptrObj(focusColor),
+      ptrBool(autofocus),
+      ptrObj(dropdownColor),
+      ptrObj(decoration),
+      onSaved.isPresent() ? ptrHolder(ptrFormFieldSetterForTFn(onSaved.get())) : MemorySegment.NULL,
+      validator.isPresent() ? ptrHolder(ptrFormFieldValidatorForTFn(validator.get())) : MemorySegment.NULL,
+      errorBuilder.isPresent() ? ptrHolder(ptrFormFieldErrorBuilderFn(errorBuilder.get())) : MemorySegment.NULL,
+      ptrStr(forceErrorText),
+      ptrEnum(autovalidateMode),
+      ptr(menuMaxHeight),
+      ptrBool(enableFeedback),
+      ptrObj(alignment),
+      ptrObj(borderRadius),
+      ptrObj(padding),
+      ptrBool(barrierDismissible)), DropdownButtonFormFieldObjSt::id);
+  }
+  public InputDecoration DropdownButtonFormField_readBack_decoration(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new InputDecoration(retain(DropdownButtonFormFieldObjSt.decoration(st), InputDecorationObjSt::id));
+  }
+  public boolean DropdownButtonFormField_readBack_barrierDismissible(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(DropdownButtonFormFieldObjSt.barrierDismissible(st));
+  }
+
+  public int sliverReorderableListSliverReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, OptionalDouble autoScrollerVelocityScalar) {
+    var st = WidgetFactories.sliverReorderableList(factories);
+    var fn = WidgetFactories.SliverReorderableListSt.sliverReorderableList(st);
+    return retain(WidgetFactories.SliverReorderableListSt.sliverReorderableList.invoke(fn, arena, ptrIndexedWidgetBuilderFn(itemBuilder),
+      itemCount,
+      onReorder.isPresent() ? ptrHolder(ptrReorderCallbackFn(onReorder.get())) : MemorySegment.NULL,
+      onReorderItem.isPresent() ? ptrHolder(ptrReorderCallbackFn(onReorderItem.get())) : MemorySegment.NULL,
+      onReorderStart.isPresent() ? ptrHolder(ptrVoidCallbackintFn(onReorderStart.get())) : MemorySegment.NULL,
+      onReorderEnd.isPresent() ? ptrHolder(ptrVoidCallbackintFn(onReorderEnd.get())) : MemorySegment.NULL,
+      ptr(itemExtent),
+      ptrObj(prototypeItem),
+      proxyDecorator.isPresent() ? ptrHolder(ptrReorderItemProxyDecoratorFn(proxyDecorator.get())) : MemorySegment.NULL,
+      ptr(autoScrollerVelocityScalar)), SliverReorderableListObjSt::id);
+  }
+  public int SliverReorderableList_readBack_itemCount(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return SliverReorderableListObjSt.itemCount(st);
+  }
+  public double SliverReorderableList_readBack_itemExtent(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return SliverReorderableListObjSt.itemExtent(st);
+  }
+  public Widget SliverReorderableList_readBack_prototypeItem(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(SliverReorderableListObjSt.prototypeItem(st)) {};
+  }
+  public double SliverReorderableList_readBack_autoScrollerVelocityScalar(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return SliverReorderableListObjSt.autoScrollerVelocityScalar(st);
+  }
+
+  public int reorderableListReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, Optional<EdgeInsetsGeometry> padding, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, OptionalDouble autoScrollerVelocityScalar) {
+    var st = WidgetFactories.reorderableList(factories);
+    var fn = WidgetFactories.ReorderableListSt.reorderableList(st);
+    return retain(WidgetFactories.ReorderableListSt.reorderableList.invoke(fn, arena, ptrIndexedWidgetBuilderFn(itemBuilder),
+      itemCount,
+      onReorder.isPresent() ? ptrHolder(ptrReorderCallbackFn(onReorder.get())) : MemorySegment.NULL,
+      onReorderItem.isPresent() ? ptrHolder(ptrReorderCallbackFn(onReorderItem.get())) : MemorySegment.NULL,
+      onReorderStart.isPresent() ? ptrHolder(ptrVoidCallbackintFn(onReorderStart.get())) : MemorySegment.NULL,
+      onReorderEnd.isPresent() ? ptrHolder(ptrVoidCallbackintFn(onReorderEnd.get())) : MemorySegment.NULL,
+      ptr(itemExtent),
+      ptrObj(prototypeItem),
+      proxyDecorator.isPresent() ? ptrHolder(ptrReorderItemProxyDecoratorFn(proxyDecorator.get())) : MemorySegment.NULL,
+      ptrObj(padding),
+      ptrEnum(scrollDirection),
+      ptrBool(reverse),
+      ptrBool(primary),
+      ptrBool(shrinkWrap),
+      ptr(anchor),
+      ptr(cacheExtent),
+      ptrEnum(dragStartBehavior),
+      ptrEnum(keyboardDismissBehavior),
+      ptrStr(restorationId),
+      ptrEnum(clipBehavior),
+      ptr(autoScrollerVelocityScalar)), ReorderableListObjSt::id);
+  }
+  public int ReorderableList_readBack_itemCount(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListObjSt.itemCount(st);
+  }
+  public EdgeInsetsGeometry ReorderableList_readBack_padding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new EdgeInsetsGeometry(ReorderableListObjSt.padding(st)) {};
+  }
+  public Axis ReorderableList_readBack_scrollDirection(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Axis.values()[ReorderableListObjSt.scrollDirection(st)];
+  }
+  public boolean ReorderableList_readBack_reverse(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ReorderableListObjSt.reverse(st));
+  }
+  public boolean ReorderableList_readBack_primary(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ReorderableListObjSt.primary(st));
+  }
+  public boolean ReorderableList_readBack_shrinkWrap(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ReorderableListObjSt.shrinkWrap(st));
+  }
+  public double ReorderableList_readBack_anchor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListObjSt.anchor(st);
+  }
+  public double ReorderableList_readBack_cacheExtent(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListObjSt.cacheExtent(st);
+  }
+  public DragStartBehavior ReorderableList_readBack_dragStartBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return DragStartBehavior.values()[ReorderableListObjSt.dragStartBehavior(st)];
+  }
+  public ScrollViewKeyboardDismissBehavior ReorderableList_readBack_keyboardDismissBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ScrollViewKeyboardDismissBehavior.values()[ReorderableListObjSt.keyboardDismissBehavior(st)];
+  }
+  public String ReorderableList_readBack_restorationId(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(ReorderableListObjSt.restorationId(st));
+  }
+  public Clip ReorderableList_readBack_clipBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Clip.values()[ReorderableListObjSt.clipBehavior(st)];
+  }
+  public double ReorderableList_readBack_itemExtent(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListObjSt.itemExtent(st);
+  }
+  public Widget ReorderableList_readBack_prototypeItem(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(ReorderableListObjSt.prototypeItem(st)) {};
+  }
+  public double ReorderableList_readBack_autoScrollerVelocityScalar(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListObjSt.autoScrollerVelocityScalar(st);
+  }
+
+  public int reorderableListViewReorderableListView(List<Widget> children, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, Optional<Boolean> buildDefaultDragHandles, Optional<EdgeInsets> padding, Optional<Widget> header, Optional<Widget> footer, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, OptionalDouble autoScrollerVelocityScalar) {
+    var st = WidgetFactories.reorderableListView(factories);
+    var fn = WidgetFactories.ReorderableListViewSt.reorderableListView(st);
+    return retain(WidgetFactories.ReorderableListViewSt.reorderableListView.invoke(fn, arena, ptrList(children),
+      onReorder.isPresent() ? ptrHolder(ptrReorderCallbackFn(onReorder.get())) : MemorySegment.NULL,
+      onReorderItem.isPresent() ? ptrHolder(ptrReorderCallbackFn(onReorderItem.get())) : MemorySegment.NULL,
+      onReorderStart.isPresent() ? ptrHolder(ptrVoidCallbackintFn(onReorderStart.get())) : MemorySegment.NULL,
+      onReorderEnd.isPresent() ? ptrHolder(ptrVoidCallbackintFn(onReorderEnd.get())) : MemorySegment.NULL,
+      ptr(itemExtent),
+      ptrObj(prototypeItem),
+      proxyDecorator.isPresent() ? ptrHolder(ptrReorderItemProxyDecoratorFn(proxyDecorator.get())) : MemorySegment.NULL,
+      ptrBool(buildDefaultDragHandles),
+      ptrObj(padding),
+      ptrObj(header),
+      ptrObj(footer),
+      ptrEnum(scrollDirection),
+      ptrBool(reverse),
+      ptrBool(primary),
+      ptrBool(shrinkWrap),
+      ptr(anchor),
+      ptr(cacheExtent),
+      ptrEnum(dragStartBehavior),
+      ptrEnum(keyboardDismissBehavior),
+      ptrStr(restorationId),
+      ptrEnum(clipBehavior),
+      ptr(autoScrollerVelocityScalar)), ReorderableListViewObjSt::id);
+  }
+  public int reorderableListViewBuilder(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, Optional<Boolean> buildDefaultDragHandles, Optional<EdgeInsets> padding, Optional<Widget> header, Optional<Widget> footer, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, OptionalDouble autoScrollerVelocityScalar) {
+    var st = WidgetFactories.reorderableListView(factories);
+    var fn = WidgetFactories.ReorderableListViewSt.builder(st);
+    return retain(WidgetFactories.ReorderableListViewSt.builder.invoke(fn, arena, ptrIndexedWidgetBuilderFn(itemBuilder),
+      itemCount,
+      onReorder.isPresent() ? ptrHolder(ptrReorderCallbackFn(onReorder.get())) : MemorySegment.NULL,
+      onReorderItem.isPresent() ? ptrHolder(ptrReorderCallbackFn(onReorderItem.get())) : MemorySegment.NULL,
+      onReorderStart.isPresent() ? ptrHolder(ptrVoidCallbackintFn(onReorderStart.get())) : MemorySegment.NULL,
+      onReorderEnd.isPresent() ? ptrHolder(ptrVoidCallbackintFn(onReorderEnd.get())) : MemorySegment.NULL,
+      ptr(itemExtent),
+      ptrObj(prototypeItem),
+      proxyDecorator.isPresent() ? ptrHolder(ptrReorderItemProxyDecoratorFn(proxyDecorator.get())) : MemorySegment.NULL,
+      ptrBool(buildDefaultDragHandles),
+      ptrObj(padding),
+      ptrObj(header),
+      ptrObj(footer),
+      ptrEnum(scrollDirection),
+      ptrBool(reverse),
+      ptrBool(primary),
+      ptrBool(shrinkWrap),
+      ptr(anchor),
+      ptr(cacheExtent),
+      ptrEnum(dragStartBehavior),
+      ptrEnum(keyboardDismissBehavior),
+      ptrStr(restorationId),
+      ptrEnum(clipBehavior),
+      ptr(autoScrollerVelocityScalar)), ReorderableListViewObjSt::id);
+  }
+  public int ReorderableListView_readBack_itemCount(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListViewObjSt.itemCount(st);
+  }
+  public boolean ReorderableListView_readBack_buildDefaultDragHandles(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ReorderableListViewObjSt.buildDefaultDragHandles(st));
+  }
+  public EdgeInsets ReorderableListView_readBack_padding(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new EdgeInsets(retain(ReorderableListViewObjSt.padding(st), EdgeInsetsObjSt::id));
+  }
+  public Widget ReorderableListView_readBack_header(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(ReorderableListViewObjSt.header(st)) {};
+  }
+  public Widget ReorderableListView_readBack_footer(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(ReorderableListViewObjSt.footer(st)) {};
+  }
+  public Axis ReorderableListView_readBack_scrollDirection(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Axis.values()[ReorderableListViewObjSt.scrollDirection(st)];
+  }
+  public boolean ReorderableListView_readBack_reverse(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ReorderableListViewObjSt.reverse(st));
+  }
+  public boolean ReorderableListView_readBack_primary(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ReorderableListViewObjSt.primary(st));
+  }
+  public boolean ReorderableListView_readBack_shrinkWrap(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return intToBool(ReorderableListViewObjSt.shrinkWrap(st));
+  }
+  public double ReorderableListView_readBack_anchor(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListViewObjSt.anchor(st);
+  }
+  public double ReorderableListView_readBack_cacheExtent(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListViewObjSt.cacheExtent(st);
+  }
+  public DragStartBehavior ReorderableListView_readBack_dragStartBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return DragStartBehavior.values()[ReorderableListViewObjSt.dragStartBehavior(st)];
+  }
+  public ScrollViewKeyboardDismissBehavior ReorderableListView_readBack_keyboardDismissBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ScrollViewKeyboardDismissBehavior.values()[ReorderableListViewObjSt.keyboardDismissBehavior(st)];
+  }
+  public String ReorderableListView_readBack_restorationId(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return memToStr(ReorderableListViewObjSt.restorationId(st));
+  }
+  public Clip ReorderableListView_readBack_clipBehavior(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return Clip.values()[ReorderableListViewObjSt.clipBehavior(st)];
+  }
+  public double ReorderableListView_readBack_itemExtent(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListViewObjSt.itemExtent(st);
+  }
+  public Widget ReorderableListView_readBack_prototypeItem(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(ReorderableListViewObjSt.prototypeItem(st)) {};
+  }
+  public double ReorderableListView_readBack_autoScrollerVelocityScalar(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return ReorderableListViewObjSt.autoScrollerVelocityScalar(st);
+  }
+
   public <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     var st = WidgetFactories.subState(factories);
     var fn = WidgetFactories.SubStateSt.subState(st);
@@ -24392,6 +25149,44 @@ MemorySegment ptrNestedScrollViewHeaderSliversBuilderFn(BiFunction<BuildContext,
 MemorySegment ptrCupertinoToolbarBuilderFn(QuadFunction<BuildContext, Offset, Offset, Widget, Widget> jFn) {
   return CupertinoToolbarBuilderFFI.allocate((context, anchorAbove, anchorBelow, child) -> {
     final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, new Offset(anchorAbove), new Offset(anchorBelow), new Widget(child) {});
+    return jFnRet.build().getId();
+  }, arena);
+}
+MemorySegment ptrCupertinoMenuAnimationStatusChangedCallbackFn(Consumer<AnimationStatus> jFn) {
+  return CupertinoMenuAnimationStatusChangedCallbackFFI.allocate((status) -> {
+    jFn.accept(AnimationStatus.values()[status]);
+  }, arena);
+}
+<T> MemorySegment ptrFormFieldSetterForTFn(Consumer<NativeObj> jFn) {
+  return FormFieldSetterForTFFI.allocate((newValue) -> {
+    jFn.accept(NativeObj.byIdAndType(newValue, dev.equo.ewt.EWT.widgetTypeOf(newValue)));
+  }, arena);
+}
+<T> MemorySegment ptrFormFieldValidatorForTFn(Function<NativeObj, String> jFn) {
+  return FormFieldValidatorForTFFI.allocate((value) -> {
+    final var jFnRet = jFn.apply(NativeObj.byIdAndType(value, dev.equo.ewt.EWT.widgetTypeOf(value)));
+    return arena.allocateFrom(jFnRet);
+  }, arena);
+}
+MemorySegment ptrFormFieldErrorBuilderFn(BiFunction<BuildContext, String, Widget> jFn) {
+  return FormFieldErrorBuilderFFI.allocate((context, errorText) -> {
+    final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, memToStr(errorText));
+    return jFnRet.build().getId();
+  }, arena);
+}
+MemorySegment ptrReorderCallbackFn(BiConsumer<Integer, Integer> jFn) {
+  return ReorderCallbackFFI.allocate((oldIndex, newIndex) -> {
+    jFn.accept(oldIndex, newIndex);
+  }, arena);
+}
+MemorySegment ptrVoidCallbackintFn(Consumer<Integer> jFn) {
+  return VoidCallbackintFFI.allocate((i) -> {
+    jFn.accept(i);
+  }, arena);
+}
+MemorySegment ptrReorderItemProxyDecoratorFn(TriFunction<Widget, Integer, Animation, Widget> jFn) {
+  return ReorderItemProxyDecoratorFFI.allocate((child, index, animation) -> {
+    final var jFnRet = jFn.apply(new Widget(child) {}, index, new Animation() { public int getId() { return animation; } });
     return jFnRet.build().getId();
   }, arena);
 }

@@ -2636,6 +2636,49 @@ typedef struct {
     CupertinoDesktopTextSelectionToolbarButtonObjSt (*text)(VoidCallbackFFI* onPressed, char* text);
   } cupertinoDesktopTextSelectionToolbarButton;
 
+  struct CupertinoMenuItemSt {
+    CupertinoMenuItemObjSt (*cupertinoMenuItem)(DartObj child, DartObj* subtitle, DartObj* leading, double* leadingWidth, DartObj* leadingMidpointAlignment, DartObj* trailing, double* trailingWidth, DartObj* trailingMidpointAlignment, DartObj* padding, DartObj* constraints, int* autofocus, ValueChangedForBoolFFI* onFocusChange, ValueChangedForBoolFFI* onHover, VoidCallbackFFI* onPressed, DartObj* decoration, int* behavior, int* requestCloseOnActivate, int* requestFocusOnHover, int* isDestructiveAction);
+  } cupertinoMenuItem;
+
+  struct CustomPaintSt {
+    CustomPaintObjSt (*customPaint)(DartObj* size, int* isComplex, int* willChange, DartObj* child);
+  } customPaint;
+
+  struct InputDecorationThemeSt {
+    InputDecorationThemeObjSt (*inputDecorationTheme)(DartObj* labelStyle, DartObj* floatingLabelStyle, DartObj* helperStyle, int* helperMaxLines, DartObj* hintStyle, DartObj* hintFadeDuration, int* hintMaxLines, DartObj* errorStyle, int* errorMaxLines, int* floatingLabelBehavior, int* isDense, DartObj* contentPadding, int* isCollapsed, DartObj* iconColor, DartObj* prefixStyle, DartObj* prefixIconColor, DartObj* prefixIconConstraints, DartObj* suffixStyle, DartObj* suffixIconColor, DartObj* suffixIconConstraints, DartObj* counterStyle, int* filled, DartObj* fillColor, DartObj* activeIndicatorBorder, DartObj* outlineBorder, DartObj* focusColor, DartObj* hoverColor, DartObj* errorBorder, DartObj* focusedBorder, DartObj* focusedErrorBorder, DartObj* disabledBorder, DartObj* enabledBorder, DartObj* border, int* alignLabelWithHint, DartObj* constraints, DartObj* visualDensity, DartObj* child);
+  } inputDecorationTheme;
+
+  struct ListTileThemeSt {
+    ListTileThemeObjSt (*listTileTheme)(int* dense, DartObj* shape, int* style, DartObj* selectedColor, DartObj* iconColor, DartObj* textColor, DartObj* contentPadding, DartObj* tileColor, DartObj* selectedTileColor, int* enableFeedback, double* horizontalTitleGap, double* minVerticalPadding, double* minLeadingWidth, int* controlAffinity, DartObj child);
+    DartObj (*merge)(int* dense, DartObj* shape, int* style, DartObj* selectedColor, DartObj* iconColor, DartObj* textColor, DartObj* titleTextStyle, DartObj* subtitleTextStyle, DartObj* leadingAndTrailingTextStyle, DartObj* contentPadding, DartObj* tileColor, DartObj* selectedTileColor, int* enableFeedback, double* horizontalTitleGap, double* minVerticalPadding, double* minLeadingWidth, double* minTileHeight, int* titleAlignment, DartObj* visualDensity, int* controlAffinity, int* isThreeLine, DartObj child);
+  } listTileTheme;
+
+  struct RawGestureDetectorSt {
+    RawGestureDetectorObjSt (*rawGestureDetector)(DartObj* child, int* behavior, int* excludeFromSemantics);
+  } rawGestureDetector;
+
+  struct CupertinoMenuAnchorSt {
+    CupertinoMenuAnchorObjSt (*cupertinoMenuAnchor)(VoidCallbackFFI* onOpen, VoidCallbackFFI* onClose, CupertinoMenuAnimationStatusChangedCallbackFFI* onAnimationStatusChanged, DartObj* constraints, int* constrainCrossAxis, int* consumeOutsideTaps, int* enableSwipe, int* enableLongPressToOpen, int* useRootOverlay, DartObj* overlayPadding, ArrayC menuChildren, DartObj* child);
+    int (*maybeHasLeadingOf)(DartObj context);
+  } cupertinoMenuAnchor;
+
+  struct DropdownButtonFormFieldSt {
+    DropdownButtonFormFieldObjSt (*dropdownButtonFormField)(ArrayC* items, DropdownButtonBuilderFFI* selectedItemBuilder, DartObj* value, DartObj* initialValue, DartObj* hint, DartObj* disabledHint, ValueChangedForTOptFFI* onChanged, VoidCallbackFFI* onTap, int* elevation, DartObj* style, DartObj* icon, DartObj* iconDisabledColor, DartObj* iconEnabledColor, double* iconSize, int* isDense, int* isExpanded, double* itemHeight, DartObj* focusColor, int* autofocus, DartObj* dropdownColor, DartObj* decoration, FormFieldSetterForTFFI* onSaved, FormFieldValidatorForTFFI* validator, FormFieldErrorBuilderFFI* errorBuilder, char* forceErrorText, int* autovalidateMode, double* menuMaxHeight, int* enableFeedback, DartObj* alignment, DartObj* borderRadius, DartObj* padding, int* barrierDismissible);
+  } dropdownButtonFormField;
+
+  struct SliverReorderableListSt {
+    SliverReorderableListObjSt (*sliverReorderableList)(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ReorderCallbackFFI* onReorder, ReorderCallbackFFI* onReorderItem, VoidCallbackintFFI* onReorderStart, VoidCallbackintFFI* onReorderEnd, double* itemExtent, DartObj* prototypeItem, ReorderItemProxyDecoratorFFI* proxyDecorator, double* autoScrollerVelocityScalar);
+  } sliverReorderableList;
+
+  struct ReorderableListSt {
+    ReorderableListObjSt (*reorderableList)(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ReorderCallbackFFI* onReorder, ReorderCallbackFFI* onReorderItem, VoidCallbackintFFI* onReorderStart, VoidCallbackintFFI* onReorderEnd, double* itemExtent, DartObj* prototypeItem, ReorderItemProxyDecoratorFFI* proxyDecorator, DartObj* padding, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, double* anchor, double* cacheExtent, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, double* autoScrollerVelocityScalar);
+  } reorderableList;
+
+  struct ReorderableListViewSt {
+    ReorderableListViewObjSt (*reorderableListView)(ArrayC children, ReorderCallbackFFI* onReorder, ReorderCallbackFFI* onReorderItem, VoidCallbackintFFI* onReorderStart, VoidCallbackintFFI* onReorderEnd, double* itemExtent, DartObj* prototypeItem, ReorderItemProxyDecoratorFFI* proxyDecorator, int* buildDefaultDragHandles, DartObj* padding, DartObj* header, DartObj* footer, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, double* anchor, double* cacheExtent, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, double* autoScrollerVelocityScalar);
+    ReorderableListViewObjSt (*builder)(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ReorderCallbackFFI* onReorder, ReorderCallbackFFI* onReorderItem, VoidCallbackintFFI* onReorderStart, VoidCallbackintFFI* onReorderEnd, double* itemExtent, DartObj* prototypeItem, ReorderItemProxyDecoratorFFI* proxyDecorator, int* buildDefaultDragHandles, DartObj* padding, DartObj* header, DartObj* footer, int* scrollDirection, int* reverse, int* primary, int* shrinkWrap, double* anchor, double* cacheExtent, int* dragStartBehavior, int* keyboardDismissBehavior, char* restorationId, int* clipBehavior, double* autoScrollerVelocityScalar);
+  } reorderableListView;
+
   struct SubStateSt {
     SubStateObjSt (*subState)(VoidCallbackFFI initStateFn, VoidCallbackDartObjFFI didUpdateWidgetFn, VoidCallbackFFI reassembleFn, VoidCallbackFFI deactivateFn, VoidCallbackFFI activateFn, VoidCallbackFFI disposeFn, DartObjCallbackDartObjFFI buildFn, VoidCallbackFFI didChangeDependenciesFn);
   } subState;

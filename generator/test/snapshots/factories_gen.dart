@@ -18469,6 +18469,493 @@ CupertinoDesktopTextSelectionToolbarButtonObjSt _createCupertinoDesktopTextSelec
   return stObj;
 }
 
+void _setupCupertinoMenuItem(WidgetFactories f) {
+  f.cupertinoMenuItem.cupertinoMenuItem = ffi.Pointer.fromFunction(cupertinoMenuItemCupertinoMenuItem);
+}
+CupertinoMenuItemObjSt cupertinoMenuItemCupertinoMenuItem(DartDartObj child, ffi.Pointer<DartObj> subtitle, ffi.Pointer<DartObj> leading, ffi.Pointer<ffi.Double> leadingWidth, ffi.Pointer<DartObj> leadingMidpointAlignment, ffi.Pointer<DartObj> trailing, ffi.Pointer<ffi.Double> trailingWidth, ffi.Pointer<DartObj> trailingMidpointAlignment, ffi.Pointer<DartObj> padding, ffi.Pointer<DartObj> constraints, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ValueChangedForBoolFFI> onFocusChange, ffi.Pointer<ValueChangedForBoolFFI> onHover, ffi.Pointer<VoidCallbackFFI> onPressed, ffi.Pointer<DartObj> decoration, ffi.Pointer<ffi.Int> behavior, ffi.Pointer<ffi.Int> requestCloseOnActivate, ffi.Pointer<ffi.Int> requestFocusOnHover, ffi.Pointer<ffi.Int> isDestructiveAction) {
+  final w = CupertinoMenuItem(child: _widgetsMap[child]! as Widget,
+      subtitle: subtitle.objOrNul(),
+      leading: leading.objOrNul(),
+      leadingWidth: leadingWidth.doubleOrNul(),
+      leadingMidpointAlignment: leadingMidpointAlignment.objOrNul(),
+      trailing: trailing.objOrNul(),
+      trailingWidth: trailingWidth.doubleOrNul(),
+      trailingMidpointAlignment: trailingMidpointAlignment.objOrNul(),
+      padding: padding.objOrNul(),
+      constraints: constraints.objOrNul(),
+      autofocus: autofocus.boolOr(false),
+      onFocusChange: onFocusChange.toValueChangedForBoolFn(),
+      onHover: onHover.toValueChangedForBoolFn(),
+      onPressed: onPressed.toVoidCallbackFn(),
+      decoration: _wspNul<BoxDecoration>(decoration.objOr(null)),
+      behavior: behavior.enumOr(HitTestBehavior.values, HitTestBehavior.opaque),
+      requestCloseOnActivate: requestCloseOnActivate.boolOr(true),
+      requestFocusOnHover: requestFocusOnHover.boolOr(true),
+      isDestructiveAction: isDestructiveAction.boolOr(false));
+  return _createCupertinoMenuItemObjSt(w);
+}
+CupertinoMenuItemObjSt _createCupertinoMenuItemObjSt(CupertinoMenuItem? w) {
+  final CupertinoMenuItemObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.padding = _addWidget(w.padding);
+  stObj.leading = _addWidget(w.leading);
+  stObj.trailing = _addWidget(w.trailing);
+  stObj.subtitle = _addWidget(w.subtitle);
+  stObj.requestFocusOnHover = w.requestFocusOnHover.toInt();
+  stObj.autofocus = w.autofocus.toInt();
+  stObj.behavior = w.behavior.index;
+  stObj.requestCloseOnActivate = w.requestCloseOnActivate.toInt();
+  stObj.isDestructiveAction = w.isDestructiveAction.toInt();
+  stObj.leadingWidth = (w.leadingWidth != null) ? w.leadingWidth! : 0;
+  stObj.trailingWidth = (w.trailingWidth != null) ? w.trailingWidth! : 0;
+  stObj.leadingMidpointAlignment = _addWidget(w.leadingMidpointAlignment);
+  stObj.trailingMidpointAlignment = _addWidget(w.trailingMidpointAlignment);
+  stObj.constraints = _createBoxConstraintsObjSt(w.constraints);
+  return stObj;
+}
+
+void _setupCustomPaint(WidgetFactories f) {
+  f.customPaint.customPaint = ffi.Pointer.fromFunction(customPaintCustomPaint);
+}
+CustomPaintObjSt customPaintCustomPaint(ffi.Pointer<DartObj> size, ffi.Pointer<ffi.Int> isComplex, ffi.Pointer<ffi.Int> willChange, ffi.Pointer<DartObj> child) {
+  final w = CustomPaint(size: size.objOr(Size.zero),
+      isComplex: isComplex.boolOr(false),
+      willChange: willChange.boolOr(false),
+      child: child.objOrNul());
+  return _createCustomPaintObjSt(w);
+}
+CustomPaintObjSt _createCustomPaintObjSt(CustomPaint? w) {
+  final CustomPaintObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.size = _addWidget(w.size);
+  stObj.isComplex = w.isComplex.toInt();
+  stObj.willChange = w.willChange.toInt();
+  return stObj;
+}
+
+void _setupInputDecorationTheme(WidgetFactories f) {
+  f.inputDecorationTheme.inputDecorationTheme = ffi.Pointer.fromFunction(inputDecorationThemeInputDecorationTheme);
+}
+InputDecorationThemeObjSt inputDecorationThemeInputDecorationTheme(ffi.Pointer<DartObj> labelStyle, ffi.Pointer<DartObj> floatingLabelStyle, ffi.Pointer<DartObj> helperStyle, ffi.Pointer<ffi.Int> helperMaxLines, ffi.Pointer<DartObj> hintStyle, ffi.Pointer<DartObj> hintFadeDuration, ffi.Pointer<ffi.Int> hintMaxLines, ffi.Pointer<DartObj> errorStyle, ffi.Pointer<ffi.Int> errorMaxLines, ffi.Pointer<ffi.Int> floatingLabelBehavior, ffi.Pointer<ffi.Int> isDense, ffi.Pointer<DartObj> contentPadding, ffi.Pointer<ffi.Int> isCollapsed, ffi.Pointer<DartObj> iconColor, ffi.Pointer<DartObj> prefixStyle, ffi.Pointer<DartObj> prefixIconColor, ffi.Pointer<DartObj> prefixIconConstraints, ffi.Pointer<DartObj> suffixStyle, ffi.Pointer<DartObj> suffixIconColor, ffi.Pointer<DartObj> suffixIconConstraints, ffi.Pointer<DartObj> counterStyle, ffi.Pointer<ffi.Int> filled, ffi.Pointer<DartObj> fillColor, ffi.Pointer<DartObj> activeIndicatorBorder, ffi.Pointer<DartObj> outlineBorder, ffi.Pointer<DartObj> focusColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> errorBorder, ffi.Pointer<DartObj> focusedBorder, ffi.Pointer<DartObj> focusedErrorBorder, ffi.Pointer<DartObj> disabledBorder, ffi.Pointer<DartObj> enabledBorder, ffi.Pointer<DartObj> border, ffi.Pointer<ffi.Int> alignLabelWithHint, ffi.Pointer<DartObj> constraints, ffi.Pointer<DartObj> visualDensity, ffi.Pointer<DartObj> child) {
+  final w = InputDecorationTheme(labelStyle: labelStyle.objOrNul(),
+      floatingLabelStyle: floatingLabelStyle.objOrNul(),
+      helperStyle: helperStyle.objOrNul(),
+      helperMaxLines: helperMaxLines.intOrNul(),
+      hintStyle: hintStyle.objOrNul(),
+      hintFadeDuration: hintFadeDuration.objOrNul(),
+      hintMaxLines: hintMaxLines.intOrNul(),
+      errorStyle: errorStyle.objOrNul(),
+      errorMaxLines: errorMaxLines.intOrNul(),
+      floatingLabelBehavior: floatingLabelBehavior.enumOrNul(FloatingLabelBehavior.values),
+      isDense: isDense.boolOrNul(),
+      contentPadding: contentPadding.objOrNul(),
+      isCollapsed: isCollapsed.boolOrNul(),
+      iconColor: iconColor.objOrNul(),
+      prefixStyle: prefixStyle.objOrNul(),
+      prefixIconColor: prefixIconColor.objOrNul(),
+      prefixIconConstraints: prefixIconConstraints.objOrNul(),
+      suffixStyle: suffixStyle.objOrNul(),
+      suffixIconColor: suffixIconColor.objOrNul(),
+      suffixIconConstraints: suffixIconConstraints.objOrNul(),
+      counterStyle: counterStyle.objOrNul(),
+      filled: filled.boolOrNul(),
+      fillColor: fillColor.objOrNul(),
+      activeIndicatorBorder: activeIndicatorBorder.objOrNul(),
+      outlineBorder: outlineBorder.objOrNul(),
+      focusColor: focusColor.objOrNul(),
+      hoverColor: hoverColor.objOrNul(),
+      errorBorder: errorBorder.objOrNul(),
+      focusedBorder: focusedBorder.objOrNul(),
+      focusedErrorBorder: focusedErrorBorder.objOrNul(),
+      disabledBorder: disabledBorder.objOrNul(),
+      enabledBorder: enabledBorder.objOrNul(),
+      border: border.objOrNul(),
+      alignLabelWithHint: alignLabelWithHint.boolOrNul(),
+      constraints: constraints.objOrNul(),
+      visualDensity: visualDensity.objOrNul(),
+      child: child.objOrNul());
+  return _createInputDecorationThemeObjSt(w);
+}
+InputDecorationThemeObjSt _createInputDecorationThemeObjSt(InputDecorationTheme? w) {
+  final InputDecorationThemeObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.labelStyle = _createTextStyleObjSt(w.labelStyle);
+  stObj.floatingLabelStyle = _createTextStyleObjSt(w.floatingLabelStyle);
+  stObj.helperStyle = _createTextStyleObjSt(w.helperStyle);
+  stObj.helperMaxLines = (w.helperMaxLines != null) ? w.helperMaxLines! : 0;
+  stObj.hintStyle = _createTextStyleObjSt(w.hintStyle);
+  stObj.hintFadeDuration = _addWidget(w.hintFadeDuration);
+  stObj.hintMaxLines = (w.hintMaxLines != null) ? w.hintMaxLines! : 0;
+  stObj.errorStyle = _createTextStyleObjSt(w.errorStyle);
+  stObj.errorMaxLines = (w.errorMaxLines != null) ? w.errorMaxLines! : 0;
+  stObj.floatingLabelBehavior = w.floatingLabelBehavior.index;
+  stObj.isDense = w.isDense.toInt();
+  stObj.contentPadding = _addWidget(w.contentPadding);
+  stObj.isCollapsed = w.isCollapsed.toInt();
+  stObj.iconColor = _addWidget(w.iconColor);
+  stObj.prefixStyle = _createTextStyleObjSt(w.prefixStyle);
+  stObj.prefixIconColor = _addWidget(w.prefixIconColor);
+  stObj.prefixIconConstraints = _createBoxConstraintsObjSt(w.prefixIconConstraints);
+  stObj.suffixStyle = _createTextStyleObjSt(w.suffixStyle);
+  stObj.suffixIconColor = _addWidget(w.suffixIconColor);
+  stObj.suffixIconConstraints = _createBoxConstraintsObjSt(w.suffixIconConstraints);
+  stObj.counterStyle = _createTextStyleObjSt(w.counterStyle);
+  stObj.filled = w.filled.toInt();
+  stObj.fillColor = _addWidget(w.fillColor);
+  stObj.activeIndicatorBorder = _createBorderSideObjSt(w.activeIndicatorBorder);
+  stObj.outlineBorder = _createBorderSideObjSt(w.outlineBorder);
+  stObj.focusColor = _addWidget(w.focusColor);
+  stObj.hoverColor = _addWidget(w.hoverColor);
+  stObj.errorBorder = _addWidget(w.errorBorder);
+  stObj.focusedBorder = _addWidget(w.focusedBorder);
+  stObj.focusedErrorBorder = _addWidget(w.focusedErrorBorder);
+  stObj.disabledBorder = _addWidget(w.disabledBorder);
+  stObj.enabledBorder = _addWidget(w.enabledBorder);
+  stObj.border = _addWidget(w.border);
+  stObj.alignLabelWithHint = w.alignLabelWithHint.toInt();
+  stObj.constraints = _createBoxConstraintsObjSt(w.constraints);
+  stObj.visualDensity = _createVisualDensityObjSt(w.visualDensity);
+  return stObj;
+}
+
+void _setupListTileTheme(WidgetFactories f) {
+  f.listTileTheme.listTileTheme = ffi.Pointer.fromFunction(listTileThemeListTileTheme);
+  f.listTileTheme.merge = ffi.Pointer.fromFunction(listTileThemeMerge, exception);
+}
+ListTileThemeObjSt listTileThemeListTileTheme(ffi.Pointer<ffi.Int> dense, ffi.Pointer<DartObj> shape, ffi.Pointer<ffi.Int> style, ffi.Pointer<DartObj> selectedColor, ffi.Pointer<DartObj> iconColor, ffi.Pointer<DartObj> textColor, ffi.Pointer<DartObj> contentPadding, ffi.Pointer<DartObj> tileColor, ffi.Pointer<DartObj> selectedTileColor, ffi.Pointer<ffi.Int> enableFeedback, ffi.Pointer<ffi.Double> horizontalTitleGap, ffi.Pointer<ffi.Double> minVerticalPadding, ffi.Pointer<ffi.Double> minLeadingWidth, ffi.Pointer<ffi.Int> controlAffinity, DartDartObj child) {
+  final w = ListTileTheme(dense: dense.boolOrNul(),
+      shape: shape.objOrNul(),
+      style: style.enumOrNul(ListTileStyle.values),
+      selectedColor: selectedColor.objOrNul(),
+      iconColor: iconColor.objOrNul(),
+      textColor: textColor.objOrNul(),
+      contentPadding: contentPadding.objOrNul(),
+      tileColor: tileColor.objOrNul(),
+      selectedTileColor: selectedTileColor.objOrNul(),
+      enableFeedback: enableFeedback.boolOrNul(),
+      horizontalTitleGap: horizontalTitleGap.doubleOrNul(),
+      minVerticalPadding: minVerticalPadding.doubleOrNul(),
+      minLeadingWidth: minLeadingWidth.doubleOrNul(),
+      controlAffinity: controlAffinity.enumOrNul(ListTileControlAffinity.values),
+      child: _widgetsMap[child]! as Widget);
+  return _createListTileThemeObjSt(w);
+}
+int listTileThemeMerge(ffi.Pointer<ffi.Int> dense, ffi.Pointer<DartObj> shape, ffi.Pointer<ffi.Int> style, ffi.Pointer<DartObj> selectedColor, ffi.Pointer<DartObj> iconColor, ffi.Pointer<DartObj> textColor, ffi.Pointer<DartObj> titleTextStyle, ffi.Pointer<DartObj> subtitleTextStyle, ffi.Pointer<DartObj> leadingAndTrailingTextStyle, ffi.Pointer<DartObj> contentPadding, ffi.Pointer<DartObj> tileColor, ffi.Pointer<DartObj> selectedTileColor, ffi.Pointer<ffi.Int> enableFeedback, ffi.Pointer<ffi.Double> horizontalTitleGap, ffi.Pointer<ffi.Double> minVerticalPadding, ffi.Pointer<ffi.Double> minLeadingWidth, ffi.Pointer<ffi.Double> minTileHeight, ffi.Pointer<ffi.Int> titleAlignment, ffi.Pointer<DartObj> visualDensity, ffi.Pointer<ffi.Int> controlAffinity, ffi.Pointer<ffi.Int> isThreeLine, DartDartObj child) {
+  final w = ListTileTheme.merge(dense: dense.boolOrNul(),
+      shape: shape.objOrNul(),
+      style: style.enumOrNul(ListTileStyle.values),
+      selectedColor: selectedColor.objOrNul(),
+      iconColor: iconColor.objOrNul(),
+      textColor: textColor.objOrNul(),
+      titleTextStyle: titleTextStyle.objOrNul(),
+      subtitleTextStyle: subtitleTextStyle.objOrNul(),
+      leadingAndTrailingTextStyle: leadingAndTrailingTextStyle.objOrNul(),
+      contentPadding: contentPadding.objOrNul(),
+      tileColor: tileColor.objOrNul(),
+      selectedTileColor: selectedTileColor.objOrNul(),
+      enableFeedback: enableFeedback.boolOrNul(),
+      horizontalTitleGap: horizontalTitleGap.doubleOrNul(),
+      minVerticalPadding: minVerticalPadding.doubleOrNul(),
+      minLeadingWidth: minLeadingWidth.doubleOrNul(),
+      minTileHeight: minTileHeight.doubleOrNul(),
+      titleAlignment: titleAlignment.enumOrNul(ListTileTitleAlignment.values),
+      visualDensity: visualDensity.objOrNul(),
+      controlAffinity: controlAffinity.enumOrNul(ListTileControlAffinity.values),
+      isThreeLine: isThreeLine.boolOrNul(),
+      child: _widgetsMap[child]! as Widget);
+  return _addWidget(w);
+}
+ListTileThemeObjSt _createListTileThemeObjSt(ListTileTheme? w) {
+  final ListTileThemeObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.dense = (w.dense != null) ? w.dense!.toInt() : 0;
+  stObj.shape = _addWidget(w.shape);
+  stObj.style = (w.style != null) ? w.style!.index : 0;
+  stObj.selectedColor = _addWidget(w.selectedColor);
+  stObj.iconColor = _addWidget(w.iconColor);
+  stObj.textColor = _addWidget(w.textColor);
+  stObj.contentPadding = _addWidget(w.contentPadding);
+  stObj.tileColor = _addWidget(w.tileColor);
+  stObj.selectedTileColor = _addWidget(w.selectedTileColor);
+  stObj.horizontalTitleGap = (w.horizontalTitleGap != null) ? w.horizontalTitleGap! : 0;
+  stObj.minVerticalPadding = (w.minVerticalPadding != null) ? w.minVerticalPadding! : 0;
+  stObj.minLeadingWidth = (w.minLeadingWidth != null) ? w.minLeadingWidth! : 0;
+  stObj.enableFeedback = (w.enableFeedback != null) ? w.enableFeedback!.toInt() : 0;
+  stObj.controlAffinity = (w.controlAffinity != null) ? w.controlAffinity!.index : 0;
+  return stObj;
+}
+
+void _setupRawGestureDetector(WidgetFactories f) {
+  f.rawGestureDetector.rawGestureDetector = ffi.Pointer.fromFunction(rawGestureDetectorRawGestureDetector);
+}
+RawGestureDetectorObjSt rawGestureDetectorRawGestureDetector(ffi.Pointer<DartObj> child, ffi.Pointer<ffi.Int> behavior, ffi.Pointer<ffi.Int> excludeFromSemantics) {
+  final w = RawGestureDetector(child: child.objOrNul(),
+      behavior: behavior.enumOrNul(HitTestBehavior.values),
+      excludeFromSemantics: excludeFromSemantics.boolOr(false));
+  return _createRawGestureDetectorObjSt(w);
+}
+RawGestureDetectorObjSt _createRawGestureDetectorObjSt(RawGestureDetector? w) {
+  final RawGestureDetectorObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  stObj.behavior = (w.behavior != null) ? w.behavior!.index : 0;
+  stObj.excludeFromSemantics = w.excludeFromSemantics.toInt();
+  return stObj;
+}
+
+void _setupCupertinoMenuAnchor(WidgetFactories f) {
+  f.cupertinoMenuAnchor.cupertinoMenuAnchor = ffi.Pointer.fromFunction(cupertinoMenuAnchorCupertinoMenuAnchor);
+  f.cupertinoMenuAnchor.maybeHasLeadingOf = ffi.Pointer.fromFunction(cupertinoMenuAnchorMaybeHasLeadingOf, exception);
+}
+CupertinoMenuAnchorObjSt cupertinoMenuAnchorCupertinoMenuAnchor(ffi.Pointer<VoidCallbackFFI> onOpen, ffi.Pointer<VoidCallbackFFI> onClose, ffi.Pointer<CupertinoMenuAnimationStatusChangedCallbackFFI> onAnimationStatusChanged, ffi.Pointer<DartObj> constraints, ffi.Pointer<ffi.Int> constrainCrossAxis, ffi.Pointer<ffi.Int> consumeOutsideTaps, ffi.Pointer<ffi.Int> enableSwipe, ffi.Pointer<ffi.Int> enableLongPressToOpen, ffi.Pointer<ffi.Int> useRootOverlay, ffi.Pointer<DartObj> overlayPadding, ArrayC menuChildren, ffi.Pointer<DartObj> child) {
+  final w = CupertinoMenuAnchor(onOpen: onOpen.toVoidCallbackFn(),
+      onClose: onClose.toVoidCallbackFn(),
+      onAnimationStatusChanged: onAnimationStatusChanged.toCupertinoMenuAnimationStatusChangedCallbackFn(),
+      constraints: constraints.objOrNul(),
+      constrainCrossAxis: constrainCrossAxis.boolOr(false),
+      consumeOutsideTaps: consumeOutsideTaps.boolOr(false),
+      enableSwipe: enableSwipe.boolOr(true),
+      enableLongPressToOpen: enableLongPressToOpen.boolOr(false),
+      useRootOverlay: useRootOverlay.boolOr(false),
+      overlayPadding: overlayPadding.objOr(const EdgeInsets.all(8)),
+      menuChildren: menuChildren.listOrEmpty(),
+      child: child.objOrNul());
+  return _createCupertinoMenuAnchorObjSt(w);
+}
+int cupertinoMenuAnchorMaybeHasLeadingOf(DartDartObj context) {
+  final w = CupertinoMenuAnchor.maybeHasLeadingOf(_widgetsMap[context]! as BuildContext);
+  return (w != null) ? w!.toInt() : 0;
+}
+CupertinoMenuAnchorObjSt _createCupertinoMenuAnchorObjSt(CupertinoMenuAnchor? w) {
+  final CupertinoMenuAnchorObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.constraints = _createBoxConstraintsObjSt(w.constraints);
+  stObj.constrainCrossAxis = w.constrainCrossAxis.toInt();
+  stObj.consumeOutsideTaps = w.consumeOutsideTaps.toInt();
+  stObj.enableSwipe = w.enableSwipe.toInt();
+  stObj.enableLongPressToOpen = w.enableLongPressToOpen.toInt();
+  stObj.useRootOverlay = w.useRootOverlay.toInt();
+  stObj.overlayPadding = _addWidget(w.overlayPadding);
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
+void _setupDropdownButtonFormField(WidgetFactories f) {
+  f.dropdownButtonFormField.dropdownButtonFormField = ffi.Pointer.fromFunction(dropdownButtonFormFieldDropdownButtonFormField);
+}
+DropdownButtonFormFieldObjSt dropdownButtonFormFieldDropdownButtonFormField(ffi.Pointer<ArrayC> items, ffi.Pointer<DropdownButtonBuilderFFI> selectedItemBuilder, ffi.Pointer<DartObj> value, ffi.Pointer<DartObj> initialValue, ffi.Pointer<DartObj> hint, ffi.Pointer<DartObj> disabledHint, ffi.Pointer<ValueChangedForTOptFFI> onChanged, ffi.Pointer<VoidCallbackFFI> onTap, ffi.Pointer<ffi.Int> elevation, ffi.Pointer<DartObj> style, ffi.Pointer<DartObj> icon, ffi.Pointer<DartObj> iconDisabledColor, ffi.Pointer<DartObj> iconEnabledColor, ffi.Pointer<ffi.Double> iconSize, ffi.Pointer<ffi.Int> isDense, ffi.Pointer<ffi.Int> isExpanded, ffi.Pointer<ffi.Double> itemHeight, ffi.Pointer<DartObj> focusColor, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<DartObj> dropdownColor, ffi.Pointer<DartObj> decoration, ffi.Pointer<FormFieldSetterForTFFI> onSaved, ffi.Pointer<FormFieldValidatorForTFFI> validator, ffi.Pointer<FormFieldErrorBuilderFFI> errorBuilder, ffi.Pointer<ffi.Char> forceErrorText, ffi.Pointer<ffi.Int> autovalidateMode, ffi.Pointer<ffi.Double> menuMaxHeight, ffi.Pointer<ffi.Int> enableFeedback, ffi.Pointer<DartObj> alignment, ffi.Pointer<DartObj> borderRadius, ffi.Pointer<DartObj> padding, ffi.Pointer<ffi.Int> barrierDismissible) {
+  final w = DropdownButtonFormField(items: items.listOrNul(),
+      selectedItemBuilder: selectedItemBuilder.toDropdownButtonBuilderFn(),
+      value: value,
+      initialValue: initialValue,
+      hint: hint.objOrNul(),
+      disabledHint: disabledHint.objOrNul(),
+      onChanged: onChanged.toValueChangedForTOptFn(),
+      onTap: onTap.toVoidCallbackFn(),
+      elevation: elevation.intOr(8),
+      style: style.objOrNul(),
+      icon: icon.objOrNul(),
+      iconDisabledColor: iconDisabledColor.objOrNul(),
+      iconEnabledColor: iconEnabledColor.objOrNul(),
+      iconSize: iconSize.doubleOr(24.0),
+      isDense: isDense.boolOr(true),
+      isExpanded: isExpanded.boolOr(false),
+      itemHeight: itemHeight.doubleOrNul(),
+      focusColor: focusColor.objOrNul(),
+      autofocus: autofocus.boolOr(false),
+      dropdownColor: dropdownColor.objOrNul(),
+      decoration: decoration.objOrNul(),
+      onSaved: onSaved.toFormFieldSetterForTFn(),
+      validator: validator.toFormFieldValidatorForTFn(),
+      errorBuilder: errorBuilder.toFormFieldErrorBuilderFn(),
+      forceErrorText: forceErrorText.strOrNul(),
+      autovalidateMode: autovalidateMode.enumOrNul(AutovalidateMode.values),
+      menuMaxHeight: menuMaxHeight.doubleOrNul(),
+      enableFeedback: enableFeedback.boolOrNul(),
+      alignment: alignment.objOr(AlignmentDirectional.centerStart),
+      borderRadius: borderRadius.objOrNul(),
+      padding: padding.objOrNul(),
+      barrierDismissible: barrierDismissible.boolOr(true));
+  return _createDropdownButtonFormFieldObjSt(w);
+}
+DropdownButtonFormFieldObjSt _createDropdownButtonFormFieldObjSt(DropdownButtonFormField? w) {
+  final DropdownButtonFormFieldObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.forceErrorText = (w.forceErrorText != null) ? w.forceErrorText!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.enabled = w.enabled.toInt();
+  stObj.autovalidateMode = w.autovalidateMode.index;
+  stObj.restorationId = (w.restorationId != null) ? w.restorationId!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.decoration = _createInputDecorationObjSt(w.decoration);
+  stObj.barrierDismissible = w.barrierDismissible.toInt();
+  return stObj;
+}
+
+void _setupSliverReorderableList(WidgetFactories f) {
+  f.sliverReorderableList.sliverReorderableList = ffi.Pointer.fromFunction(sliverReorderableListSliverReorderableList);
+}
+SliverReorderableListObjSt sliverReorderableListSliverReorderableList(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ffi.Pointer<ReorderCallbackFFI> onReorder, ffi.Pointer<ReorderCallbackFFI> onReorderItem, ffi.Pointer<VoidCallbackintFFI> onReorderStart, ffi.Pointer<VoidCallbackintFFI> onReorderEnd, ffi.Pointer<ffi.Double> itemExtent, ffi.Pointer<DartObj> prototypeItem, ffi.Pointer<ReorderItemProxyDecoratorFFI> proxyDecorator, ffi.Pointer<ffi.Double> autoScrollerVelocityScalar) {
+  final w = SliverReorderableList(itemBuilder: itemBuilder.toIndexedWidgetBuilderFn(),
+      itemCount: itemCount,
+      onReorder: onReorder.toReorderCallbackFn(),
+      onReorderItem: onReorderItem.toReorderCallbackFn(),
+      onReorderStart: onReorderStart.toVoidCallbackintFn(),
+      onReorderEnd: onReorderEnd.toVoidCallbackintFn(),
+      itemExtent: itemExtent.doubleOrNul(),
+      prototypeItem: prototypeItem.objOrNul(),
+      proxyDecorator: proxyDecorator.toReorderItemProxyDecoratorFn(),
+      autoScrollerVelocityScalar: autoScrollerVelocityScalar.doubleOrNul());
+  return _createSliverReorderableListObjSt(w);
+}
+SliverReorderableListObjSt _createSliverReorderableListObjSt(SliverReorderableList? w) {
+  final SliverReorderableListObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.itemCount = w.itemCount;
+  stObj.itemExtent = (w.itemExtent != null) ? w.itemExtent! : 0;
+  stObj.prototypeItem = _addWidget(w.prototypeItem);
+  stObj.autoScrollerVelocityScalar = w.autoScrollerVelocityScalar;
+  return stObj;
+}
+
+void _setupReorderableList(WidgetFactories f) {
+  f.reorderableList.reorderableList = ffi.Pointer.fromFunction(reorderableListReorderableList);
+}
+ReorderableListObjSt reorderableListReorderableList(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ffi.Pointer<ReorderCallbackFFI> onReorder, ffi.Pointer<ReorderCallbackFFI> onReorderItem, ffi.Pointer<VoidCallbackintFFI> onReorderStart, ffi.Pointer<VoidCallbackintFFI> onReorderEnd, ffi.Pointer<ffi.Double> itemExtent, ffi.Pointer<DartObj> prototypeItem, ffi.Pointer<ReorderItemProxyDecoratorFFI> proxyDecorator, ffi.Pointer<DartObj> padding, ffi.Pointer<ffi.Int> scrollDirection, ffi.Pointer<ffi.Int> reverse, ffi.Pointer<ffi.Int> primary, ffi.Pointer<ffi.Int> shrinkWrap, ffi.Pointer<ffi.Double> anchor, ffi.Pointer<ffi.Double> cacheExtent, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> keyboardDismissBehavior, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Double> autoScrollerVelocityScalar) {
+  final w = ReorderableList(itemBuilder: itemBuilder.toIndexedWidgetBuilderFn(),
+      itemCount: itemCount,
+      onReorder: onReorder.toReorderCallbackFn(),
+      onReorderItem: onReorderItem.toReorderCallbackFn(),
+      onReorderStart: onReorderStart.toVoidCallbackintFn(),
+      onReorderEnd: onReorderEnd.toVoidCallbackintFn(),
+      itemExtent: itemExtent.doubleOrNul(),
+      prototypeItem: prototypeItem.objOrNul(),
+      proxyDecorator: proxyDecorator.toReorderItemProxyDecoratorFn(),
+      padding: padding.objOrNul(),
+      scrollDirection: scrollDirection.enumOr(Axis.values, Axis.vertical),
+      reverse: reverse.boolOr(false),
+      primary: primary.boolOrNul(),
+      shrinkWrap: shrinkWrap.boolOr(false),
+      anchor: anchor.doubleOr(0.0),
+      cacheExtent: cacheExtent.doubleOrNul(),
+      dragStartBehavior: dragStartBehavior.enumOr(DragStartBehavior.values, DragStartBehavior.start),
+      keyboardDismissBehavior: keyboardDismissBehavior.enumOrNul(ScrollViewKeyboardDismissBehavior.values),
+      restorationId: restorationId.strOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
+      autoScrollerVelocityScalar: autoScrollerVelocityScalar.doubleOrNul());
+  return _createReorderableListObjSt(w);
+}
+ReorderableListObjSt _createReorderableListObjSt(ReorderableList? w) {
+  final ReorderableListObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.itemCount = w.itemCount;
+  stObj.padding = _addWidget(w.padding);
+  stObj.scrollDirection = w.scrollDirection.index;
+  stObj.reverse = w.reverse.toInt();
+  stObj.primary = (w.primary != null) ? w.primary!.toInt() : 0;
+  stObj.shrinkWrap = w.shrinkWrap.toInt();
+  stObj.anchor = w.anchor;
+  stObj.cacheExtent = (w.cacheExtent != null) ? w.cacheExtent! : 0;
+  stObj.dragStartBehavior = w.dragStartBehavior.index;
+  stObj.keyboardDismissBehavior = (w.keyboardDismissBehavior != null) ? w.keyboardDismissBehavior!.index : 0;
+  stObj.restorationId = (w.restorationId != null) ? w.restorationId!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.clipBehavior = w.clipBehavior.index;
+  stObj.itemExtent = (w.itemExtent != null) ? w.itemExtent! : 0;
+  stObj.prototypeItem = _addWidget(w.prototypeItem);
+  stObj.autoScrollerVelocityScalar = (w.autoScrollerVelocityScalar != null) ? w.autoScrollerVelocityScalar! : 0;
+  return stObj;
+}
+
+void _setupReorderableListView(WidgetFactories f) {
+  f.reorderableListView.reorderableListView = ffi.Pointer.fromFunction(reorderableListViewReorderableListView);
+  f.reorderableListView.builder = ffi.Pointer.fromFunction(reorderableListViewBuilder);
+}
+ReorderableListViewObjSt reorderableListViewReorderableListView(ArrayC children, ffi.Pointer<ReorderCallbackFFI> onReorder, ffi.Pointer<ReorderCallbackFFI> onReorderItem, ffi.Pointer<VoidCallbackintFFI> onReorderStart, ffi.Pointer<VoidCallbackintFFI> onReorderEnd, ffi.Pointer<ffi.Double> itemExtent, ffi.Pointer<DartObj> prototypeItem, ffi.Pointer<ReorderItemProxyDecoratorFFI> proxyDecorator, ffi.Pointer<ffi.Int> buildDefaultDragHandles, ffi.Pointer<DartObj> padding, ffi.Pointer<DartObj> header, ffi.Pointer<DartObj> footer, ffi.Pointer<ffi.Int> scrollDirection, ffi.Pointer<ffi.Int> reverse, ffi.Pointer<ffi.Int> primary, ffi.Pointer<ffi.Int> shrinkWrap, ffi.Pointer<ffi.Double> anchor, ffi.Pointer<ffi.Double> cacheExtent, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> keyboardDismissBehavior, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Double> autoScrollerVelocityScalar) {
+  final w = ReorderableListView(children: children.listOrEmpty(),
+      onReorder: onReorder.toReorderCallbackFn(),
+      onReorderItem: onReorderItem.toReorderCallbackFn(),
+      onReorderStart: onReorderStart.toVoidCallbackintFn(),
+      onReorderEnd: onReorderEnd.toVoidCallbackintFn(),
+      itemExtent: itemExtent.doubleOrNul(),
+      prototypeItem: prototypeItem.objOrNul(),
+      proxyDecorator: proxyDecorator.toReorderItemProxyDecoratorFn(),
+      buildDefaultDragHandles: buildDefaultDragHandles.boolOr(true),
+      padding: padding.objOrNul(),
+      header: header.objOrNul(),
+      footer: footer.objOrNul(),
+      scrollDirection: scrollDirection.enumOr(Axis.values, Axis.vertical),
+      reverse: reverse.boolOr(false),
+      primary: primary.boolOrNul(),
+      shrinkWrap: shrinkWrap.boolOr(false),
+      anchor: anchor.doubleOr(0.0),
+      cacheExtent: cacheExtent.doubleOrNul(),
+      dragStartBehavior: dragStartBehavior.enumOr(DragStartBehavior.values, DragStartBehavior.start),
+      keyboardDismissBehavior: keyboardDismissBehavior.enumOrNul(ScrollViewKeyboardDismissBehavior.values),
+      restorationId: restorationId.strOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
+      autoScrollerVelocityScalar: autoScrollerVelocityScalar.doubleOrNul());
+  return _createReorderableListViewObjSt(w);
+}
+ReorderableListViewObjSt reorderableListViewBuilder(IndexedWidgetBuilderFFI itemBuilder, int itemCount, ffi.Pointer<ReorderCallbackFFI> onReorder, ffi.Pointer<ReorderCallbackFFI> onReorderItem, ffi.Pointer<VoidCallbackintFFI> onReorderStart, ffi.Pointer<VoidCallbackintFFI> onReorderEnd, ffi.Pointer<ffi.Double> itemExtent, ffi.Pointer<DartObj> prototypeItem, ffi.Pointer<ReorderItemProxyDecoratorFFI> proxyDecorator, ffi.Pointer<ffi.Int> buildDefaultDragHandles, ffi.Pointer<DartObj> padding, ffi.Pointer<DartObj> header, ffi.Pointer<DartObj> footer, ffi.Pointer<ffi.Int> scrollDirection, ffi.Pointer<ffi.Int> reverse, ffi.Pointer<ffi.Int> primary, ffi.Pointer<ffi.Int> shrinkWrap, ffi.Pointer<ffi.Double> anchor, ffi.Pointer<ffi.Double> cacheExtent, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> keyboardDismissBehavior, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Double> autoScrollerVelocityScalar) {
+  final w = ReorderableListView.builder(itemBuilder: itemBuilder.toIndexedWidgetBuilderFn(),
+      itemCount: itemCount,
+      onReorder: onReorder.toReorderCallbackFn(),
+      onReorderItem: onReorderItem.toReorderCallbackFn(),
+      onReorderStart: onReorderStart.toVoidCallbackintFn(),
+      onReorderEnd: onReorderEnd.toVoidCallbackintFn(),
+      itemExtent: itemExtent.doubleOrNul(),
+      prototypeItem: prototypeItem.objOrNul(),
+      proxyDecorator: proxyDecorator.toReorderItemProxyDecoratorFn(),
+      buildDefaultDragHandles: buildDefaultDragHandles.boolOr(true),
+      padding: padding.objOrNul(),
+      header: header.objOrNul(),
+      footer: footer.objOrNul(),
+      scrollDirection: scrollDirection.enumOr(Axis.values, Axis.vertical),
+      reverse: reverse.boolOr(false),
+      primary: primary.boolOrNul(),
+      shrinkWrap: shrinkWrap.boolOr(false),
+      anchor: anchor.doubleOr(0.0),
+      cacheExtent: cacheExtent.doubleOrNul(),
+      dragStartBehavior: dragStartBehavior.enumOr(DragStartBehavior.values, DragStartBehavior.start),
+      keyboardDismissBehavior: keyboardDismissBehavior.enumOrNul(ScrollViewKeyboardDismissBehavior.values),
+      restorationId: restorationId.strOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
+      autoScrollerVelocityScalar: autoScrollerVelocityScalar.doubleOrNul());
+  return _createReorderableListViewObjSt(w);
+}
+ReorderableListViewObjSt _createReorderableListViewObjSt(ReorderableListView? w) {
+  final ReorderableListViewObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.itemCount = w.itemCount;
+  stObj.buildDefaultDragHandles = w.buildDefaultDragHandles.toInt();
+  stObj.padding = _createEdgeInsetsObjSt(w.padding);
+  stObj.header = _addWidget(w.header);
+  stObj.footer = _addWidget(w.footer);
+  stObj.scrollDirection = w.scrollDirection.index;
+  stObj.reverse = w.reverse.toInt();
+  stObj.primary = (w.primary != null) ? w.primary!.toInt() : 0;
+  stObj.shrinkWrap = w.shrinkWrap.toInt();
+  stObj.anchor = w.anchor;
+  stObj.cacheExtent = (w.cacheExtent != null) ? w.cacheExtent! : 0;
+  stObj.dragStartBehavior = w.dragStartBehavior.index;
+  stObj.keyboardDismissBehavior = (w.keyboardDismissBehavior != null) ? w.keyboardDismissBehavior!.index : 0;
+  stObj.restorationId = (w.restorationId != null) ? w.restorationId!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
+  stObj.clipBehavior = w.clipBehavior.index;
+  stObj.itemExtent = (w.itemExtent != null) ? w.itemExtent! : 0;
+  stObj.prototypeItem = _addWidget(w.prototypeItem);
+  stObj.autoScrollerVelocityScalar = (w.autoScrollerVelocityScalar != null) ? w.autoScrollerVelocityScalar! : 0;
+  return stObj;
+}
+
 void _setupSubState(WidgetFactories f) {
   f.subState.subState = ffi.Pointer.fromFunction(subStateSubState);
 }
@@ -19079,6 +19566,17 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupOffstage(f);
   _setupCupertinoTextSelectionToolbarButton(f);
   _setupCupertinoDesktopTextSelectionToolbarButton(f);
+  _setupCupertinoMenuItem(f);
+  _setupCustomPaint(f);
+  _setupInputDecorationTheme(f);
+  _setupListTileTheme(f);
+  _setupRawGestureDetector(f);
+  _setupCupertinoMenuAnchor(f);
+  _setupDropdownButtonFormField(f);
+  _setupSliverReorderableList(f);
+  _setupInkResponse(f);
+  _setupReorderableList(f);
+  _setupReorderableListView(f);
   _setupSubState(f);
   _setupSubStatefulWidget(f);
   _setupSubStatelessWidget(f);
@@ -19106,7 +19604,6 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupFuture(f);
   _setupFuture(f);
   _setupInputBorder(f);
-  _setupInkResponse(f);
   return fp;
 }
 extension on WidgetBuilderFFI {
@@ -20440,6 +20937,93 @@ extension on CupertinoToolbarBuilderFFI {
 }
 extension on ffi.Pointer<CupertinoToolbarBuilderFFI> {
   CupertinoToolbarBuilder? toCupertinoToolbarBuilderFn() => (this != ffi.nullptr) ? this.value.toCupertinoToolbarBuilderFn() : null;
+}
+
+extension on CupertinoMenuAnimationStatusChangedCallbackFFI {
+  CupertinoMenuAnimationStatusChangedCallback toCupertinoMenuAnimationStatusChangedCallbackFn() {
+    return (AnimationStatus status) {
+      DartCupertinoMenuAnimationStatusChangedCallbackFFIFunction dFn = asFunction();
+      dFn(status.index);
+    };
+  }
+}
+extension on ffi.Pointer<CupertinoMenuAnimationStatusChangedCallbackFFI> {
+  CupertinoMenuAnimationStatusChangedCallback? toCupertinoMenuAnimationStatusChangedCallbackFn() => (this != ffi.nullptr) ? this.value.toCupertinoMenuAnimationStatusChangedCallbackFn() : null;
+}
+
+extension on FormFieldSetterForTFFI {
+  FormFieldSetter<T> toFormFieldSetterForTFn<T>() {
+    return (T? newValue) {
+      DartFormFieldSetterForTFFIFunction dFn = asFunction();
+      dFn(_addWidget(newValue));
+    };
+  }
+}
+extension on ffi.Pointer<FormFieldSetterForTFFI> {
+  FormFieldSetter<T>? toFormFieldSetterForTFn<T>() => (this != ffi.nullptr) ? this.value.toFormFieldSetterForTFn() : null;
+}
+
+extension on FormFieldValidatorForTFFI {
+  FormFieldValidator<T> toFormFieldValidatorForTFn<T>() {
+    return (T? value) {
+      DartFormFieldValidatorForTFFIFunction dFn = asFunction();
+      final dFnRet = dFn(_addWidget(value));
+      return dFnRet.strOrNul();
+    };
+  }
+}
+extension on ffi.Pointer<FormFieldValidatorForTFFI> {
+  FormFieldValidator<T>? toFormFieldValidatorForTFn<T>() => (this != ffi.nullptr) ? this.value.toFormFieldValidatorForTFn() : null;
+}
+
+extension on FormFieldErrorBuilderFFI {
+  FormFieldErrorBuilder toFormFieldErrorBuilderFn() {
+    return (BuildContext context, String errorText) => _runBuildScope(() {
+      DartFormFieldErrorBuilderFFIFunction dFn = asFunction();
+      final dFnRet = dFn(_addWidget(context), errorText.toNativeUtf8().cast<ffi.Char>());
+      return _widgetsMap[dFnRet]! as Widget;
+    });
+  }
+}
+extension on ffi.Pointer<FormFieldErrorBuilderFFI> {
+  FormFieldErrorBuilder? toFormFieldErrorBuilderFn() => (this != ffi.nullptr) ? this.value.toFormFieldErrorBuilderFn() : null;
+}
+
+extension on ReorderCallbackFFI {
+  ReorderCallback toReorderCallbackFn() {
+    return (int oldIndex, int newIndex) {
+      DartReorderCallbackFFIFunction dFn = asFunction();
+      dFn(oldIndex, newIndex);
+    };
+  }
+}
+extension on ffi.Pointer<ReorderCallbackFFI> {
+  ReorderCallback? toReorderCallbackFn() => (this != ffi.nullptr) ? this.value.toReorderCallbackFn() : null;
+}
+
+extension on VoidCallbackintFFI {
+  void Function(int)? toVoidCallbackintFn() {
+    return (int i) {
+      DartVoidCallbackintFFIFunction dFn = asFunction();
+      dFn(i);
+    };
+  }
+}
+extension on ffi.Pointer<VoidCallbackintFFI> {
+  void Function(int)? toVoidCallbackintFn() => (this != ffi.nullptr) ? this.value.toVoidCallbackintFn() : null;
+}
+
+extension on ReorderItemProxyDecoratorFFI {
+  ReorderItemProxyDecorator toReorderItemProxyDecoratorFn() {
+    return (Widget child, int index, Animation<double> animation) => _runBuildScope(() {
+      DartReorderItemProxyDecoratorFFIFunction dFn = asFunction();
+      final dFnRet = dFn(_addWidget(child), index, _addWidget(animation));
+      return _widgetsMap[dFnRet]! as Widget;
+    });
+  }
+}
+extension on ffi.Pointer<ReorderItemProxyDecoratorFFI> {
+  ReorderItemProxyDecorator? toReorderItemProxyDecoratorFn() => (this != ffi.nullptr) ? this.value.toReorderItemProxyDecoratorFn() : null;
 }
 
 extension on VoidCallbackDartObjFFI {

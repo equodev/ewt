@@ -529,6 +529,18 @@ public final class WidgetBuilderCatalog {
         w("sliverClipRect", () -> SliverClipRect(SliverToBoxAdapter().build()).build()),
         w("tableRowInkWell", () -> TableRowInkWell().build()),
         w("unmanagedRestorationScope", () -> UnmanagedRestorationScope(SizedBox().build()).build()),
+        w("cupertinoMenuItem", () -> CupertinoMenuItem(SizedBox().build()).build()),
+        w("customPaint", () -> CustomPaint().size(Size(10, 10).build()).child(SizedBox().build()).build()),
+        w("inputDecorationTheme", () -> InputDecorationTheme().child(SizedBox().build()).build()),
+        w("listTileTheme", () -> ListTileTheme().dense(true).child(SizedBox().build()).build()),
+        w("rawGestureDetector", () -> RawGestureDetector().child(SizedBox().build()).build()),
+        w("cupertinoMenuAnchor", () -> CupertinoMenuAnchor()
+            .addAllMenuChildren(List.<WidgetI>of(SizedBox().build())).child(SizedBox().build()).build()),
+        w("dropdownButtonFormField", () -> EWT.<NativeObj>DropdownButtonFormField().build()),
+        w("sliverReorderableList", () -> SliverReorderableList((c, i) -> SizedBox().build(), 1).build()),
+        w("reorderableList", () -> ReorderableList((c, i) -> SizedBox().build(), 1).build()),
+        w("reorderableListView", () -> ReorderableListView(List.<WidgetI>of(SizedBox().build())).build()),
+        w("reorderableListView_builder", () -> ReorderableListView_builder((c, i) -> SizedBox().build(), 1).build()),
         w("performanceOverlay_allEnabled", () -> PerformanceOverlay_allEnabled().build())
     );
   }

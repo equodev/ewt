@@ -13067,6 +13067,409 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("CupertinoDesktopTextSelectionToolbarButton_readBack_text read-back requires FFM/java22");
   }
 
+  default int cupertinoMenuItemCupertinoMenuItem(Widget child, Optional<Widget> subtitle, Optional<Widget> leading, OptionalDouble leadingWidth, Optional<AlignmentGeometry> leadingMidpointAlignment, Optional<Widget> trailing, OptionalDouble trailingWidth, Optional<AlignmentGeometry> trailingMidpointAlignment, Optional<EdgeInsetsGeometry> padding, Optional<BoxConstraints> constraints, Optional<Boolean> autofocus, Optional<Consumer<Boolean>> onFocusChange, Optional<Consumer<Boolean>> onHover, Optional<Runnable> onPressed, Optional<BoxDecoration> decoration, Optional<HitTestBehavior> behavior, Optional<Boolean> requestCloseOnActivate, Optional<Boolean> requestFocusOnHover, Optional<Boolean> isDestructiveAction) {
+    throw new UnsupportedOperationException("cupertinoMenuItemCupertinoMenuItem has no default (FFM/comm impl required)");
+  }
+  default Widget CupertinoMenuItem_readBack_child(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_child read-back requires FFM/java22");
+  }
+  default EdgeInsetsGeometry CupertinoMenuItem_readBack_padding(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_padding read-back requires FFM/java22");
+  }
+  default Widget CupertinoMenuItem_readBack_leading(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_leading read-back requires FFM/java22");
+  }
+  default Widget CupertinoMenuItem_readBack_trailing(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_trailing read-back requires FFM/java22");
+  }
+  default Widget CupertinoMenuItem_readBack_subtitle(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_subtitle read-back requires FFM/java22");
+  }
+  default boolean CupertinoMenuItem_readBack_requestFocusOnHover(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_requestFocusOnHover read-back requires FFM/java22");
+  }
+  default boolean CupertinoMenuItem_readBack_autofocus(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_autofocus read-back requires FFM/java22");
+  }
+  default HitTestBehavior CupertinoMenuItem_readBack_behavior(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_behavior read-back requires FFM/java22");
+  }
+  default boolean CupertinoMenuItem_readBack_requestCloseOnActivate(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_requestCloseOnActivate read-back requires FFM/java22");
+  }
+  default boolean CupertinoMenuItem_readBack_isDestructiveAction(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_isDestructiveAction read-back requires FFM/java22");
+  }
+  default double CupertinoMenuItem_readBack_leadingWidth(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_leadingWidth read-back requires FFM/java22");
+  }
+  default double CupertinoMenuItem_readBack_trailingWidth(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_trailingWidth read-back requires FFM/java22");
+  }
+  default AlignmentGeometry CupertinoMenuItem_readBack_leadingMidpointAlignment(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_leadingMidpointAlignment read-back requires FFM/java22");
+  }
+  default AlignmentGeometry CupertinoMenuItem_readBack_trailingMidpointAlignment(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_trailingMidpointAlignment read-back requires FFM/java22");
+  }
+  default BoxConstraints CupertinoMenuItem_readBack_constraints(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuItem_readBack_constraints read-back requires FFM/java22");
+  }
+
+  default int customPaintCustomPaint(Optional<Size> size, Optional<Boolean> isComplex, Optional<Boolean> willChange, Optional<Widget> child) {
+    throw new UnsupportedOperationException("customPaintCustomPaint has no default (FFM/comm impl required)");
+  }
+  default Size CustomPaint_readBack_size(Object st) {
+    throw new UnsupportedOperationException("CustomPaint_readBack_size read-back requires FFM/java22");
+  }
+  default boolean CustomPaint_readBack_isComplex(Object st) {
+    throw new UnsupportedOperationException("CustomPaint_readBack_isComplex read-back requires FFM/java22");
+  }
+  default boolean CustomPaint_readBack_willChange(Object st) {
+    throw new UnsupportedOperationException("CustomPaint_readBack_willChange read-back requires FFM/java22");
+  }
+
+  default int inputDecorationThemeInputDecorationTheme(Optional<TextStyle> labelStyle, Optional<TextStyle> floatingLabelStyle, Optional<TextStyle> helperStyle, OptionalInt helperMaxLines, Optional<TextStyle> hintStyle, Optional<Duration> hintFadeDuration, OptionalInt hintMaxLines, Optional<TextStyle> errorStyle, OptionalInt errorMaxLines, Optional<FloatingLabelBehavior> floatingLabelBehavior, Optional<Boolean> isDense, Optional<EdgeInsetsGeometry> contentPadding, Optional<Boolean> isCollapsed, Optional<Color> iconColor, Optional<TextStyle> prefixStyle, Optional<Color> prefixIconColor, Optional<BoxConstraints> prefixIconConstraints, Optional<TextStyle> suffixStyle, Optional<Color> suffixIconColor, Optional<BoxConstraints> suffixIconConstraints, Optional<TextStyle> counterStyle, Optional<Boolean> filled, Optional<Color> fillColor, Optional<BorderSide> activeIndicatorBorder, Optional<BorderSide> outlineBorder, Optional<Color> focusColor, Optional<Color> hoverColor, Optional<InputBorder> errorBorder, Optional<InputBorder> focusedBorder, Optional<InputBorder> focusedErrorBorder, Optional<InputBorder> disabledBorder, Optional<InputBorder> enabledBorder, Optional<InputBorder> border, Optional<Boolean> alignLabelWithHint, Optional<BoxConstraints> constraints, Optional<VisualDensity> visualDensity, Optional<Widget> child) {
+    throw new UnsupportedOperationException("inputDecorationThemeInputDecorationTheme has no default (FFM/comm impl required)");
+  }
+  default TextStyle InputDecorationTheme_readBack_labelStyle(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_labelStyle read-back requires FFM/java22");
+  }
+  default TextStyle InputDecorationTheme_readBack_floatingLabelStyle(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_floatingLabelStyle read-back requires FFM/java22");
+  }
+  default TextStyle InputDecorationTheme_readBack_helperStyle(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_helperStyle read-back requires FFM/java22");
+  }
+  default int InputDecorationTheme_readBack_helperMaxLines(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_helperMaxLines read-back requires FFM/java22");
+  }
+  default TextStyle InputDecorationTheme_readBack_hintStyle(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_hintStyle read-back requires FFM/java22");
+  }
+  default Duration InputDecorationTheme_readBack_hintFadeDuration(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_hintFadeDuration read-back requires FFM/java22");
+  }
+  default int InputDecorationTheme_readBack_hintMaxLines(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_hintMaxLines read-back requires FFM/java22");
+  }
+  default TextStyle InputDecorationTheme_readBack_errorStyle(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_errorStyle read-back requires FFM/java22");
+  }
+  default int InputDecorationTheme_readBack_errorMaxLines(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_errorMaxLines read-back requires FFM/java22");
+  }
+  default FloatingLabelBehavior InputDecorationTheme_readBack_floatingLabelBehavior(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_floatingLabelBehavior read-back requires FFM/java22");
+  }
+  default boolean InputDecorationTheme_readBack_isDense(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_isDense read-back requires FFM/java22");
+  }
+  default EdgeInsetsGeometry InputDecorationTheme_readBack_contentPadding(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_contentPadding read-back requires FFM/java22");
+  }
+  default boolean InputDecorationTheme_readBack_isCollapsed(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_isCollapsed read-back requires FFM/java22");
+  }
+  default Color InputDecorationTheme_readBack_iconColor(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_iconColor read-back requires FFM/java22");
+  }
+  default TextStyle InputDecorationTheme_readBack_prefixStyle(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_prefixStyle read-back requires FFM/java22");
+  }
+  default Color InputDecorationTheme_readBack_prefixIconColor(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_prefixIconColor read-back requires FFM/java22");
+  }
+  default BoxConstraints InputDecorationTheme_readBack_prefixIconConstraints(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_prefixIconConstraints read-back requires FFM/java22");
+  }
+  default TextStyle InputDecorationTheme_readBack_suffixStyle(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_suffixStyle read-back requires FFM/java22");
+  }
+  default Color InputDecorationTheme_readBack_suffixIconColor(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_suffixIconColor read-back requires FFM/java22");
+  }
+  default BoxConstraints InputDecorationTheme_readBack_suffixIconConstraints(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_suffixIconConstraints read-back requires FFM/java22");
+  }
+  default TextStyle InputDecorationTheme_readBack_counterStyle(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_counterStyle read-back requires FFM/java22");
+  }
+  default boolean InputDecorationTheme_readBack_filled(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_filled read-back requires FFM/java22");
+  }
+  default Color InputDecorationTheme_readBack_fillColor(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_fillColor read-back requires FFM/java22");
+  }
+  default BorderSide InputDecorationTheme_readBack_activeIndicatorBorder(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_activeIndicatorBorder read-back requires FFM/java22");
+  }
+  default BorderSide InputDecorationTheme_readBack_outlineBorder(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_outlineBorder read-back requires FFM/java22");
+  }
+  default Color InputDecorationTheme_readBack_focusColor(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_focusColor read-back requires FFM/java22");
+  }
+  default Color InputDecorationTheme_readBack_hoverColor(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_hoverColor read-back requires FFM/java22");
+  }
+  default InputBorder InputDecorationTheme_readBack_errorBorder(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_errorBorder read-back requires FFM/java22");
+  }
+  default InputBorder InputDecorationTheme_readBack_focusedBorder(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_focusedBorder read-back requires FFM/java22");
+  }
+  default InputBorder InputDecorationTheme_readBack_focusedErrorBorder(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_focusedErrorBorder read-back requires FFM/java22");
+  }
+  default InputBorder InputDecorationTheme_readBack_disabledBorder(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_disabledBorder read-back requires FFM/java22");
+  }
+  default InputBorder InputDecorationTheme_readBack_enabledBorder(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_enabledBorder read-back requires FFM/java22");
+  }
+  default InputBorder InputDecorationTheme_readBack_border(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_border read-back requires FFM/java22");
+  }
+  default boolean InputDecorationTheme_readBack_alignLabelWithHint(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_alignLabelWithHint read-back requires FFM/java22");
+  }
+  default BoxConstraints InputDecorationTheme_readBack_constraints(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_constraints read-back requires FFM/java22");
+  }
+  default VisualDensity InputDecorationTheme_readBack_visualDensity(Object st) {
+    throw new UnsupportedOperationException("InputDecorationTheme_readBack_visualDensity read-back requires FFM/java22");
+  }
+
+  default int listTileThemeListTileTheme(Optional<Boolean> dense, Optional<ShapeBorder> shape, Optional<ListTileStyle> style, Optional<Color> selectedColor, Optional<Color> iconColor, Optional<Color> textColor, Optional<EdgeInsetsGeometry> contentPadding, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, Optional<ListTileControlAffinity> controlAffinity, Widget child) {
+    throw new UnsupportedOperationException("listTileThemeListTileTheme has no default (FFM/comm impl required)");
+  }
+  default int listTileThemeMerge(Optional<Boolean> dense, Optional<ShapeBorder> shape, Optional<ListTileStyle> style, Optional<Color> selectedColor, Optional<Color> iconColor, Optional<Color> textColor, Optional<TextStyle> titleTextStyle, Optional<TextStyle> subtitleTextStyle, Optional<TextStyle> leadingAndTrailingTextStyle, Optional<EdgeInsetsGeometry> contentPadding, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, Optional<ListTileTitleAlignment> titleAlignment, Optional<VisualDensity> visualDensity, Optional<ListTileControlAffinity> controlAffinity, Optional<Boolean> isThreeLine, Widget child) {
+    throw new UnsupportedOperationException("listTileThemeMerge has no default (FFM/comm impl required)");
+  }
+  default boolean ListTileTheme_readBack_dense(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_dense read-back requires FFM/java22");
+  }
+  default ShapeBorder ListTileTheme_readBack_shape(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_shape read-back requires FFM/java22");
+  }
+  default ListTileStyle ListTileTheme_readBack_style(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_style read-back requires FFM/java22");
+  }
+  default Color ListTileTheme_readBack_selectedColor(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_selectedColor read-back requires FFM/java22");
+  }
+  default Color ListTileTheme_readBack_iconColor(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_iconColor read-back requires FFM/java22");
+  }
+  default Color ListTileTheme_readBack_textColor(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_textColor read-back requires FFM/java22");
+  }
+  default EdgeInsetsGeometry ListTileTheme_readBack_contentPadding(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_contentPadding read-back requires FFM/java22");
+  }
+  default Color ListTileTheme_readBack_tileColor(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_tileColor read-back requires FFM/java22");
+  }
+  default Color ListTileTheme_readBack_selectedTileColor(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_selectedTileColor read-back requires FFM/java22");
+  }
+  default double ListTileTheme_readBack_horizontalTitleGap(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_horizontalTitleGap read-back requires FFM/java22");
+  }
+  default double ListTileTheme_readBack_minVerticalPadding(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_minVerticalPadding read-back requires FFM/java22");
+  }
+  default double ListTileTheme_readBack_minLeadingWidth(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_minLeadingWidth read-back requires FFM/java22");
+  }
+  default boolean ListTileTheme_readBack_enableFeedback(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_enableFeedback read-back requires FFM/java22");
+  }
+  default ListTileControlAffinity ListTileTheme_readBack_controlAffinity(Object st) {
+    throw new UnsupportedOperationException("ListTileTheme_readBack_controlAffinity read-back requires FFM/java22");
+  }
+
+  default int rawGestureDetectorRawGestureDetector(Optional<Widget> child, Optional<HitTestBehavior> behavior, Optional<Boolean> excludeFromSemantics) {
+    throw new UnsupportedOperationException("rawGestureDetectorRawGestureDetector has no default (FFM/comm impl required)");
+  }
+  default Widget RawGestureDetector_readBack_child(Object st) {
+    throw new UnsupportedOperationException("RawGestureDetector_readBack_child read-back requires FFM/java22");
+  }
+  default HitTestBehavior RawGestureDetector_readBack_behavior(Object st) {
+    throw new UnsupportedOperationException("RawGestureDetector_readBack_behavior read-back requires FFM/java22");
+  }
+  default boolean RawGestureDetector_readBack_excludeFromSemantics(Object st) {
+    throw new UnsupportedOperationException("RawGestureDetector_readBack_excludeFromSemantics read-back requires FFM/java22");
+  }
+
+  default int cupertinoMenuAnchorCupertinoMenuAnchor(Optional<Runnable> onOpen, Optional<Runnable> onClose, Optional<Consumer<AnimationStatus>> onAnimationStatusChanged, Optional<BoxConstraints> constraints, Optional<Boolean> constrainCrossAxis, Optional<Boolean> consumeOutsideTaps, Optional<Boolean> enableSwipe, Optional<Boolean> enableLongPressToOpen, Optional<Boolean> useRootOverlay, Optional<EdgeInsetsGeometry> overlayPadding, List<Widget> menuChildren, Optional<Widget> child) {
+    throw new UnsupportedOperationException("cupertinoMenuAnchorCupertinoMenuAnchor has no default (FFM/comm impl required)");
+  }
+  default int cupertinoMenuAnchorMaybeHasLeadingOf(BuildContext context) {
+    throw new UnsupportedOperationException("cupertinoMenuAnchorMaybeHasLeadingOf has no default (FFM/comm impl required)");
+  }
+  default BoxConstraints CupertinoMenuAnchor_readBack_constraints(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuAnchor_readBack_constraints read-back requires FFM/java22");
+  }
+  default boolean CupertinoMenuAnchor_readBack_constrainCrossAxis(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuAnchor_readBack_constrainCrossAxis read-back requires FFM/java22");
+  }
+  default boolean CupertinoMenuAnchor_readBack_consumeOutsideTaps(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuAnchor_readBack_consumeOutsideTaps read-back requires FFM/java22");
+  }
+  default boolean CupertinoMenuAnchor_readBack_enableSwipe(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuAnchor_readBack_enableSwipe read-back requires FFM/java22");
+  }
+  default boolean CupertinoMenuAnchor_readBack_enableLongPressToOpen(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuAnchor_readBack_enableLongPressToOpen read-back requires FFM/java22");
+  }
+  default boolean CupertinoMenuAnchor_readBack_useRootOverlay(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuAnchor_readBack_useRootOverlay read-back requires FFM/java22");
+  }
+  default EdgeInsetsGeometry CupertinoMenuAnchor_readBack_overlayPadding(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuAnchor_readBack_overlayPadding read-back requires FFM/java22");
+  }
+  default Widget CupertinoMenuAnchor_readBack_child(Object st) {
+    throw new UnsupportedOperationException("CupertinoMenuAnchor_readBack_child read-back requires FFM/java22");
+  }
+
+  default <T> int dropdownButtonFormFieldDropdownButtonFormField(Optional<List<DropdownMenuItem>> items, Optional<Function<BuildContext, List<Widget>>> selectedItemBuilder, Optional<NativeObj> value, Optional<NativeObj> initialValue, Optional<Widget> hint, Optional<Widget> disabledHint, Optional<Consumer<NativeObj>> onChanged, Optional<Runnable> onTap, OptionalInt elevation, Optional<TextStyle> style, Optional<Widget> icon, Optional<Color> iconDisabledColor, Optional<Color> iconEnabledColor, OptionalDouble iconSize, Optional<Boolean> isDense, Optional<Boolean> isExpanded, OptionalDouble itemHeight, Optional<Color> focusColor, Optional<Boolean> autofocus, Optional<Color> dropdownColor, Optional<InputDecoration> decoration, Optional<Consumer<NativeObj>> onSaved, Optional<Function<NativeObj, String>> validator, Optional<BiFunction<BuildContext, String, Widget>> errorBuilder, Optional<String> forceErrorText, Optional<AutovalidateMode> autovalidateMode, OptionalDouble menuMaxHeight, Optional<Boolean> enableFeedback, Optional<AlignmentGeometry> alignment, Optional<BorderRadius> borderRadius, Optional<EdgeInsetsGeometry> padding, Optional<Boolean> barrierDismissible) {
+    throw new UnsupportedOperationException("dropdownButtonFormFieldDropdownButtonFormField has no default (FFM/comm impl required)");
+  }
+  default InputDecoration DropdownButtonFormField_readBack_decoration(Object st) {
+    throw new UnsupportedOperationException("DropdownButtonFormField_readBack_decoration read-back requires FFM/java22");
+  }
+  default boolean DropdownButtonFormField_readBack_barrierDismissible(Object st) {
+    throw new UnsupportedOperationException("DropdownButtonFormField_readBack_barrierDismissible read-back requires FFM/java22");
+  }
+
+  default int sliverReorderableListSliverReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, OptionalDouble autoScrollerVelocityScalar) {
+    throw new UnsupportedOperationException("sliverReorderableListSliverReorderableList has no default (FFM/comm impl required)");
+  }
+  default int SliverReorderableList_readBack_itemCount(Object st) {
+    throw new UnsupportedOperationException("SliverReorderableList_readBack_itemCount read-back requires FFM/java22");
+  }
+  default double SliverReorderableList_readBack_itemExtent(Object st) {
+    throw new UnsupportedOperationException("SliverReorderableList_readBack_itemExtent read-back requires FFM/java22");
+  }
+  default Widget SliverReorderableList_readBack_prototypeItem(Object st) {
+    throw new UnsupportedOperationException("SliverReorderableList_readBack_prototypeItem read-back requires FFM/java22");
+  }
+  default double SliverReorderableList_readBack_autoScrollerVelocityScalar(Object st) {
+    throw new UnsupportedOperationException("SliverReorderableList_readBack_autoScrollerVelocityScalar read-back requires FFM/java22");
+  }
+
+  default int reorderableListReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, Optional<EdgeInsetsGeometry> padding, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, OptionalDouble autoScrollerVelocityScalar) {
+    throw new UnsupportedOperationException("reorderableListReorderableList has no default (FFM/comm impl required)");
+  }
+  default int ReorderableList_readBack_itemCount(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_itemCount read-back requires FFM/java22");
+  }
+  default EdgeInsetsGeometry ReorderableList_readBack_padding(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_padding read-back requires FFM/java22");
+  }
+  default Axis ReorderableList_readBack_scrollDirection(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_scrollDirection read-back requires FFM/java22");
+  }
+  default boolean ReorderableList_readBack_reverse(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_reverse read-back requires FFM/java22");
+  }
+  default boolean ReorderableList_readBack_primary(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_primary read-back requires FFM/java22");
+  }
+  default boolean ReorderableList_readBack_shrinkWrap(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_shrinkWrap read-back requires FFM/java22");
+  }
+  default double ReorderableList_readBack_anchor(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_anchor read-back requires FFM/java22");
+  }
+  default double ReorderableList_readBack_cacheExtent(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_cacheExtent read-back requires FFM/java22");
+  }
+  default DragStartBehavior ReorderableList_readBack_dragStartBehavior(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_dragStartBehavior read-back requires FFM/java22");
+  }
+  default ScrollViewKeyboardDismissBehavior ReorderableList_readBack_keyboardDismissBehavior(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_keyboardDismissBehavior read-back requires FFM/java22");
+  }
+  default String ReorderableList_readBack_restorationId(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_restorationId read-back requires FFM/java22");
+  }
+  default Clip ReorderableList_readBack_clipBehavior(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_clipBehavior read-back requires FFM/java22");
+  }
+  default double ReorderableList_readBack_itemExtent(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_itemExtent read-back requires FFM/java22");
+  }
+  default Widget ReorderableList_readBack_prototypeItem(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_prototypeItem read-back requires FFM/java22");
+  }
+  default double ReorderableList_readBack_autoScrollerVelocityScalar(Object st) {
+    throw new UnsupportedOperationException("ReorderableList_readBack_autoScrollerVelocityScalar read-back requires FFM/java22");
+  }
+
+  default int reorderableListViewReorderableListView(List<Widget> children, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, Optional<Boolean> buildDefaultDragHandles, Optional<EdgeInsets> padding, Optional<Widget> header, Optional<Widget> footer, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, OptionalDouble autoScrollerVelocityScalar) {
+    throw new UnsupportedOperationException("reorderableListViewReorderableListView has no default (FFM/comm impl required)");
+  }
+  default int reorderableListViewBuilder(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount, Optional<BiConsumer<Integer, Integer>> onReorder, Optional<BiConsumer<Integer, Integer>> onReorderItem, Optional<Consumer<Integer>> onReorderStart, Optional<Consumer<Integer>> onReorderEnd, OptionalDouble itemExtent, Optional<Widget> prototypeItem, Optional<TriFunction<Widget, Integer, Animation, Widget>> proxyDecorator, Optional<Boolean> buildDefaultDragHandles, Optional<EdgeInsets> padding, Optional<Widget> header, Optional<Widget> footer, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, OptionalDouble autoScrollerVelocityScalar) {
+    throw new UnsupportedOperationException("reorderableListViewBuilder has no default (FFM/comm impl required)");
+  }
+  default int ReorderableListView_readBack_itemCount(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_itemCount read-back requires FFM/java22");
+  }
+  default boolean ReorderableListView_readBack_buildDefaultDragHandles(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_buildDefaultDragHandles read-back requires FFM/java22");
+  }
+  default EdgeInsets ReorderableListView_readBack_padding(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_padding read-back requires FFM/java22");
+  }
+  default Widget ReorderableListView_readBack_header(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_header read-back requires FFM/java22");
+  }
+  default Widget ReorderableListView_readBack_footer(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_footer read-back requires FFM/java22");
+  }
+  default Axis ReorderableListView_readBack_scrollDirection(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_scrollDirection read-back requires FFM/java22");
+  }
+  default boolean ReorderableListView_readBack_reverse(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_reverse read-back requires FFM/java22");
+  }
+  default boolean ReorderableListView_readBack_primary(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_primary read-back requires FFM/java22");
+  }
+  default boolean ReorderableListView_readBack_shrinkWrap(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_shrinkWrap read-back requires FFM/java22");
+  }
+  default double ReorderableListView_readBack_anchor(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_anchor read-back requires FFM/java22");
+  }
+  default double ReorderableListView_readBack_cacheExtent(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_cacheExtent read-back requires FFM/java22");
+  }
+  default DragStartBehavior ReorderableListView_readBack_dragStartBehavior(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_dragStartBehavior read-back requires FFM/java22");
+  }
+  default ScrollViewKeyboardDismissBehavior ReorderableListView_readBack_keyboardDismissBehavior(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_keyboardDismissBehavior read-back requires FFM/java22");
+  }
+  default String ReorderableListView_readBack_restorationId(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_restorationId read-back requires FFM/java22");
+  }
+  default Clip ReorderableListView_readBack_clipBehavior(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_clipBehavior read-back requires FFM/java22");
+  }
+  default double ReorderableListView_readBack_itemExtent(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_itemExtent read-back requires FFM/java22");
+  }
+  default Widget ReorderableListView_readBack_prototypeItem(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_prototypeItem read-back requires FFM/java22");
+  }
+  default double ReorderableListView_readBack_autoScrollerVelocityScalar(Object st) {
+    throw new UnsupportedOperationException("ReorderableListView_readBack_autoScrollerVelocityScalar read-back requires FFM/java22");
+  }
+
   default <T extends StatefulWidget> int subStateSubState(Runnable initStateFn, Consumer<NativeObj> didUpdateWidgetFn, Runnable reassembleFn, Runnable deactivateFn, Runnable activateFn, Runnable disposeFn, Function<BuildContext, Widget> buildFn, Runnable didChangeDependenciesFn) {
     throw new UnsupportedOperationException("subStateSubState has no default (FFM/comm impl required)");
   }

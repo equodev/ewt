@@ -248,6 +248,9 @@ const _sampleOverrides = <String, String?>{
       'SizedBox().width(1.0).height(1.0).build()).build()',
 };
 
+const _keyedItemBuilder =
+    '(_a0, _a1) -> KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), _a1).build()';
+
 // ---------------------------------------------------------------------------
 // Per-widget/param sample overrides, for params whose type-level sample is
 // invalid for that widget. Key format: `Widget.factory.param`. A null value
@@ -264,6 +267,14 @@ const _sampleParamOverrides = <String, String?>{
 
   // An overlay with no entries has no child to take its size from.
   'Overlay.overlay.alwaysSizeToContent': 'false',
+
+  // A reorderable list reads every item's key (`item.key!`); Java has no Key,
+  // so each item is wrapped in KeyedSubtree.wrap, which keys it by index.
+  'ReorderableList.reorderableList.itemBuilder': _keyedItemBuilder,
+  'SliverReorderableList.sliverReorderableList.itemBuilder': _keyedItemBuilder,
+  'ReorderableListView.builder.itemBuilder': _keyedItemBuilder,
+  'ReorderableListView.reorderableListView.children':
+      'List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())',
 
   // The radio list casts every child to ExpansionPanelRadio.
   'ExpansionPanelList.radio.children': 'List.<ExpansionPanelI>of('
