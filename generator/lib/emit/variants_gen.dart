@@ -288,6 +288,11 @@ const _sampleParamOverrides = <String, String?>{
   'CupertinoTextFormFieldRow.cupertinoTextFormFieldRow.validator': '(_a0) -> null',
   'CupertinoTextFormFieldRow.cupertinoTextFormFieldRow.autovalidateMode': 'AutovalidateMode.always',
 
+  // Without a painter, which Java cannot give yet, CustomPaint asserts
+  // !isComplex && !willChange.
+  'CustomPaint.customPaint.isComplex': 'false',
+  'CustomPaint.customPaint.willChange': 'false',
+
   // The radio list casts every child to ExpansionPanelRadio.
   'ExpansionPanelList.radio.children': 'List.<ExpansionPanelI>of('
       'ExpansionPanelRadio.expansionPanelRadio(Color(0xff0000ff).build(), '

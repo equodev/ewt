@@ -12,7 +12,7 @@ public final class CustomPaintVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("customPaint_allSet", List.of(PropExpectation.notNull("size"), PropExpectation.equalTo("isComplex", true), PropExpectation.equalTo("willChange", true), PropExpectation.notNull("child"))),
+          Map.entry("customPaint_allSet", List.of(PropExpectation.notNull("size"), PropExpectation.equalTo("isComplex", false), PropExpectation.equalTo("willChange", false), PropExpectation.notNull("child"))),
           Map.entry("customPaint_boundary", List.of(PropExpectation.notNull("size"), PropExpectation.equalTo("isComplex", false), PropExpectation.equalTo("willChange", false), PropExpectation.notNull("child")))
       );
 
@@ -21,7 +21,7 @@ public final class CustomPaintVariants {
   }
 
   public static Widget customPaint_allSet() {
-    return CustomPaint.customPaint().size(Size(100.0, 100.0).build()).isComplex(true).willChange(true).child(SizedBox().width(1.0).height(1.0).build()).build();
+    return CustomPaint.customPaint().size(Size(100.0, 100.0).build()).isComplex(false).willChange(false).child(SizedBox().width(1.0).height(1.0).build()).build();
   }
 
   public static Widget customPaint_boundary() {
