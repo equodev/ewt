@@ -373,7 +373,9 @@ class Types {
       // }
       else if (!isPrimitive(t)) {
         if (t.nullabilitySuffix == NullabilitySuffix.question) {
-          value = '$value != null ? $value.build().getId() : null';
+          // Id 0 is null on the Dart side; `: null` unboxed into the upcall's int and threw,
+          // which ends the JVM (ListView.builder's itemBuilder returning null at the end).
+          value = '$value != null ? $value.build().getId() : 0';
         } else {
           value = '$value.build().getId()';
         }

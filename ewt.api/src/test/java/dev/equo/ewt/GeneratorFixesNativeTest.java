@@ -72,6 +72,20 @@ class GeneratorFixesNativeTest extends FlutterRenderTestBase {
             "a value no item has shows the hint: " + unmatched.summary());
     }
 
+    /**
+     * A builder that returns {@code null} ends a {@code SliverList.builder}. Java's null crosses as
+     * id 0, which Dart reads as null; it used to be unboxed into the upcall's {@code int}, which
+     * threw inside the upcall and ended the JVM.
+     */
+    @Test
+    void builderReturningNullEndsTheList() throws Exception {
+        TreeSnapshot tree = mountAndCapture(() -> CustomScrollView().slivers(List.of(
+            SliverList_builder((ctx, i) -> i < 3 ? Placeholder().fallbackHeight(10.0).build() : null).build()))
+            .build());
+        assertEquals(3, tree.nodes().stream().filter(n -> n.type().equals("Placeholder")).count(),
+            "three items, then the null that ends the list: " + tree.summary());
+    }
+
     private static Widget sizeField(String initial, AtomicReference<String> validated) {
         return EWT.<EwtValue>DropdownButtonFormField()
             .items(List.of(sizeItem("small"), sizeItem("large")))

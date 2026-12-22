@@ -171,7 +171,8 @@ extension on ffi.Pointer<ffi.Char> {
   String strOr(String def) => this == ffi.nullptr ? def : cast<Utf8>().toDartString();
 }
 extension Obj<T> on int? {
-  T? objOrNul() => this == null ? null : _widgetsMap[this]! as T;
+  // Id 0 is null: what _addWidget(null) returns, and what a Java callback returns for null.
+  T? objOrNul() => this == null || this == 0 ? null : _widgetsMap[this]! as T;
 }
 /// Wraps a nullable inner value in a constant `WidgetStateProperty`, or
 /// returns null if the inner value is null. Used by the generator's

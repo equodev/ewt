@@ -149,8 +149,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int textStyleLerp(TextStyle a, TextStyle b, double t) {
     var st = WidgetFactories.textStyle(factories);
     var fn = WidgetFactories.TextStyleSt.lerp(st);
-    return retain(WidgetFactories.TextStyleSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.TextStyleSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), TextStyleObjSt::id);
   }
   public boolean TextStyle_readBack_inherit(Object __stObj) {
@@ -259,8 +259,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int colorLerp(Color x, Color y, double t) {
     var st = WidgetFactories.color(factories);
     var fn = WidgetFactories.ColorSt.lerp(st);
-    return WidgetFactories.ColorSt.lerp.invoke(fn, x != null ? x.build().getId() : null,
-      y != null ? y.build().getId() : null,
+    return WidgetFactories.ColorSt.lerp.invoke(fn, x != null ? x.build().getId() : 0,
+      y != null ? y.build().getId() : 0,
       t);
   }
   public int colorAlphaBlend(Color foreground, Color background) {
@@ -290,8 +290,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int offsetLerp(Offset a, Offset b, double t) {
     var st = WidgetFactories.offset(factories);
     var fn = WidgetFactories.OffsetSt.lerp(st);
-    return WidgetFactories.OffsetSt.lerp.invoke(fn, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return WidgetFactories.OffsetSt.lerp.invoke(fn, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t);
   }
   public double offsetDx(Offset self) {
@@ -407,7 +407,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int iconIcon(IconData icon, OptionalDouble size, OptionalDouble fill, OptionalDouble weight, OptionalDouble grade, OptionalDouble opticalSize, Optional<Color> color, Optional<List<Shadow>> shadows, Optional<String> semanticLabel, Optional<TextDirection> textDirection, Optional<Boolean> applyTextScaling, Optional<BlendMode> blendMode, Optional<FontWeight> fontWeight) {
     var st = WidgetFactories.icon(factories);
     var fn = WidgetFactories.IconSt.icon(st);
-    return retain(WidgetFactories.IconSt.icon.invoke(fn, arena, icon != null ? icon.build().getId() : null,
+    return retain(WidgetFactories.IconSt.icon.invoke(fn, arena, icon != null ? icon.build().getId() : 0,
       ptr(size),
       ptr(fill),
       ptr(weight),
@@ -515,8 +515,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int fontWeightLerp(FontWeight a, FontWeight b, double t) {
     var st = WidgetFactories.fontWeight(factories);
     var fn = WidgetFactories.FontWeightSt.lerp(st);
-    return WidgetFactories.FontWeightSt.lerp.invoke(fn, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return WidgetFactories.FontWeightSt.lerp.invoke(fn, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t);
   }
 
@@ -535,8 +535,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int shadowLerp(Shadow a, Shadow b, double t) {
     var st = WidgetFactories.shadow(factories);
     var fn = WidgetFactories.ShadowSt.lerp(st);
-    return WidgetFactories.ShadowSt.lerp.invoke(fn, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return WidgetFactories.ShadowSt.lerp.invoke(fn, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t);
   }
 
@@ -1218,8 +1218,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int boxConstraintsLerp(BoxConstraints a, BoxConstraints b, double t) {
     var st = WidgetFactories.boxConstraints(factories);
     var fn = WidgetFactories.BoxConstraintsSt.lerp(st);
-    return retain(WidgetFactories.BoxConstraintsSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BoxConstraintsSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BoxConstraintsObjSt::id);
   }
   public double BoxConstraints_readBack_minWidth(Object __stObj) {
@@ -1305,8 +1305,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int sizeLerp(Size a, Size b, double t) {
     var st = WidgetFactories.size(factories);
     var fn = WidgetFactories.SizeSt.lerp(st);
-    return WidgetFactories.SizeSt.lerp.invoke(fn, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return WidgetFactories.SizeSt.lerp.invoke(fn, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t);
   }
   public double sizeWidth(Size self) {
@@ -1481,8 +1481,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int boxDecorationLerp(BoxDecoration a, BoxDecoration b, double t) {
     var st = WidgetFactories.boxDecoration(factories);
     var fn = WidgetFactories.BoxDecorationSt.lerp(st);
-    return retain(WidgetFactories.BoxDecorationSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BoxDecorationSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BoxDecorationObjSt::id);
   }
   public Color BoxDecoration_readBack_color(Object __stObj) {
@@ -1518,8 +1518,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int boxShadowLerp(BoxShadow a, BoxShadow b, double t) {
     var st = WidgetFactories.boxShadow(factories);
     var fn = WidgetFactories.BoxShadowSt.lerp(st);
-    return retain(WidgetFactories.BoxShadowSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BoxShadowSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BoxShadowObjSt::id);
   }
   public double BoxShadow_readBack_spreadRadius(Object __stObj) {
@@ -1545,8 +1545,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int radiusLerp(Radius a, Radius b, double t) {
     var st = WidgetFactories.radius(factories);
     var fn = WidgetFactories.RadiusSt.lerp(st);
-    return WidgetFactories.RadiusSt.lerp.invoke(fn, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return WidgetFactories.RadiusSt.lerp.invoke(fn, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t);
   }
 
@@ -1583,8 +1583,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int borderRadiusLerp(BorderRadius a, BorderRadius b, double t) {
     var st = WidgetFactories.borderRadius(factories);
     var fn = WidgetFactories.BorderRadiusSt.lerp(st);
-    return retain(WidgetFactories.BorderRadiusSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BorderRadiusSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BorderRadiusObjSt::id);
   }
   public Radius BorderRadius_readBack_topLeft(Object __stObj) {
@@ -1645,8 +1645,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int edgeInsetsLerp(EdgeInsets a, EdgeInsets b, double t) {
     var st = WidgetFactories.edgeInsets(factories);
     var fn = WidgetFactories.EdgeInsetsSt.lerp(st);
-    return retain(WidgetFactories.EdgeInsetsSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.EdgeInsetsSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), EdgeInsetsObjSt::id);
   }
   public double EdgeInsets_readBack_left(Object __stObj) {
@@ -1774,8 +1774,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int borderLerp(Border a, Border b, double t) {
     var st = WidgetFactories.border(factories);
     var fn = WidgetFactories.BorderSt.lerp(st);
-    return retain(WidgetFactories.BorderSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BorderSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BorderObjSt::id);
   }
   public BorderSide Border_readBack_top(Object __stObj) {
@@ -2558,8 +2558,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int alignmentLerp(Alignment a, Alignment b, double t) {
     var st = WidgetFactories.alignment(factories);
     var fn = WidgetFactories.AlignmentSt.lerp(st);
-    return retain(WidgetFactories.AlignmentSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.AlignmentSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), AlignmentObjSt::id);
   }
   public double Alignment_readBack_x(Object __stObj) {
@@ -2580,8 +2580,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int alignmentDirectionalLerp(AlignmentDirectional a, AlignmentDirectional b, double t) {
     var st = WidgetFactories.alignmentDirectional(factories);
     var fn = WidgetFactories.AlignmentDirectionalSt.lerp(st);
-    return retain(WidgetFactories.AlignmentDirectionalSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.AlignmentDirectionalSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), AlignmentDirectionalObjSt::id);
   }
   public double AlignmentDirectional_readBack_start(Object __stObj) {
@@ -4265,7 +4265,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int animatedSwitcherDefaultLayoutBuilder(Widget currentChild, List<Widget> previousChildren) {
     var st = WidgetFactories.animatedSwitcher(factories);
     var fn = WidgetFactories.AnimatedSwitcherSt.defaultLayoutBuilder(st);
-    return WidgetFactories.AnimatedSwitcherSt.defaultLayoutBuilder.invoke(fn, currentChild != null ? currentChild.build().getId() : null,
+    return WidgetFactories.AnimatedSwitcherSt.defaultLayoutBuilder.invoke(fn, currentChild != null ? currentChild.build().getId() : 0,
       ptrList(previousChildren));
   }
   public Widget AnimatedSwitcher_readBack_child(Object __stObj) {
@@ -5557,8 +5557,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int iconThemeDataLerp(IconThemeData a, IconThemeData b, double t) {
     var st = WidgetFactories.iconThemeData(factories);
     var fn = WidgetFactories.IconThemeDataSt.lerp(st);
-    return retain(WidgetFactories.IconThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.IconThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), IconThemeDataObjSt::id);
   }
   public double IconThemeData_readBack_size(Object __stObj) {
@@ -8036,8 +8036,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public <T> int colorSwatchLerp(ColorSwatch a, ColorSwatch b, double t) {
     var st = WidgetFactories.colorSwatch(factories);
     var fn = WidgetFactories.ColorSwatchSt.lerp(st);
-    return retain(WidgetFactories.ColorSwatchSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.ColorSwatchSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), ColorSwatchObjSt::id);
   }
 
@@ -8063,8 +8063,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int textThemeLerp(TextTheme a, TextTheme b, double t) {
     var st = WidgetFactories.textTheme(factories);
     var fn = WidgetFactories.TextThemeSt.lerp(st);
-    return retain(WidgetFactories.TextThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.TextThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), TextThemeObjSt::id);
   }
   public int textThemeOf(BuildContext context) {
@@ -8626,8 +8626,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int actionIconThemeDataLerp(ActionIconThemeData a, ActionIconThemeData b, double t) {
     var st = WidgetFactories.actionIconThemeData(factories);
     var fn = WidgetFactories.ActionIconThemeDataSt.lerp(st);
-    return retain(WidgetFactories.ActionIconThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.ActionIconThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), ActionIconThemeDataObjSt::id);
   }
 
@@ -8646,8 +8646,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int badgeThemeDataLerp(BadgeThemeData a, BadgeThemeData b, double t) {
     var st = WidgetFactories.badgeThemeData(factories);
     var fn = WidgetFactories.BadgeThemeDataSt.lerp(st);
-    return retain(WidgetFactories.BadgeThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BadgeThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BadgeThemeDataObjSt::id);
   }
   public Color BadgeThemeData_readBack_backgroundColor(Object __stObj) {
@@ -8698,8 +8698,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int materialBannerThemeDataLerp(MaterialBannerThemeData a, MaterialBannerThemeData b, double t) {
     var st = WidgetFactories.materialBannerThemeData(factories);
     var fn = WidgetFactories.MaterialBannerThemeDataSt.lerp(st);
-    return retain(WidgetFactories.MaterialBannerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.MaterialBannerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), MaterialBannerThemeDataObjSt::id);
   }
   public Color MaterialBannerThemeData_readBack_backgroundColor(Object __stObj) {
@@ -8748,8 +8748,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int bottomAppBarThemeDataLerp(BottomAppBarThemeData a, BottomAppBarThemeData b, double t) {
     var st = WidgetFactories.bottomAppBarThemeData(factories);
     var fn = WidgetFactories.BottomAppBarThemeDataSt.lerp(st);
-    return retain(WidgetFactories.BottomAppBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BottomAppBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BottomAppBarThemeDataObjSt::id);
   }
   public Color BottomAppBarThemeData_readBack_color(Object __stObj) {
@@ -8797,8 +8797,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int bottomNavigationBarThemeDataLerp(BottomNavigationBarThemeData a, BottomNavigationBarThemeData b, double t) {
     var st = WidgetFactories.bottomNavigationBarThemeData(factories);
     var fn = WidgetFactories.BottomNavigationBarThemeDataSt.lerp(st);
-    return retain(WidgetFactories.BottomNavigationBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BottomNavigationBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BottomNavigationBarThemeDataObjSt::id);
   }
   public Color BottomNavigationBarThemeData_readBack_backgroundColor(Object __stObj) {
@@ -8874,8 +8874,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int bottomSheetThemeDataLerp(BottomSheetThemeData a, BottomSheetThemeData b, double t) {
     var st = WidgetFactories.bottomSheetThemeData(factories);
     var fn = WidgetFactories.BottomSheetThemeDataSt.lerp(st);
-    return retain(WidgetFactories.BottomSheetThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BottomSheetThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BottomSheetThemeDataObjSt::id);
   }
   public Color BottomSheetThemeData_readBack_backgroundColor(Object __stObj) {
@@ -9001,8 +9001,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int cardThemeDataLerp(CardThemeData a, CardThemeData b, double t) {
     var st = WidgetFactories.cardThemeData(factories);
     var fn = WidgetFactories.CardThemeDataSt.lerp(st);
-    return retain(WidgetFactories.CardThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.CardThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), CardThemeDataObjSt::id);
   }
   public Clip CardThemeData_readBack_clipBehavior(Object __stObj) {
@@ -9047,8 +9047,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int carouselViewThemeDataLerp(CarouselViewThemeData a, CarouselViewThemeData b, double t) {
     var st = WidgetFactories.carouselViewThemeData(factories);
     var fn = WidgetFactories.CarouselViewThemeDataSt.lerp(st);
-    return retain(WidgetFactories.CarouselViewThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.CarouselViewThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), CarouselViewThemeDataObjSt::id);
   }
   public EdgeInsets CarouselViewThemeData_readBack_padding(Object __stObj) {
@@ -9087,8 +9087,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int checkboxThemeDataLerp(CheckboxThemeData a, CheckboxThemeData b, double t) {
     var st = WidgetFactories.checkboxThemeData(factories);
     var fn = WidgetFactories.CheckboxThemeDataSt.lerp(st);
-    return retain(WidgetFactories.CheckboxThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.CheckboxThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), CheckboxThemeDataObjSt::id);
   }
   public double CheckboxThemeData_readBack_splashRadius(Object __stObj) {
@@ -9150,8 +9150,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int chipThemeDataLerp(ChipThemeData a, ChipThemeData b, double t) {
     var st = WidgetFactories.chipThemeData(factories);
     var fn = WidgetFactories.ChipThemeDataSt.lerp(st);
-    return retain(WidgetFactories.ChipThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.ChipThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), ChipThemeDataObjSt::id);
   }
   public Color ChipThemeData_readBack_backgroundColor(Object __stObj) {
@@ -9362,8 +9362,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int datePickerThemeDataLerp(DatePickerThemeData a, DatePickerThemeData b, double t) {
     var st = WidgetFactories.datePickerThemeData(factories);
     var fn = WidgetFactories.DatePickerThemeDataSt.lerp(st);
-    return retain(WidgetFactories.DatePickerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.DatePickerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), DatePickerThemeDataObjSt::id);
   }
   public Color DatePickerThemeData_readBack_backgroundColor(Object __stObj) {
@@ -9492,8 +9492,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int dialogThemeDataLerp(DialogThemeData a, DialogThemeData b, double t) {
     var st = WidgetFactories.dialogThemeData(factories);
     var fn = WidgetFactories.DialogThemeDataSt.lerp(st);
-    return retain(WidgetFactories.DialogThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.DialogThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), DialogThemeDataObjSt::id);
   }
   public Color DialogThemeData_readBack_backgroundColor(Object __stObj) {
@@ -9566,8 +9566,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int dividerThemeDataLerp(DividerThemeData a, DividerThemeData b, double t) {
     var st = WidgetFactories.dividerThemeData(factories);
     var fn = WidgetFactories.DividerThemeDataSt.lerp(st);
-    return retain(WidgetFactories.DividerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.DividerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), DividerThemeDataObjSt::id);
   }
   public Color DividerThemeData_readBack_color(Object __stObj) {
@@ -9611,8 +9611,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int drawerThemeDataLerp(DrawerThemeData a, DrawerThemeData b, double t) {
     var st = WidgetFactories.drawerThemeData(factories);
     var fn = WidgetFactories.DrawerThemeDataSt.lerp(st);
-    return retain(WidgetFactories.DrawerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.DrawerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), DrawerThemeDataObjSt::id);
   }
   public Color DrawerThemeData_readBack_backgroundColor(Object __stObj) {
@@ -9662,8 +9662,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int dropdownMenuThemeDataLerp(DropdownMenuThemeData a, DropdownMenuThemeData b, double t) {
     var st = WidgetFactories.dropdownMenuThemeData(factories);
     var fn = WidgetFactories.DropdownMenuThemeDataSt.lerp(st);
-    return retain(WidgetFactories.DropdownMenuThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.DropdownMenuThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), DropdownMenuThemeDataObjSt::id);
   }
   public TextStyle DropdownMenuThemeData_readBack_textStyle(Object __stObj) {
@@ -9683,8 +9683,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int elevatedButtonThemeDataLerp(ElevatedButtonThemeData a, ElevatedButtonThemeData b, double t) {
     var st = WidgetFactories.elevatedButtonThemeData(factories);
     var fn = WidgetFactories.ElevatedButtonThemeDataSt.lerp(st);
-    return retain(WidgetFactories.ElevatedButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.ElevatedButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), ElevatedButtonThemeDataObjSt::id);
   }
 
@@ -9707,8 +9707,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int expansionTileThemeDataLerp(ExpansionTileThemeData a, ExpansionTileThemeData b, double t) {
     var st = WidgetFactories.expansionTileThemeData(factories);
     var fn = WidgetFactories.ExpansionTileThemeDataSt.lerp(st);
-    return retain(WidgetFactories.ExpansionTileThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.ExpansionTileThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), ExpansionTileThemeDataObjSt::id);
   }
   public Color ExpansionTileThemeData_readBack_backgroundColor(Object __stObj) {
@@ -9768,8 +9768,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int filledButtonThemeDataLerp(FilledButtonThemeData a, FilledButtonThemeData b, double t) {
     var st = WidgetFactories.filledButtonThemeData(factories);
     var fn = WidgetFactories.FilledButtonThemeDataSt.lerp(st);
-    return retain(WidgetFactories.FilledButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.FilledButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), FilledButtonThemeDataObjSt::id);
   }
 
@@ -9800,8 +9800,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int floatingActionButtonThemeDataLerp(FloatingActionButtonThemeData a, FloatingActionButtonThemeData b, double t) {
     var st = WidgetFactories.floatingActionButtonThemeData(factories);
     var fn = WidgetFactories.FloatingActionButtonThemeDataSt.lerp(st);
-    return retain(WidgetFactories.FloatingActionButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.FloatingActionButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), FloatingActionButtonThemeDataObjSt::id);
   }
   public Color FloatingActionButtonThemeData_readBack_foregroundColor(Object __stObj) {
@@ -9893,8 +9893,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int iconButtonThemeDataLerp(IconButtonThemeData a, IconButtonThemeData b, double t) {
     var st = WidgetFactories.iconButtonThemeData(factories);
     var fn = WidgetFactories.IconButtonThemeDataSt.lerp(st);
-    return retain(WidgetFactories.IconButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.IconButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), IconButtonThemeDataObjSt::id);
   }
 
@@ -9906,8 +9906,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int menuBarThemeDataLerp(MenuBarThemeData a, MenuBarThemeData b, double t) {
     var st = WidgetFactories.menuBarThemeData(factories);
     var fn = WidgetFactories.MenuBarThemeDataSt.lerp(st);
-    return retain(WidgetFactories.MenuBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.MenuBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), MenuBarThemeDataObjSt::id);
   }
 
@@ -9919,8 +9919,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int menuButtonThemeDataLerp(MenuButtonThemeData a, MenuButtonThemeData b, double t) {
     var st = WidgetFactories.menuButtonThemeData(factories);
     var fn = WidgetFactories.MenuButtonThemeDataSt.lerp(st);
-    return retain(WidgetFactories.MenuButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.MenuButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), MenuButtonThemeDataObjSt::id);
   }
 
@@ -9932,8 +9932,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int menuThemeDataLerp(MenuThemeData a, MenuThemeData b, double t) {
     var st = WidgetFactories.menuThemeData(factories);
     var fn = WidgetFactories.MenuThemeDataSt.lerp(st);
-    return retain(WidgetFactories.MenuThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.MenuThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), MenuThemeDataObjSt::id);
   }
 
@@ -9956,8 +9956,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int navigationBarThemeDataLerp(NavigationBarThemeData a, NavigationBarThemeData b, double t) {
     var st = WidgetFactories.navigationBarThemeData(factories);
     var fn = WidgetFactories.NavigationBarThemeDataSt.lerp(st);
-    return retain(WidgetFactories.NavigationBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.NavigationBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), NavigationBarThemeDataObjSt::id);
   }
   public double NavigationBarThemeData_readBack_height(Object __stObj) {
@@ -10014,8 +10014,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int navigationDrawerThemeDataLerp(NavigationDrawerThemeData a, NavigationDrawerThemeData b, double t) {
     var st = WidgetFactories.navigationDrawerThemeData(factories);
     var fn = WidgetFactories.NavigationDrawerThemeDataSt.lerp(st);
-    return retain(WidgetFactories.NavigationDrawerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.NavigationDrawerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), NavigationDrawerThemeDataObjSt::id);
   }
   public double NavigationDrawerThemeData_readBack_tileHeight(Object __stObj) {
@@ -10071,8 +10071,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int navigationRailThemeDataLerp(NavigationRailThemeData a, NavigationRailThemeData b, double t) {
     var st = WidgetFactories.navigationRailThemeData(factories);
     var fn = WidgetFactories.NavigationRailThemeDataSt.lerp(st);
-    return retain(WidgetFactories.NavigationRailThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.NavigationRailThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), NavigationRailThemeDataObjSt::id);
   }
   public Color NavigationRailThemeData_readBack_backgroundColor(Object __stObj) {
@@ -10136,8 +10136,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int outlinedButtonThemeDataLerp(OutlinedButtonThemeData a, OutlinedButtonThemeData b, double t) {
     var st = WidgetFactories.outlinedButtonThemeData(factories);
     var fn = WidgetFactories.OutlinedButtonThemeDataSt.lerp(st);
-    return retain(WidgetFactories.OutlinedButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.OutlinedButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), OutlinedButtonThemeDataObjSt::id);
   }
 
@@ -10160,8 +10160,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int popupMenuThemeDataLerp(PopupMenuThemeData a, PopupMenuThemeData b, double t) {
     var st = WidgetFactories.popupMenuThemeData(factories);
     var fn = WidgetFactories.PopupMenuThemeDataSt.lerp(st);
-    return retain(WidgetFactories.PopupMenuThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.PopupMenuThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), PopupMenuThemeDataObjSt::id);
   }
   public Color PopupMenuThemeData_readBack_color(Object __stObj) {
@@ -10232,8 +10232,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int progressIndicatorThemeDataLerp(ProgressIndicatorThemeData a, ProgressIndicatorThemeData b, double t) {
     var st = WidgetFactories.progressIndicatorThemeData(factories);
     var fn = WidgetFactories.ProgressIndicatorThemeDataSt.lerp(st);
-    return retain(WidgetFactories.ProgressIndicatorThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.ProgressIndicatorThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), ProgressIndicatorThemeDataObjSt::id);
   }
   public Color ProgressIndicatorThemeData_readBack_color(Object __stObj) {
@@ -10316,8 +10316,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int radioThemeDataLerp(RadioThemeData a, RadioThemeData b, double t) {
     var st = WidgetFactories.radioThemeData(factories);
     var fn = WidgetFactories.RadioThemeDataSt.lerp(st);
-    return retain(WidgetFactories.RadioThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.RadioThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), RadioThemeDataObjSt::id);
   }
   public double RadioThemeData_readBack_splashRadius(Object __stObj) {
@@ -10356,8 +10356,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int searchBarThemeDataLerp(SearchBarThemeData a, SearchBarThemeData b, double t) {
     var st = WidgetFactories.searchBarThemeData(factories);
     var fn = WidgetFactories.SearchBarThemeDataSt.lerp(st);
-    return retain(WidgetFactories.SearchBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.SearchBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), SearchBarThemeDataObjSt::id);
   }
   public BoxConstraints SearchBarThemeData_readBack_constraints(Object __stObj) {
@@ -10389,8 +10389,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int searchViewThemeDataLerp(SearchViewThemeData a, SearchViewThemeData b, double t) {
     var st = WidgetFactories.searchViewThemeData(factories);
     var fn = WidgetFactories.SearchViewThemeDataSt.lerp(st);
-    return retain(WidgetFactories.SearchViewThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.SearchViewThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), SearchViewThemeDataObjSt::id);
   }
   public Color SearchViewThemeData_readBack_backgroundColor(Object __stObj) {
@@ -10454,8 +10454,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int segmentedButtonThemeDataLerp(SegmentedButtonThemeData a, SegmentedButtonThemeData b, double t) {
     var st = WidgetFactories.segmentedButtonThemeData(factories);
     var fn = WidgetFactories.SegmentedButtonThemeDataSt.lerp(st);
-    return retain(WidgetFactories.SegmentedButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.SegmentedButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), SegmentedButtonThemeDataObjSt::id);
   }
   public Widget SegmentedButtonThemeData_readBack_selectedIcon(Object __stObj) {
@@ -10641,8 +10641,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int snackBarThemeDataLerp(SnackBarThemeData a, SnackBarThemeData b, double t) {
     var st = WidgetFactories.snackBarThemeData(factories);
     var fn = WidgetFactories.SnackBarThemeDataSt.lerp(st);
-    return retain(WidgetFactories.SnackBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.SnackBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), SnackBarThemeDataObjSt::id);
   }
   public Color SnackBarThemeData_readBack_backgroundColor(Object __stObj) {
@@ -10722,8 +10722,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int switchThemeDataLerp(SwitchThemeData a, SwitchThemeData b, double t) {
     var st = WidgetFactories.switchThemeData(factories);
     var fn = WidgetFactories.SwitchThemeDataSt.lerp(st);
-    return retain(WidgetFactories.SwitchThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.SwitchThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), SwitchThemeDataObjSt::id);
   }
   public MaterialTapTargetSize SwitchThemeData_readBack_materialTapTargetSize(Object __stObj) {
@@ -10825,8 +10825,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int textButtonThemeDataLerp(TextButtonThemeData a, TextButtonThemeData b, double t) {
     var st = WidgetFactories.textButtonThemeData(factories);
     var fn = WidgetFactories.TextButtonThemeDataSt.lerp(st);
-    return retain(WidgetFactories.TextButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.TextButtonThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), TextButtonThemeDataObjSt::id);
   }
 
@@ -10840,8 +10840,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int textSelectionThemeDataLerp(TextSelectionThemeData a, TextSelectionThemeData b, double t) {
     var st = WidgetFactories.textSelectionThemeData(factories);
     var fn = WidgetFactories.TextSelectionThemeDataSt.lerp(st);
-    return retain(WidgetFactories.TextSelectionThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.TextSelectionThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), TextSelectionThemeDataObjSt::id);
   }
   public Color TextSelectionThemeData_readBack_cursorColor(Object __stObj) {
@@ -10886,8 +10886,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int timePickerThemeDataLerp(TimePickerThemeData a, TimePickerThemeData b, double t) {
     var st = WidgetFactories.timePickerThemeData(factories);
     var fn = WidgetFactories.TimePickerThemeDataSt.lerp(st);
-    return retain(WidgetFactories.TimePickerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.TimePickerThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), TimePickerThemeDataObjSt::id);
   }
   public Color TimePickerThemeData_readBack_backgroundColor(Object __stObj) {
@@ -10989,8 +10989,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int toggleButtonsThemeDataLerp(ToggleButtonsThemeData a, ToggleButtonsThemeData b, double t) {
     var st = WidgetFactories.toggleButtonsThemeData(factories);
     var fn = WidgetFactories.ToggleButtonsThemeDataSt.lerp(st);
-    return retain(WidgetFactories.ToggleButtonsThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.ToggleButtonsThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), ToggleButtonsThemeDataObjSt::id);
   }
   public TextStyle ToggleButtonsThemeData_readBack_textStyle(Object __stObj) {
@@ -11076,8 +11076,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int tooltipThemeDataLerp(TooltipThemeData a, TooltipThemeData b, double t) {
     var st = WidgetFactories.tooltipThemeData(factories);
     var fn = WidgetFactories.TooltipThemeDataSt.lerp(st);
-    return retain(WidgetFactories.TooltipThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.TooltipThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), TooltipThemeDataObjSt::id);
   }
   public double TooltipThemeData_readBack_height(Object __stObj) {
@@ -11157,8 +11157,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int buttonBarThemeDataLerp(ButtonBarThemeData a, ButtonBarThemeData b, double t) {
     var st = WidgetFactories.buttonBarThemeData(factories);
     var fn = WidgetFactories.ButtonBarThemeDataSt.lerp(st);
-    return retain(WidgetFactories.ButtonBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.ButtonBarThemeDataSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), ButtonBarThemeDataObjSt::id);
   }
   public MainAxisAlignment ButtonBarThemeData_readBack_alignment(Object __stObj) {
@@ -12854,7 +12854,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int dividerCreateBorderSide(BuildContext context, Optional<Color> color, OptionalDouble width) {
     var st = WidgetFactories.divider(factories);
     var fn = WidgetFactories.DividerSt.createBorderSide(st);
-    return retain(WidgetFactories.DividerSt.createBorderSide.invoke(fn, arena, context != null ? context.build().getId() : null,
+    return retain(WidgetFactories.DividerSt.createBorderSide.invoke(fn, arena, context != null ? context.build().getId() : 0,
       ptrObj(color),
       ptr(width)), BorderSideObjSt::id);
   }
@@ -17435,12 +17435,12 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     var st = WidgetFactories.cupertinoThemeData(factories);
     var fn = WidgetFactories.CupertinoThemeDataSt.raw(st);
     return retain(WidgetFactories.CupertinoThemeDataSt.raw.invoke(fn, arena, brightness.ordinal(),
-      primaryColor != null ? primaryColor.build().getId() : null,
-      primaryContrastingColor != null ? primaryContrastingColor.build().getId() : null,
-      textTheme != null ? textTheme.build().getId() : null,
-      barBackgroundColor != null ? barBackgroundColor.build().getId() : null,
-      scaffoldBackgroundColor != null ? scaffoldBackgroundColor.build().getId() : null,
-      selectionHandleColor != null ? selectionHandleColor.build().getId() : null,
+      primaryColor != null ? primaryColor.build().getId() : 0,
+      primaryContrastingColor != null ? primaryContrastingColor.build().getId() : 0,
+      textTheme != null ? textTheme.build().getId() : 0,
+      barBackgroundColor != null ? barBackgroundColor.build().getId() : 0,
+      scaffoldBackgroundColor != null ? scaffoldBackgroundColor.build().getId() : 0,
+      selectionHandleColor != null ? selectionHandleColor.build().getId() : 0,
       (applyThemeToAll ? 1 : 0)), CupertinoThemeDataObjSt::id);
   }
 
@@ -19748,8 +19748,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int appBarThemeLerp(AppBarTheme a, AppBarTheme b, double t) {
     var st = WidgetFactories.appBarTheme(factories);
     var fn = WidgetFactories.AppBarThemeSt.lerp(st);
-    return retain(WidgetFactories.AppBarThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.AppBarThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), AppBarThemeObjSt::id);
   }
   public Color AppBarTheme_readBack_backgroundColor(Object __stObj) {
@@ -19842,8 +19842,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int cardThemeLerp(CardTheme a, CardTheme b, double t) {
     var st = WidgetFactories.cardTheme(factories);
     var fn = WidgetFactories.CardThemeSt.lerp(st);
-    return retain(WidgetFactories.CardThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.CardThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), CardThemeObjSt::id);
   }
   public Clip CardTheme_readBack_clipBehavior(Object __stObj) {
@@ -19906,8 +19906,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int dialogThemeLerp(DialogTheme a, DialogTheme b, double t) {
     var st = WidgetFactories.dialogTheme(factories);
     var fn = WidgetFactories.DialogThemeSt.lerp(st);
-    return retain(WidgetFactories.DialogThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.DialogThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), DialogThemeObjSt::id);
   }
   public Color DialogTheme_readBack_backgroundColor(Object __stObj) {
@@ -20662,8 +20662,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int bottomAppBarThemeLerp(BottomAppBarTheme a, BottomAppBarTheme b, double t) {
     var st = WidgetFactories.bottomAppBarTheme(factories);
     var fn = WidgetFactories.BottomAppBarThemeSt.lerp(st);
-    return retain(WidgetFactories.BottomAppBarThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : null,
-      b != null ? b.build().getId() : null,
+    return retain(WidgetFactories.BottomAppBarThemeSt.lerp.invoke(fn, arena, a != null ? a.build().getId() : 0,
+      b != null ? b.build().getId() : 0,
       t), BottomAppBarThemeObjSt::id);
   }
   public Color BottomAppBarTheme_readBack_color(Object __stObj) {
@@ -22940,7 +22940,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int cupertinoDynamicColorMaybeResolve(Color resolvable, BuildContext context) {
     var st = WidgetFactories.cupertinoDynamicColor(factories);
     var fn = WidgetFactories.CupertinoDynamicColorSt.maybeResolve(st);
-    return WidgetFactories.CupertinoDynamicColorSt.maybeResolve.invoke(fn, resolvable != null ? resolvable.build().getId() : null,
+    return WidgetFactories.CupertinoDynamicColorSt.maybeResolve.invoke(fn, resolvable != null ? resolvable.build().getId() : 0,
       context.build().getId());
   }
   public Color CupertinoDynamicColor_readBack_color(Object __stObj) {
@@ -25225,7 +25225,7 @@ MemorySegment ptrVoidCallbackFn(Runnable jFn) {
 MemorySegment ptrNullableIndexedWidgetBuilderFn(BiFunction<BuildContext, Integer, Widget> jFn) {
   return NullableIndexedWidgetBuilderFFI.allocate((context, index) -> {
     final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, index);
-    return jFnRet != null ? jFnRet.build().getId() : null;
+    return jFnRet != null ? jFnRet.build().getId() : 0;
   }, arena);
 }
 MemorySegment ptrIndexedWidgetBuilderFn(BiFunction<BuildContext, Integer, Widget> jFn) {
@@ -25376,7 +25376,7 @@ MemorySegment ptrDrawerCallbackFn(Consumer<Boolean> jFn) {
 MemorySegment ptrDartObjCallbackDartObjDartObjFn(BiFunction<BuildContext, Animation, Widget> jFn) {
   return DartObjCallbackDartObjDartObjFFI.allocate((b, a) -> {
     final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return b; } }, new Animation() { public int getId() { return a; } });
-    return jFnRet != null ? jFnRet.build().getId() : null;
+    return jFnRet != null ? jFnRet.build().getId() : 0;
   }, arena);
 }
 MemorySegment ptrGenerateAppTitleFn(Function<BuildContext, String> jFn) {
@@ -25398,7 +25398,7 @@ MemorySegment ptrGestureTapCallbackFn(Runnable jFn) {
 MemorySegment ptrInputCounterWidgetBuilderFn(QuadFunction<BuildContext, Integer, Boolean, Integer, Widget> jFn) {
   return InputCounterWidgetBuilderFFI.allocate((context, currentLength, isFocused, maxLength) -> {
     final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, currentLength, intToBool(isFocused), maxLength);
-    return jFnRet != null ? jFnRet.build().getId() : null;
+    return jFnRet != null ? jFnRet.build().getId() : 0;
   }, arena);
 }
 MemorySegment ptrGestureTapDownCallbackFn(Consumer<TapDownDetails> jFn) {
@@ -25593,7 +25593,7 @@ MemorySegment ptrPopupMenuCanceledFn(Runnable jFn) {
 MemorySegment ptrSelectionOverlayBuilderFn(TriFunction<BuildContext, Integer, Integer, Widget> jFn) {
   return SelectionOverlayBuilderFFI.allocate((context, columnCount, selectedIndex) -> {
     final var jFnRet = jFn.apply(new BuildContext() { public int getId() { return context; } }, columnCount, selectedIndex);
-    return jFnRet != null ? jFnRet.build().getId() : null;
+    return jFnRet != null ? jFnRet.build().getId() : 0;
   }, arena);
 }
 MemorySegment ptrCupertinoContextMenuBuilderFn(BiFunction<BuildContext, Animation, Widget> jFn) {
@@ -25681,7 +25681,7 @@ MemorySegment ptrAsyncCallbackFn(Supplier<Future<Void>> jFn) {
 MemorySegment ptrStepIconBuilderFn(BiFunction<Integer, StepState, Widget> jFn) {
   return StepIconBuilderFFI.allocate((stepIndex, stepState) -> {
     final var jFnRet = jFn.apply(stepIndex, StepState.values()[stepState]);
-    return jFnRet != null ? jFnRet.build().getId() : null;
+    return jFnRet != null ? jFnRet.build().getId() : 0;
   }, arena);
 }
 MemorySegment ptrToolbarBuilderFn(BiFunction<BuildContext, Widget, Widget> jFn) {
@@ -25793,7 +25793,7 @@ MemorySegment ptrGestureCancelCallbackFn(Runnable jFn) {
 <T extends Intent> MemorySegment ptrOnInvokeCallbackForTFn(Function<NativeObj, NativeObj> jFn) {
   return OnInvokeCallbackForTFFI.allocate((intent) -> {
     final var jFnRet = jFn.apply(NativeObj.byIdAndType(intent, dev.equo.ewt.EWT.widgetTypeOf(intent)));
-    return jFnRet != null ? jFnRet.build().getId() : null;
+    return jFnRet != null ? jFnRet.build().getId() : 0;
   }, arena);
 }
 MemorySegment ptrActionListenerCallbackFn(Consumer<Action> jFn) {

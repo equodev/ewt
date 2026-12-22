@@ -147,6 +147,15 @@ Future<void> main() async {
           types, paramElement('jFnRet', callback.returnType, ParameterKind.REQUIRED));
     }
 
+    test('returns id 0, which Dart reads as null, for an object type that is nullable', () {
+      // NullableIndexedWidgetBuilder: Widget? Function(BuildContext, int); null ends a
+      // SliverList.builder. `: null` unboxed into the upcall's int and ended the JVM.
+      final callback = cls('SliverList').getNamedConstructor('builder')!
+          .formalParameters.firstWhere((p) => p.name == 'itemBuilder').type as FunctionType;
+      expect(types.paramValue4FFM(types, paramElement('jFnRet', callback.returnType, ParameterKind.REQUIRED)),
+          'jFnRet != null ? jFnRet.build().getId() : 0');
+    });
+
     test('returns a null pointer for null when the type is String?', () {
       // FormFieldValidator<T>: String? Function(T?); null is the "valid" answer, and
       // arena.allocateFrom(null) throws inside the upcall, which ends the JVM.
