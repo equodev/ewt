@@ -6,16 +6,16 @@ Flutter 3.50.1
 
 | Library | Supported | Total | % |
 |---|---:|---:|---:|
-| Basic widgets | 206 | 297 | 69% |
-| Material | 167 | 189 | 88% |
-| Cupertino | 42 | 58 | 72% |
-| **Total** | **415** | **544** | **76%** |
+| Basic widgets | 213 | 297 | 71% |
+| Material | 172 | 189 | 91% |
+| Cupertino | 44 | 58 | 75% |
+| **Total** | **429** | **544** | **78%** |
 
 ## Basic widgets
 
 _package:flutter/widgets.dart — raw building blocks, no default styling_
 
-**206 of 297 supported**
+**213 of 297 supported**
 
 - [x] AbsorbPointer
 - [x] Align
@@ -26,6 +26,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] AnimatedCrossFade
 - [x] AnimatedDefaultTextStyle
 - [x] AnimatedFractionallySizedBox
+- [x] AnimatedList
 - [x] AnimatedOpacity
 - [x] AnimatedPadding
 - [x] AnimatedPhysicalModel
@@ -59,6 +60,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] CompositedTransformTarget
 - [x] ConstrainedBox
 - [x] Container
+- [x] CustomPaint
 - [x] CustomScrollView
 - [x] DecoratedBox
 - [x] DecoratedBoxTransition
@@ -151,13 +153,16 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] PositionedTransition
 - [x] PreferredSize
 - [x] PrimaryScrollController
+- [x] RawGestureDetector
 - [x] RawImage
 - [x] RawKeyboardListener
 - [x] RawMagnifier
 - [x] RawScrollbar
+- [x] RawTooltip
 - [x] RelativePositionedTransition
 - [x] ReorderableDelayedDragStartListener
 - [x] ReorderableDragStartListener
+- [x] ReorderableList
 - [x] RepaintBoundary
 - [x] RestorationScope
 - [x] RichText
@@ -180,6 +185,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] SizedBox
 - [x] SizedOverflowBox
 - [x] SlideTransition
+- [x] SliverAnimatedList
 - [x] SliverAnimatedOpacity
 - [x] SliverClipRRect
 - [x] SliverClipRect
@@ -199,6 +205,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] SliverOpacity
 - [x] SliverPadding
 - [x] SliverPrototypeExtentList
+- [x] SliverReorderableList
 - [x] SliverResizingHeader
 - [x] SliverSafeArea
 - [x] SliverSemantics
@@ -228,7 +235,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] AndroidView
 - [ ] AndroidViewSurface
 - [ ] AnimatedGrid
-- [ ] AnimatedList
 - [ ] AnimatedModalBarrier
 - [ ] AnnotatedRegion
 - [ ] AppKitView
@@ -237,7 +243,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] CallbackShortcuts
 - [ ] ConstraintsTransformBox
 - [ ] CustomMultiChildLayout
-- [ ] CustomPaint
 - [ ] CustomSingleChildLayout
 - [ ] DefaultTextEditingShortcuts
 - [ ] DefaultTextStyleTransition
@@ -267,14 +272,11 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] PlatformViewSurface
 - [ ] RadioGroup
 - [ ] RawAutocomplete
-- [ ] RawGestureDetector
 - [ ] RawMenuAnchor
 - [ ] RawMenuAnchorGroup
 - [ ] RawRadio
-- [ ] RawTooltip
 - [ ] RawView
 - [ ] RenderObjectToWidgetAdapter
-- [ ] ReorderableList
 - [ ] RepeatingAnimationBuilder
 - [ ] RootWidget
 - [ ] Router
@@ -288,13 +290,11 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] SharedAppData
 - [ ] Shortcuts
 - [ ] SliverAnimatedGrid
-- [ ] SliverAnimatedList
 - [ ] SliverCrossAxisExpanded
 - [ ] SliverLayoutBuilder
 - [ ] SliverOverlapAbsorber
 - [ ] SliverOverlapInjector
 - [ ] SliverPersistentHeader
-- [ ] SliverReorderableList
 - [ ] StreamBuilder
 - [ ] SystemContextMenu
 - [ ] Table
@@ -319,7 +319,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 
 _package:flutter/material.dart — Material Design components (Google)_
 
-**167 of 189 supported**
+**172 of 189 supported**
 
 - [x] AboutDialog
 - [x] AboutListTile
@@ -376,6 +376,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] DrawerHeader
 - [x] DrawerTheme
 - [x] DropdownButton
+- [x] DropdownButtonFormField
 - [x] DropdownButtonHideUnderline
 - [x] DropdownMenuItem
 - [x] DropdownMenuTheme
@@ -398,13 +399,16 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] IconButton
 - [x] IconButtonTheme
 - [x] Ink
+- [x] InkResponse
 - [x] InkWell
 - [x] InputChip
 - [x] InputDatePickerFormField
+- [x] InputDecorationTheme
 - [x] InputDecorator
 - [x] LicensePage
 - [x] LinearProgressIndicator
 - [x] ListTile
+- [x] ListTileTheme
 - [x] Magnifier
 - [x] Material
 - [x] MaterialApp
@@ -442,6 +446,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] RawMaterialButton
 - [x] RefreshIndicator
 - [x] RefreshProgressIndicator
+- [x] ReorderableListView
 - [x] Scaffold
 - [x] ScaffoldMessenger
 - [x] Scrollbar
@@ -492,18 +497,13 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] AnimatedIcon
 - [ ] Autocomplete
 - [ ] ButtonBarTheme
-- [ ] DropdownButtonFormField
 - [ ] DropdownMenu
 - [ ] DropdownMenuFormField
 - [ ] FlexibleSpaceBar
-- [ ] InkResponse
-- [ ] InputDecorationTheme
-- [ ] ListTileTheme
 - [ ] MenuAcceleratorLabel
 - [ ] NavigationIndicator
 - [ ] PaginatedDataTable
 - [ ] RangeSlider
-- [ ] ReorderableListView
 - [ ] ScrollbarTheme
 - [ ] SearchAnchor
 - [ ] SpellCheckSuggestionsToolbar
@@ -515,7 +515,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 
 _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 
-**42 of 58 supported**
+**44 of 58 supported**
 
 - [x] CupertinoActionSheet
 - [x] CupertinoActionSheetAction
@@ -538,7 +538,9 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoListTile
 - [x] CupertinoListTileChevron
 - [x] CupertinoMagnifier
+- [x] CupertinoMenuAnchor
 - [x] CupertinoMenuDivider
+- [x] CupertinoMenuItem
 - [x] CupertinoNavigationBar
 - [x] CupertinoNavigationBarBackButton
 - [x] CupertinoPageScaffold
@@ -562,8 +564,6 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [ ] CupertinoAdaptiveTextSelectionToolbar
 - [ ] CupertinoDatePicker
 - [ ] CupertinoFullscreenDialogTransition
-- [ ] CupertinoMenuAnchor
-- [ ] CupertinoMenuItem
 - [ ] CupertinoPageTransition
 - [ ] CupertinoPopupSurface
 - [ ] CupertinoScrollbar
