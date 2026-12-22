@@ -682,6 +682,39 @@ because the variants have no `BuildContext` sample; with `locale` and
 a variant scaffold that hands the widget a context (or the default constructor
 once the first two exist).
 
+### `HtmlElementView`
+
+Issue #123. The same holds for `Texture`, `AndroidView`, `AppKitView` and
+`UiKitView` (sections below).
+
+**Why:** a platform view shows content the host creates outside Flutter: a DOM
+element registered with `platformViewRegistry` (web), a native view registered
+by a platform plugin (Android, iOS, macOS), or an external texture registered
+with the engine's texture registry (`textureId`). Java has no way to register
+any of them, so the factory would compile and show nothing. Their params also
+need a `MessageCodec` (`creationParamsCodec`) and gesture recognizer factories
+(`gestureRecognizers`), which Java cannot build.
+
+**To enable:** an API on the native side of the embedder (and on the web host)
+that registers a platform view factory or an external texture from Java and
+returns its id; then the index lines.
+
+### `Texture`
+
+Issue #123: see `HtmlElementView`.
+
+### `AndroidView`
+
+Issue #123: see `HtmlElementView`.
+
+### `AppKitView`
+
+Issue #123: see `HtmlElementView`.
+
+### `UiKitView`
+
+Issue #123: see `HtmlElementView`.
+
 ---
 
 ## 5. When to regenerate
