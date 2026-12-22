@@ -549,7 +549,24 @@ public final class WidgetBuilderCatalog {
         w("sliverAnimatedList", () -> SliverAnimatedList((c, i, a) -> SizedBox().build()).build()),
         w("rawTooltip", () -> RawTooltip().tooltipBuilder((c, a) -> Text("tip").build())
             .child(SizedBox().build()).build()),
-        w("performanceOverlay_allEnabled", () -> PerformanceOverlay_allEnabled().build())
+        w("performanceOverlay_allEnabled", () -> PerformanceOverlay_allEnabled().build()),
+        w("textSelectionGestureDetector", () -> TextSelectionGestureDetector().child(SizedBox().build()).build()),
+        w("textFormField", () -> TextFormField().build()),
+        w("actionListener", () -> ActionListener(a -> {}, CallbackAction(i -> null).build(), SizedBox().build()).build()),
+        w("cupertinoAdaptiveTextSelectionToolbar", () -> CupertinoAdaptiveTextSelectionToolbar()
+            .children(List.of(Text("a").build())).anchors(TextSelectionToolbarAnchors(Offset(0.0, 0.0).build()).build()).build()),
+        w("cupertinoAdaptiveTextSelectionToolbar_editable", () -> CupertinoAdaptiveTextSelectionToolbar_editable(ClipboardStatus.pasteable)
+            .anchors(TextSelectionToolbarAnchors(Offset(0.0, 0.0).build()).build()).build()),
+        w("spellCheckSuggestionsToolbar", () -> SpellCheckSuggestionsToolbar(Offset(0.0, 0.0).build(),
+            List.of(ContextMenuButtonItem().label("fix").onPressed(() -> {}).build())).build()),
+        w("sliverAnimatedGrid", () -> SliverAnimatedGrid((c, i, a) -> SizedBox().build(),
+            SliverGridDelegateWithFixedCrossAxisCount(2).build()).build()),
+        w("animatedGrid", () -> AnimatedGrid((c, i, a) -> SizedBox().build(),
+            SliverGridDelegateWithFixedCrossAxisCount(2).build()).initialItemCount(2).build()),
+        w("buttonBarTheme", () -> ButtonBarTheme(ButtonBarThemeData().build(), SizedBox().build()).build()),
+        w("customSingleChildLayout", () -> CustomSingleChildLayout(
+            DesktopTextSelectionToolbarLayoutDelegate(Offset(0.0, 0.0).build()).build()).child(SizedBox().build()).build()),
+        w("focusTraversalOrder", () -> FocusTraversalOrder(NumericFocusOrder(1.0).build(), SizedBox().build()).build())
     );
   }
 
@@ -579,6 +596,14 @@ public final class WidgetBuilderCatalog {
         v("alignmentDirectional", () -> AlignmentDirectional(0.0, 0.0).build()),
         v("offset", () -> Offset(0.0, 0.0).build()),
         v("ewtValue", () -> EwtValue("hello").build()),
+        v("buttonBarThemeData", () -> ButtonBarThemeData().build()),
+        v("callbackAction", () -> CallbackAction(i -> null).build()),
+        v("contextMenuButtonItem", () -> ContextMenuButtonItem().label("copy").build()),
+        v("desktopTextSelectionToolbarLayoutDelegate",
+            () -> DesktopTextSelectionToolbarLayoutDelegate(Offset(0.0, 0.0).build()).build()),
+        v("numericFocusOrder", () -> NumericFocusOrder(1.0).build()),
+        v("sliverGridDelegateWithFixedCrossAxisCount", () -> SliverGridDelegateWithFixedCrossAxisCount(2).build()),
+        v("textSelectionToolbarAnchors", () -> TextSelectionToolbarAnchors(Offset(0.0, 0.0).build()).build()),
         v("edgeInsets_all", () -> EdgeInsets_all(8.0).build()),
         v("edgeInsets_symmetric", () -> EdgeInsets_symmetric().build()),
         v("edgeInsets_only", () -> EdgeInsets_only().build()),
