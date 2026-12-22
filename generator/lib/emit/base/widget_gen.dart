@@ -824,7 +824,10 @@ class WidgetGen implements AGen {
     for (InterfaceType? s = built; s != null; s = s.element.supertype) {
       if (s.element == declared.element) return declared;
     }
-    return built;
+    // Only a class that implements the declared one stands in for it: a const
+    // initialised with `null` (type Null) keeps its declared type.
+    final implementsDeclared = built.element.allSupertypes.any((s) => s.element == declared.element);
+    return implementsDeclared ? built : declared;
   }
 
   void writeConst(FieldElement fld, int constId) {
