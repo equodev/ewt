@@ -5123,11 +5123,7 @@ typedef struct {
 } TextSelectionGestureDetectorObjSt;
 typedef struct {
   int id;
-  char* forceErrorText;
-  int enabled;
-  int autovalidateMode;
-  char* restorationId;
-} TextFormFieldObjSt;
+} ActivateIntentObjSt;
 typedef struct {
   int id;
   DartObj action;

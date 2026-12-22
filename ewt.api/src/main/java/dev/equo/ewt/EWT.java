@@ -2831,8 +2831,8 @@ public class EWT {
     return TextSelectionGestureDetectorTextSelectionGestureDetectorBuilder.textSelectionGestureDetectorTextSelectionGestureDetector();
   }
 
-  public static TextFormFieldTextFormFieldBuilder TextFormField() {
-    return TextFormFieldTextFormFieldBuilder.textFormFieldTextFormField();
+  public static ActivateIntentActivateIntentBuilder ActivateIntent() {
+    return ActivateIntentActivateIntentBuilder.activateIntentActivateIntent();
   }
 
   public static <T extends Intent> CallbackActionCallbackActionBuilder<T> CallbackAction(Function<NativeObj, NativeObj> onInvoke) {

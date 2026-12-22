@@ -24889,66 +24889,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Widget(TextSelectionGestureDetectorObjSt.child(st)) {};
   }
 
-  public int textFormFieldTextFormField(Optional<NativeObj> groupId, Optional<String> initialValue, Optional<String> forceErrorText, Optional<InputDecoration> decoration, Optional<TextCapitalization> textCapitalization, Optional<TextInputAction> textInputAction, Optional<TextStyle> style, Optional<TextDirection> textDirection, Optional<TextAlign> textAlign, Optional<Boolean> autofocus, Optional<Boolean> readOnly, Optional<Boolean> showCursor, Optional<String> obscuringCharacter, Optional<Boolean> obscureText, Optional<Boolean> autocorrect, Optional<SmartDashesType> smartDashesType, Optional<SmartQuotesType> smartQuotesType, Optional<Boolean> enableSuggestions, Optional<MaxLengthEnforcement> maxLengthEnforcement, OptionalInt maxLines, OptionalInt minLines, Optional<Boolean> expands, OptionalInt maxLength, Optional<Consumer<String>> onChanged, Optional<Runnable> onTap, Optional<Boolean> onTapAlwaysCalled, Optional<Consumer<PointerDownEvent>> onTapOutside, Optional<Consumer<PointerUpEvent>> onTapUpOutside, Optional<Runnable> onEditingComplete, Optional<Consumer<String>> onFieldSubmitted, Optional<Consumer<String>> onSaved, Optional<Function<String, String>> validator, Optional<BiFunction<BuildContext, String, Widget>> errorBuilder, Optional<Boolean> enabled, Optional<Boolean> ignorePointers, OptionalDouble cursorWidth, OptionalDouble cursorHeight, Optional<Radius> cursorRadius, Optional<Color> cursorColor, Optional<Color> cursorErrorColor, Optional<Brightness> keyboardAppearance, Optional<EdgeInsets> scrollPadding, Optional<Boolean> enableInteractiveSelection, Optional<Boolean> selectAllOnFocus, Optional<QuadFunction<BuildContext, Integer, Boolean, Integer, Widget>> buildCounter, Optional<List<String>> autofillHints, Optional<AutovalidateMode> autovalidateMode, Optional<String> restorationId, Optional<Boolean> enableIMEPersonalizedLearning, Optional<Boolean> cursorOpacityAnimates, Optional<BoxHeightStyle> selectionHeightStyle, Optional<BoxWidthStyle> selectionWidthStyle, Optional<DragStartBehavior> dragStartBehavior, Optional<Clip> clipBehavior, Optional<Boolean> scribbleEnabled, Optional<Boolean> stylusHandwritingEnabled, Optional<Boolean> canRequestFocus) {
-    var st = WidgetFactories.textFormField(factories);
-    var fn = WidgetFactories.TextFormFieldSt.textFormField(st);
-    return retain(WidgetFactories.TextFormFieldSt.textFormField.invoke(fn, arena, ptrObj(groupId),
-      ptrStr(initialValue),
-      ptrStr(forceErrorText),
-      ptrObj(decoration),
-      ptrEnum(textCapitalization),
-      ptrEnum(textInputAction),
-      ptrObj(style),
-      ptrEnum(textDirection),
-      ptrEnum(textAlign),
-      ptrBool(autofocus),
-      ptrBool(readOnly),
-      ptrBool(showCursor),
-      ptrStr(obscuringCharacter),
-      ptrBool(obscureText),
-      ptrBool(autocorrect),
-      ptrEnum(smartDashesType),
-      ptrEnum(smartQuotesType),
-      ptrBool(enableSuggestions),
-      ptrEnum(maxLengthEnforcement),
-      ptr(maxLines),
-      ptr(minLines),
-      ptrBool(expands),
-      ptr(maxLength),
-      onChanged.isPresent() ? ptrHolder(ptrValueChangedForStringFn(onChanged.get())) : MemorySegment.NULL,
-      onTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onTap.get())) : MemorySegment.NULL,
-      ptrBool(onTapAlwaysCalled),
-      onTapOutside.isPresent() ? ptrHolder(ptrTapRegionCallbackFn(onTapOutside.get())) : MemorySegment.NULL,
-      onTapUpOutside.isPresent() ? ptrHolder(ptrTapRegionUpCallbackFn(onTapUpOutside.get())) : MemorySegment.NULL,
-      onEditingComplete.isPresent() ? ptrHolder(ptrVoidCallbackFn(onEditingComplete.get())) : MemorySegment.NULL,
-      onFieldSubmitted.isPresent() ? ptrHolder(ptrValueChangedForStringFn(onFieldSubmitted.get())) : MemorySegment.NULL,
-      onSaved.isPresent() ? ptrHolder(ptrFormFieldSetterForStringFn(onSaved.get())) : MemorySegment.NULL,
-      validator.isPresent() ? ptrHolder(ptrFormFieldValidatorForStringFn(validator.get())) : MemorySegment.NULL,
-      errorBuilder.isPresent() ? ptrHolder(ptrFormFieldErrorBuilderFn(errorBuilder.get())) : MemorySegment.NULL,
-      ptrBool(enabled),
-      ptrBool(ignorePointers),
-      ptr(cursorWidth),
-      ptr(cursorHeight),
-      ptrObj(cursorRadius),
-      ptrObj(cursorColor),
-      ptrObj(cursorErrorColor),
-      ptrEnum(keyboardAppearance),
-      ptrObj(scrollPadding),
-      ptrBool(enableInteractiveSelection),
-      ptrBool(selectAllOnFocus),
-      buildCounter.isPresent() ? ptrHolder(ptrInputCounterWidgetBuilderFn(buildCounter.get())) : MemorySegment.NULL,
-      ptrStrList(autofillHints),
-      ptrEnum(autovalidateMode),
-      ptrStr(restorationId),
-      ptrBool(enableIMEPersonalizedLearning),
-      ptrBool(cursorOpacityAnimates),
-      ptrEnum(selectionHeightStyle),
-      ptrEnum(selectionWidthStyle),
-      ptrEnum(dragStartBehavior),
-      ptrEnum(clipBehavior),
-      ptrBool(scribbleEnabled),
-      ptrBool(stylusHandwritingEnabled),
-      ptrBool(canRequestFocus)), TextFormFieldObjSt::id);
+  public int activateIntentActivateIntent() {
+    var st = WidgetFactories.activateIntent(factories);
+    var fn = WidgetFactories.ActivateIntentSt.activateIntent(st);
+    return retain(WidgetFactories.ActivateIntentSt.activateIntent.invoke(fn, arena), ActivateIntentObjSt::id);
   }
 
   public <T extends Intent> int callbackActionCallbackAction(Function<NativeObj, NativeObj> onInvoke) {

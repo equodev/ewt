@@ -3,7 +3,7 @@
 # Written by the generator (lib/report/default_parity.dart); do not edit.
 # A line that disappears is a fix. A line that appears is a regression: see
 # `H10` in the review evidence.
-# 67 params.
+# 65 params.
 ColorScheme.dark(background): default const Color(0xff121212), unset passes null
 ColorScheme.dark(onBackground): default Colors.white, unset passes null
 ColorScheme.highContrastDark(background): default const Color(0xff121212), unset passes null
@@ -66,8 +66,6 @@ TextField(autofillHints): default const <String>[], unset passes null
 TextField(decoration): default const InputDecoration(), unset passes null
 TextField(maxLines): default 1, unset passes null
 TextFieldTapRegion(groupId): default EditableText, unset passes null
-TextFormField(decoration): default const InputDecoration(), unset passes null
-TextFormField(maxLines): default 1, unset passes null
 Transform.rotate(alignment): default Alignment.center, unset passes null
 Transform.scale(alignment): default Alignment.center, unset passes null
 UserAccountsDrawerHeader(margin): default const EdgeInsets.only(bottom: 8.0), unset passes null

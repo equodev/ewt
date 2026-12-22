@@ -19316,77 +19316,17 @@ TextSelectionGestureDetectorObjSt _createTextSelectionGestureDetectorObjSt(TextS
   return stObj;
 }
 
-void _setupTextFormField(WidgetFactories f) {
-  f.textFormField.textFormField = ffi.Pointer.fromFunction(textFormFieldTextFormField);
+void _setupActivateIntent(WidgetFactories f) {
+  f.activateIntent.activateIntent = ffi.Pointer.fromFunction(activateIntentActivateIntent);
 }
-TextFormFieldObjSt textFormFieldTextFormField(ffi.Pointer<DartObj> groupId, ffi.Pointer<ffi.Char> initialValue, ffi.Pointer<ffi.Char> forceErrorText, ffi.Pointer<DartObj> decoration, ffi.Pointer<ffi.Int> textCapitalization, ffi.Pointer<ffi.Int> textInputAction, ffi.Pointer<DartObj> style, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> readOnly, ffi.Pointer<ffi.Int> showCursor, ffi.Pointer<ffi.Char> obscuringCharacter, ffi.Pointer<ffi.Int> obscureText, ffi.Pointer<ffi.Int> autocorrect, ffi.Pointer<ffi.Int> smartDashesType, ffi.Pointer<ffi.Int> smartQuotesType, ffi.Pointer<ffi.Int> enableSuggestions, ffi.Pointer<ffi.Int> maxLengthEnforcement, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Int> minLines, ffi.Pointer<ffi.Int> expands, ffi.Pointer<ffi.Int> maxLength, ffi.Pointer<ValueChangedForStringFFI> onChanged, ffi.Pointer<GestureTapCallbackFFI> onTap, ffi.Pointer<ffi.Int> onTapAlwaysCalled, ffi.Pointer<TapRegionCallbackFFI> onTapOutside, ffi.Pointer<TapRegionUpCallbackFFI> onTapUpOutside, ffi.Pointer<VoidCallbackFFI> onEditingComplete, ffi.Pointer<ValueChangedForStringFFI> onFieldSubmitted, ffi.Pointer<FormFieldSetterForStringFFI> onSaved, ffi.Pointer<FormFieldValidatorForStringFFI> validator, ffi.Pointer<FormFieldErrorBuilderFFI> errorBuilder, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<ffi.Int> ignorePointers, ffi.Pointer<ffi.Double> cursorWidth, ffi.Pointer<ffi.Double> cursorHeight, ffi.Pointer<DartObj> cursorRadius, ffi.Pointer<DartObj> cursorColor, ffi.Pointer<DartObj> cursorErrorColor, ffi.Pointer<ffi.Int> keyboardAppearance, ffi.Pointer<DartObj> scrollPadding, ffi.Pointer<ffi.Int> enableInteractiveSelection, ffi.Pointer<ffi.Int> selectAllOnFocus, ffi.Pointer<InputCounterWidgetBuilderFFI> buildCounter, ffi.Pointer<ffi.Pointer<ffi.Pointer<ffi.Char>>> autofillHints, ffi.Pointer<ffi.Int> autovalidateMode, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> enableIMEPersonalizedLearning, ffi.Pointer<ffi.Int> cursorOpacityAnimates, ffi.Pointer<ffi.Int> selectionHeightStyle, ffi.Pointer<ffi.Int> selectionWidthStyle, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> scribbleEnabled, ffi.Pointer<ffi.Int> stylusHandwritingEnabled, ffi.Pointer<ffi.Int> canRequestFocus) {
-  final w = TextFormField(groupId: groupId.objOr(EditableText),
-      initialValue: initialValue.strOrNul(),
-      forceErrorText: forceErrorText.strOrNul(),
-      decoration: decoration.objOrNul(),
-      textCapitalization: textCapitalization.enumOr(TextCapitalization.values, TextCapitalization.none),
-      textInputAction: textInputAction.enumOrNul(TextInputAction.values),
-      style: style.objOrNul(),
-      textDirection: textDirection.enumOrNul(TextDirection.values),
-      textAlign: textAlign.enumOr(TextAlign.values, TextAlign.start),
-      autofocus: autofocus.boolOr(false),
-      readOnly: readOnly.boolOr(false),
-      showCursor: showCursor.boolOrNul(),
-      obscuringCharacter: obscuringCharacter.strOr('•'),
-      obscureText: obscureText.boolOr(false),
-      autocorrect: autocorrect.boolOr(true),
-      smartDashesType: smartDashesType.enumOrNul(SmartDashesType.values),
-      smartQuotesType: smartQuotesType.enumOrNul(SmartQuotesType.values),
-      enableSuggestions: enableSuggestions.boolOr(true),
-      maxLengthEnforcement: maxLengthEnforcement.enumOrNul(MaxLengthEnforcement.values),
-      maxLines: maxLines.intOrNul(),
-      minLines: minLines.intOrNul(),
-      expands: expands.boolOr(false),
-      maxLength: maxLength.intOrNul(),
-      onChanged: onChanged.toValueChangedForStringFn(),
-      onTap: onTap.toGestureTapCallbackFn(),
-      onTapAlwaysCalled: onTapAlwaysCalled.boolOr(false),
-      onTapOutside: onTapOutside.toTapRegionCallbackFn(),
-      onTapUpOutside: onTapUpOutside.toTapRegionUpCallbackFn(),
-      onEditingComplete: onEditingComplete.toVoidCallbackFn(),
-      onFieldSubmitted: onFieldSubmitted.toValueChangedForStringFn(),
-      onSaved: onSaved.toFormFieldSetterForStringFn(),
-      validator: validator.toFormFieldValidatorForStringFn(),
-      errorBuilder: errorBuilder.toFormFieldErrorBuilderFn(),
-      enabled: enabled.boolOrNul(),
-      ignorePointers: ignorePointers.boolOrNul(),
-      cursorWidth: cursorWidth.doubleOr(2.0),
-      cursorHeight: cursorHeight.doubleOrNul(),
-      cursorRadius: cursorRadius.objOrNul(),
-      cursorColor: cursorColor.objOrNul(),
-      cursorErrorColor: cursorErrorColor.objOrNul(),
-      keyboardAppearance: keyboardAppearance.enumOrNul(Brightness.values),
-      scrollPadding: scrollPadding.objOr(const EdgeInsets.all(20.0)),
-      enableInteractiveSelection: enableInteractiveSelection.boolOrNul(),
-      selectAllOnFocus: selectAllOnFocus.boolOrNul(),
-      buildCounter: buildCounter.toInputCounterWidgetBuilderFn(),
-      autofillHints: autofillHints.listOrNul(),
-      autovalidateMode: autovalidateMode.enumOrNul(AutovalidateMode.values),
-      restorationId: restorationId.strOrNul(),
-      enableIMEPersonalizedLearning: enableIMEPersonalizedLearning.boolOr(true),
-      cursorOpacityAnimates: cursorOpacityAnimates.boolOrNul(),
-      selectionHeightStyle: selectionHeightStyle.enumOrNul(BoxHeightStyle.values),
-      selectionWidthStyle: selectionWidthStyle.enumOrNul(BoxWidthStyle.values),
-      dragStartBehavior: dragStartBehavior.enumOr(DragStartBehavior.values, DragStartBehavior.start),
-      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
-      scribbleEnabled: scribbleEnabled.boolOr(true),
-      stylusHandwritingEnabled: stylusHandwritingEnabled.boolOr(EditableText.defaultStylusHandwritingEnabled),
-      canRequestFocus: canRequestFocus.boolOr(true));
-  return _createTextFormFieldObjSt(w);
+ActivateIntentObjSt activateIntentActivateIntent() {
+  final w = ActivateIntent();
+  return _createActivateIntentObjSt(w);
 }
-TextFormFieldObjSt _createTextFormFieldObjSt(TextFormField? w) {
-  final TextFormFieldObjSt stObj = ffi.Struct.create();
+ActivateIntentObjSt _createActivateIntentObjSt(ActivateIntent? w) {
+  final ActivateIntentObjSt stObj = ffi.Struct.create();
   stObj.id = _addWidget(w);
   if (w == null) return stObj;
-  stObj.forceErrorText = (w.forceErrorText != null) ? w.forceErrorText!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
-  stObj.enabled = w.enabled.toInt();
-  stObj.autovalidateMode = w.autovalidateMode.index;
-  stObj.restorationId = (w.restorationId != null) ? w.restorationId!.toNativeUtf8().cast<ffi.Char>() : ffi.nullptr;
   return stObj;
 }
 
@@ -20262,8 +20202,7 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupSliverAnimatedList(f);
   _setupRawTooltip(f);
   _setupTextSelectionGestureDetector(f);
-  _setupTextFormField(f);
-  _setupIntent(f);
+  _setupActivateIntent(f);
   _setupCallbackAction(f);
   _setupActionListener(f);
   _setupTextSelectionToolbarAnchors(f);
@@ -20306,6 +20245,7 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupFuture(f);
   _setupFuture(f);
   _setupInputBorder(f);
+  _setupIntent(f);
   return fp;
 }
 extension on WidgetBuilderFFI {

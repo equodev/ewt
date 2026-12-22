@@ -14,7 +14,8 @@ import static dev.equo.gallery.GalleryKit.*;
  *
  *   ./gradlew :examples:run -PuseLocal=true -PmainClass=dev.equo.gallery.WidgetBatch05Gallery
  *
- * Not here: FocusTraversalOrder, whose order only OrderedTraversalPolicy reads,
+ * Not here: TextFormField, which waits for #119 (left unset, its decoration
+ * and maxLines would reach Flutter as null); FocusTraversalOrder, whose order only OrderedTraversalPolicy reads,
  * and FocusTraversalGroup does not take a policy from Java yet; ActionListener,
  * whose listener runs when an action calls notifyActionListeners, which
  * CallbackAction never does.
@@ -88,7 +89,6 @@ public class WidgetBatch05Gallery {
     String _cupertino = "Tea";
     String _drop = "Small";
     String _dropStatus = "Open it and pick a size";
-    String _form = "Type a name";
     String _taps = "Click it, then drag across it";
     int _tapCount = 0;
     int _dragUpdates = 0;
@@ -132,13 +132,6 @@ public class WidgetBatch05Gallery {
                     _dropStatus = "value: " + _drop;
                   }))
                   .items(List.of(sizeItem("Small"), sizeItem("Medium"), sizeItem("Large"))).build()),
-
-          card("TextFormField", _form,
-              SizedBox().width(250.0).child(TextFormField()
-                  .decoration(InputDecoration().labelText("Name").border(OutlineInputBorder()))
-                  .autovalidateMode(AutovalidateMode.onUserInteraction)
-                  .validator(v -> v == null || v.length() < 3 ? "At least 3 letters" : null)
-                  .onChanged(v -> setState(() -> _form = "onChanged: '" + v + "'")))),
 
           card("TextSelectionGestureDetector", _taps,
               TextSelectionGestureDetector()

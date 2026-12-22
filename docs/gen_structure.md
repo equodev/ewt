@@ -612,6 +612,19 @@ Issue #113.
 
 **To enable:** the `ValueNotifier` shape (controller-or-state), with its sample.
 
+### `TextFormField`
+
+Issue #119, fixed by MR !177.
+
+**Why:** `decoration` (default `const InputDecoration()`) and `maxLines`
+(default 1) are nullable with a non-null default. Left unset in Java, the
+emitted factory passes null, which Flutter takes as "no decoration" and "no
+line limit" (the default-parity check, H10). `TextField` has the same two
+params and the same gap on main.
+
+**To enable:** once !177 lands, put `m.TextFormField? textFormField;` back in
+the index.
+
 ### `WidgetsApp`
 
 Issue #127.

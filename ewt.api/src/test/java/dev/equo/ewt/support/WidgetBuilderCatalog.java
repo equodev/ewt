@@ -551,7 +551,6 @@ public final class WidgetBuilderCatalog {
             .child(SizedBox().build()).build()),
         w("performanceOverlay_allEnabled", () -> PerformanceOverlay_allEnabled().build()),
         w("textSelectionGestureDetector", () -> TextSelectionGestureDetector().child(SizedBox().build()).build()),
-        w("textFormField", () -> TextFormField().build()),
         w("actionListener", () -> ActionListener(a -> {}, CallbackAction(i -> null).build(), SizedBox().build()).build()),
         w("cupertinoAdaptiveTextSelectionToolbar", () -> CupertinoAdaptiveTextSelectionToolbar()
             .children(List.of(Text("a").build())).anchors(TextSelectionToolbarAnchors(Offset(0.0, 0.0).build()).build()).build()),
@@ -598,6 +597,17 @@ public final class WidgetBuilderCatalog {
         v("ewtValue", () -> EwtValue("hello").build()),
         v("buttonBarThemeData", () -> ButtonBarThemeData().build()),
         v("callbackAction", () -> CallbackAction(i -> null).build()),
+        v("activateIntent", () -> ActivateIntent().build()),
+        v("tapDragDownDetails", () -> TapDragDownDetails(Offset(1.0, 2.0).build(), Offset(1.0, 2.0).build())
+            .consecutiveTapCount(1).build()),
+        v("tapDragUpDetails", () -> TapDragUpDetails(Offset(1.0, 2.0).build(), Offset(1.0, 2.0).build(),
+            PointerDeviceKind.mouse, 1).build()),
+        v("tapDragStartDetails", () -> TapDragStartDetails(Offset(1.0, 2.0).build(), Offset(1.0, 2.0).build())
+            .consecutiveTapCount(1).build()),
+        v("tapDragUpdateDetails", () -> TapDragUpdateDetails(Offset(1.0, 2.0).build(), Offset(1.0, 2.0).build())
+            .offsetFromOrigin(Offset(0.0, 0.0).build()).localOffsetFromOrigin(Offset(0.0, 0.0).build())
+            .consecutiveTapCount(1).build()),
+        v("tapDragEndDetails", () -> TapDragEndDetails().consecutiveTapCount(1).build()),
         v("contextMenuButtonItem", () -> ContextMenuButtonItem().label("copy").build()),
         v("desktopTextSelectionToolbarLayoutDelegate",
             () -> DesktopTextSelectionToolbarLayoutDelegate(Offset(0.0, 0.0).build()).build()),

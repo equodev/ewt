@@ -14470,67 +14470,10 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int textFormFieldTextFormField(Optional<NativeObj> groupId, Optional<String> initialValue, Optional<String> forceErrorText, Optional<InputDecoration> decoration, Optional<TextCapitalization> textCapitalization, Optional<TextInputAction> textInputAction, Optional<TextStyle> style, Optional<TextDirection> textDirection, Optional<TextAlign> textAlign, Optional<Boolean> autofocus, Optional<Boolean> readOnly, Optional<Boolean> showCursor, Optional<String> obscuringCharacter, Optional<Boolean> obscureText, Optional<Boolean> autocorrect, Optional<SmartDashesType> smartDashesType, Optional<SmartQuotesType> smartQuotesType, Optional<Boolean> enableSuggestions, Optional<MaxLengthEnforcement> maxLengthEnforcement, OptionalInt maxLines, OptionalInt minLines, Optional<Boolean> expands, OptionalInt maxLength, Optional<Consumer<String>> onChanged, Optional<Runnable> onTap, Optional<Boolean> onTapAlwaysCalled, Optional<Consumer<PointerDownEvent>> onTapOutside, Optional<Consumer<PointerUpEvent>> onTapUpOutside, Optional<Runnable> onEditingComplete, Optional<Consumer<String>> onFieldSubmitted, Optional<Consumer<String>> onSaved, Optional<Function<String, String>> validator, Optional<BiFunction<BuildContext, String, Widget>> errorBuilder, Optional<Boolean> enabled, Optional<Boolean> ignorePointers, OptionalDouble cursorWidth, OptionalDouble cursorHeight, Optional<Radius> cursorRadius, Optional<Color> cursorColor, Optional<Color> cursorErrorColor, Optional<Brightness> keyboardAppearance, Optional<EdgeInsets> scrollPadding, Optional<Boolean> enableInteractiveSelection, Optional<Boolean> selectAllOnFocus, Optional<QuadFunction<BuildContext, Integer, Boolean, Integer, Widget>> buildCounter, Optional<List<String>> autofillHints, Optional<AutovalidateMode> autovalidateMode, Optional<String> restorationId, Optional<Boolean> enableIMEPersonalizedLearning, Optional<Boolean> cursorOpacityAnimates, Optional<BoxHeightStyle> selectionHeightStyle, Optional<BoxWidthStyle> selectionWidthStyle, Optional<DragStartBehavior> dragStartBehavior, Optional<Clip> clipBehavior, Optional<Boolean> scribbleEnabled, Optional<Boolean> stylusHandwritingEnabled, Optional<Boolean> canRequestFocus) {
+  public int activateIntentActivateIntent() {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    groupId.ifPresent(v -> p.put("groupId", node(v)));
-    initialValue.ifPresent(v -> p.put("initialValue", v));
-    forceErrorText.ifPresent(v -> p.put("forceErrorText", v));
-    decoration.ifPresent(v -> p.put("decoration", node(v)));
-    textCapitalization.ifPresent(v -> p.put("textCapitalization", v.ordinal()));
-    textInputAction.ifPresent(v -> p.put("textInputAction", v.ordinal()));
-    style.ifPresent(v -> p.put("style", node(v)));
-    textDirection.ifPresent(v -> p.put("textDirection", v.ordinal()));
-    textAlign.ifPresent(v -> p.put("textAlign", v.ordinal()));
-    autofocus.ifPresent(v -> p.put("autofocus", v));
-    readOnly.ifPresent(v -> p.put("readOnly", v));
-    showCursor.ifPresent(v -> p.put("showCursor", v));
-    obscuringCharacter.ifPresent(v -> p.put("obscuringCharacter", v));
-    obscureText.ifPresent(v -> p.put("obscureText", v));
-    autocorrect.ifPresent(v -> p.put("autocorrect", v));
-    smartDashesType.ifPresent(v -> p.put("smartDashesType", v.ordinal()));
-    smartQuotesType.ifPresent(v -> p.put("smartQuotesType", v.ordinal()));
-    enableSuggestions.ifPresent(v -> p.put("enableSuggestions", v));
-    maxLengthEnforcement.ifPresent(v -> p.put("maxLengthEnforcement", v.ordinal()));
-    if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); }
-    if (minLines.isPresent()) { p.put("minLines", minLines.getAsInt()); }
-    expands.ifPresent(v -> p.put("expands", v));
-    if (maxLength.isPresent()) { p.put("maxLength", maxLength.getAsInt()); }
-    if (onChanged.isPresent()) { int __cb_onChanged = nextCallbackId++; p.put("onChanged", __cb_onChanged); java.util.function.Consumer<String> __h_onChanged = onChanged.get(); callbacks.put(__cb_onChanged, (java.util.function.Consumer<Object>)(v -> __h_onChanged.accept((String) v))); }
-    if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
-    onTapAlwaysCalled.ifPresent(v -> p.put("onTapAlwaysCalled", v));
-    if (onTapOutside.isPresent()) { p.put("onTapOutside", nextCallbackId++); }
-    if (onTapUpOutside.isPresent()) { p.put("onTapUpOutside", nextCallbackId++); }
-    if (onEditingComplete.isPresent()) { int __cb_onEditingComplete = nextCallbackId++; p.put("onEditingComplete", __cb_onEditingComplete); callbacks.put(__cb_onEditingComplete, onEditingComplete.get()); }
-    if (onFieldSubmitted.isPresent()) { int __cb_onFieldSubmitted = nextCallbackId++; p.put("onFieldSubmitted", __cb_onFieldSubmitted); java.util.function.Consumer<String> __h_onFieldSubmitted = onFieldSubmitted.get(); callbacks.put(__cb_onFieldSubmitted, (java.util.function.Consumer<Object>)(v -> __h_onFieldSubmitted.accept((String) v))); }
-    if (onSaved.isPresent()) { int __cb_onSaved = nextCallbackId++; p.put("onSaved", __cb_onSaved); java.util.function.Consumer<String> __h_onSaved = onSaved.get(); callbacks.put(__cb_onSaved, (java.util.function.Consumer<Object>)(v -> __h_onSaved.accept((String) v))); }
-    if (validator.isPresent()) { p.put("validator", nextCallbackId++); }
-    if (errorBuilder.isPresent()) { p.put("errorBuilder", nextCallbackId++); }
-    enabled.ifPresent(v -> p.put("enabled", v));
-    ignorePointers.ifPresent(v -> p.put("ignorePointers", v));
-    if (cursorWidth.isPresent()) { p.put("cursorWidth", cursorWidth.getAsDouble()); }
-    if (cursorHeight.isPresent()) { p.put("cursorHeight", cursorHeight.getAsDouble()); }
-    cursorRadius.ifPresent(v -> p.put("cursorRadius", node(v)));
-    cursorColor.ifPresent(v -> p.put("cursorColor", node(v)));
-    cursorErrorColor.ifPresent(v -> p.put("cursorErrorColor", node(v)));
-    keyboardAppearance.ifPresent(v -> p.put("keyboardAppearance", v.ordinal()));
-    scrollPadding.ifPresent(v -> p.put("scrollPadding", node(v)));
-    enableInteractiveSelection.ifPresent(v -> p.put("enableInteractiveSelection", v));
-    selectAllOnFocus.ifPresent(v -> p.put("selectAllOnFocus", v));
-    if (buildCounter.isPresent()) { p.put("buildCounter", nextCallbackId++); }
-    autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList())));
-    autovalidateMode.ifPresent(v -> p.put("autovalidateMode", v.ordinal()));
-    restorationId.ifPresent(v -> p.put("restorationId", v));
-    enableIMEPersonalizedLearning.ifPresent(v -> p.put("enableIMEPersonalizedLearning", v));
-    cursorOpacityAnimates.ifPresent(v -> p.put("cursorOpacityAnimates", v));
-    selectionHeightStyle.ifPresent(v -> p.put("selectionHeightStyle", v.ordinal()));
-    selectionWidthStyle.ifPresent(v -> p.put("selectionWidthStyle", v.ordinal()));
-    dragStartBehavior.ifPresent(v -> p.put("dragStartBehavior", v.ordinal()));
-    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
-    scribbleEnabled.ifPresent(v -> p.put("scribbleEnabled", v));
-    stylusHandwritingEnabled.ifPresent(v -> p.put("stylusHandwritingEnabled", v));
-    canRequestFocus.ifPresent(v -> p.put("canRequestFocus", v));
-    record(id, "textFormFieldTextFormField", p);
+    record(id, "activateIntentActivateIntent", p);
     return id;
   }
 
