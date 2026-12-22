@@ -13,7 +13,9 @@ public final class CupertinoContextMenuVariants {
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
           Map.entry("cupertinoContextMenu_allSet", List.of(PropExpectation.equalTo("enableHapticFeedback", true))),
-          Map.entry("cupertinoContextMenu_boundary", List.of(PropExpectation.equalTo("enableHapticFeedback", false)))
+          Map.entry("cupertinoContextMenu_boundary", List.of(PropExpectation.equalTo("enableHapticFeedback", false))),
+          Map.entry("builder_allSet", List.of(PropExpectation.equalTo("enableHapticFeedback", true))),
+          Map.entry("builder_boundary", List.of(PropExpectation.equalTo("enableHapticFeedback", false)))
       );
 
   public static Widget cupertinoContextMenu_required() {
@@ -26,6 +28,18 @@ public final class CupertinoContextMenuVariants {
 
   public static Widget cupertinoContextMenu_boundary() {
     return CupertinoContextMenu.cupertinoContextMenu(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build()), SizedBox().width(1.0).height(1.0).build()).enableHapticFeedback(false).build();
+  }
+
+  public static Widget builder_required() {
+    return CupertinoContextMenu.builder(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build()), (_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).build();
+  }
+
+  public static Widget builder_allSet() {
+    return CupertinoContextMenu.builder(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build()), (_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).enableHapticFeedback(true).build();
+  }
+
+  public static Widget builder_boundary() {
+    return CupertinoContextMenu.builder(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build()), (_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).enableHapticFeedback(false).build();
   }
 
 }

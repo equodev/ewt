@@ -26,6 +26,10 @@ Future<void> main() async {
     expect(groupsOf('Tooltip'), contains('exactly one of message/richMessage'));
   });
 
+  test('`(a != null && b == null) || (a == null && b != null)` is exactly one', () {
+    expect(groupsOf('ReorderableList'), contains('exactly one of onReorderItem/onReorder'));
+  });
+
   test('`a != null || b != null || c != null` is at least one', () {
     expect(groupsOf('Tab'), contains('at least one of text/child/icon'));
   });

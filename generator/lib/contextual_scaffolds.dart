@@ -117,6 +117,8 @@ const Map<String, ScaffoldEntry> _scaffolds = {
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   // Ink highlights look up `Material.of` on hover.
   'TableRowInkWell': ScaffoldEntry(_materialScaffold),
+  'InkResponse':
+      ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   'InkWell':
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   'SimpleDialogOption':
@@ -224,6 +226,9 @@ const Map<String, ScaffoldEntry> _scaffolds = {
   'PinnedHeaderSliver': ScaffoldEntry(_sliverScaffold),
   'DecoratedSliver': ScaffoldEntry(_sliverScaffold),
   'SliverAppBar': ScaffoldEntry(_sliverScaffold),
+  // Its state reads `Scrollable.of(context)` in didChangeDependencies.
+  'SliverReorderableList': ScaffoldEntry(_sliverScaffold),
+  'SliverAnimatedList': ScaffoldEntry(_sliverScaffold),
   // Cupertino version of a scroll-sliver navbar has the same host requirement.
   'CupertinoSliverNavigationBar': ScaffoldEntry(_sliverScaffold),
 };

@@ -2715,6 +2715,64 @@ public class EWT {
     return CupertinoDesktopTextSelectionToolbarButtonTextBuilder.cupertinoDesktopTextSelectionToolbarButtonText();
   }
 
+  public static CupertinoMenuItemCupertinoMenuItemBuilder CupertinoMenuItem(WidgetI child) {
+    return CupertinoMenuItemCupertinoMenuItemBuilder.cupertinoMenuItemCupertinoMenuItem(child);
+  }
+
+  public static CustomPaintCustomPaintBuilder CustomPaint() {
+    return CustomPaintCustomPaintBuilder.customPaintCustomPaint();
+  }
+
+  public static InputDecorationThemeInputDecorationThemeBuilder InputDecorationTheme() {
+    return InputDecorationThemeInputDecorationThemeBuilder.inputDecorationThemeInputDecorationTheme();
+  }
+
+  public static ListTileThemeListTileThemeBuilder ListTileTheme() {
+    return ListTileThemeListTileThemeBuilder.listTileThemeListTileTheme();
+  }
+
+  public static RawGestureDetectorRawGestureDetectorBuilder RawGestureDetector() {
+    return RawGestureDetectorRawGestureDetectorBuilder.rawGestureDetectorRawGestureDetector();
+  }
+
+  public static CupertinoMenuAnchorCupertinoMenuAnchorBuilder CupertinoMenuAnchor() {
+    return CupertinoMenuAnchorCupertinoMenuAnchorBuilder.cupertinoMenuAnchorCupertinoMenuAnchor();
+  }
+
+  public static <T extends NativeObj> DropdownButtonFormFieldDropdownButtonFormFieldBuilder<T> DropdownButtonFormField() {
+    return DropdownButtonFormFieldDropdownButtonFormFieldBuilder.dropdownButtonFormFieldDropdownButtonFormField();
+  }
+
+  public static SliverReorderableListSliverReorderableListBuilder SliverReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount) {
+    return SliverReorderableListSliverReorderableListBuilder.sliverReorderableListSliverReorderableList(itemBuilder, itemCount);
+  }
+
+  public static ReorderableListReorderableListBuilder ReorderableList(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount) {
+    return ReorderableListReorderableListBuilder.reorderableListReorderableList(itemBuilder, itemCount);
+  }
+
+  public static ReorderableListViewReorderableListViewBuilder ReorderableListView(List<WidgetI> children) {
+    return ReorderableListViewReorderableListViewBuilder.reorderableListViewReorderableListView(children);
+  }
+  public static ReorderableListViewBuilderBuilder ReorderableListView_builder(BiFunction<BuildContext, Integer, Widget> itemBuilder, int itemCount) {
+    return ReorderableListViewBuilderBuilder.reorderableListViewBuilder(itemBuilder, itemCount);
+  }
+
+  public static AnimatedListAnimatedListBuilder AnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder) {
+    return AnimatedListAnimatedListBuilder.animatedListAnimatedList(itemBuilder);
+  }
+  public static AnimatedListSeparatedBuilder AnimatedList_separated(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, TriFunction<BuildContext, Integer, Animation, Widget> separatorBuilder, TriFunction<BuildContext, Integer, Animation, Widget> removedSeparatorBuilder) {
+    return AnimatedListSeparatedBuilder.animatedListSeparated(itemBuilder, separatorBuilder, removedSeparatorBuilder);
+  }
+
+  public static SliverAnimatedListSliverAnimatedListBuilder SliverAnimatedList(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder) {
+    return SliverAnimatedListSliverAnimatedListBuilder.sliverAnimatedListSliverAnimatedList(itemBuilder);
+  }
+
+  public static RawTooltipRawTooltipBuilder RawTooltip() {
+    return RawTooltipRawTooltipBuilder.rawTooltipRawTooltip();
+  }
+
   /** Creates an {@code Animation<Offset>} that interpolates from {@code begin} to {@code end}
    *  driven by {@code parent}. Web-only; see {@link OffsetAnimation}. */
   public static OffsetAnimation OffsetTween(OffsetI begin, OffsetI end, AnimationI parent) {

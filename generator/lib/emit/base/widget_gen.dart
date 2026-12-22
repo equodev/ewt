@@ -811,7 +811,27 @@ class WidgetGen implements AGen {
     return false;
   }
 
+  /// The type a const's Java helper returns: the declared one, unless the
+  /// initializer builds a class that only `implements` it. Java has no such
+  /// relation between the two emitted classes, so the helper returns what its
+  /// body builds: `static const Color _kDefaultTextColor =
+  /// CupertinoDynamicColor.withBrightness(...)` (CupertinoMenuItem) returns a
+  /// CupertinoDynamicColor, which is not a Color in Java.
+  DartType constJavaType(FieldElement fld) {
+    final declared = fld.type;
+    final built = fld.constantInitializer?.staticType;
+    if (declared is! InterfaceType || built is! InterfaceType) return declared;
+    for (InterfaceType? s = built; s != null; s = s.element.supertype) {
+      if (s.element == declared.element) return declared;
+    }
+    // Only a class that implements the declared one stands in for it: a const
+    // initialised with `null` (type Null) keeps its declared type.
+    final implementsDeclared = built.element.allSupertypes.any((s) => s.element == declared.element);
+    return implementsDeclared ? built : declared;
+  }
+
   void writeConst(FieldElement fld, int constId) {
+    final javaType = constJavaType(fld);
     String factory = _escape4D(fld.name!);
     var initializer = fld.constantInitializer;
     // Dart `int` is unbounded but Java `int` is 32-bit; large numeric consts
@@ -851,7 +871,7 @@ class WidgetGen implements AGen {
     if (initializer is InstanceCreationExpression && !isPrivateConst(fld)) {
       var body = dartExptrToJava(initializer as Expression);
       if (body.contains(_unresolvable)) return;
-      ctx.javaFile.writeln('  ${fld.isPublic ? 'public' : 'private'} static ${fld.type} $factory() {');
+      ctx.javaFile.writeln('  ${fld.isPublic ? 'public' : 'private'} static $javaType $factory() {');
       ctx.javaFile.writeln('    return $body;');
       ctx.javaFile.writeln('  }');
       return;
@@ -859,14 +879,14 @@ class WidgetGen implements AGen {
     if (initializer != null && initializer is! InstanceCreationExpression && initializer is! ListLiteral) {
       var body = dartExptrToJava(initializer);
       if (body.contains(_unresolvable)) return;
-      ctx.javaFile.writeln('  ${fld.isPublic ? 'public' : 'private'} static ${fld.type} $factory() {');
+      ctx.javaFile.writeln('  ${fld.isPublic ? 'public' : 'private'} static $javaType $factory() {');
       ctx.javaFile.writeln('    return $body;');
       ctx.javaFile.writeln('  }');
       return;
     }
 
     ctx.javaFile
-        .writeln('  ${fld.isPublic ? 'public' : 'private'} static ${fld.type} $factory() {');
+        .writeln('  ${fld.isPublic ? 'public' : 'private'} static $javaType $factory() {');
     if (initializer is InstanceCreationExpression) {
       // isPrivateConst must be true here (non-private was handled above)
       String factoryName = '$widgetField${fld.name!.firstUpper()}';

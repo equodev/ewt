@@ -62,7 +62,8 @@ Future<void> main(List<String> args) async {
       (cls) {
         final gen = generation.types.getGen(cls);
         return gen is WidgetGen ? gen.javaGetterNames() : const {};
-      });
+      },
+      generation.types.supportsQuietly);
   for (final dartClass in widgets.$1) {
     variantsEmitter.emitForWidget(dartClass);
   }

@@ -130,6 +130,22 @@ class Types {
     // }
   }
 
+  /// [supportedType] for a reader that asks after the generation run (the
+  /// variants emitter): the same answer, but nothing it visits is recorded,
+  /// so asking adds no `warn:` line and queues no type.
+  bool supportsQuietly(DartType t) {
+    final unsupported = unsupportedTypes;
+    final required = requiredTypes;
+    unsupportedTypes = {};
+    requiredTypes = {};
+    try {
+      return supportedType(t);
+    } finally {
+      unsupportedTypes = unsupported;
+      requiredTypes = required;
+    }
+  }
+
   bool supportedType(DartType t) {
     if (t.isDartCoreEnum || t is VoidType || isPrimitive(t)) {
       return true;
@@ -329,7 +345,11 @@ class Types {
       }
     } else {
       if (t.isDartCoreString) {
-        value = 'arena.allocateFrom($value)';
+        // A callback's String? return (FormFieldValidator answers "valid" with
+        // null): allocateFrom(null) throws inside the upcall, which ends the JVM.
+        value = t.nullabilitySuffix == NullabilitySuffix.question
+            ? '$value == null ? MemorySegment.NULL : arena.allocateFrom($value)'
+            : 'arena.allocateFrom($value)';
       }
       else if (t.isDartCoreList) {
         final arrayType = (t as InterfaceType).typeArguments[0];
