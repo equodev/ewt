@@ -6,18 +6,19 @@ Flutter 3.50.1
 
 | Library | Supported | Total | % |
 |---|---:|---:|---:|
-| Basic widgets | 213 | 297 | 71% |
-| Material | 172 | 189 | 91% |
-| Cupertino | 44 | 58 | 75% |
-| **Total** | **429** | **544** | **78%** |
+| Basic widgets | 220 | 297 | 74% |
+| Material | 174 | 189 | 92% |
+| Cupertino | 45 | 58 | 77% |
+| **Total** | **439** | **544** | **80%** |
 
 ## Basic widgets
 
 _package:flutter/widgets.dart — raw building blocks, no default styling_
 
-**213 of 297 supported**
+**220 of 297 supported**
 
 - [x] AbsorbPointer
+- [x] ActionListener
 - [x] Align
 - [x] AlignTransition
 - [x] AnimatedAlign
@@ -26,6 +27,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] AnimatedCrossFade
 - [x] AnimatedDefaultTextStyle
 - [x] AnimatedFractionallySizedBox
+- [x] AnimatedGrid
 - [x] AnimatedList
 - [x] AnimatedOpacity
 - [x] AnimatedPadding
@@ -62,6 +64,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] Container
 - [x] CustomPaint
 - [x] CustomScrollView
+- [x] CustomSingleChildLayout
 - [x] DecoratedBox
 - [x] DecoratedBoxTransition
 - [x] DecoratedSliver
@@ -92,6 +95,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] Focus
 - [x] FocusScope
 - [x] FocusTraversalGroup
+- [x] FocusTraversalOrder
 - [x] FocusableActionDetector
 - [x] Form
 - [x] FractionalTranslation
@@ -153,6 +157,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] PositionedTransition
 - [x] PreferredSize
 - [x] PrimaryScrollController
+- [x] RadioGroup
 - [x] RawGestureDetector
 - [x] RawImage
 - [x] RawKeyboardListener
@@ -185,6 +190,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] SizedBox
 - [x] SizedOverflowBox
 - [x] SlideTransition
+- [x] SliverAnimatedGrid
 - [x] SliverAnimatedList
 - [x] SliverAnimatedOpacity
 - [x] SliverClipRRect
@@ -223,6 +229,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] TapRegionSurface
 - [x] Text
 - [x] TextFieldTapRegion
+- [x] TextSelectionGestureDetector
 - [x] TickerMode
 - [x] Title
 - [x] Transform
@@ -230,11 +237,9 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [x] UnmanagedRestorationScope
 - [x] Visibility
 - [x] Wrap
-- [ ] ActionListener
 - [ ] Actions
 - [ ] AndroidView
 - [ ] AndroidViewSurface
-- [ ] AnimatedGrid
 - [ ] AnimatedModalBarrier
 - [ ] AnnotatedRegion
 - [ ] AppKitView
@@ -243,7 +248,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] CallbackShortcuts
 - [ ] ConstraintsTransformBox
 - [ ] CustomMultiChildLayout
-- [ ] CustomSingleChildLayout
 - [ ] DefaultTextEditingShortcuts
 - [ ] DefaultTextStyleTransition
 - [ ] Dismissible
@@ -252,7 +256,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] EditableText
 - [ ] Expansible
 - [ ] Flow
-- [ ] FocusTraversalOrder
 - [ ] FormField
 - [ ] FutureBuilder
 - [ ] HtmlElementView
@@ -270,7 +273,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] PlatformSelectableRegionContextMenu
 - [ ] PlatformViewLink
 - [ ] PlatformViewSurface
-- [ ] RadioGroup
 - [ ] RawAutocomplete
 - [ ] RawMenuAnchor
 - [ ] RawMenuAnchorGroup
@@ -289,7 +291,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] ShaderMask
 - [ ] SharedAppData
 - [ ] Shortcuts
-- [ ] SliverAnimatedGrid
 - [ ] SliverCrossAxisExpanded
 - [ ] SliverLayoutBuilder
 - [ ] SliverOverlapAbsorber
@@ -298,7 +299,6 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 - [ ] StreamBuilder
 - [ ] SystemContextMenu
 - [ ] Table
-- [ ] TextSelectionGestureDetector
 - [ ] Texture
 - [ ] TreeSliver
 - [ ] TweenAnimationBuilder
@@ -319,7 +319,7 @@ _package:flutter/widgets.dart — raw building blocks, no default styling_
 
 _package:flutter/material.dart — Material Design components (Google)_
 
-**172 of 189 supported**
+**174 of 189 supported**
 
 - [x] AboutDialog
 - [x] AboutListTile
@@ -339,6 +339,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] BottomNavigationBarTheme
 - [x] BottomSheet
 - [x] ButtonBar
+- [x] ButtonBarTheme
 - [x] ButtonTheme
 - [x] CalendarDatePicker
 - [x] Card
@@ -465,6 +466,7 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [x] SnackBar
 - [x] SnackBarAction
 - [x] SnackBarTheme
+- [x] SpellCheckSuggestionsToolbar
 - [x] Stepper
 - [x] SubmenuButton
 - [x] Switch
@@ -496,7 +498,6 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] AdaptiveTextSelectionToolbar
 - [ ] AnimatedIcon
 - [ ] Autocomplete
-- [ ] ButtonBarTheme
 - [ ] DropdownMenu
 - [ ] DropdownMenuFormField
 - [ ] FlexibleSpaceBar
@@ -506,7 +507,6 @@ _package:flutter/material.dart — Material Design components (Google)_
 - [ ] RangeSlider
 - [ ] ScrollbarTheme
 - [ ] SearchAnchor
-- [ ] SpellCheckSuggestionsToolbar
 - [ ] TextFormField
 - [ ] TextMagnifier
 - [ ] ToggleButtons
@@ -515,11 +515,12 @@ _package:flutter/material.dart — Material Design components (Google)_
 
 _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 
-**44 of 58 supported**
+**45 of 58 supported**
 
 - [x] CupertinoActionSheet
 - [x] CupertinoActionSheetAction
 - [x] CupertinoActivityIndicator
+- [x] CupertinoAdaptiveTextSelectionToolbar
 - [x] CupertinoAlertDialog
 - [x] CupertinoApp
 - [x] CupertinoButton
@@ -561,7 +562,6 @@ _package:flutter/cupertino.dart — iOS / macOS styled components (Apple)_
 - [x] CupertinoTextSelectionToolbarButton
 - [x] CupertinoTimerPicker
 - [x] CupertinoUserInterfaceLevel
-- [ ] CupertinoAdaptiveTextSelectionToolbar
 - [ ] CupertinoDatePicker
 - [ ] CupertinoFullscreenDialogTransition
 - [ ] CupertinoPageTransition
