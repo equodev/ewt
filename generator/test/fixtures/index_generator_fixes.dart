@@ -13,6 +13,7 @@ w.Color? color;
 w.Offset? offset;
 c.CupertinoDynamicColor? cupertinoDynamicColor;
 c.CupertinoMenuDivider? cupertinoMenuDivider;
+c.CupertinoMenuItem? cupertinoMenuItem;
 m.TextSelectionToolbar? textSelectionToolbar;
 m.Scaffold? scaffold;
 w.RadioGroup? radioGroup;

@@ -91,6 +91,24 @@ Future<void> main() async {
     });
   });
 
+  group('a const whose value only implements its declared type', () {
+    test('its helper returns the class it builds', () {
+      // static const Color _kDefaultTextColor = CupertinoDynamicColor.withBrightness(...);
+      // CupertinoDynamicColor implements Color in Dart; in Java it is no Color.
+      final java = generated('CupertinoMenuItem').genJavaClass();
+      expect(java, contains('static CupertinoDynamicColor _kDefaultTextColor() {'));
+      expect(java, isNot(contains('static Color _kDefaultTextColor() {')));
+    });
+
+    test('a const of its declared class keeps that type', () {
+      // static const CupertinoDynamicColor kDefaultColor = CupertinoDynamicColor.withBrightness(...);
+      expect(generated('CupertinoMenuDivider').genJavaClass(),
+          contains('public static CupertinoDynamicColor kDefaultColor() {'));
+      // static const int _kDefaultMaxLines = 2;
+      expect(generated('CupertinoMenuItem').genJavaClass(), contains('static int _kDefaultMaxLines() {'));
+    });
+  });
+
   group('enum constants (#116)', () {
     test('a trailing private constant is not offered to Java', () {
       final sensitivity = cls('SensitiveContent')
