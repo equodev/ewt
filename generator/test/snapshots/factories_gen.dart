@@ -1783,6 +1783,68 @@ int tapMoveDetailsDelta(DartDartObj self) {
   return _addWidget(w);
 }
 
+void _setupTapDragDownDetails(WidgetFactories f) {
+  f.tapDragDownDetails.tapDragDownDetails = ffi.Pointer.fromFunction(tapDragDownDetailsTapDragDownDetails, exception);
+}
+int tapDragDownDetailsTapDragDownDetails(DartDartObj globalPosition, DartDartObj localPosition, ffi.Pointer<ffi.Int> kind, int consecutiveTapCount) {
+  final w = TapDragDownDetails(globalPosition: _widgetsMap[globalPosition]! as Offset,
+      localPosition: _widgetsMap[localPosition]! as Offset,
+      kind: kind.enumOrNul(PointerDeviceKind.values),
+      consecutiveTapCount: consecutiveTapCount);
+  return _addWidget(w);
+}
+
+void _setupTapDragUpDetails(WidgetFactories f) {
+  f.tapDragUpDetails.tapDragUpDetails = ffi.Pointer.fromFunction(tapDragUpDetailsTapDragUpDetails, exception);
+}
+int tapDragUpDetailsTapDragUpDetails(DartDartObj globalPosition, DartDartObj localPosition, int kind, int consecutiveTapCount) {
+  final w = TapDragUpDetails(globalPosition: _widgetsMap[globalPosition]! as Offset,
+      localPosition: _widgetsMap[localPosition]! as Offset,
+      kind: PointerDeviceKind.values[kind],
+      consecutiveTapCount: consecutiveTapCount);
+  return _addWidget(w);
+}
+
+void _setupTapDragStartDetails(WidgetFactories f) {
+  f.tapDragStartDetails.tapDragStartDetails = ffi.Pointer.fromFunction(tapDragStartDetailsTapDragStartDetails, exception);
+}
+int tapDragStartDetailsTapDragStartDetails(DartDartObj globalPosition, DartDartObj localPosition, ffi.Pointer<DartObj> sourceTimeStamp, ffi.Pointer<ffi.Int> kind, int consecutiveTapCount) {
+  final w = TapDragStartDetails(globalPosition: _widgetsMap[globalPosition]! as Offset,
+      localPosition: _widgetsMap[localPosition]! as Offset,
+      sourceTimeStamp: sourceTimeStamp.objOrNul(),
+      kind: kind.enumOrNul(PointerDeviceKind.values),
+      consecutiveTapCount: consecutiveTapCount);
+  return _addWidget(w);
+}
+
+void _setupTapDragUpdateDetails(WidgetFactories f) {
+  f.tapDragUpdateDetails.tapDragUpdateDetails = ffi.Pointer.fromFunction(tapDragUpdateDetailsTapDragUpdateDetails, exception);
+}
+int tapDragUpdateDetailsTapDragUpdateDetails(DartDartObj globalPosition, DartDartObj localPosition, ffi.Pointer<DartObj> sourceTimeStamp, ffi.Pointer<DartObj> delta, ffi.Pointer<ffi.Double> primaryDelta, ffi.Pointer<ffi.Int> kind, DartDartObj offsetFromOrigin, DartDartObj localOffsetFromOrigin, int consecutiveTapCount) {
+  final w = TapDragUpdateDetails(globalPosition: _widgetsMap[globalPosition]! as Offset,
+      localPosition: _widgetsMap[localPosition]! as Offset,
+      sourceTimeStamp: sourceTimeStamp.objOrNul(),
+      delta: delta.objOr(Offset.zero),
+      primaryDelta: primaryDelta.doubleOrNul(),
+      kind: kind.enumOrNul(PointerDeviceKind.values),
+      offsetFromOrigin: _widgetsMap[offsetFromOrigin]! as Offset,
+      localOffsetFromOrigin: _widgetsMap[localOffsetFromOrigin]! as Offset,
+      consecutiveTapCount: consecutiveTapCount);
+  return _addWidget(w);
+}
+
+void _setupTapDragEndDetails(WidgetFactories f) {
+  f.tapDragEndDetails.tapDragEndDetails = ffi.Pointer.fromFunction(tapDragEndDetailsTapDragEndDetails, exception);
+}
+int tapDragEndDetailsTapDragEndDetails(ffi.Pointer<DartObj> globalPosition, ffi.Pointer<DartObj> localPosition, ffi.Pointer<DartObj> velocity, ffi.Pointer<ffi.Double> primaryVelocity, int consecutiveTapCount) {
+  final w = TapDragEndDetails(globalPosition: globalPosition.objOr(Offset.zero),
+      localPosition: localPosition.objOrNul(),
+      velocity: velocity.objOr(Velocity.zero),
+      primaryVelocity: primaryVelocity.doubleOrNul(),
+      consecutiveTapCount: consecutiveTapCount);
+  return _addWidget(w);
+}
+
 void _setupLongPressDownDetails(WidgetFactories f) {
   f.longPressDownDetails.longPressDownDetails = ffi.Pointer.fromFunction(longPressDownDetailsLongPressDownDetails, exception);
   f.longPressDownDetails.globalPosition = ffi.Pointer.fromFunction(longPressDownDetailsGlobalPosition, exception);
@@ -19219,19 +19281,26 @@ RawTooltipObjSt _createRawTooltipObjSt(RawTooltip? w) {
 void _setupTextSelectionGestureDetector(WidgetFactories f) {
   f.textSelectionGestureDetector.textSelectionGestureDetector = ffi.Pointer.fromFunction(textSelectionGestureDetectorTextSelectionGestureDetector);
 }
-TextSelectionGestureDetectorObjSt textSelectionGestureDetectorTextSelectionGestureDetector(ffi.Pointer<VoidCallbackFFI> onTapTrackStart, ffi.Pointer<VoidCallbackFFI> onTapTrackReset, ffi.Pointer<GestureForcePressStartCallbackFFI> onForcePressStart, ffi.Pointer<GestureForcePressEndCallbackFFI> onForcePressEnd, ffi.Pointer<GestureTapCallbackFFI> onSecondaryTap, ffi.Pointer<GestureTapDownCallbackFFI> onSecondaryTapDown, ffi.Pointer<GestureCancelCallbackFFI> onSingleTapCancel, ffi.Pointer<GestureTapCallbackFFI> onUserTap, ffi.Pointer<GestureLongPressStartCallbackFFI> onSingleLongTapStart, ffi.Pointer<GestureLongPressMoveUpdateCallbackFFI> onSingleLongTapMoveUpdate, ffi.Pointer<GestureLongPressEndCallbackFFI> onSingleLongTapEnd, ffi.Pointer<GestureLongPressCancelCallbackFFI> onSingleLongTapCancel, ffi.Pointer<ffi.Int> onUserTapAlwaysCalled, ffi.Pointer<ffi.Int> behavior, DartDartObj child) {
+TextSelectionGestureDetectorObjSt textSelectionGestureDetectorTextSelectionGestureDetector(ffi.Pointer<VoidCallbackFFI> onTapTrackStart, ffi.Pointer<VoidCallbackFFI> onTapTrackReset, ffi.Pointer<GestureTapDragDownCallbackFFI> onTapDown, ffi.Pointer<GestureForcePressStartCallbackFFI> onForcePressStart, ffi.Pointer<GestureForcePressEndCallbackFFI> onForcePressEnd, ffi.Pointer<GestureTapCallbackFFI> onSecondaryTap, ffi.Pointer<GestureTapDownCallbackFFI> onSecondaryTapDown, ffi.Pointer<GestureTapDragUpCallbackFFI> onSingleTapUp, ffi.Pointer<GestureCancelCallbackFFI> onSingleTapCancel, ffi.Pointer<GestureTapCallbackFFI> onUserTap, ffi.Pointer<GestureLongPressStartCallbackFFI> onSingleLongTapStart, ffi.Pointer<GestureLongPressMoveUpdateCallbackFFI> onSingleLongTapMoveUpdate, ffi.Pointer<GestureLongPressEndCallbackFFI> onSingleLongTapEnd, ffi.Pointer<GestureLongPressCancelCallbackFFI> onSingleLongTapCancel, ffi.Pointer<GestureTapDragDownCallbackFFI> onDoubleTapDown, ffi.Pointer<GestureTapDragDownCallbackFFI> onTripleTapDown, ffi.Pointer<GestureTapDragStartCallbackFFI> onDragSelectionStart, ffi.Pointer<GestureTapDragUpdateCallbackFFI> onDragSelectionUpdate, ffi.Pointer<GestureTapDragEndCallbackFFI> onDragSelectionEnd, ffi.Pointer<ffi.Int> onUserTapAlwaysCalled, ffi.Pointer<ffi.Int> behavior, DartDartObj child) {
   final w = TextSelectionGestureDetector(onTapTrackStart: onTapTrackStart.toVoidCallbackFn(),
       onTapTrackReset: onTapTrackReset.toVoidCallbackFn(),
+      onTapDown: onTapDown.toGestureTapDragDownCallbackFn(),
       onForcePressStart: onForcePressStart.toGestureForcePressStartCallbackFn(),
       onForcePressEnd: onForcePressEnd.toGestureForcePressEndCallbackFn(),
       onSecondaryTap: onSecondaryTap.toGestureTapCallbackFn(),
       onSecondaryTapDown: onSecondaryTapDown.toGestureTapDownCallbackFn(),
+      onSingleTapUp: onSingleTapUp.toGestureTapDragUpCallbackFn(),
       onSingleTapCancel: onSingleTapCancel.toGestureCancelCallbackFn(),
       onUserTap: onUserTap.toGestureTapCallbackFn(),
       onSingleLongTapStart: onSingleLongTapStart.toGestureLongPressStartCallbackFn(),
       onSingleLongTapMoveUpdate: onSingleLongTapMoveUpdate.toGestureLongPressMoveUpdateCallbackFn(),
       onSingleLongTapEnd: onSingleLongTapEnd.toGestureLongPressEndCallbackFn(),
       onSingleLongTapCancel: onSingleLongTapCancel.toGestureLongPressCancelCallbackFn(),
+      onDoubleTapDown: onDoubleTapDown.toGestureTapDragDownCallbackFn(),
+      onTripleTapDown: onTripleTapDown.toGestureTapDragDownCallbackFn(),
+      onDragSelectionStart: onDragSelectionStart.toGestureTapDragStartCallbackFn(),
+      onDragSelectionUpdate: onDragSelectionUpdate.toGestureTapDragUpdateCallbackFn(),
+      onDragSelectionEnd: onDragSelectionEnd.toGestureTapDragEndCallbackFn(),
       onUserTapAlwaysCalled: onUserTapAlwaysCalled.boolOr(false),
       behavior: behavior.enumOrNul(HitTestBehavior.values),
       child: _widgetsMap[child]! as Widget);
@@ -19674,6 +19743,11 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupTapDownDetails(f);
   _setupTapUpDetails(f);
   _setupTapMoveDetails(f);
+  _setupTapDragDownDetails(f);
+  _setupTapDragUpDetails(f);
+  _setupTapDragStartDetails(f);
+  _setupTapDragUpdateDetails(f);
+  _setupTapDragEndDetails(f);
   _setupLongPressDownDetails(f);
   _setupLongPressStartDetails(f);
   _setupLongPressMoveUpdateDetails(f);
@@ -21680,6 +21754,30 @@ extension on ffi.Pointer<TooltipComponentBuilderFFI> {
   TooltipComponentBuilder? toTooltipComponentBuilderFn() => (this != ffi.nullptr) ? this.value.toTooltipComponentBuilderFn() : null;
 }
 
+extension on GestureTapDragDownCallbackFFI {
+  GestureTapDragDownCallback toGestureTapDragDownCallbackFn() {
+    return (TapDragDownDetails details) {
+      DartGestureTapDragDownCallbackFFIFunction dFn = asFunction();
+      dFn(_addWidget(details));
+    };
+  }
+}
+extension on ffi.Pointer<GestureTapDragDownCallbackFFI> {
+  GestureTapDragDownCallback? toGestureTapDragDownCallbackFn() => (this != ffi.nullptr) ? this.value.toGestureTapDragDownCallbackFn() : null;
+}
+
+extension on GestureTapDragUpCallbackFFI {
+  GestureTapDragUpCallback toGestureTapDragUpCallbackFn() {
+    return (TapDragUpDetails details) {
+      DartGestureTapDragUpCallbackFFIFunction dFn = asFunction();
+      dFn(_addWidget(details));
+    };
+  }
+}
+extension on ffi.Pointer<GestureTapDragUpCallbackFFI> {
+  GestureTapDragUpCallback? toGestureTapDragUpCallbackFn() => (this != ffi.nullptr) ? this.value.toGestureTapDragUpCallbackFn() : null;
+}
+
 extension on GestureCancelCallbackFFI {
   GestureCancelCallback toGestureCancelCallbackFn() {
     return () {
@@ -21690,6 +21788,42 @@ extension on GestureCancelCallbackFFI {
 }
 extension on ffi.Pointer<GestureCancelCallbackFFI> {
   GestureCancelCallback? toGestureCancelCallbackFn() => (this != ffi.nullptr) ? this.value.toGestureCancelCallbackFn() : null;
+}
+
+extension on GestureTapDragStartCallbackFFI {
+  GestureTapDragStartCallback toGestureTapDragStartCallbackFn() {
+    return (TapDragStartDetails details) {
+      DartGestureTapDragStartCallbackFFIFunction dFn = asFunction();
+      dFn(_addWidget(details));
+    };
+  }
+}
+extension on ffi.Pointer<GestureTapDragStartCallbackFFI> {
+  GestureTapDragStartCallback? toGestureTapDragStartCallbackFn() => (this != ffi.nullptr) ? this.value.toGestureTapDragStartCallbackFn() : null;
+}
+
+extension on GestureTapDragUpdateCallbackFFI {
+  GestureTapDragUpdateCallback toGestureTapDragUpdateCallbackFn() {
+    return (TapDragUpdateDetails details) {
+      DartGestureTapDragUpdateCallbackFFIFunction dFn = asFunction();
+      dFn(_addWidget(details));
+    };
+  }
+}
+extension on ffi.Pointer<GestureTapDragUpdateCallbackFFI> {
+  GestureTapDragUpdateCallback? toGestureTapDragUpdateCallbackFn() => (this != ffi.nullptr) ? this.value.toGestureTapDragUpdateCallbackFn() : null;
+}
+
+extension on GestureTapDragEndCallbackFFI {
+  GestureTapDragEndCallback toGestureTapDragEndCallbackFn() {
+    return (TapDragEndDetails endDetails) {
+      DartGestureTapDragEndCallbackFFIFunction dFn = asFunction();
+      dFn(_addWidget(endDetails));
+    };
+  }
+}
+extension on ffi.Pointer<GestureTapDragEndCallbackFFI> {
+  GestureTapDragEndCallback? toGestureTapDragEndCallbackFn() => (this != ffi.nullptr) ? this.value.toGestureTapDragEndCallbackFn() : null;
 }
 
 extension on OnInvokeCallbackForTFFI {

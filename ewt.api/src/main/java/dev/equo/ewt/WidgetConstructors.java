@@ -1052,6 +1052,26 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("tapMoveDetailsDelta has no default (FFM/comm impl required)");
   }
 
+  default int tapDragDownDetailsTapDragDownDetails(Offset globalPosition, Offset localPosition, Optional<PointerDeviceKind> kind, int consecutiveTapCount) {
+    throw new UnsupportedOperationException("tapDragDownDetailsTapDragDownDetails has no default (FFM/comm impl required)");
+  }
+
+  default int tapDragUpDetailsTapDragUpDetails(Offset globalPosition, Offset localPosition, PointerDeviceKind kind, int consecutiveTapCount) {
+    throw new UnsupportedOperationException("tapDragUpDetailsTapDragUpDetails has no default (FFM/comm impl required)");
+  }
+
+  default int tapDragStartDetailsTapDragStartDetails(Offset globalPosition, Offset localPosition, Optional<Duration> sourceTimeStamp, Optional<PointerDeviceKind> kind, int consecutiveTapCount) {
+    throw new UnsupportedOperationException("tapDragStartDetailsTapDragStartDetails has no default (FFM/comm impl required)");
+  }
+
+  default int tapDragUpdateDetailsTapDragUpdateDetails(Offset globalPosition, Offset localPosition, Optional<Duration> sourceTimeStamp, Optional<Offset> delta, OptionalDouble primaryDelta, Optional<PointerDeviceKind> kind, Offset offsetFromOrigin, Offset localOffsetFromOrigin, int consecutiveTapCount) {
+    throw new UnsupportedOperationException("tapDragUpdateDetailsTapDragUpdateDetails has no default (FFM/comm impl required)");
+  }
+
+  default int tapDragEndDetailsTapDragEndDetails(Optional<Offset> globalPosition, Optional<Offset> localPosition, Optional<Velocity> velocity, OptionalDouble primaryVelocity, int consecutiveTapCount) {
+    throw new UnsupportedOperationException("tapDragEndDetailsTapDragEndDetails has no default (FFM/comm impl required)");
+  }
+
   default int longPressDownDetailsLongPressDownDetails(Optional<Offset> globalPosition, Optional<Offset> localPosition, Optional<PointerDeviceKind> kind) {
     throw new UnsupportedOperationException("longPressDownDetailsLongPressDownDetails has no default (FFM/comm impl required)");
   }
@@ -13609,7 +13629,7 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("RawTooltip_readBack_child read-back requires FFM/java22");
   }
 
-  default int textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, Widget child) {
+  default int textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<TapDragDownDetails>> onTapDown, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Consumer<TapDragUpDetails>> onSingleTapUp, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Consumer<TapDragDownDetails>> onDoubleTapDown, Optional<Consumer<TapDragDownDetails>> onTripleTapDown, Optional<Consumer<TapDragStartDetails>> onDragSelectionStart, Optional<Consumer<TapDragUpdateDetails>> onDragSelectionUpdate, Optional<Consumer<TapDragEndDetails>> onDragSelectionEnd, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, Widget child) {
     throw new UnsupportedOperationException("textSelectionGestureDetectorTextSelectionGestureDetector has no default (FFM/comm impl required)");
   }
   default boolean TextSelectionGestureDetector_readBack_onUserTapAlwaysCalled(Object st) {

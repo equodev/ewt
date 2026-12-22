@@ -1991,6 +1991,58 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return WidgetFactories.TapMoveDetailsSt.delta.invoke(fn, self.build().getId());
   }
 
+  public int tapDragDownDetailsTapDragDownDetails(Offset globalPosition, Offset localPosition, Optional<PointerDeviceKind> kind, int consecutiveTapCount) {
+    var st = WidgetFactories.tapDragDownDetails(factories);
+    var fn = WidgetFactories.TapDragDownDetailsSt.tapDragDownDetails(st);
+    return WidgetFactories.TapDragDownDetailsSt.tapDragDownDetails.invoke(fn, globalPosition.build().getId(),
+      localPosition.build().getId(),
+      ptrEnum(kind),
+      consecutiveTapCount);
+  }
+
+  public int tapDragUpDetailsTapDragUpDetails(Offset globalPosition, Offset localPosition, PointerDeviceKind kind, int consecutiveTapCount) {
+    var st = WidgetFactories.tapDragUpDetails(factories);
+    var fn = WidgetFactories.TapDragUpDetailsSt.tapDragUpDetails(st);
+    return WidgetFactories.TapDragUpDetailsSt.tapDragUpDetails.invoke(fn, globalPosition.build().getId(),
+      localPosition.build().getId(),
+      kind.ordinal(),
+      consecutiveTapCount);
+  }
+
+  public int tapDragStartDetailsTapDragStartDetails(Offset globalPosition, Offset localPosition, Optional<Duration> sourceTimeStamp, Optional<PointerDeviceKind> kind, int consecutiveTapCount) {
+    var st = WidgetFactories.tapDragStartDetails(factories);
+    var fn = WidgetFactories.TapDragStartDetailsSt.tapDragStartDetails(st);
+    return WidgetFactories.TapDragStartDetailsSt.tapDragStartDetails.invoke(fn, globalPosition.build().getId(),
+      localPosition.build().getId(),
+      ptrObj(sourceTimeStamp),
+      ptrEnum(kind),
+      consecutiveTapCount);
+  }
+
+  public int tapDragUpdateDetailsTapDragUpdateDetails(Offset globalPosition, Offset localPosition, Optional<Duration> sourceTimeStamp, Optional<Offset> delta, OptionalDouble primaryDelta, Optional<PointerDeviceKind> kind, Offset offsetFromOrigin, Offset localOffsetFromOrigin, int consecutiveTapCount) {
+    var st = WidgetFactories.tapDragUpdateDetails(factories);
+    var fn = WidgetFactories.TapDragUpdateDetailsSt.tapDragUpdateDetails(st);
+    return WidgetFactories.TapDragUpdateDetailsSt.tapDragUpdateDetails.invoke(fn, globalPosition.build().getId(),
+      localPosition.build().getId(),
+      ptrObj(sourceTimeStamp),
+      ptrObj(delta),
+      ptr(primaryDelta),
+      ptrEnum(kind),
+      offsetFromOrigin.build().getId(),
+      localOffsetFromOrigin.build().getId(),
+      consecutiveTapCount);
+  }
+
+  public int tapDragEndDetailsTapDragEndDetails(Optional<Offset> globalPosition, Optional<Offset> localPosition, Optional<Velocity> velocity, OptionalDouble primaryVelocity, int consecutiveTapCount) {
+    var st = WidgetFactories.tapDragEndDetails(factories);
+    var fn = WidgetFactories.TapDragEndDetailsSt.tapDragEndDetails(st);
+    return WidgetFactories.TapDragEndDetailsSt.tapDragEndDetails.invoke(fn, ptrObj(globalPosition),
+      ptrObj(localPosition),
+      ptrObj(velocity),
+      ptr(primaryVelocity),
+      consecutiveTapCount);
+  }
+
   public int longPressDownDetailsLongPressDownDetails(Optional<Offset> globalPosition, Optional<Offset> localPosition, Optional<PointerDeviceKind> kind) {
     var st = WidgetFactories.longPressDownDetails(factories);
     var fn = WidgetFactories.LongPressDownDetailsSt.longPressDownDetails(st);
@@ -24798,21 +24850,28 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return new Widget(RawTooltipObjSt.child(st)) {};
   }
 
-  public int textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, Widget child) {
+  public int textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<TapDragDownDetails>> onTapDown, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Consumer<TapDragUpDetails>> onSingleTapUp, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Consumer<TapDragDownDetails>> onDoubleTapDown, Optional<Consumer<TapDragDownDetails>> onTripleTapDown, Optional<Consumer<TapDragStartDetails>> onDragSelectionStart, Optional<Consumer<TapDragUpdateDetails>> onDragSelectionUpdate, Optional<Consumer<TapDragEndDetails>> onDragSelectionEnd, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, Widget child) {
     var st = WidgetFactories.textSelectionGestureDetector(factories);
     var fn = WidgetFactories.TextSelectionGestureDetectorSt.textSelectionGestureDetector(st);
     return retain(WidgetFactories.TextSelectionGestureDetectorSt.textSelectionGestureDetector.invoke(fn, arena, onTapTrackStart.isPresent() ? ptrHolder(ptrVoidCallbackFn(onTapTrackStart.get())) : MemorySegment.NULL,
       onTapTrackReset.isPresent() ? ptrHolder(ptrVoidCallbackFn(onTapTrackReset.get())) : MemorySegment.NULL,
+      onTapDown.isPresent() ? ptrHolder(ptrGestureTapDragDownCallbackFn(onTapDown.get())) : MemorySegment.NULL,
       onForcePressStart.isPresent() ? ptrHolder(ptrGestureForcePressStartCallbackFn(onForcePressStart.get())) : MemorySegment.NULL,
       onForcePressEnd.isPresent() ? ptrHolder(ptrGestureForcePressEndCallbackFn(onForcePressEnd.get())) : MemorySegment.NULL,
       onSecondaryTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onSecondaryTap.get())) : MemorySegment.NULL,
       onSecondaryTapDown.isPresent() ? ptrHolder(ptrGestureTapDownCallbackFn(onSecondaryTapDown.get())) : MemorySegment.NULL,
+      onSingleTapUp.isPresent() ? ptrHolder(ptrGestureTapDragUpCallbackFn(onSingleTapUp.get())) : MemorySegment.NULL,
       onSingleTapCancel.isPresent() ? ptrHolder(ptrGestureCancelCallbackFn(onSingleTapCancel.get())) : MemorySegment.NULL,
       onUserTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onUserTap.get())) : MemorySegment.NULL,
       onSingleLongTapStart.isPresent() ? ptrHolder(ptrGestureLongPressStartCallbackFn(onSingleLongTapStart.get())) : MemorySegment.NULL,
       onSingleLongTapMoveUpdate.isPresent() ? ptrHolder(ptrGestureLongPressMoveUpdateCallbackFn(onSingleLongTapMoveUpdate.get())) : MemorySegment.NULL,
       onSingleLongTapEnd.isPresent() ? ptrHolder(ptrGestureLongPressEndCallbackFn(onSingleLongTapEnd.get())) : MemorySegment.NULL,
       onSingleLongTapCancel.isPresent() ? ptrHolder(ptrGestureLongPressCancelCallbackFn(onSingleLongTapCancel.get())) : MemorySegment.NULL,
+      onDoubleTapDown.isPresent() ? ptrHolder(ptrGestureTapDragDownCallbackFn(onDoubleTapDown.get())) : MemorySegment.NULL,
+      onTripleTapDown.isPresent() ? ptrHolder(ptrGestureTapDragDownCallbackFn(onTripleTapDown.get())) : MemorySegment.NULL,
+      onDragSelectionStart.isPresent() ? ptrHolder(ptrGestureTapDragStartCallbackFn(onDragSelectionStart.get())) : MemorySegment.NULL,
+      onDragSelectionUpdate.isPresent() ? ptrHolder(ptrGestureTapDragUpdateCallbackFn(onDragSelectionUpdate.get())) : MemorySegment.NULL,
+      onDragSelectionEnd.isPresent() ? ptrHolder(ptrGestureTapDragEndCallbackFn(onDragSelectionEnd.get())) : MemorySegment.NULL,
       ptrBool(onUserTapAlwaysCalled),
       ptrEnum(behavior),
       child.build().getId()), TextSelectionGestureDetectorObjSt::id);
@@ -25785,9 +25844,34 @@ MemorySegment ptrTooltipComponentBuilderFn(BiFunction<BuildContext, Animation, W
     return jFnRet.build().getId();
   }, arena);
 }
+MemorySegment ptrGestureTapDragDownCallbackFn(Consumer<TapDragDownDetails> jFn) {
+  return GestureTapDragDownCallbackFFI.allocate((details) -> {
+    jFn.accept(new TapDragDownDetails(details));
+  }, arena);
+}
+MemorySegment ptrGestureTapDragUpCallbackFn(Consumer<TapDragUpDetails> jFn) {
+  return GestureTapDragUpCallbackFFI.allocate((details) -> {
+    jFn.accept(new TapDragUpDetails(details));
+  }, arena);
+}
 MemorySegment ptrGestureCancelCallbackFn(Runnable jFn) {
   return GestureCancelCallbackFFI.allocate(() -> {
     jFn.run();
+  }, arena);
+}
+MemorySegment ptrGestureTapDragStartCallbackFn(Consumer<TapDragStartDetails> jFn) {
+  return GestureTapDragStartCallbackFFI.allocate((details) -> {
+    jFn.accept(new TapDragStartDetails(details));
+  }, arena);
+}
+MemorySegment ptrGestureTapDragUpdateCallbackFn(Consumer<TapDragUpdateDetails> jFn) {
+  return GestureTapDragUpdateCallbackFFI.allocate((details) -> {
+    jFn.accept(new TapDragUpdateDetails(details));
+  }, arena);
+}
+MemorySegment ptrGestureTapDragEndCallbackFn(Consumer<TapDragEndDetails> jFn) {
+  return GestureTapDragEndCallbackFFI.allocate((endDetails) -> {
+    jFn.accept(new TapDragEndDetails(endDetails));
   }, arena);
 }
 <T extends Intent> MemorySegment ptrOnInvokeCallbackForTFn(Function<NativeObj, NativeObj> jFn) {

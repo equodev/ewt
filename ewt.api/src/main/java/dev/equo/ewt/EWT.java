@@ -431,6 +431,26 @@ public class EWT {
     return TapMoveDetailsTapMoveDetailsBuilder.tapMoveDetailsTapMoveDetails(kind);
   }
 
+  public static TapDragDownDetailsTapDragDownDetailsBuilder TapDragDownDetails(OffsetI globalPosition, OffsetI localPosition) {
+    return TapDragDownDetailsTapDragDownDetailsBuilder.tapDragDownDetailsTapDragDownDetails(globalPosition, localPosition);
+  }
+
+  public static TapDragUpDetailsTapDragUpDetailsBuilder TapDragUpDetails(OffsetI globalPosition, OffsetI localPosition, PointerDeviceKind kind, int consecutiveTapCount) {
+    return TapDragUpDetailsTapDragUpDetailsBuilder.tapDragUpDetailsTapDragUpDetails(globalPosition, localPosition, kind, consecutiveTapCount);
+  }
+
+  public static TapDragStartDetailsTapDragStartDetailsBuilder TapDragStartDetails(OffsetI globalPosition, OffsetI localPosition) {
+    return TapDragStartDetailsTapDragStartDetailsBuilder.tapDragStartDetailsTapDragStartDetails(globalPosition, localPosition);
+  }
+
+  public static TapDragUpdateDetailsTapDragUpdateDetailsBuilder TapDragUpdateDetails(OffsetI globalPosition, OffsetI localPosition) {
+    return TapDragUpdateDetailsTapDragUpdateDetailsBuilder.tapDragUpdateDetailsTapDragUpdateDetails(globalPosition, localPosition);
+  }
+
+  public static TapDragEndDetailsTapDragEndDetailsBuilder TapDragEndDetails() {
+    return TapDragEndDetailsTapDragEndDetailsBuilder.tapDragEndDetailsTapDragEndDetails();
+  }
+
   public static LongPressDownDetailsLongPressDownDetailsBuilder LongPressDownDetails() {
     return LongPressDownDetailsLongPressDownDetailsBuilder.longPressDownDetailsLongPressDownDetails();
   }

@@ -1717,6 +1717,73 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int tapDragDownDetailsTapDragDownDetails(Offset globalPosition, Offset localPosition, Optional<PointerDeviceKind> kind, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("globalPosition", node(globalPosition));
+    p.put("localPosition", node(localPosition));
+    kind.ifPresent(v -> p.put("kind", v.ordinal()));
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragDownDetailsTapDragDownDetails", p);
+    return id;
+  }
+
+  @Override
+  public int tapDragUpDetailsTapDragUpDetails(Offset globalPosition, Offset localPosition, PointerDeviceKind kind, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("globalPosition", node(globalPosition));
+    p.put("localPosition", node(localPosition));
+    p.put("kind", kind.ordinal());
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragUpDetailsTapDragUpDetails", p);
+    return id;
+  }
+
+  @Override
+  public int tapDragStartDetailsTapDragStartDetails(Offset globalPosition, Offset localPosition, Optional<Duration> sourceTimeStamp, Optional<PointerDeviceKind> kind, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("globalPosition", node(globalPosition));
+    p.put("localPosition", node(localPosition));
+    sourceTimeStamp.ifPresent(v -> p.put("sourceTimeStamp", node(v)));
+    kind.ifPresent(v -> p.put("kind", v.ordinal()));
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragStartDetailsTapDragStartDetails", p);
+    return id;
+  }
+
+  @Override
+  public int tapDragUpdateDetailsTapDragUpdateDetails(Offset globalPosition, Offset localPosition, Optional<Duration> sourceTimeStamp, Optional<Offset> delta, OptionalDouble primaryDelta, Optional<PointerDeviceKind> kind, Offset offsetFromOrigin, Offset localOffsetFromOrigin, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("globalPosition", node(globalPosition));
+    p.put("localPosition", node(localPosition));
+    sourceTimeStamp.ifPresent(v -> p.put("sourceTimeStamp", node(v)));
+    delta.ifPresent(v -> p.put("delta", node(v)));
+    if (primaryDelta.isPresent()) { p.put("primaryDelta", primaryDelta.getAsDouble()); }
+    kind.ifPresent(v -> p.put("kind", v.ordinal()));
+    p.put("offsetFromOrigin", node(offsetFromOrigin));
+    p.put("localOffsetFromOrigin", node(localOffsetFromOrigin));
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragUpdateDetailsTapDragUpdateDetails", p);
+    return id;
+  }
+
+  @Override
+  public int tapDragEndDetailsTapDragEndDetails(Optional<Offset> globalPosition, Optional<Offset> localPosition, Optional<Velocity> velocity, OptionalDouble primaryVelocity, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    globalPosition.ifPresent(v -> p.put("globalPosition", node(v)));
+    localPosition.ifPresent(v -> p.put("localPosition", node(v)));
+    velocity.ifPresent(v -> p.put("velocity", node(v)));
+    if (primaryVelocity.isPresent()) { p.put("primaryVelocity", primaryVelocity.getAsDouble()); }
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragEndDetailsTapDragEndDetails", p);
+    return id;
+  }
+
+  @Override
   public int longPressDownDetailsLongPressDownDetails(Optional<Offset> globalPosition, Optional<Offset> localPosition, Optional<PointerDeviceKind> kind) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
@@ -14373,21 +14440,28 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, Widget child) {
+  public int textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<TapDragDownDetails>> onTapDown, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Consumer<TapDragUpDetails>> onSingleTapUp, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Consumer<TapDragDownDetails>> onDoubleTapDown, Optional<Consumer<TapDragDownDetails>> onTripleTapDown, Optional<Consumer<TapDragStartDetails>> onDragSelectionStart, Optional<Consumer<TapDragUpdateDetails>> onDragSelectionUpdate, Optional<Consumer<TapDragEndDetails>> onDragSelectionEnd, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, Widget child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     if (onTapTrackStart.isPresent()) { int __cb_onTapTrackStart = nextCallbackId++; p.put("onTapTrackStart", __cb_onTapTrackStart); callbacks.put(__cb_onTapTrackStart, onTapTrackStart.get()); }
     if (onTapTrackReset.isPresent()) { int __cb_onTapTrackReset = nextCallbackId++; p.put("onTapTrackReset", __cb_onTapTrackReset); callbacks.put(__cb_onTapTrackReset, onTapTrackReset.get()); }
+    if (onTapDown.isPresent()) { p.put("onTapDown", nextCallbackId++); }
     if (onForcePressStart.isPresent()) { p.put("onForcePressStart", nextCallbackId++); }
     if (onForcePressEnd.isPresent()) { p.put("onForcePressEnd", nextCallbackId++); }
     if (onSecondaryTap.isPresent()) { int __cb_onSecondaryTap = nextCallbackId++; p.put("onSecondaryTap", __cb_onSecondaryTap); callbacks.put(__cb_onSecondaryTap, onSecondaryTap.get()); }
     if (onSecondaryTapDown.isPresent()) { p.put("onSecondaryTapDown", nextCallbackId++); }
+    if (onSingleTapUp.isPresent()) { p.put("onSingleTapUp", nextCallbackId++); }
     if (onSingleTapCancel.isPresent()) { int __cb_onSingleTapCancel = nextCallbackId++; p.put("onSingleTapCancel", __cb_onSingleTapCancel); callbacks.put(__cb_onSingleTapCancel, onSingleTapCancel.get()); }
     if (onUserTap.isPresent()) { int __cb_onUserTap = nextCallbackId++; p.put("onUserTap", __cb_onUserTap); callbacks.put(__cb_onUserTap, onUserTap.get()); }
     if (onSingleLongTapStart.isPresent()) { p.put("onSingleLongTapStart", nextCallbackId++); }
     if (onSingleLongTapMoveUpdate.isPresent()) { p.put("onSingleLongTapMoveUpdate", nextCallbackId++); }
     if (onSingleLongTapEnd.isPresent()) { p.put("onSingleLongTapEnd", nextCallbackId++); }
     if (onSingleLongTapCancel.isPresent()) { int __cb_onSingleLongTapCancel = nextCallbackId++; p.put("onSingleLongTapCancel", __cb_onSingleLongTapCancel); callbacks.put(__cb_onSingleLongTapCancel, onSingleLongTapCancel.get()); }
+    if (onDoubleTapDown.isPresent()) { p.put("onDoubleTapDown", nextCallbackId++); }
+    if (onTripleTapDown.isPresent()) { p.put("onTripleTapDown", nextCallbackId++); }
+    if (onDragSelectionStart.isPresent()) { p.put("onDragSelectionStart", nextCallbackId++); }
+    if (onDragSelectionUpdate.isPresent()) { p.put("onDragSelectionUpdate", nextCallbackId++); }
+    if (onDragSelectionEnd.isPresent()) { p.put("onDragSelectionEnd", nextCallbackId++); }
     onUserTapAlwaysCalled.ifPresent(v -> p.put("onUserTapAlwaysCalled", v));
     behavior.ifPresent(v -> p.put("behavior", v.ordinal()));
     p.put("child", node(child));

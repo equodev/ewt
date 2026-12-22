@@ -325,6 +325,26 @@ typedef struct {
     DartObj (*delta)(DartObj self);
   } tapMoveDetails;
 
+  struct TapDragDownDetailsSt {
+    DartObj (*tapDragDownDetails)(DartObj globalPosition, DartObj localPosition, int* kind, int consecutiveTapCount);
+  } tapDragDownDetails;
+
+  struct TapDragUpDetailsSt {
+    DartObj (*tapDragUpDetails)(DartObj globalPosition, DartObj localPosition, int kind, int consecutiveTapCount);
+  } tapDragUpDetails;
+
+  struct TapDragStartDetailsSt {
+    DartObj (*tapDragStartDetails)(DartObj globalPosition, DartObj localPosition, DartObj* sourceTimeStamp, int* kind, int consecutiveTapCount);
+  } tapDragStartDetails;
+
+  struct TapDragUpdateDetailsSt {
+    DartObj (*tapDragUpdateDetails)(DartObj globalPosition, DartObj localPosition, DartObj* sourceTimeStamp, DartObj* delta, double* primaryDelta, int* kind, DartObj offsetFromOrigin, DartObj localOffsetFromOrigin, int consecutiveTapCount);
+  } tapDragUpdateDetails;
+
+  struct TapDragEndDetailsSt {
+    DartObj (*tapDragEndDetails)(DartObj* globalPosition, DartObj* localPosition, DartObj* velocity, double* primaryVelocity, int consecutiveTapCount);
+  } tapDragEndDetails;
+
   struct LongPressDownDetailsSt {
     DartObj (*longPressDownDetails)(DartObj* globalPosition, DartObj* localPosition, int* kind);
     DartObj (*globalPosition)(DartObj self);
@@ -2719,7 +2739,7 @@ typedef struct {
   } rawTooltip;
 
   struct TextSelectionGestureDetectorSt {
-    TextSelectionGestureDetectorObjSt (*textSelectionGestureDetector)(VoidCallbackFFI* onTapTrackStart, VoidCallbackFFI* onTapTrackReset, GestureForcePressStartCallbackFFI* onForcePressStart, GestureForcePressEndCallbackFFI* onForcePressEnd, GestureTapCallbackFFI* onSecondaryTap, GestureTapDownCallbackFFI* onSecondaryTapDown, GestureCancelCallbackFFI* onSingleTapCancel, GestureTapCallbackFFI* onUserTap, GestureLongPressStartCallbackFFI* onSingleLongTapStart, GestureLongPressMoveUpdateCallbackFFI* onSingleLongTapMoveUpdate, GestureLongPressEndCallbackFFI* onSingleLongTapEnd, GestureLongPressCancelCallbackFFI* onSingleLongTapCancel, int* onUserTapAlwaysCalled, int* behavior, DartObj child);
+    TextSelectionGestureDetectorObjSt (*textSelectionGestureDetector)(VoidCallbackFFI* onTapTrackStart, VoidCallbackFFI* onTapTrackReset, GestureTapDragDownCallbackFFI* onTapDown, GestureForcePressStartCallbackFFI* onForcePressStart, GestureForcePressEndCallbackFFI* onForcePressEnd, GestureTapCallbackFFI* onSecondaryTap, GestureTapDownCallbackFFI* onSecondaryTapDown, GestureTapDragUpCallbackFFI* onSingleTapUp, GestureCancelCallbackFFI* onSingleTapCancel, GestureTapCallbackFFI* onUserTap, GestureLongPressStartCallbackFFI* onSingleLongTapStart, GestureLongPressMoveUpdateCallbackFFI* onSingleLongTapMoveUpdate, GestureLongPressEndCallbackFFI* onSingleLongTapEnd, GestureLongPressCancelCallbackFFI* onSingleLongTapCancel, GestureTapDragDownCallbackFFI* onDoubleTapDown, GestureTapDragDownCallbackFFI* onTripleTapDown, GestureTapDragStartCallbackFFI* onDragSelectionStart, GestureTapDragUpdateCallbackFFI* onDragSelectionUpdate, GestureTapDragEndCallbackFFI* onDragSelectionEnd, int* onUserTapAlwaysCalled, int* behavior, DartObj child);
   } textSelectionGestureDetector;
 
   struct TextFormFieldSt {

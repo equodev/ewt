@@ -11,19 +11,26 @@ public class TextSelectionGestureDetector extends StatefulWidget implements Text
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static TextSelectionGestureDetector textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, WidgetI child) {
+  static TextSelectionGestureDetector textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<TapDragDownDetails>> onTapDown, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Consumer<TapDragUpDetails>> onSingleTapUp, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Consumer<TapDragDownDetails>> onDoubleTapDown, Optional<Consumer<TapDragDownDetails>> onTripleTapDown, Optional<Consumer<TapDragStartDetails>> onDragSelectionStart, Optional<Consumer<TapDragUpdateDetails>> onDragSelectionUpdate, Optional<Consumer<TapDragEndDetails>> onDragSelectionEnd, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, WidgetI child) {
     int id = factories.textSelectionGestureDetectorTextSelectionGestureDetector(onTapTrackStart,
       onTapTrackReset,
+      onTapDown,
       onForcePressStart,
       onForcePressEnd,
       onSecondaryTap,
       onSecondaryTapDown,
+      onSingleTapUp,
       onSingleTapCancel,
       onUserTap,
       onSingleLongTapStart,
       onSingleLongTapMoveUpdate,
       onSingleLongTapEnd,
       onSingleLongTapCancel,
+      onDoubleTapDown,
+      onTripleTapDown,
+      onDragSelectionStart,
+      onDragSelectionUpdate,
+      onDragSelectionEnd,
       onUserTapAlwaysCalled,
       behavior,
       child.build());
