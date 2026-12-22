@@ -345,7 +345,11 @@ class Types {
       }
     } else {
       if (t.isDartCoreString) {
-        value = 'arena.allocateFrom($value)';
+        // A callback's String? return (FormFieldValidator answers "valid" with
+        // null): allocateFrom(null) throws inside the upcall, which ends the JVM.
+        value = t.nullabilitySuffix == NullabilitySuffix.question
+            ? '$value == null ? MemorySegment.NULL : arena.allocateFrom($value)'
+            : 'arena.allocateFrom($value)';
       }
       else if (t.isDartCoreList) {
         final arrayType = (t as InterfaceType).typeArguments[0];

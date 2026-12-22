@@ -25223,7 +25223,7 @@ MemorySegment ptrRefreshCallbackFn(Supplier<Future<Void>> jFn) {
 <T> MemorySegment ptrFormFieldValidatorForStringFn(Function<String, String> jFn) {
   return FormFieldValidatorForStringFFI.allocate((value) -> {
     final var jFnRet = jFn.apply(memToStr(value));
-    return arena.allocateFrom(jFnRet);
+    return jFnRet == null ? MemorySegment.NULL : arena.allocateFrom(jFnRet);
   }, arena);
 }
 MemorySegment ptrNestedScrollViewHeaderSliversBuilderFn(BiFunction<BuildContext, Boolean, List<Widget>> jFn) {
@@ -25256,7 +25256,7 @@ MemorySegment ptrCupertinoMenuAnimationStatusChangedCallbackFn(Consumer<Animatio
 <T> MemorySegment ptrFormFieldValidatorForTFn(Function<NativeObj, String> jFn) {
   return FormFieldValidatorForTFFI.allocate((value) -> {
     final var jFnRet = jFn.apply(NativeObj.byIdAndType(value, dev.equo.ewt.EWT.widgetTypeOf(value)));
-    return arena.allocateFrom(jFnRet);
+    return jFnRet == null ? MemorySegment.NULL : arena.allocateFrom(jFnRet);
   }, arena);
 }
 MemorySegment ptrFormFieldErrorBuilderFn(BiFunction<BuildContext, String, Widget> jFn) {

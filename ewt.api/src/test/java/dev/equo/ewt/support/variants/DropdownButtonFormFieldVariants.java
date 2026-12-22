@@ -12,7 +12,7 @@ public final class DropdownButtonFormFieldVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("dropdownButtonFormField_allSet", List.of(PropExpectation.notNull("decoration"), PropExpectation.equalTo("forceErrorText", "hello"), PropExpectation.equalTo("barrierDismissible", true))),
+          Map.entry("dropdownButtonFormField_allSet", List.of(PropExpectation.notNull("decoration"), PropExpectation.equalTo("barrierDismissible", true))),
           Map.entry("dropdownButtonFormField_boundary", List.of(PropExpectation.notNull("decoration"), PropExpectation.equalTo("forceErrorText", ""), PropExpectation.equalTo("barrierDismissible", false)))
       );
 
@@ -21,7 +21,7 @@ public final class DropdownButtonFormFieldVariants {
   }
 
   public static Widget dropdownButtonFormField_allSet() {
-    return DropdownButtonFormField.dropdownButtonFormField().hint(SizedBox().width(1.0).height(1.0).build()).disabledHint(SizedBox().width(1.0).height(1.0).build()).onChanged((_a0) -> {}).onTap(() -> {}).elevation(1).style(TextStyle.textStyle().build()).icon(SizedBox().width(1.0).height(1.0).build()).iconDisabledColor(Color(0xff0000ff).build()).iconEnabledColor(Color(0xff0000ff).build()).iconSize(1.0).isDense(true).isExpanded(true).itemHeight(1.0).focusColor(Color(0xff0000ff).build()).autofocus(true).dropdownColor(Color(0xff0000ff).build()).decoration(InputDecoration.inputDecoration().build()).onSaved((_a0) -> {}).forceErrorText("hello").autovalidateMode(AutovalidateMode.disabled).menuMaxHeight(1.0).enableFeedback(true).alignment(Alignment.center()).borderRadius(BorderRadius_all(Radius_circular(8.0).build()).build()).padding(EdgeInsets_all(8.0).build()).barrierDismissible(true).build();
+    return DropdownButtonFormField.dropdownButtonFormField().hint(SizedBox().width(1.0).height(1.0).build()).disabledHint(SizedBox().width(1.0).height(1.0).build()).onChanged((_a0) -> {}).onTap(() -> {}).elevation(1).style(TextStyle.textStyle().build()).icon(SizedBox().width(1.0).height(1.0).build()).iconDisabledColor(Color(0xff0000ff).build()).iconEnabledColor(Color(0xff0000ff).build()).iconSize(1.0).isDense(true).isExpanded(true).itemHeight(1.0).focusColor(Color(0xff0000ff).build()).autofocus(true).dropdownColor(Color(0xff0000ff).build()).decoration(InputDecoration.inputDecoration().build()).onSaved((_a0) -> {}).validator((_a0) -> null).autovalidateMode(AutovalidateMode.always).menuMaxHeight(1.0).enableFeedback(true).alignment(Alignment.center()).borderRadius(BorderRadius_all(Radius_circular(8.0).build()).build()).padding(EdgeInsets_all(8.0).build()).barrierDismissible(true).build();
   }
 
   public static Widget dropdownButtonFormField_boundary() {

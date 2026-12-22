@@ -4,6 +4,7 @@
 
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
+import 'package:analyzer/src/generated/utilities_dart.dart' show ParameterKind;
 import 'package:generator/gen.dart';
 import 'package:generator/types.dart';
 import 'package:test/test.dart';
@@ -130,6 +131,31 @@ Future<void> main() async {
       expect(types.supportsQuietly(paramType('AnimatedList', 'itemBuilder')), isTrue);
       expect(types.unsupportedTypes, unsupported);
       expect(types.requiredTypes, required);
+    });
+  });
+
+  group('a callback that returns a String Java may leave null', () {
+    // What the Java upcall hands back to Flutter for a callback's return value.
+    String returned(String widget, String param) {
+      final callback = cls(widget)
+          .unnamedConstructor!
+          .formalParameters
+          .firstWhere((p) => p.name == param)
+          .type as FunctionType;
+      return types.paramValue4FFM(
+          types, paramElement('jFnRet', callback.returnType, ParameterKind.REQUIRED));
+    }
+
+    test('returns a null pointer for null when the type is String?', () {
+      // FormFieldValidator<T>: String? Function(T?); null is the "valid" answer, and
+      // arena.allocateFrom(null) throws inside the upcall, which ends the JVM.
+      expect(returned('DropdownButtonFormField', 'validator'),
+          'jFnRet == null ? MemorySegment.NULL : arena.allocateFrom(jFnRet)');
+    });
+
+    test('passes a String that cannot be null as is', () {
+      // SemanticFormatterCallback: String Function(double)
+      expect(returned('Slider', 'semanticFormatterCallback'), 'arena.allocateFrom(jFnRet)');
     });
   });
 

@@ -279,6 +279,15 @@ const _sampleParamOverrides = <String, String?>{
   'ReorderableListView.reorderableListView.children':
       'List.<WidgetI>of(KeyedSubtree.wrap(SizedBox().width(1.0).height(1.0).build(), 0).build())',
 
+  // A validator that answers "valid" with null, run on the first build: the
+  // null Java returns has to reach Flutter as null. A forced error text would
+  // keep Flutter from calling it.
+  'DropdownButtonFormField.dropdownButtonFormField.validator': '(_a0) -> null',
+  'DropdownButtonFormField.dropdownButtonFormField.autovalidateMode': 'AutovalidateMode.always',
+  'DropdownButtonFormField.dropdownButtonFormField.forceErrorText': null,
+  'CupertinoTextFormFieldRow.cupertinoTextFormFieldRow.validator': '(_a0) -> null',
+  'CupertinoTextFormFieldRow.cupertinoTextFormFieldRow.autovalidateMode': 'AutovalidateMode.always',
+
   // The radio list casts every child to ExpansionPanelRadio.
   'ExpansionPanelList.radio.children': 'List.<ExpansionPanelI>of('
       'ExpansionPanelRadio.expansionPanelRadio(Color(0xff0000ff).build(), '

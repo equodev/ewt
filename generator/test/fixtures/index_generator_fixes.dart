@@ -23,3 +23,5 @@ w.SizedBox? sizedBox;
 m.LinearBorder? linearBorder;
 m.BorderSide? borderSide;
 w.AnimatedList? animatedList;
+m.DropdownButtonFormField? dropdownButtonFormField;
+m.Slider? slider;
