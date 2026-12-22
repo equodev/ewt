@@ -1069,6 +1069,17 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return EwtMapViewObjSt.maxZoom(st);
   }
 
+  public int ewtValueEwtValue(String text) {
+    var st = WidgetFactories.ewtValue(factories);
+    var fn = WidgetFactories.EwtValueSt.ewtValue(st);
+    return WidgetFactories.EwtValueSt.ewtValue.invoke(fn, arena.allocateFrom(text));
+  }
+  public String ewtValueText(EwtValue self) {
+    var st = WidgetFactories.ewtValue(factories);
+    var fn = WidgetFactories.EwtValueSt.text(st);
+    return memToStr(WidgetFactories.EwtValueSt.text.invoke(fn, self.build().getId()));
+  }
+
   public int transformRotate(double angle, Optional<Offset> origin, Optional<AlignmentGeometry> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<Widget> child) {
     var st = WidgetFactories.transform(factories);
     var fn = WidgetFactories.TransformSt.rotate(st);
@@ -12223,7 +12234,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(arguments));
   }
   public String navigatorRestorablePushNamed(BuildContext context, String routeName, Optional<NativeObj> arguments) {
-    throw new UnsupportedOperationException("navigatorRestorablePushNamed (String return) is a java-11 split v1 gap");
+    var st = WidgetFactories.navigator(factories);
+    var fn = WidgetFactories.NavigatorSt.restorablePushNamed(st);
+    return memToStr(WidgetFactories.NavigatorSt.restorablePushNamed.invoke(fn, context.build().getId(),
+      arena.allocateFrom(routeName),
+      ptrObj(arguments)));
   }
   public <TO extends NativeObj, T extends NativeObj> int navigatorPushReplacementNamed(BuildContext context, String routeName, Optional<NativeObj> result, Optional<NativeObj> arguments) {
     var st = WidgetFactories.navigator(factories);
@@ -12234,7 +12249,12 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(arguments));
   }
   public <TO extends NativeObj> String navigatorRestorablePushReplacementNamed(BuildContext context, String routeName, Optional<NativeObj> result, Optional<NativeObj> arguments) {
-    throw new UnsupportedOperationException("navigatorRestorablePushReplacementNamed (String return) is a java-11 split v1 gap");
+    var st = WidgetFactories.navigator(factories);
+    var fn = WidgetFactories.NavigatorSt.restorablePushReplacementNamed(st);
+    return memToStr(WidgetFactories.NavigatorSt.restorablePushReplacementNamed.invoke(fn, context.build().getId(),
+      arena.allocateFrom(routeName),
+      ptrObj(result),
+      ptrObj(arguments)));
   }
   public <TO extends NativeObj, T extends NativeObj> int navigatorPopAndPushNamed(BuildContext context, String routeName, Optional<NativeObj> result, Optional<NativeObj> arguments) {
     var st = WidgetFactories.navigator(factories);
@@ -12245,7 +12265,12 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(arguments));
   }
   public <TO extends NativeObj> String navigatorRestorablePopAndPushNamed(BuildContext context, String routeName, Optional<NativeObj> result, Optional<NativeObj> arguments) {
-    throw new UnsupportedOperationException("navigatorRestorablePopAndPushNamed (String return) is a java-11 split v1 gap");
+    var st = WidgetFactories.navigator(factories);
+    var fn = WidgetFactories.NavigatorSt.restorablePopAndPushNamed(st);
+    return memToStr(WidgetFactories.NavigatorSt.restorablePopAndPushNamed.invoke(fn, context.build().getId(),
+      arena.allocateFrom(routeName),
+      ptrObj(result),
+      ptrObj(arguments)));
   }
   public int navigatorCanPop(BuildContext context) {
     var st = WidgetFactories.navigator(factories);
@@ -15460,6 +15485,18 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public BorderSide Radio_readBack_side(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
     return new BorderSide(retain(RadioObjSt.side(st), BorderSideObjSt::id));
+  }
+
+  public <T> int radioGroupRadioGroup(Optional<NativeObj> groupValue, Consumer<NativeObj> onChanged, Widget child) {
+    var st = WidgetFactories.radioGroup(factories);
+    var fn = WidgetFactories.RadioGroupSt.radioGroup(st);
+    return retain(WidgetFactories.RadioGroupSt.radioGroup.invoke(fn, arena, ptrObj(groupValue),
+      ptrValueChangedForTOptFn(onChanged),
+      child.build().getId()), RadioGroupObjSt::id);
+  }
+  public Widget RadioGroup_readBack_child(Object __stObj) {
+    java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
+    return new Widget(RadioGroupObjSt.child(st)) {};
   }
 
   public <T> int radioListTileRadioListTile(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Widget> title, Optional<Widget> subtitle, Optional<Boolean> isThreeLine, Optional<Boolean> dense, Optional<Widget> secondary, Optional<Boolean> selected, Optional<ListTileControlAffinity> controlAffinity, Optional<Boolean> autofocus, Optional<EdgeInsetsGeometry> contentPadding, Optional<ShapeBorder> shape, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<VisualDensity> visualDensity, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, OptionalDouble radioScaleFactor, Optional<ListTileTitleAlignment> titleAlignment, Optional<Boolean> enabled, Optional<Boolean> internalAddSemanticForOnTap, Optional<Color> radioBackgroundColor, Optional<BorderSide> radioSide, OptionalDouble radioInnerRadius) {

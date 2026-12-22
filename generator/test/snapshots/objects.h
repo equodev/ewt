@@ -2956,6 +2956,10 @@ typedef struct {
 } RadioObjSt;
 typedef struct {
   int id;
+  DartObj child;
+} RadioGroupObjSt;
+typedef struct {
+  int id;
   int toggleable;
   DartObj activeColor;
   int materialTapTargetSize;

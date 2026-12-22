@@ -930,6 +930,19 @@ EwtMapViewObjSt _createEwtMapViewObjSt(EwtMapView? w) {
   return stObj;
 }
 
+void _setupEwtValue(WidgetFactories f) {
+  f.ewtValue.ewtValue = ffi.Pointer.fromFunction(ewtValueEwtValue, exception);
+  f.ewtValue.text = ffi.Pointer.fromFunction(ewtValueText);
+}
+int ewtValueEwtValue(ffi.Pointer<ffi.Char> text) {
+  final w = EwtValue(text.cast<Utf8>().toDartString());
+  return _addWidget(w);
+}
+ffi.Pointer<ffi.Char> ewtValueText(DartDartObj self) {
+  final w = EwtValueMethods.text(_widgetsMap[self]! as EwtValue);
+  return w.toNativeUtf8().cast<ffi.Char>();
+}
+
 void _setupTransform(WidgetFactories f) {
   f.transform.rotate = ffi.Pointer.fromFunction(transformRotate);
   f.transform.translate = ffi.Pointer.fromFunction(transformTranslate);
@@ -2121,7 +2134,7 @@ void _setupDragTargetDetails(WidgetFactories f) {
   f.dragTargetDetails.dragTargetDetails = ffi.Pointer.fromFunction(dragTargetDetailsDragTargetDetails, exception);
 }
 int dragTargetDetailsDragTargetDetails(DartDartObj data, DartDartObj offset) {
-  final w = DragTargetDetails(data: data,
+  final w = DragTargetDetails<Object>(data: _widgetsMap[data]!,
       offset: _widgetsMap[offset]! as Offset);
   return _addWidget(w);
 }
@@ -3754,9 +3767,9 @@ void _setupDraggable(WidgetFactories f) {
   f.draggable.draggable = ffi.Pointer.fromFunction(draggableDraggable);
 }
 DraggableObjSt draggableDraggable(DartDartObj child, DartDartObj feedback, ffi.Pointer<DartObj> data, ffi.Pointer<ffi.Int> axis, ffi.Pointer<DartObj> childWhenDragging, ffi.Pointer<DartObj> feedbackOffset, ffi.Pointer<DragAnchorStrategyFFI> dragAnchorStrategy, ffi.Pointer<ffi.Int> affinity, ffi.Pointer<ffi.Int> maxSimultaneousDrags, ffi.Pointer<VoidCallbackFFI> onDragStarted, ffi.Pointer<DragUpdateCallbackFFI> onDragUpdate, ffi.Pointer<DraggableCanceledCallbackFFI> onDraggableCanceled, ffi.Pointer<DragEndCallbackFFI> onDragEnd, ffi.Pointer<VoidCallbackFFI> onDragCompleted, ffi.Pointer<ffi.Int> ignoringFeedbackSemantics, ffi.Pointer<ffi.Int> ignoringFeedbackPointer, ffi.Pointer<ffi.Int> rootOverlay, ffi.Pointer<ffi.Int> hitTestBehavior, ffi.Pointer<AllowedButtonsFilterFFI> allowedButtonsFilter) {
-  final w = Draggable(child: _widgetsMap[child]! as Widget,
+  final w = Draggable<Object>(child: _widgetsMap[child]! as Widget,
       feedback: _widgetsMap[feedback]! as Widget,
-      data: data,
+      data: data.objOrNul(),
       axis: axis.enumOrNul(Axis.values),
       childWhenDragging: childWhenDragging.objOrNul(),
       feedbackOffset: feedbackOffset.objOr(Offset.zero),
@@ -9718,28 +9731,28 @@ ffi.Pointer<ffi.Char> navigatorRestorablePushNamed(DartDartObj context, ffi.Poin
 int navigatorPushReplacementNamed(DartDartObj context, ffi.Pointer<ffi.Char> routeName, ffi.Pointer<DartObj> result, ffi.Pointer<DartObj> arguments) {
   final w = Navigator.pushReplacementNamed(_widgetsMap[context]! as BuildContext,
       routeName.cast<Utf8>().toDartString(),
-      result: result,
+      result: result.objOrNul(),
       arguments: arguments.objOrNul());
   return _addWidget(w);
 }
 ffi.Pointer<ffi.Char> navigatorRestorablePushReplacementNamed(DartDartObj context, ffi.Pointer<ffi.Char> routeName, ffi.Pointer<DartObj> result, ffi.Pointer<DartObj> arguments) {
   final w = Navigator.restorablePushReplacementNamed(_widgetsMap[context]! as BuildContext,
       routeName.cast<Utf8>().toDartString(),
-      result: result,
+      result: result.objOrNul(),
       arguments: arguments.objOrNul());
   return w.toNativeUtf8().cast<ffi.Char>();
 }
 int navigatorPopAndPushNamed(DartDartObj context, ffi.Pointer<ffi.Char> routeName, ffi.Pointer<DartObj> result, ffi.Pointer<DartObj> arguments) {
   final w = Navigator.popAndPushNamed(_widgetsMap[context]! as BuildContext,
       routeName.cast<Utf8>().toDartString(),
-      result: result,
+      result: result.objOrNul(),
       arguments: arguments.objOrNul());
   return _addWidget(w);
 }
 ffi.Pointer<ffi.Char> navigatorRestorablePopAndPushNamed(DartDartObj context, ffi.Pointer<ffi.Char> routeName, ffi.Pointer<DartObj> result, ffi.Pointer<DartObj> arguments) {
   final w = Navigator.restorablePopAndPushNamed(_widgetsMap[context]! as BuildContext,
       routeName.cast<Utf8>().toDartString(),
-      result: result,
+      result: result.objOrNul(),
       arguments: arguments.objOrNul());
   return w.toNativeUtf8().cast<ffi.Char>();
 }
@@ -9749,12 +9762,12 @@ int navigatorCanPop(DartDartObj context) {
 }
 int navigatorMaybePop(DartDartObj context, ffi.Pointer<DartObj> result) {
   final w = Navigator.maybePop(_widgetsMap[context]! as BuildContext,
-      result);
+      result.objOrNul());
   return _addWidget(w);
 }
 void navigatorPop(DartDartObj context, ffi.Pointer<DartObj> result) {
   Navigator.pop(_widgetsMap[context]! as BuildContext,
-      result);
+      result.objOrNul());
 }
 int navigatorOf(DartDartObj context, ffi.Pointer<ffi.Int> rootNavigator) {
   final w = Navigator.of(_widgetsMap[context]! as BuildContext,
@@ -11702,7 +11715,7 @@ void _setupDropdownMenuEntry(WidgetFactories f) {
   f.dropdownMenuEntry.dropdownMenuEntry = ffi.Pointer.fromFunction(dropdownMenuEntryDropdownMenuEntry, exception);
 }
 int dropdownMenuEntryDropdownMenuEntry(DartDartObj value, ffi.Pointer<ffi.Char> label, ffi.Pointer<DartObj> labelWidget, ffi.Pointer<DartObj> leadingIcon, ffi.Pointer<DartObj> trailingIcon, ffi.Pointer<ffi.Int> enabled) {
-  final w = DropdownMenuEntry(value: value,
+  final w = DropdownMenuEntry<Object>(value: _widgetsMap[value]!,
       label: label.cast<Utf8>().toDartString(),
       labelWidget: labelWidget.objOrNul(),
       leadingIcon: leadingIcon.objOrNul(),
@@ -11715,8 +11728,8 @@ void _setupDropdownMenuItem(WidgetFactories f) {
   f.dropdownMenuItem.dropdownMenuItem = ffi.Pointer.fromFunction(dropdownMenuItemDropdownMenuItem);
 }
 DropdownMenuItemObjSt dropdownMenuItemDropdownMenuItem(ffi.Pointer<VoidCallbackFFI> onTap, ffi.Pointer<DartObj> value, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<DartObj> alignment, DartDartObj child) {
-  final w = DropdownMenuItem(onTap: onTap.toVoidCallbackFn(),
-      value: value,
+  final w = DropdownMenuItem<Object>(onTap: onTap.toVoidCallbackFn(),
+      value: value.objOrNul(),
       enabled: enabled.boolOr(true),
       alignment: alignment.objOr(AlignmentDirectional.centerStart),
       child: _widgetsMap[child]! as Widget);
@@ -11734,9 +11747,9 @@ void _setupDropdownButton(WidgetFactories f) {
   f.dropdownButton.dropdownButton = ffi.Pointer.fromFunction(dropdownButtonDropdownButton);
 }
 DropdownButtonObjSt dropdownButtonDropdownButton(ffi.Pointer<ArrayC> items, ffi.Pointer<DropdownButtonBuilderFFI> selectedItemBuilder, ffi.Pointer<DartObj> value, ffi.Pointer<DartObj> hint, ffi.Pointer<DartObj> disabledHint, ffi.Pointer<ValueChangedForTOptFFI> onChanged, ffi.Pointer<VoidCallbackFFI> onTap, ffi.Pointer<ffi.Int> elevation, ffi.Pointer<DartObj> style, ffi.Pointer<DartObj> underline, ffi.Pointer<DartObj> icon, ffi.Pointer<DartObj> iconDisabledColor, ffi.Pointer<DartObj> iconEnabledColor, ffi.Pointer<ffi.Double> iconSize, ffi.Pointer<ffi.Int> isDense, ffi.Pointer<ffi.Int> isExpanded, ffi.Pointer<ffi.Double> itemHeight, ffi.Pointer<ffi.Double> menuWidth, ffi.Pointer<DartObj> focusColor, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<DartObj> dropdownColor, ffi.Pointer<ffi.Double> menuMaxHeight, ffi.Pointer<ffi.Int> enableFeedback, ffi.Pointer<DartObj> alignment, ffi.Pointer<DartObj> borderRadius, ffi.Pointer<DartObj> padding, ffi.Pointer<ffi.Int> barrierDismissible) {
-  final w = DropdownButton(items: items.listOrNul(),
+  final w = DropdownButton<Object>(items: items.listOrNul(),
       selectedItemBuilder: selectedItemBuilder.toDropdownButtonBuilderFn(),
-      value: value,
+      value: value.objOrNul(),
       hint: hint.objOrNul(),
       disabledHint: disabledHint.objOrNul(),
       onChanged: onChanged.toValueChangedForTOptFn(),
@@ -11797,8 +11810,8 @@ void _setupRadio(WidgetFactories f) {
   f.radio.adaptive = ffi.Pointer.fromFunction(radioAdaptive);
 }
 RadioObjSt radioRadio(DartDartObj value, ffi.Pointer<DartObj> groupValue, ffi.Pointer<ValueChangedForTOptFFI> onChanged, ffi.Pointer<ffi.Int> toggleable, ffi.Pointer<DartObj> activeColor, ffi.Pointer<DartObj> fillColor, ffi.Pointer<DartObj> focusColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> overlayColor, ffi.Pointer<ffi.Double> splashRadius, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<DartObj> visualDensity, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<DartObj> side, ffi.Pointer<ffi.Double> innerRadius) {
-  final w = Radio(value: value,
-      groupValue: groupValue,
+  final w = Radio<Object>(value: _widgetsMap[value]!,
+      groupValue: groupValue.objOrNul(),
       onChanged: onChanged.toValueChangedForTOptFn(),
       toggleable: toggleable.boolOr(false),
       activeColor: activeColor.objOrNul(),
@@ -11817,8 +11830,8 @@ RadioObjSt radioRadio(DartDartObj value, ffi.Pointer<DartObj> groupValue, ffi.Po
   return _createRadioObjSt(w);
 }
 RadioObjSt radioAdaptive(DartDartObj value, ffi.Pointer<DartObj> groupValue, ffi.Pointer<ValueChangedForTOptFFI> onChanged, ffi.Pointer<ffi.Int> toggleable, ffi.Pointer<DartObj> activeColor, ffi.Pointer<DartObj> fillColor, ffi.Pointer<DartObj> focusColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> overlayColor, ffi.Pointer<ffi.Double> splashRadius, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<DartObj> visualDensity, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> useCupertinoCheckmarkStyle, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<DartObj> side, ffi.Pointer<ffi.Double> innerRadius) {
-  final w = Radio.adaptive(value: value,
-      groupValue: groupValue,
+  final w = Radio<Object>.adaptive(value: _widgetsMap[value]!,
+      groupValue: groupValue.objOrNul(),
       onChanged: onChanged.toValueChangedForTOptFn(),
       toggleable: toggleable.boolOr(false),
       activeColor: activeColor.objOrNul(),
@@ -11855,13 +11868,30 @@ RadioObjSt _createRadioObjSt(Radio? w) {
   return stObj;
 }
 
+void _setupRadioGroup(WidgetFactories f) {
+  f.radioGroup.radioGroup = ffi.Pointer.fromFunction(radioGroupRadioGroup);
+}
+RadioGroupObjSt radioGroupRadioGroup(ffi.Pointer<DartObj> groupValue, ValueChangedForTOptFFI onChanged, DartDartObj child) {
+  final w = RadioGroup<Object>(groupValue: groupValue.objOrNul(),
+      onChanged: onChanged.toValueChangedForTOptFn(),
+      child: _widgetsMap[child]! as Widget);
+  return _createRadioGroupObjSt(w);
+}
+RadioGroupObjSt _createRadioGroupObjSt(RadioGroup? w) {
+  final RadioGroupObjSt stObj = ffi.Struct.create();
+  stObj.id = _addWidget(w);
+  if (w == null) return stObj;
+  stObj.child = _addWidget(w.child);
+  return stObj;
+}
+
 void _setupRadioListTile(WidgetFactories f) {
   f.radioListTile.radioListTile = ffi.Pointer.fromFunction(radioListTileRadioListTile);
   f.radioListTile.adaptive = ffi.Pointer.fromFunction(radioListTileAdaptive);
 }
 RadioListTileObjSt radioListTileRadioListTile(DartDartObj value, ffi.Pointer<DartObj> groupValue, ffi.Pointer<ValueChangedForTOptFFI> onChanged, ffi.Pointer<ffi.Int> toggleable, ffi.Pointer<DartObj> activeColor, ffi.Pointer<DartObj> fillColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> overlayColor, ffi.Pointer<ffi.Double> splashRadius, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<DartObj> title, ffi.Pointer<DartObj> subtitle, ffi.Pointer<ffi.Int> isThreeLine, ffi.Pointer<ffi.Int> dense, ffi.Pointer<DartObj> secondary, ffi.Pointer<ffi.Int> selected, ffi.Pointer<ffi.Int> controlAffinity, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<DartObj> contentPadding, ffi.Pointer<DartObj> shape, ffi.Pointer<DartObj> tileColor, ffi.Pointer<DartObj> selectedTileColor, ffi.Pointer<DartObj> visualDensity, ffi.Pointer<ValueChangedForBoolFFI> onFocusChange, ffi.Pointer<ffi.Int> enableFeedback, ffi.Pointer<ffi.Double> horizontalTitleGap, ffi.Pointer<ffi.Double> minVerticalPadding, ffi.Pointer<ffi.Double> minLeadingWidth, ffi.Pointer<ffi.Double> minTileHeight, ffi.Pointer<ffi.Double> radioScaleFactor, ffi.Pointer<ffi.Int> titleAlignment, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<ffi.Int> internalAddSemanticForOnTap, ffi.Pointer<DartObj> radioBackgroundColor, ffi.Pointer<DartObj> radioSide, ffi.Pointer<ffi.Double> radioInnerRadius) {
-  final w = RadioListTile(value: value,
-      groupValue: groupValue,
+  final w = RadioListTile<Object>(value: _widgetsMap[value]!,
+      groupValue: groupValue.objOrNul(),
       onChanged: onChanged.toValueChangedForTOptFn(),
       toggleable: toggleable.boolOr(false),
       activeColor: activeColor.objOrNul(),
@@ -11899,8 +11929,8 @@ RadioListTileObjSt radioListTileRadioListTile(DartDartObj value, ffi.Pointer<Dar
   return _createRadioListTileObjSt(w);
 }
 RadioListTileObjSt radioListTileAdaptive(DartDartObj value, ffi.Pointer<DartObj> groupValue, ffi.Pointer<ValueChangedForTOptFFI> onChanged, ffi.Pointer<ffi.Int> toggleable, ffi.Pointer<DartObj> activeColor, ffi.Pointer<DartObj> fillColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> overlayColor, ffi.Pointer<ffi.Double> splashRadius, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<DartObj> title, ffi.Pointer<DartObj> subtitle, ffi.Pointer<ffi.Int> isThreeLine, ffi.Pointer<ffi.Int> dense, ffi.Pointer<DartObj> secondary, ffi.Pointer<ffi.Int> selected, ffi.Pointer<ffi.Int> controlAffinity, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<DartObj> contentPadding, ffi.Pointer<DartObj> shape, ffi.Pointer<DartObj> tileColor, ffi.Pointer<DartObj> selectedTileColor, ffi.Pointer<DartObj> visualDensity, ffi.Pointer<ValueChangedForBoolFFI> onFocusChange, ffi.Pointer<ffi.Int> enableFeedback, ffi.Pointer<ffi.Double> horizontalTitleGap, ffi.Pointer<ffi.Double> minVerticalPadding, ffi.Pointer<ffi.Double> minLeadingWidth, ffi.Pointer<ffi.Double> minTileHeight, ffi.Pointer<ffi.Double> radioScaleFactor, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<ffi.Int> useCupertinoCheckmarkStyle, ffi.Pointer<ffi.Int> titleAlignment, ffi.Pointer<ffi.Int> internalAddSemanticForOnTap, ffi.Pointer<DartObj> radioBackgroundColor, ffi.Pointer<DartObj> radioSide, ffi.Pointer<ffi.Double> radioInnerRadius) {
-  final w = RadioListTile.adaptive(value: value,
-      groupValue: groupValue,
+  final w = RadioListTile<Object>.adaptive(value: _widgetsMap[value]!,
+      groupValue: groupValue.objOrNul(),
       onChanged: onChanged.toValueChangedForTOptFn(),
       toggleable: toggleable.boolOr(false),
       activeColor: activeColor.objOrNul(),
@@ -12314,8 +12344,8 @@ void _setupPopupMenuButton(WidgetFactories f) {
   f.popupMenuButton.popupMenuButton = ffi.Pointer.fromFunction(popupMenuButtonPopupMenuButton);
 }
 PopupMenuButtonObjSt popupMenuButtonPopupMenuButton(PopupMenuItemBuilderForTFFI itemBuilder, ffi.Pointer<DartObj> initialValue, ffi.Pointer<VoidCallbackFFI> onOpened, ffi.Pointer<PopupMenuItemSelectedForTFFI> onSelected, ffi.Pointer<PopupMenuCanceledFFI> onCanceled, ffi.Pointer<ffi.Char> tooltip, ffi.Pointer<ffi.Double> elevation, ffi.Pointer<DartObj> shadowColor, ffi.Pointer<DartObj> surfaceTintColor, ffi.Pointer<DartObj> padding, ffi.Pointer<DartObj> menuPadding, ffi.Pointer<DartObj> child, ffi.Pointer<DartObj> borderRadius, ffi.Pointer<ffi.Double> splashRadius, ffi.Pointer<DartObj> icon, ffi.Pointer<ffi.Double> iconSize, ffi.Pointer<DartObj> offset, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<DartObj> shape, ffi.Pointer<DartObj> color, ffi.Pointer<DartObj> iconColor, ffi.Pointer<ffi.Int> enableFeedback, ffi.Pointer<DartObj> constraints, ffi.Pointer<ffi.Int> position, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> useRootNavigator, ffi.Pointer<ffi.Int> requestFocus) {
-  final w = PopupMenuButton(itemBuilder: itemBuilder.toPopupMenuItemBuilderForTFn(),
-      initialValue: initialValue,
+  final w = PopupMenuButton<Object>(itemBuilder: itemBuilder.toPopupMenuItemBuilderForTFn(),
+      initialValue: initialValue.objOrNul(),
       onOpened: onOpened.toVoidCallbackFn(),
       onSelected: onSelected.toPopupMenuItemSelectedForTFn(),
       onCanceled: onCanceled.toPopupMenuCanceledFn(),
@@ -12376,7 +12406,7 @@ void _setupPopupMenuItem(WidgetFactories f) {
   f.popupMenuItem.popupMenuItem = ffi.Pointer.fromFunction(popupMenuItemPopupMenuItem);
 }
 PopupMenuItemObjSt popupMenuItemPopupMenuItem(ffi.Pointer<DartObj> value, ffi.Pointer<VoidCallbackFFI> onTap, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<ffi.Double> height, ffi.Pointer<DartObj> padding, ffi.Pointer<DartObj> textStyle, ffi.Pointer<DartObj> labelTextStyle, ffi.Pointer<DartObj> child) {
-  final w = PopupMenuItem(value: value,
+  final w = PopupMenuItem<Object>(value: value.objOrNul(),
       onTap: onTap.toVoidCallbackFn(),
       enabled: enabled.boolOr(true),
       height: height.doubleOr(48.0),
@@ -12427,7 +12457,7 @@ void _setupCheckedPopupMenuItem(WidgetFactories f) {
   f.checkedPopupMenuItem.checkedPopupMenuItem = ffi.Pointer.fromFunction(checkedPopupMenuItemCheckedPopupMenuItem);
 }
 CheckedPopupMenuItemObjSt checkedPopupMenuItemCheckedPopupMenuItem(ffi.Pointer<DartObj> value, ffi.Pointer<ffi.Int> checked, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<DartObj> padding, ffi.Pointer<ffi.Double> height, ffi.Pointer<DartObj> labelTextStyle, ffi.Pointer<DartObj> child, ffi.Pointer<VoidCallbackFFI> onTap) {
-  final w = CheckedPopupMenuItem(value: value,
+  final w = CheckedPopupMenuItem<Object>(value: value.objOrNul(),
       checked: checked.boolOr(false),
       enabled: enabled.boolOr(true),
       padding: padding.objOrNul(),
@@ -12659,8 +12689,8 @@ void _setupRadioMenuButton(WidgetFactories f) {
   f.radioMenuButton.radioMenuButton = ffi.Pointer.fromFunction(radioMenuButtonRadioMenuButton);
 }
 RadioMenuButtonObjSt radioMenuButtonRadioMenuButton(DartDartObj value, ffi.Pointer<DartObj> groupValue, ffi.Pointer<ValueChangedForTOptFFI> onChanged, ffi.Pointer<ffi.Int> toggleable, ffi.Pointer<ValueChangedForBoolFFI> onHover, ffi.Pointer<ValueChangedForBoolFFI> onFocusChange, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<DartObj> trailingIcon, ffi.Pointer<ffi.Int> closeOnActivate, ffi.Pointer<DartObj> child) {
-  final w = RadioMenuButton(value: value,
-      groupValue: groupValue,
+  final w = RadioMenuButton<Object>(value: _widgetsMap[value]!,
+      groupValue: groupValue.objOrNul(),
       onChanged: onChanged.toValueChangedForTOptFn(),
       toggleable: toggleable.boolOr(false),
       onHover: onHover.toValueChangedForBoolFn(),
@@ -17318,8 +17348,8 @@ void _setupCupertinoRadio(WidgetFactories f) {
   f.cupertinoRadio.cupertinoRadio = ffi.Pointer.fromFunction(cupertinoRadioCupertinoRadio);
 }
 CupertinoRadioObjSt cupertinoRadioCupertinoRadio(DartDartObj value, ffi.Pointer<DartObj> groupValue, ffi.Pointer<ValueChangedForTOptFFI> onChanged, ffi.Pointer<ffi.Int> toggleable, ffi.Pointer<DartObj> activeColor, ffi.Pointer<DartObj> inactiveColor, ffi.Pointer<DartObj> fillColor, ffi.Pointer<DartObj> focusColor, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> useCheckmarkStyle, ffi.Pointer<ffi.Int> enabled) {
-  final w = CupertinoRadio(value: value,
-      groupValue: groupValue,
+  final w = CupertinoRadio<Object>(value: _widgetsMap[value]!,
+      groupValue: groupValue.objOrNul(),
       onChanged: onChanged.toValueChangedForTOptFn(),
       toggleable: toggleable.boolOr(false),
       activeColor: activeColor.objOrNul(),
@@ -17868,9 +17898,9 @@ void _setupLongPressDraggable(WidgetFactories f) {
   f.longPressDraggable.longPressDraggable = ffi.Pointer.fromFunction(longPressDraggableLongPressDraggable);
 }
 LongPressDraggableObjSt longPressDraggableLongPressDraggable(DartDartObj child, DartDartObj feedback, ffi.Pointer<DartObj> data, ffi.Pointer<ffi.Int> axis, ffi.Pointer<DartObj> childWhenDragging, ffi.Pointer<DartObj> feedbackOffset, ffi.Pointer<DragAnchorStrategyFFI> dragAnchorStrategy, ffi.Pointer<ffi.Int> maxSimultaneousDrags, ffi.Pointer<VoidCallbackFFI> onDragStarted, ffi.Pointer<DragUpdateCallbackFFI> onDragUpdate, ffi.Pointer<DraggableCanceledCallbackFFI> onDraggableCanceled, ffi.Pointer<DragEndCallbackFFI> onDragEnd, ffi.Pointer<VoidCallbackFFI> onDragCompleted, ffi.Pointer<ffi.Int> hapticFeedbackOnStart, ffi.Pointer<ffi.Int> ignoringFeedbackSemantics, ffi.Pointer<ffi.Int> ignoringFeedbackPointer, ffi.Pointer<DartObj> delay, ffi.Pointer<AllowedButtonsFilterFFI> allowedButtonsFilter, ffi.Pointer<ffi.Int> hitTestBehavior, ffi.Pointer<ffi.Int> rootOverlay) {
-  final w = LongPressDraggable(child: _widgetsMap[child]! as Widget,
+  final w = LongPressDraggable<Object>(child: _widgetsMap[child]! as Widget,
       feedback: _widgetsMap[feedback]! as Widget,
-      data: data,
+      data: data.objOrNul(),
       axis: axis.enumOrNul(Axis.values),
       childWhenDragging: childWhenDragging.objOrNul(),
       feedbackOffset: feedbackOffset.objOr(Offset.zero),
@@ -18751,10 +18781,10 @@ void _setupDropdownButtonFormField(WidgetFactories f) {
   f.dropdownButtonFormField.dropdownButtonFormField = ffi.Pointer.fromFunction(dropdownButtonFormFieldDropdownButtonFormField);
 }
 DropdownButtonFormFieldObjSt dropdownButtonFormFieldDropdownButtonFormField(ffi.Pointer<ArrayC> items, ffi.Pointer<DropdownButtonBuilderFFI> selectedItemBuilder, ffi.Pointer<DartObj> value, ffi.Pointer<DartObj> initialValue, ffi.Pointer<DartObj> hint, ffi.Pointer<DartObj> disabledHint, ffi.Pointer<ValueChangedForTOptFFI> onChanged, ffi.Pointer<VoidCallbackFFI> onTap, ffi.Pointer<ffi.Int> elevation, ffi.Pointer<DartObj> style, ffi.Pointer<DartObj> icon, ffi.Pointer<DartObj> iconDisabledColor, ffi.Pointer<DartObj> iconEnabledColor, ffi.Pointer<ffi.Double> iconSize, ffi.Pointer<ffi.Int> isDense, ffi.Pointer<ffi.Int> isExpanded, ffi.Pointer<ffi.Double> itemHeight, ffi.Pointer<DartObj> focusColor, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<DartObj> dropdownColor, ffi.Pointer<DartObj> decoration, ffi.Pointer<FormFieldSetterForTFFI> onSaved, ffi.Pointer<FormFieldValidatorForTFFI> validator, ffi.Pointer<FormFieldErrorBuilderFFI> errorBuilder, ffi.Pointer<ffi.Char> forceErrorText, ffi.Pointer<ffi.Int> autovalidateMode, ffi.Pointer<ffi.Double> menuMaxHeight, ffi.Pointer<ffi.Int> enableFeedback, ffi.Pointer<DartObj> alignment, ffi.Pointer<DartObj> borderRadius, ffi.Pointer<DartObj> padding, ffi.Pointer<ffi.Int> barrierDismissible) {
-  final w = DropdownButtonFormField(items: items.listOrNul(),
+  final w = DropdownButtonFormField<Object>(items: items.listOrNul(),
       selectedItemBuilder: selectedItemBuilder.toDropdownButtonBuilderFn(),
-      value: value,
-      initialValue: initialValue,
+      value: value.objOrNul(),
+      initialValue: initialValue.objOrNul(),
       hint: hint.objOrNul(),
       disabledHint: disabledHint.objOrNul(),
       onChanged: onChanged.toValueChangedForTOptFn(),
@@ -19131,6 +19161,7 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupIcon(f);
   _setupEwtGraphView(f);
   _setupEwtMapView(f);
+  _setupEwtValue(f);
   _setupColor(f);
   _setupTransform(f);
   _setupOpacity(f);
@@ -19389,6 +19420,7 @@ ffi.Pointer<WidgetFactories> _setupFactories() {
   _setupDropdownMenuItem(f);
   _setupDropdownButton(f);
   _setupRadio(f);
+  _setupRadioGroup(f);
   _setupRadioListTile(f);
   _setupExpansionTile(f);
   _setupExpansionPanel(f);

@@ -148,6 +148,11 @@ typedef struct {
     EwtMapViewObjSt (*ewtMapView)(ArrayC markers, char* markerCoords, char* tileUrl, char* camera, VoidCallbackcharPtrFFI* onCameraMoved, VoidCallbackcharPtrFFI* onMarkerTap, VoidCallbackcharPtrFFI* onFeatureTap, char* polygons, char* polylines, VoidCallbackcharPtrFFI* onMapTap, int* selected, char* geojson, double* minZoom, double* maxZoom);
   } ewtMapView;
 
+  struct EwtValueSt {
+    DartObj (*ewtValue)(char* text);
+    char* (*text)(DartObj self);
+  } ewtValue;
+
   struct TransformSt {
     TransformObjSt (*rotate)(double angle, DartObj* origin, DartObj* alignment, int* transformHitTests, int* filterQuality, DartObj* child);
     TransformObjSt (*translate)(DartObj offset, int* transformHitTests, int* filterQuality, DartObj* child);
@@ -1657,6 +1662,10 @@ typedef struct {
     RadioObjSt (*radio)(DartObj value, DartObj* groupValue, ValueChangedForTOptFFI* onChanged, int* toggleable, DartObj* activeColor, DartObj* fillColor, DartObj* focusColor, DartObj* hoverColor, DartObj* overlayColor, double* splashRadius, int* materialTapTargetSize, DartObj* visualDensity, int* autofocus, int* enabled, DartObj* backgroundColor, DartObj* side, double* innerRadius);
     RadioObjSt (*adaptive)(DartObj value, DartObj* groupValue, ValueChangedForTOptFFI* onChanged, int* toggleable, DartObj* activeColor, DartObj* fillColor, DartObj* focusColor, DartObj* hoverColor, DartObj* overlayColor, double* splashRadius, int* materialTapTargetSize, DartObj* visualDensity, int* autofocus, int* useCupertinoCheckmarkStyle, int* enabled, DartObj* backgroundColor, DartObj* side, double* innerRadius);
   } radio;
+
+  struct RadioGroupSt {
+    RadioGroupObjSt (*radioGroup)(DartObj* groupValue, ValueChangedForTOptFFI onChanged, DartObj child);
+  } radioGroup;
 
   struct RadioListTileSt {
     RadioListTileObjSt (*radioListTile)(DartObj value, DartObj* groupValue, ValueChangedForTOptFFI* onChanged, int* toggleable, DartObj* activeColor, DartObj* fillColor, DartObj* hoverColor, DartObj* overlayColor, double* splashRadius, int* materialTapTargetSize, DartObj* title, DartObj* subtitle, int* isThreeLine, int* dense, DartObj* secondary, int* selected, int* controlAffinity, int* autofocus, DartObj* contentPadding, DartObj* shape, DartObj* tileColor, DartObj* selectedTileColor, DartObj* visualDensity, ValueChangedForBoolFFI* onFocusChange, int* enableFeedback, double* horizontalTitleGap, double* minVerticalPadding, double* minLeadingWidth, double* minTileHeight, double* radioScaleFactor, int* titleAlignment, int* enabled, int* internalAddSemanticForOnTap, DartObj* radioBackgroundColor, DartObj* radioSide, double* radioInnerRadius);

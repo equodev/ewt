@@ -40,6 +40,11 @@ class JsonToDart extends SerializeStrategy {
     if (t is InterfaceType && t.element.name == 'BuildContext') {
       return 'ewtActiveBuildContext!';
     }
+    if (t is TypeParameterType) {
+      // Any object Java made, recorded as a node (#115): decode it, widget or value.
+      final decoded = 'decodeEwtNode($read as Map<String,dynamic>)';
+      return param.isOptional ? '$read == null ? null : $decoded' : '$decoded!';
+    }
     if (t is! InterfaceType) return read;
     return dispatchInterface(types, param, t);
   }
@@ -135,7 +140,11 @@ String _jsonListDecode(String read, InterfaceType listType) {
     return '$base.cast<String>().toList()';
   }
   final elemName = (elem is InterfaceType) ? elem.element.name! : 'dynamic';
-  return '$base.map((e) => ${_jsonObjDecode('e', elemName)}).toList()';
+  final decoded = '$base.map((e) => ${_jsonObjDecode('e', elemName)}).toList()';
+  // An element generic over the widget's type parameter (DropdownMenuItem<T>) cannot be named
+  // here; `cast()` takes the element type from the constructor call (`DropdownButton<Object>`).
+  final overTypeParameter = elem is InterfaceType && elem.typeArguments.any((a) => a is TypeParameterType);
+  return overTypeParameter ? '$decoded.cast()' : decoded;
 }
 
 /// The type a decoded object param is cast to: its class name, with the

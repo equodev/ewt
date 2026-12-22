@@ -159,6 +159,57 @@ Future<void> main() async {
     });
   });
 
+  group('a value typed by a type parameter (#115)', () {
+    // Radio<T>({required T value, T? groupValue, ...}); DropdownMenuItem<T>({T? value, ...}).
+    // The value Flutter compares (value == groupValue, item.value == the field's value) has
+    // to be the object Java passed, and every widget of a group has to have the same T.
+    test('reaches Flutter as the object Java passed, not the id or the pointer', () {
+      final radio = dartFactory('Radio', 'radioRadio');
+      expect(radio, contains('value: _widgetsMap[value]!,'));
+      expect(radio, contains('groupValue: groupValue.objOrNul(),'));
+      expect(dartFactory('DropdownMenuItem', 'dropdownMenuItemDropdownMenuItem'),
+          contains('value: value.objOrNul(),'));
+    });
+
+    test('instantiates the class over Object, whatever Java passed', () {
+      expect(dartFactory('Radio', 'radioRadio'), contains('final w = Radio<Object>('));
+      expect(dartFactory('Radio', 'radioAdaptive'), contains('final w = Radio<Object>.adaptive('));
+      expect(dartFactory('DropdownMenuItem', 'dropdownMenuItemDropdownMenuItem'),
+          contains('final w = DropdownMenuItem<Object>('));
+      // The group finds its radios by their exact type: both are over Object.
+      expect(dartFactory('RadioGroup', 'radioGroupRadioGroup'), contains('final w = RadioGroup<Object>('));
+    });
+
+    test('a web list of items generic over it takes their type from the call', () {
+      // `as DropdownMenuItem` makes a List<DropdownMenuItem<dynamic>>, which is not a
+      // List<DropdownMenuItem<Object>>.
+      expect(generated('DropdownButton').ctx.dartWebDecoders.toString(),
+          contains("DropdownButton<Object>(items: ((p['items'] as List?) ?? const [])"
+              ".map((e) => decodeEwtNode(e as Map<String,dynamic>) as DropdownMenuItem).toList().cast(),"));
+    });
+
+    test('crosses the web transport as a node', () {
+      final radio = generated('Radio');
+      expect(radio.ctx.javaSerializer.toString(), contains('p.put("value", node(value));'));
+      expect(radio.ctx.javaSerializer.toString(),
+          contains('groupValue.ifPresent(v -> p.put("groupValue", node(v)));'));
+      final web = radio.ctx.dartWebDecoders.toString();
+      expect(web, contains("Radio<Object>(value: decodeEwtNode(p['value'] as Map<String,dynamic>)!,"));
+      expect(web,
+          contains("groupValue: p['groupValue'] == null ? null : decodeEwtNode(p['groupValue'] as Map<String,dynamic>),"));
+    });
+  });
+
+  group('a String a method returns', () {
+    // The Dart side returns a C string; the FFM side threw "java-11 split v1 gap" instead of
+    // reading it (EwtValue.text(), Navigator.restorablePushNamed).
+    test('is read on the FFM side', () {
+      final ffm = generated('Navigator').ctx.javaFactories.toString();
+      expect(ffm, contains('return memToStr(WidgetFactories.NavigatorSt.restorablePushNamed.invoke(fn, '));
+      expect(ffm, isNot(contains('java-11 split v1 gap')));
+    });
+  });
+
   group('enum constants (#116)', () {
     test('a trailing private constant is not offered to Java', () {
       final sensitivity = cls('SensitiveContent')

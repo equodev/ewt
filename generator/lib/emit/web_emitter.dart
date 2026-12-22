@@ -16,7 +16,7 @@ extension _WebEmit on WidgetGen {
     if (tryEmitCustomWebDecoder(factory, factoryName, node)) return;
     if (!_webDecodable(node)) return;
     final jsonParams = Params(types, node.formalParameters, Params.paramDef4D, paramValue: Params.paramValueJson);
-    final ctor = '$widgetClass${factoryElementName(node).isEmpty ? '' : '.$factory'}';
+    final ctor = '$widgetClass${valueTypeArguments(node)}${factoryElementName(node).isEmpty ? '' : '.$factory'}';
     ctx.dartWebDecoders.writeln("  '$factoryName': (p) => $ctor(${jsonParams.names}),");
   }
 

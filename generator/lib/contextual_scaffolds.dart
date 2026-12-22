@@ -109,6 +109,8 @@ const Map<String, ScaffoldEntry> _scaffolds = {
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   'SwitchListTile':
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
+  'RadioListTile':
+      ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   'CheckedPopupMenuItem':
       ScaffoldEntry(_materialScaffold, contaminatesGetters: true),
   'PopupMenuItem':

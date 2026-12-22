@@ -261,6 +261,8 @@ public final class WidgetBuilderCatalog {
         w("switchListTile", () -> SwitchListTile(false).onChanged(b -> {}).build()),
         w("radioListTile", () -> RadioListTile(SizedBox.sizedBox().build()).build()),
         w("radio", () -> Radio(SizedBox.sizedBox().build()).build()),
+        w("radioGroup", () -> RadioGroup().groupValue(EwtValue("a").build()).onChanged(o -> {})
+            .child(Radio(EwtValue("a").build()).build()).build()),
         w("divider", () -> Divider().build()),
         w("drawer", () -> Drawer().build()),
 
@@ -576,6 +578,7 @@ public final class WidgetBuilderCatalog {
         v("alignment", () -> Alignment(0.0, 0.0).build()),
         v("alignmentDirectional", () -> AlignmentDirectional(0.0, 0.0).build()),
         v("offset", () -> Offset(0.0, 0.0).build()),
+        v("ewtValue", () -> EwtValue("hello").build()),
         v("edgeInsets_all", () -> EdgeInsets_all(8.0).build()),
         v("edgeInsets_symmetric", () -> EdgeInsets_symmetric().build()),
         v("edgeInsets_only", () -> EdgeInsets_only().build()),

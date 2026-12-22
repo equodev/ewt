@@ -15,11 +15,11 @@ public final class PopupMenuItemVariants {
   }
 
   public static Widget popupMenuItem_allSet() {
-    return Material.material().child(PopupMenuItem.popupMenuItem().onTap(() -> {}).enabled(true).height(1.0).padding(EdgeInsets_all(8.0).build()).textStyle(TextStyle.textStyle().build()).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
+    return Material.material().child(PopupMenuItem.popupMenuItem().value(EwtValue("hello").build()).onTap(() -> {}).enabled(true).height(1.0).padding(EdgeInsets_all(8.0).build()).textStyle(TextStyle.textStyle().build()).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
   }
 
   public static Widget popupMenuItem_boundary() {
-    return Material.material().child(PopupMenuItem.popupMenuItem().onTap(() -> {}).enabled(false).height(0.0).padding(EdgeInsets_all(8.0).build()).textStyle(TextStyle.textStyle().build()).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
+    return Material.material().child(PopupMenuItem.popupMenuItem().value(EwtValue("hello").build()).onTap(() -> {}).enabled(false).height(0.0).padding(EdgeInsets_all(8.0).build()).textStyle(TextStyle.textStyle().build()).child(SizedBox().width(1.0).height(1.0).build()).build()).build();
   }
 
   public static Widget popupMenuItem_callbackWired() {

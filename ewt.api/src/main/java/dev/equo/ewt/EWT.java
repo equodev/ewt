@@ -238,6 +238,10 @@ public class EWT {
     return EwtMapViewEwtMapViewBuilder.ewtMapViewEwtMapView(markers);
   }
 
+  public static EwtValueEwtValueBuilder EwtValue(String text) {
+    return EwtValueEwtValueBuilder.ewtValueEwtValue(text);
+  }
+
   public static TransformRotateBuilder Transform_rotate(double angle) {
     return TransformRotateBuilder.transformRotate(angle);
   }
@@ -1738,6 +1742,10 @@ public class EWT {
   }
   public static <T extends NativeObj> RadioAdaptiveBuilder<T> Radio_adaptive(NativeObj value) {
     return RadioAdaptiveBuilder.radioAdaptive(value);
+  }
+
+  public static <T extends NativeObj> RadioGroupRadioGroupBuilder<T> RadioGroup() {
+    return RadioGroupRadioGroupBuilder.radioGroupRadioGroup();
   }
 
   public static <T extends NativeObj> RadioListTileRadioListTileBuilder<T> RadioListTile(NativeObj value) {

@@ -478,13 +478,16 @@ Dart side, in `FunctionHandler` for both transports.
 
 Issue #105.
 
-**Why:** required `T value` with an unbounded type parameter. The factory is
-emitted (`AnnotatedRegion(WidgetI child, NativeObj value)`), but there is no
-sample for `T`, so it gets no native variant and has never rendered. Same gap
-as the `Radio` family.
+**Why:** the framework finds a region only by the exact type it is over
+(`AnnotatedRegionLayer` compares `T == S`; the system UI looks for
+`AnnotatedRegion<SystemUiOverlayStyle>`). EWT instantiates every class that
+takes a type-parameter value over `Object` (ADR 0013), and does not generate
+`SystemUiOverlayStyle`, so a region built from Java would render and never be
+found. (Its other gap, no sample for `T`, is closed: an `EwtValue`.)
 
-**To enable:** a sample for a bare type parameter in `type_samples.dart`,
-chosen per widget (for `AnnotatedRegion`, a `SystemUiOverlayStyle`).
+**To enable:** `SystemUiOverlayStyle` in the index, and a per-class type
+argument in `WidgetGen.valueTypeArguments` that instantiates `AnnotatedRegion`
+over the value's own type.
 
 ### `CupertinoFullscreenDialogTransition`
 
@@ -588,18 +591,6 @@ builds, so the native variant fails. Left out with the platform views.
 
 **To enable:** nothing to do in the generator; it would need a web-only
 variant suite.
-
-### `RadioGroup`
-
-Issue #115.
-
-**Why:** it generates, compiles and renders (the variant mismatch of #112 is
-fixed), but it cannot work: `groupValue` is a type-parameter value and reaches
-Flutter as the raw FFI pointer, so Dart infers `RadioGroup<Pointer<DartObj>>`,
-no `Radio` built from Java finds the group, and `onChanged` never fires.
-
-**To enable:** #115 (decode type-parameter values on both `RadioGroup` and
-`Radio`), with a test that taps a radio under a group.
 
 ### `ValueListenableBuilder`
 

@@ -16,6 +16,11 @@ class FfiToDart extends SerializeStrategy {
       value = h.value4D(param);
     } else if (t is InterfaceType) {
       value = dispatchInterface(types, param, t);
+    } else if (t is TypeParameterType) {
+      // A value typed by a type parameter (Radio.value, DropdownMenuItem.value) is any object
+      // Java made: its id when required, a pointer to the id when optional. Flutter compares
+      // these values, so it gets the object itself (#115).
+      value = param.isOptional ? '${param.callName}.objOrNul()' : '_widgetsMap[${param.callName}]!';
     }
     if (param.isNamed) value = '${param.callName}: $value';
     return value;

@@ -876,6 +876,15 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int ewtValueEwtValue(String text) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("text", text);
+    record(id, "ewtValueEwtValue", p);
+    return id;
+  }
+
+  @Override
   public int transformRotate(double angle, Optional<Offset> origin, Optional<AlignmentGeometry> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
@@ -2194,7 +2203,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int dragTargetDetailsDragTargetDetails(NativeObj data, Offset offset) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("data", data);
+    p.put("data", node(data));
     p.put("offset", node(offset));
     record(id, "dragTargetDetailsDragTargetDetails", p);
     return id;
@@ -3378,7 +3387,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("child", node(child));
     p.put("feedback", node(feedback));
-    p.put("data", data);
+    data.ifPresent(v -> p.put("data", node(v)));
     axis.ifPresent(v -> p.put("axis", v.ordinal()));
     childWhenDragging.ifPresent(v -> p.put("childWhenDragging", node(v)));
     feedbackOffset.ifPresent(v -> p.put("feedbackOffset", node(v)));
@@ -7725,7 +7734,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("context", node(context));
     p.put("routeName", routeName);
-    p.put("result", result);
+    result.ifPresent(v -> p.put("result", node(v)));
     arguments.ifPresent(v -> p.put("arguments", node(v)));
     record(id, "navigatorPushReplacementNamed", p);
     return id;
@@ -7736,7 +7745,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("context", node(context));
     p.put("routeName", routeName);
-    p.put("result", result);
+    result.ifPresent(v -> p.put("result", node(v)));
     arguments.ifPresent(v -> p.put("arguments", node(v)));
     record(id, "navigatorPopAndPushNamed", p);
     return id;
@@ -7754,7 +7763,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("context", node(context));
-    p.put("result", result);
+    result.ifPresent(v -> p.put("result", node(v)));
     record(id, "navigatorMaybePop", p);
     return id;
   }
@@ -9070,7 +9079,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int dropdownMenuEntryDropdownMenuEntry(NativeObj value, String label, Optional<Widget> labelWidget, Optional<Widget> leadingIcon, Optional<Widget> trailingIcon, Optional<Boolean> enabled) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
+    p.put("value", node(value));
     p.put("label", label);
     labelWidget.ifPresent(v -> p.put("labelWidget", node(v)));
     leadingIcon.ifPresent(v -> p.put("leadingIcon", node(v)));
@@ -9085,7 +9094,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
-    p.put("value", value);
+    value.ifPresent(v -> p.put("value", node(v)));
     enabled.ifPresent(v -> p.put("enabled", v));
     alignment.ifPresent(v -> p.put("alignment", node(v)));
     p.put("child", node(child));
@@ -9099,7 +9108,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     items.ifPresent(v -> p.put("items", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
     if (selectedItemBuilder.isPresent()) { p.put("selectedItemBuilder", nextCallbackId++); }
-    p.put("value", value);
+    value.ifPresent(v -> p.put("value", node(v)));
     hint.ifPresent(v -> p.put("hint", node(v)));
     disabledHint.ifPresent(v -> p.put("disabledHint", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
@@ -9132,8 +9141,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int radioRadio(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> focusColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<VisualDensity> visualDensity, Optional<Boolean> autofocus, Optional<Boolean> enabled, Optional<Color> backgroundColor, Optional<BorderSide> side, OptionalDouble innerRadius) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -9156,8 +9165,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int radioAdaptive(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> focusColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<VisualDensity> visualDensity, Optional<Boolean> autofocus, Optional<Boolean> useCupertinoCheckmarkStyle, Optional<Boolean> enabled, Optional<Color> backgroundColor, Optional<BorderSide> side, OptionalDouble innerRadius) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -9179,11 +9188,22 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public <T> int radioGroupRadioGroup(Optional<NativeObj> groupValue, Consumer<NativeObj> onChanged, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
+    p.put("onChanged", nextCallbackId++);
+    p.put("child", node(child));
+    record(id, "radioGroupRadioGroup", p);
+    return id;
+  }
+
+  @Override
   public <T> int radioListTileRadioListTile(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Widget> title, Optional<Widget> subtitle, Optional<Boolean> isThreeLine, Optional<Boolean> dense, Optional<Widget> secondary, Optional<Boolean> selected, Optional<ListTileControlAffinity> controlAffinity, Optional<Boolean> autofocus, Optional<EdgeInsetsGeometry> contentPadding, Optional<ShapeBorder> shape, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<VisualDensity> visualDensity, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, OptionalDouble radioScaleFactor, Optional<ListTileTitleAlignment> titleAlignment, Optional<Boolean> enabled, Optional<Boolean> internalAddSemanticForOnTap, Optional<Color> radioBackgroundColor, Optional<BorderSide> radioSide, OptionalDouble radioInnerRadius) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -9225,8 +9245,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int radioListTileAdaptive(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Widget> title, Optional<Widget> subtitle, Optional<Boolean> isThreeLine, Optional<Boolean> dense, Optional<Widget> secondary, Optional<Boolean> selected, Optional<ListTileControlAffinity> controlAffinity, Optional<Boolean> autofocus, Optional<EdgeInsetsGeometry> contentPadding, Optional<ShapeBorder> shape, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<VisualDensity> visualDensity, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, OptionalDouble radioScaleFactor, Optional<Boolean> enabled, Optional<Boolean> useCupertinoCheckmarkStyle, Optional<ListTileTitleAlignment> titleAlignment, Optional<Boolean> internalAddSemanticForOnTap, Optional<Color> radioBackgroundColor, Optional<BorderSide> radioSide, OptionalDouble radioInnerRadius) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -9493,7 +9513,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("itemBuilder", nextCallbackId++);
-    p.put("initialValue", initialValue);
+    initialValue.ifPresent(v -> p.put("initialValue", node(v)));
     if (onOpened.isPresent()) { int __cb_onOpened = nextCallbackId++; p.put("onOpened", __cb_onOpened); callbacks.put(__cb_onOpened, onOpened.get()); }
     if (onSelected.isPresent()) { p.put("onSelected", nextCallbackId++); }
     if (onCanceled.isPresent()) { int __cb_onCanceled = nextCallbackId++; p.put("onCanceled", __cb_onCanceled); callbacks.put(__cb_onCanceled, onCanceled.get()); }
@@ -9527,7 +9547,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int popupMenuItemPopupMenuItem(Optional<NativeObj> value, Optional<Runnable> onTap, Optional<Boolean> enabled, OptionalDouble height, Optional<EdgeInsets> padding, Optional<TextStyle> textStyle, Optional<TextStyle> labelTextStyle, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
+    value.ifPresent(v -> p.put("value", node(v)));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
     enabled.ifPresent(v -> p.put("enabled", v));
     if (height.isPresent()) { p.put("height", height.getAsDouble()); }
@@ -9557,7 +9577,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int checkedPopupMenuItemCheckedPopupMenuItem(Optional<NativeObj> value, Optional<Boolean> checked, Optional<Boolean> enabled, Optional<EdgeInsets> padding, OptionalDouble height, Optional<TextStyle> labelTextStyle, Optional<Widget> child, Optional<Runnable> onTap) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
+    value.ifPresent(v -> p.put("value", node(v)));
     checked.ifPresent(v -> p.put("checked", v));
     enabled.ifPresent(v -> p.put("enabled", v));
     padding.ifPresent(v -> p.put("padding", node(v)));
@@ -9694,8 +9714,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int radioMenuButtonRadioMenuButton(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Clip> clipBehavior, Optional<Widget> trailingIcon, Optional<Boolean> closeOnActivate, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
@@ -13025,8 +13045,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int cupertinoRadioCupertinoRadio(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> inactiveColor, Optional<Color> fillColor, Optional<Color> focusColor, Optional<Boolean> autofocus, Optional<Boolean> useCheckmarkStyle, Optional<Boolean> enabled) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -13429,7 +13449,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("child", node(child));
     p.put("feedback", node(feedback));
-    p.put("data", data);
+    data.ifPresent(v -> p.put("data", node(v)));
     axis.ifPresent(v -> p.put("axis", v.ordinal()));
     childWhenDragging.ifPresent(v -> p.put("childWhenDragging", node(v)));
     feedbackOffset.ifPresent(v -> p.put("feedbackOffset", node(v)));
@@ -14009,8 +14029,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     items.ifPresent(v -> p.put("items", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
     if (selectedItemBuilder.isPresent()) { p.put("selectedItemBuilder", nextCallbackId++); }
-    p.put("value", value);
-    p.put("initialValue", initialValue);
+    value.ifPresent(v -> p.put("value", node(v)));
+    initialValue.ifPresent(v -> p.put("initialValue", node(v)));
     hint.ifPresent(v -> p.put("hint", node(v)));
     disabledHint.ifPresent(v -> p.put("disabledHint", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }

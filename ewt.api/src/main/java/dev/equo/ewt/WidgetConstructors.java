@@ -531,6 +531,13 @@ public interface WidgetConstructors {
     throw new UnsupportedOperationException("EwtMapView_readBack_maxZoom read-back requires FFM/java22");
   }
 
+  default int ewtValueEwtValue(String text) {
+    throw new UnsupportedOperationException("ewtValueEwtValue has no default (FFM/comm impl required)");
+  }
+  default String ewtValueText(EwtValue self) {
+    throw new UnsupportedOperationException("ewtValueText has no default (FFM/comm impl required)");
+  }
+
   default int transformRotate(double angle, Optional<Offset> origin, Optional<AlignmentGeometry> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<Widget> child) {
     throw new UnsupportedOperationException("transformRotate has no default (FFM/comm impl required)");
   }
@@ -8399,6 +8406,13 @@ public interface WidgetConstructors {
   }
   default BorderSide Radio_readBack_side(Object st) {
     throw new UnsupportedOperationException("Radio_readBack_side read-back requires FFM/java22");
+  }
+
+  default <T> int radioGroupRadioGroup(Optional<NativeObj> groupValue, Consumer<NativeObj> onChanged, Widget child) {
+    throw new UnsupportedOperationException("radioGroupRadioGroup has no default (FFM/comm impl required)");
+  }
+  default Widget RadioGroup_readBack_child(Object st) {
+    throw new UnsupportedOperationException("RadioGroup_readBack_child read-back requires FFM/java22");
   }
 
   default <T> int radioListTileRadioListTile(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Widget> title, Optional<Widget> subtitle, Optional<Boolean> isThreeLine, Optional<Boolean> dense, Optional<Widget> secondary, Optional<Boolean> selected, Optional<ListTileControlAffinity> controlAffinity, Optional<Boolean> autofocus, Optional<EdgeInsetsGeometry> contentPadding, Optional<ShapeBorder> shape, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<VisualDensity> visualDensity, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, OptionalDouble radioScaleFactor, Optional<ListTileTitleAlignment> titleAlignment, Optional<Boolean> enabled, Optional<Boolean> internalAddSemanticForOnTap, Optional<Color> radioBackgroundColor, Optional<BorderSide> radioSide, OptionalDouble radioInnerRadius) {

@@ -55,6 +55,10 @@ ext.EwtGraphView? ewtGraphView;
 // via the single-arg String callback `onCameraMoved` — the shape that round-trips
 // over comm. Markers are a List<Widget>; everything else is marshalable Strings.
 ext.EwtMapView? ewtMapView;
+// A plain value for params typed by a type parameter (DropdownMenuItem.value,
+// Radio.value): equal when its text is, so a rebuilt value matches the kept one (#115).
+ext.EwtValue? ewtValue;
+ext.EwtValueMethods? ewtValueMethods;
 w.BuildContext? buildContext;
 w.Color? color;
 w.Transform? transform;
@@ -347,6 +351,7 @@ m.DropdownMenuEntry? dropdownMenuEntry;
 m.DropdownMenuItem? dropdownMenuItem;
 m.DropdownButton? dropdownButton;
 m.Radio? radio;
+w.RadioGroup? radioGroup;
 m.RadioListTile? radioListTile;
 m.ExpansionTile? expansionTile;
 m.ExpansionPanel? expansionPanel;
