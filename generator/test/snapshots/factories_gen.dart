@@ -952,7 +952,7 @@ void _setupTransform(WidgetFactories f) {
 TransformObjSt transformRotate(double angle, ffi.Pointer<DartObj> origin, ffi.Pointer<DartObj> alignment, ffi.Pointer<ffi.Int> transformHitTests, ffi.Pointer<ffi.Int> filterQuality, ffi.Pointer<DartObj> child) {
   final w = Transform.rotate(angle: angle,
       origin: origin.objOrNul(),
-      alignment: alignment.objOrNul(),
+      alignment: (alignment.isUnset ? Alignment.center : alignment.isExplicitNull ? null : alignment.objOrNul()),
       transformHitTests: transformHitTests.boolOr(true),
       filterQuality: filterQuality.enumOrNul(FilterQuality.values),
       child: child.objOrNul());
@@ -970,7 +970,7 @@ TransformObjSt transformScale(ffi.Pointer<ffi.Double> scale, ffi.Pointer<ffi.Dou
       scaleX: scaleX.doubleOrNul(),
       scaleY: scaleY.doubleOrNul(),
       origin: origin.objOrNul(),
-      alignment: alignment.objOrNul(),
+      alignment: (alignment.isUnset ? Alignment.center : alignment.isExplicitNull ? null : alignment.objOrNul()),
       transformHitTests: transformHitTests.boolOr(true),
       filterQuality: filterQuality.enumOrNul(FilterQuality.values),
       child: child.objOrNul());
@@ -1240,10 +1240,10 @@ PositionedObjSt positionedPositioned(ffi.Pointer<ffi.Double> left, ffi.Pointer<f
   return _createPositionedObjSt(w);
 }
 PositionedObjSt positionedFill(ffi.Pointer<ffi.Double> left, ffi.Pointer<ffi.Double> top, ffi.Pointer<ffi.Double> right, ffi.Pointer<ffi.Double> bottom, DartDartObj child) {
-  final w = Positioned.fill(left: left.doubleOrNul(),
-      top: top.doubleOrNul(),
-      right: right.doubleOrNul(),
-      bottom: bottom.doubleOrNul(),
+  final w = Positioned.fill(left: (left.isUnset ? 0.0 : left.isExplicitNull ? null : left.doubleOrNul()),
+      top: (top.isUnset ? 0.0 : top.isExplicitNull ? null : top.doubleOrNul()),
+      right: (right.isUnset ? 0.0 : right.isExplicitNull ? null : right.doubleOrNul()),
+      bottom: (bottom.isUnset ? 0.0 : bottom.isExplicitNull ? null : bottom.doubleOrNul()),
       child: _widgetsMap[child]! as Widget);
   return _createPositionedObjSt(w);
 }
@@ -3811,7 +3811,7 @@ IndexedStackObjSt indexedStackIndexedStack(ffi.Pointer<DartObj> alignment, ffi.P
       textDirection: textDirection.enumOrNul(TextDirection.values),
       clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
       sizing: sizing.enumOr(StackFit.values, StackFit.loose),
-      index: index.intOrNul(),
+      index: (index.isUnset ? 0 : index.isExplicitNull ? null : index.intOrNul()),
       children: children.listOrEmpty());
   return _createIndexedStackObjSt(w);
 }
@@ -4832,7 +4832,7 @@ void _setupDrawerHeader(WidgetFactories f) {
 }
 DrawerHeaderObjSt drawerHeaderDrawerHeader(ffi.Pointer<DartObj> decoration, ffi.Pointer<DartObj> margin, ffi.Pointer<DartObj> padding, ffi.Pointer<DartObj> duration, ffi.Pointer<DartObj> curve, ffi.Pointer<DartObj> child) {
   final w = DrawerHeader(decoration: decoration.objOrNul(),
-      margin: margin.objOrNul(),
+      margin: (margin.isUnset ? const EdgeInsets.only(bottom: 8.0) : margin.isExplicitNull ? null : margin.objOrNul()),
       padding: padding.objOr(const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 8.0)),
       duration: duration.objOr(const Duration(milliseconds: 250)),
       curve: curve.objOr(Curves.fastOutSlowIn),
@@ -4924,7 +4924,7 @@ ModalBarrierObjSt modalBarrierModalBarrier(ffi.Pointer<DartObj> color, ffi.Point
       dismissible: dismissible.boolOr(true),
       onDismiss: onDismiss.toVoidCallbackFn(),
       semanticsLabel: semanticsLabel.strOrNul(),
-      barrierSemanticsDismissible: barrierSemanticsDismissible.boolOrNul(),
+      barrierSemanticsDismissible: (barrierSemanticsDismissible.isUnset ? true : barrierSemanticsDismissible.isExplicitNull ? null : barrierSemanticsDismissible.boolOrNul()),
       semanticsOnTapHint: semanticsOnTapHint.strOrNul());
   return _createModalBarrierObjSt(w);
 }
@@ -5877,7 +5877,7 @@ RefreshProgressIndicatorObjSt refreshProgressIndicatorRefreshProgressIndicator(f
       backgroundColor: backgroundColor.objOrNul(),
       color: color.objOrNul(),
       valueColor: valueColor.objOrNul(),
-      strokeWidth: strokeWidth.doubleOrNul(),
+      strokeWidth: (strokeWidth.isUnset ? RefreshProgressIndicator.defaultStrokeWidth : strokeWidth.isExplicitNull ? null : strokeWidth.doubleOrNul()),
       strokeAlign: strokeAlign.doubleOrNul(),
       semanticsLabel: semanticsLabel.strOrNul(),
       semanticsValue: semanticsValue.strOrNul(),
@@ -6066,11 +6066,11 @@ InputDecorationObjSt inputDecorationCollapsed(ffi.Pointer<ffi.Char> hintText, ff
       maintainHintHeight: maintainHintHeight.boolOr(true),
       maintainHintSize: maintainHintSize.boolOr(true),
       maintainLabelSize: maintainLabelSize.boolOr(false),
-      filled: filled.boolOrNul(),
+      filled: (filled.isUnset ? false : filled.isExplicitNull ? null : filled.boolOrNul()),
       fillColor: fillColor.objOrNul(),
       focusColor: focusColor.objOrNul(),
       hoverColor: hoverColor.objOrNul(),
-      border: border.objOrNul(),
+      border: (border.isUnset ? InputBorder.none : border.isExplicitNull ? null : border.objOrNul()),
       enabled: enabled.boolOr(true),
       constraints: constraints.objOrNul());
   return _createInputDecorationObjSt(w);
@@ -6148,7 +6148,7 @@ void _setupUserAccountsDrawerHeader(WidgetFactories f) {
 }
 UserAccountsDrawerHeaderObjSt userAccountsDrawerHeaderUserAccountsDrawerHeader(ffi.Pointer<DartObj> decoration, ffi.Pointer<DartObj> margin, ffi.Pointer<DartObj> currentAccountPicture, ffi.Pointer<ArrayC> otherAccountsPictures, ffi.Pointer<DartObj> currentAccountPictureSize, ffi.Pointer<DartObj> otherAccountsPicturesSize, ffi.Pointer<DartObj> accountName, ffi.Pointer<DartObj> accountEmail, ffi.Pointer<VoidCallbackFFI> onDetailsPressed, ffi.Pointer<DartObj> arrowColor) {
   final w = UserAccountsDrawerHeader(decoration: decoration.objOrNul(),
-      margin: margin.objOrNul(),
+      margin: (margin.isUnset ? const EdgeInsets.only(bottom: 8.0) : margin.isExplicitNull ? null : margin.objOrNul()),
       currentAccountPicture: currentAccountPicture.objOrNul(),
       otherAccountsPictures: otherAccountsPictures.listOrNul(),
       currentAccountPictureSize: currentAccountPictureSize.objOr(const Size.square(72.0)),
@@ -6518,7 +6518,7 @@ TextFieldTapRegionObjSt textFieldTapRegionTextFieldTapRegion(ffi.Pointer<DartObj
       onTapUpInside: onTapUpInside.toTapRegionUpCallbackFn(),
       consumeOutsideTaps: consumeOutsideTaps.boolOr(false),
       debugLabel: debugLabel.strOrNul(),
-      groupId: groupId.objOrNul());
+      groupId: (groupId.isUnset ? EditableText : groupId.isExplicitNull ? null : groupId.objOrNul()));
   return _createTextFieldTapRegionObjSt(w);
 }
 TextFieldTapRegionObjSt _createTextFieldTapRegionObjSt(TextFieldTapRegion? w) {
@@ -6700,8 +6700,8 @@ ColorSchemeObjSt colorSchemeLight(ffi.Pointer<ffi.Int> brightness, ffi.Pointer<D
       onInverseSurface: onInverseSurface.objOrNul(),
       inversePrimary: inversePrimary.objOrNul(),
       surfaceTint: surfaceTint.objOrNul(),
-      background: background.objOrNul(),
-      onBackground: onBackground.objOrNul(),
+      background: (background.isUnset ? Colors.white : background.isExplicitNull ? null : background.objOrNul()),
+      onBackground: (onBackground.isUnset ? Colors.black : onBackground.isExplicitNull ? null : onBackground.objOrNul()),
       surfaceVariant: surfaceVariant.objOrNul());
   return _createColorSchemeObjSt(w);
 }
@@ -6753,8 +6753,8 @@ ColorSchemeObjSt colorSchemeDark(ffi.Pointer<ffi.Int> brightness, ffi.Pointer<Da
       onInverseSurface: onInverseSurface.objOrNul(),
       inversePrimary: inversePrimary.objOrNul(),
       surfaceTint: surfaceTint.objOrNul(),
-      background: background.objOrNul(),
-      onBackground: onBackground.objOrNul(),
+      background: (background.isUnset ? const Color(0xff121212) : background.isExplicitNull ? null : background.objOrNul()),
+      onBackground: (onBackground.isUnset ? Colors.white : onBackground.isExplicitNull ? null : onBackground.objOrNul()),
       surfaceVariant: surfaceVariant.objOrNul());
   return _createColorSchemeObjSt(w);
 }
@@ -6806,8 +6806,8 @@ ColorSchemeObjSt colorSchemeHighContrastLight(ffi.Pointer<ffi.Int> brightness, f
       onInverseSurface: onInverseSurface.objOrNul(),
       inversePrimary: inversePrimary.objOrNul(),
       surfaceTint: surfaceTint.objOrNul(),
-      background: background.objOrNul(),
-      onBackground: onBackground.objOrNul(),
+      background: (background.isUnset ? Colors.white : background.isExplicitNull ? null : background.objOrNul()),
+      onBackground: (onBackground.isUnset ? Colors.black : onBackground.isExplicitNull ? null : onBackground.objOrNul()),
       surfaceVariant: surfaceVariant.objOrNul());
   return _createColorSchemeObjSt(w);
 }
@@ -6859,8 +6859,8 @@ ColorSchemeObjSt colorSchemeHighContrastDark(ffi.Pointer<ffi.Int> brightness, ff
       onInverseSurface: onInverseSurface.objOrNul(),
       inversePrimary: inversePrimary.objOrNul(),
       surfaceTint: surfaceTint.objOrNul(),
-      background: background.objOrNul(),
-      onBackground: onBackground.objOrNul(),
+      background: (background.isUnset ? const Color(0xff121212) : background.isExplicitNull ? null : background.objOrNul()),
+      onBackground: (onBackground.isUnset ? Colors.white : onBackground.isExplicitNull ? null : onBackground.objOrNul()),
       surfaceVariant: surfaceVariant.objOrNul());
   return _createColorSchemeObjSt(w);
 }
@@ -9500,14 +9500,14 @@ MaterialAppObjSt materialAppMaterialApp(ffi.Pointer<DartObj> home, ffi.Pointer<f
   final w = MaterialApp(home: home.objOrNul(),
       initialRoute: initialRoute.strOrNul(),
       builder: builder.toTransitionBuilderFn(),
-      title: title.strOrNul(),
+      title: (title.isUnset ? '' : title.isExplicitNull ? null : title.strOrNul()),
       onGenerateTitle: onGenerateTitle.toGenerateAppTitleFn(),
       color: color.objOrNul(),
       theme: theme.objOrNul(),
       darkTheme: darkTheme.objOrNul(),
       highContrastTheme: highContrastTheme.objOrNul(),
       highContrastDarkTheme: highContrastDarkTheme.objOrNul(),
-      themeMode: themeMode.enumOrNul(ThemeMode.values),
+      themeMode: (themeMode.isUnset ? ThemeMode.system : themeMode.isExplicitNull ? null : themeMode.enumOrNul(ThemeMode.values)),
       themeAnimationDuration: themeAnimationDuration.objOr(kThemeAnimationDuration),
       themeAnimationCurve: themeAnimationCurve.objOr(Curves.linear),
       debugShowMaterialGrid: debugShowMaterialGrid.boolOr(false),
@@ -9529,7 +9529,7 @@ MaterialAppObjSt materialAppRouter(ffi.Pointer<TransitionBuilderFFI> builder, ff
       darkTheme: darkTheme.objOrNul(),
       highContrastTheme: highContrastTheme.objOrNul(),
       highContrastDarkTheme: highContrastDarkTheme.objOrNul(),
-      themeMode: themeMode.enumOrNul(ThemeMode.values),
+      themeMode: (themeMode.isUnset ? ThemeMode.system : themeMode.isExplicitNull ? null : themeMode.enumOrNul(ThemeMode.values)),
       themeAnimationDuration: themeAnimationDuration.objOr(kThemeAnimationDuration),
       themeAnimationCurve: themeAnimationCurve.objOr(Curves.linear),
       debugShowMaterialGrid: debugShowMaterialGrid.boolOr(false),
@@ -9575,14 +9575,35 @@ void _setupFloatingActionButton(WidgetFactories f) {
   f.floatingActionButton.extended = ffi.Pointer.fromFunction(floatingActionButtonExtended);
 }
 FloatingActionButtonObjSt floatingActionButtonFloatingActionButton(ffi.Pointer<DartObj> child, ffi.Pointer<ffi.Char> tooltip, ffi.Pointer<DartObj> foregroundColor, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<DartObj> focusColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> splashColor, ffi.Pointer<DartObj> heroTag, ffi.Pointer<ffi.Double> elevation, ffi.Pointer<ffi.Double> focusElevation, ffi.Pointer<ffi.Double> hoverElevation, ffi.Pointer<ffi.Double> highlightElevation, ffi.Pointer<ffi.Double> disabledElevation, ffi.Pointer<VoidCallbackFFI> onPressed, ffi.Pointer<ffi.Int> mini, ffi.Pointer<DartObj> shape, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<ffi.Int> isExtended, ffi.Pointer<ffi.Int> enableFeedback) {
-  final w = FloatingActionButton(child: child.objOrNul(),
+  final w = heroTag == ffi.nullptr
+      ? FloatingActionButton(child: child.objOrNul(),
       tooltip: tooltip.strOrNul(),
       foregroundColor: foregroundColor.objOrNul(),
       backgroundColor: backgroundColor.objOrNul(),
       focusColor: focusColor.objOrNul(),
       hoverColor: hoverColor.objOrNul(),
       splashColor: splashColor.objOrNul(),
-      heroTag: heroTag.objOrNul(),
+      elevation: elevation.doubleOrNul(),
+      focusElevation: focusElevation.doubleOrNul(),
+      hoverElevation: hoverElevation.doubleOrNul(),
+      highlightElevation: highlightElevation.doubleOrNul(),
+      disabledElevation: disabledElevation.doubleOrNul(),
+      onPressed: onPressed.toVoidCallbackFn(),
+      mini: mini.boolOr(false),
+      shape: shape.objOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.none),
+      autofocus: autofocus.boolOr(false),
+      materialTapTargetSize: materialTapTargetSize.enumOrNul(MaterialTapTargetSize.values),
+      isExtended: isExtended.boolOr(false),
+      enableFeedback: enableFeedback.boolOrNul())
+      : FloatingActionButton(child: child.objOrNul(),
+      tooltip: tooltip.strOrNul(),
+      foregroundColor: foregroundColor.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      focusColor: focusColor.objOrNul(),
+      hoverColor: hoverColor.objOrNul(),
+      splashColor: splashColor.objOrNul(),
+      heroTag: (heroTag.isExplicitNull ? null : heroTag.objOrNul()),
       elevation: elevation.doubleOrNul(),
       focusElevation: focusElevation.doubleOrNul(),
       hoverElevation: hoverElevation.doubleOrNul(),
@@ -9599,14 +9620,33 @@ FloatingActionButtonObjSt floatingActionButtonFloatingActionButton(ffi.Pointer<D
   return _createFloatingActionButtonObjSt(w);
 }
 FloatingActionButtonObjSt floatingActionButtonSmall(ffi.Pointer<DartObj> child, ffi.Pointer<ffi.Char> tooltip, ffi.Pointer<DartObj> foregroundColor, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<DartObj> focusColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> splashColor, ffi.Pointer<DartObj> heroTag, ffi.Pointer<ffi.Double> elevation, ffi.Pointer<ffi.Double> focusElevation, ffi.Pointer<ffi.Double> hoverElevation, ffi.Pointer<ffi.Double> highlightElevation, ffi.Pointer<ffi.Double> disabledElevation, ffi.Pointer<VoidCallbackFFI> onPressed, ffi.Pointer<DartObj> shape, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<ffi.Int> enableFeedback) {
-  final w = FloatingActionButton.small(child: child.objOrNul(),
+  final w = heroTag == ffi.nullptr
+      ? FloatingActionButton.small(child: child.objOrNul(),
       tooltip: tooltip.strOrNul(),
       foregroundColor: foregroundColor.objOrNul(),
       backgroundColor: backgroundColor.objOrNul(),
       focusColor: focusColor.objOrNul(),
       hoverColor: hoverColor.objOrNul(),
       splashColor: splashColor.objOrNul(),
-      heroTag: heroTag.objOrNul(),
+      elevation: elevation.doubleOrNul(),
+      focusElevation: focusElevation.doubleOrNul(),
+      hoverElevation: hoverElevation.doubleOrNul(),
+      highlightElevation: highlightElevation.doubleOrNul(),
+      disabledElevation: disabledElevation.doubleOrNul(),
+      onPressed: onPressed.toVoidCallbackFn(),
+      shape: shape.objOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.none),
+      autofocus: autofocus.boolOr(false),
+      materialTapTargetSize: materialTapTargetSize.enumOrNul(MaterialTapTargetSize.values),
+      enableFeedback: enableFeedback.boolOrNul())
+      : FloatingActionButton.small(child: child.objOrNul(),
+      tooltip: tooltip.strOrNul(),
+      foregroundColor: foregroundColor.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      focusColor: focusColor.objOrNul(),
+      hoverColor: hoverColor.objOrNul(),
+      splashColor: splashColor.objOrNul(),
+      heroTag: (heroTag.isExplicitNull ? null : heroTag.objOrNul()),
       elevation: elevation.doubleOrNul(),
       focusElevation: focusElevation.doubleOrNul(),
       hoverElevation: hoverElevation.doubleOrNul(),
@@ -9621,14 +9661,33 @@ FloatingActionButtonObjSt floatingActionButtonSmall(ffi.Pointer<DartObj> child, 
   return _createFloatingActionButtonObjSt(w);
 }
 FloatingActionButtonObjSt floatingActionButtonLarge(ffi.Pointer<DartObj> child, ffi.Pointer<ffi.Char> tooltip, ffi.Pointer<DartObj> foregroundColor, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<DartObj> focusColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> splashColor, ffi.Pointer<DartObj> heroTag, ffi.Pointer<ffi.Double> elevation, ffi.Pointer<ffi.Double> focusElevation, ffi.Pointer<ffi.Double> hoverElevation, ffi.Pointer<ffi.Double> highlightElevation, ffi.Pointer<ffi.Double> disabledElevation, ffi.Pointer<VoidCallbackFFI> onPressed, ffi.Pointer<DartObj> shape, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<ffi.Int> enableFeedback) {
-  final w = FloatingActionButton.large(child: child.objOrNul(),
+  final w = heroTag == ffi.nullptr
+      ? FloatingActionButton.large(child: child.objOrNul(),
       tooltip: tooltip.strOrNul(),
       foregroundColor: foregroundColor.objOrNul(),
       backgroundColor: backgroundColor.objOrNul(),
       focusColor: focusColor.objOrNul(),
       hoverColor: hoverColor.objOrNul(),
       splashColor: splashColor.objOrNul(),
-      heroTag: heroTag.objOrNul(),
+      elevation: elevation.doubleOrNul(),
+      focusElevation: focusElevation.doubleOrNul(),
+      hoverElevation: hoverElevation.doubleOrNul(),
+      highlightElevation: highlightElevation.doubleOrNul(),
+      disabledElevation: disabledElevation.doubleOrNul(),
+      onPressed: onPressed.toVoidCallbackFn(),
+      shape: shape.objOrNul(),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.none),
+      autofocus: autofocus.boolOr(false),
+      materialTapTargetSize: materialTapTargetSize.enumOrNul(MaterialTapTargetSize.values),
+      enableFeedback: enableFeedback.boolOrNul())
+      : FloatingActionButton.large(child: child.objOrNul(),
+      tooltip: tooltip.strOrNul(),
+      foregroundColor: foregroundColor.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      focusColor: focusColor.objOrNul(),
+      hoverColor: hoverColor.objOrNul(),
+      splashColor: splashColor.objOrNul(),
+      heroTag: (heroTag.isExplicitNull ? null : heroTag.objOrNul()),
       elevation: elevation.doubleOrNul(),
       focusElevation: focusElevation.doubleOrNul(),
       hoverElevation: hoverElevation.doubleOrNul(),
@@ -9643,12 +9702,36 @@ FloatingActionButtonObjSt floatingActionButtonLarge(ffi.Pointer<DartObj> child, 
   return _createFloatingActionButtonObjSt(w);
 }
 FloatingActionButtonObjSt floatingActionButtonExtended(ffi.Pointer<ffi.Char> tooltip, ffi.Pointer<DartObj> foregroundColor, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<DartObj> focusColor, ffi.Pointer<DartObj> hoverColor, ffi.Pointer<DartObj> heroTag, ffi.Pointer<ffi.Double> elevation, ffi.Pointer<ffi.Double> focusElevation, ffi.Pointer<ffi.Double> hoverElevation, ffi.Pointer<DartObj> splashColor, ffi.Pointer<ffi.Double> highlightElevation, ffi.Pointer<ffi.Double> disabledElevation, ffi.Pointer<VoidCallbackFFI> onPressed, ffi.Pointer<DartObj> shape, ffi.Pointer<ffi.Int> isExtended, ffi.Pointer<ffi.Int> materialTapTargetSize, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Double> extendedIconLabelSpacing, ffi.Pointer<DartObj> extendedPadding, ffi.Pointer<DartObj> extendedTextStyle, ffi.Pointer<DartObj> icon, DartDartObj label, ffi.Pointer<ffi.Int> enableFeedback) {
-  final w = FloatingActionButton.extended(tooltip: tooltip.strOrNul(),
+  final w = heroTag == ffi.nullptr
+      ? FloatingActionButton.extended(tooltip: tooltip.strOrNul(),
       foregroundColor: foregroundColor.objOrNul(),
       backgroundColor: backgroundColor.objOrNul(),
       focusColor: focusColor.objOrNul(),
       hoverColor: hoverColor.objOrNul(),
-      heroTag: heroTag.objOrNul(),
+      elevation: elevation.doubleOrNul(),
+      focusElevation: focusElevation.doubleOrNul(),
+      hoverElevation: hoverElevation.doubleOrNul(),
+      splashColor: splashColor.objOrNul(),
+      highlightElevation: highlightElevation.doubleOrNul(),
+      disabledElevation: disabledElevation.doubleOrNul(),
+      onPressed: onPressed.toVoidCallbackFn(),
+      shape: shape.objOrNul(),
+      isExtended: isExtended.boolOr(true),
+      materialTapTargetSize: materialTapTargetSize.enumOrNul(MaterialTapTargetSize.values),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.none),
+      autofocus: autofocus.boolOr(false),
+      extendedIconLabelSpacing: extendedIconLabelSpacing.doubleOrNul(),
+      extendedPadding: extendedPadding.objOrNul(),
+      extendedTextStyle: extendedTextStyle.objOrNul(),
+      icon: icon.objOrNul(),
+      label: _widgetsMap[label]! as Widget,
+      enableFeedback: enableFeedback.boolOrNul())
+      : FloatingActionButton.extended(tooltip: tooltip.strOrNul(),
+      foregroundColor: foregroundColor.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      focusColor: focusColor.objOrNul(),
+      hoverColor: hoverColor.objOrNul(),
+      heroTag: (heroTag.isExplicitNull ? null : heroTag.objOrNul()),
       elevation: elevation.doubleOrNul(),
       focusElevation: focusElevation.doubleOrNul(),
       hoverElevation: hoverElevation.doubleOrNul(),
@@ -9750,7 +9833,7 @@ ElevatedButtonObjSt elevatedButtonIcon(ffi.Pointer<VoidCallbackFFI> onPressed, f
       onHover: onHover.toValueChangedForBoolFn(),
       onFocusChange: onFocusChange.toValueChangedForBoolFn(),
       autofocus: autofocus.boolOr(false),
-      clipBehavior: clipBehavior.enumOrNul(Clip.values),
+      clipBehavior: (clipBehavior.isUnset ? Clip.none : clipBehavior.isExplicitNull ? null : clipBehavior.enumOrNul(Clip.values)),
       icon: icon.objOrNul(),
       label: _widgetsMap[label]! as Widget,
       iconAlignment: iconAlignment.enumOrNul(IconAlignment.values));
@@ -9807,7 +9890,7 @@ TextButtonObjSt textButtonTextButton(ffi.Pointer<VoidCallbackFFI> onPressed, ffi
       onFocusChange: onFocusChange.toValueChangedForBoolFn(),
       autofocus: autofocus.boolOr(false),
       clipBehavior: clipBehavior.enumOrNul(Clip.values),
-      isSemanticButton: isSemanticButton.boolOrNul(),
+      isSemanticButton: (isSemanticButton.isUnset ? true : isSemanticButton.isExplicitNull ? null : isSemanticButton.boolOrNul()),
       child: _widgetsMap[child]! as Widget);
   return _createTextButtonObjSt(w);
 }
@@ -9817,7 +9900,7 @@ TextButtonObjSt textButtonIcon(ffi.Pointer<VoidCallbackFFI> onPressed, ffi.Point
       onHover: onHover.toValueChangedForBoolFn(),
       onFocusChange: onFocusChange.toValueChangedForBoolFn(),
       autofocus: autofocus.boolOr(false),
-      clipBehavior: clipBehavior.enumOrNul(Clip.values),
+      clipBehavior: (clipBehavior.isUnset ? Clip.none : clipBehavior.isExplicitNull ? null : clipBehavior.enumOrNul(Clip.values)),
       icon: icon.objOrNul(),
       label: _widgetsMap[label]! as Widget,
       iconAlignment: iconAlignment.enumOrNul(IconAlignment.values));
@@ -10072,7 +10155,7 @@ void _setupTextField(WidgetFactories f) {
 }
 TextFieldObjSt textFieldTextField(ffi.Pointer<DartObj> groupId, ffi.Pointer<DartObj> decoration, ffi.Pointer<ffi.Int> textInputAction, ffi.Pointer<ffi.Int> textCapitalization, ffi.Pointer<DartObj> style, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> readOnly, ffi.Pointer<ffi.Int> showCursor, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Char> obscuringCharacter, ffi.Pointer<ffi.Int> obscureText, ffi.Pointer<ffi.Int> autocorrect, ffi.Pointer<ffi.Int> smartDashesType, ffi.Pointer<ffi.Int> smartQuotesType, ffi.Pointer<ffi.Int> enableSuggestions, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Int> minLines, ffi.Pointer<ffi.Int> expands, ffi.Pointer<ffi.Int> maxLength, ffi.Pointer<ffi.Int> maxLengthEnforcement, ffi.Pointer<ValueChangedForStringFFI> onChanged, ffi.Pointer<VoidCallbackFFI> onEditingComplete, ffi.Pointer<ValueChangedForStringFFI> onSubmitted, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<ffi.Int> ignorePointers, ffi.Pointer<ffi.Double> cursorWidth, ffi.Pointer<ffi.Double> cursorHeight, ffi.Pointer<DartObj> cursorRadius, ffi.Pointer<ffi.Int> cursorOpacityAnimates, ffi.Pointer<DartObj> cursorColor, ffi.Pointer<DartObj> cursorErrorColor, ffi.Pointer<ffi.Int> selectionHeightStyle, ffi.Pointer<ffi.Int> selectionWidthStyle, ffi.Pointer<ffi.Int> keyboardAppearance, ffi.Pointer<DartObj> scrollPadding, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> enableInteractiveSelection, ffi.Pointer<ffi.Int> selectAllOnFocus, ffi.Pointer<GestureTapCallbackFFI> onTap, ffi.Pointer<ffi.Int> onTapAlwaysCalled, ffi.Pointer<TapRegionCallbackFFI> onTapOutside, ffi.Pointer<TapRegionUpCallbackFFI> onTapUpOutside, ffi.Pointer<InputCounterWidgetBuilderFFI> buildCounter, ffi.Pointer<ffi.Pointer<ffi.Pointer<ffi.Char>>> autofillHints, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> scribbleEnabled, ffi.Pointer<ffi.Int> stylusHandwritingEnabled, ffi.Pointer<ffi.Int> enableIMEPersonalizedLearning, ffi.Pointer<ffi.Int> enableInlinePrediction, ffi.Pointer<ffi.Int> canRequestFocus) {
   final w = TextField(groupId: groupId.objOr(EditableText),
-      decoration: decoration.objOrNul(),
+      decoration: (decoration.isUnset ? const InputDecoration() : decoration.isExplicitNull ? null : decoration.objOrNul()),
       textInputAction: textInputAction.enumOrNul(TextInputAction.values),
       textCapitalization: textCapitalization.enumOr(TextCapitalization.values, TextCapitalization.none),
       style: style.objOrNul(),
@@ -10087,7 +10170,7 @@ TextFieldObjSt textFieldTextField(ffi.Pointer<DartObj> groupId, ffi.Pointer<Dart
       smartDashesType: smartDashesType.enumOrNul(SmartDashesType.values),
       smartQuotesType: smartQuotesType.enumOrNul(SmartQuotesType.values),
       enableSuggestions: enableSuggestions.boolOr(true),
-      maxLines: maxLines.intOrNul(),
+      maxLines: (maxLines.isUnset ? 1 : maxLines.isExplicitNull ? null : maxLines.intOrNul()),
       minLines: minLines.intOrNul(),
       expands: expands.boolOr(false),
       maxLength: maxLength.intOrNul(),
@@ -10115,7 +10198,7 @@ TextFieldObjSt textFieldTextField(ffi.Pointer<DartObj> groupId, ffi.Pointer<Dart
       onTapOutside: onTapOutside.toTapRegionCallbackFn(),
       onTapUpOutside: onTapUpOutside.toTapRegionUpCallbackFn(),
       buildCounter: buildCounter.toInputCounterWidgetBuilderFn(),
-      autofillHints: autofillHints.listOrNul(),
+      autofillHints: (autofillHints.isUnset ? const <String>[] : autofillHints.isExplicitNull ? null : autofillHints.listOrNul()),
       clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
       restorationId: restorationId.strOrNul(),
       scribbleEnabled: scribbleEnabled.boolOr(true),
@@ -10220,7 +10303,7 @@ FilledButtonObjSt filledButtonFilledButton(ffi.Pointer<VoidCallbackFFI> onPresse
       onHover: onHover.toValueChangedForBoolFn(),
       onFocusChange: onFocusChange.toValueChangedForBoolFn(),
       autofocus: autofocus.boolOr(false),
-      clipBehavior: clipBehavior.enumOrNul(Clip.values),
+      clipBehavior: (clipBehavior.isUnset ? Clip.none : clipBehavior.isExplicitNull ? null : clipBehavior.enumOrNul(Clip.values)),
       child: child.objOrNul());
   return _createFilledButtonObjSt(w);
 }
@@ -10230,7 +10313,7 @@ FilledButtonObjSt filledButtonIcon(ffi.Pointer<VoidCallbackFFI> onPressed, ffi.P
       onHover: onHover.toValueChangedForBoolFn(),
       onFocusChange: onFocusChange.toValueChangedForBoolFn(),
       autofocus: autofocus.boolOr(false),
-      clipBehavior: clipBehavior.enumOrNul(Clip.values),
+      clipBehavior: (clipBehavior.isUnset ? Clip.none : clipBehavior.isExplicitNull ? null : clipBehavior.enumOrNul(Clip.values)),
       icon: icon.objOrNul(),
       label: _widgetsMap[label]! as Widget,
       iconAlignment: iconAlignment.enumOrNul(IconAlignment.values));
@@ -10242,7 +10325,7 @@ FilledButtonObjSt filledButtonTonal(ffi.Pointer<VoidCallbackFFI> onPressed, ffi.
       onHover: onHover.toValueChangedForBoolFn(),
       onFocusChange: onFocusChange.toValueChangedForBoolFn(),
       autofocus: autofocus.boolOr(false),
-      clipBehavior: clipBehavior.enumOrNul(Clip.values),
+      clipBehavior: (clipBehavior.isUnset ? Clip.none : clipBehavior.isExplicitNull ? null : clipBehavior.enumOrNul(Clip.values)),
       child: child.objOrNul());
   return _createFilledButtonObjSt(w);
 }
@@ -10252,7 +10335,7 @@ FilledButtonObjSt filledButtonTonalIcon(ffi.Pointer<VoidCallbackFFI> onPressed, 
       onHover: onHover.toValueChangedForBoolFn(),
       onFocusChange: onFocusChange.toValueChangedForBoolFn(),
       autofocus: autofocus.boolOr(false),
-      clipBehavior: clipBehavior.enumOrNul(Clip.values),
+      clipBehavior: (clipBehavior.isUnset ? Clip.none : clipBehavior.isExplicitNull ? null : clipBehavior.enumOrNul(Clip.values)),
       icon: icon.objOrNul(),
       label: _widgetsMap[label]! as Widget,
       iconAlignment: iconAlignment.enumOrNul(IconAlignment.values));
@@ -11909,7 +11992,7 @@ DropdownButtonObjSt dropdownButtonDropdownButton(ffi.Pointer<ArrayC> items, ffi.
       iconSize: iconSize.doubleOr(24.0),
       isDense: isDense.boolOr(false),
       isExpanded: isExpanded.boolOr(false),
-      itemHeight: itemHeight.doubleOrNul(),
+      itemHeight: (itemHeight.isUnset ? kMinInteractiveDimension : itemHeight.isExplicitNull ? null : itemHeight.doubleOrNul()),
       menuWidth: menuWidth.doubleOrNul(),
       focusColor: focusColor.objOrNul(),
       autofocus: autofocus.boolOr(false),
@@ -12182,7 +12265,7 @@ ExpansionTileObjSt expansionTileExpansionTile(ffi.Pointer<DartObj> leading, Dart
       splashColor: splashColor.objOrNul(),
       visualDensity: visualDensity.objOrNul(),
       minTileHeight: minTileHeight.doubleOrNul(),
-      enableFeedback: enableFeedback.boolOrNul(),
+      enableFeedback: (enableFeedback.isUnset ? true : enableFeedback.isExplicitNull ? null : enableFeedback.boolOrNul()),
       enabled: enabled.boolOr(true),
       internalAddSemanticForOnTap: internalAddSemanticForOnTap.boolOr(false));
   return _createExpansionTileObjSt(w);
@@ -12442,7 +12525,7 @@ NavigationDrawerObjSt navigationDrawerNavigationDrawer(ArrayC children, ffi.Poin
       indicatorColor: indicatorColor.objOrNul(),
       indicatorShape: indicatorShape.objOrNul(),
       onDestinationSelected: onDestinationSelected.toValueChangedForIntFn(),
-      selectedIndex: selectedIndex.intOrNul(),
+      selectedIndex: (selectedIndex.isUnset ? 0 : selectedIndex.isExplicitNull ? null : selectedIndex.intOrNul()),
       tilePadding: tilePadding.objOr(const EdgeInsets.symmetric(horizontal: 12.0)));
   return _createNavigationDrawerObjSt(w);
 }
@@ -12698,7 +12781,7 @@ void _setupMenuAnchor(WidgetFactories f) {
   f.menuAnchor.menuAnchor = ffi.Pointer.fromFunction(menuAnchorMenuAnchor);
 }
 MenuAnchorObjSt menuAnchorMenuAnchor(ffi.Pointer<DartObj> alignmentOffset, ffi.Pointer<DartObj> reservedPadding, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Int> anchorTapClosesMenu, ffi.Pointer<ffi.Int> consumeOutsideTap, ffi.Pointer<VoidCallbackFFI> onOpen, ffi.Pointer<VoidCallbackFFI> onClose, ffi.Pointer<ffi.Int> crossAxisUnconstrained, ffi.Pointer<ffi.Int> useRootOverlay, ffi.Pointer<ffi.Int> animated, ffi.Pointer<ValueChangedForAnimationStatusFFI> onAnimationStatusChanged, ArrayC menuChildren, ffi.Pointer<DartObj> child) {
-  final w = MenuAnchor(alignmentOffset: alignmentOffset.objOrNul(),
+  final w = MenuAnchor(alignmentOffset: (alignmentOffset.isUnset ? Offset.zero : alignmentOffset.isExplicitNull ? null : alignmentOffset.objOrNul()),
       reservedPadding: reservedPadding.objOrNul(),
       clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
       anchorTapClosesMenu: anchorTapClosesMenu.boolOr(false),
@@ -13256,13 +13339,26 @@ void _setupCupertinoNavigationBar(WidgetFactories f) {
   f.cupertinoNavigationBar.large = ffi.Pointer.fromFunction(cupertinoNavigationBarLarge);
 }
 CupertinoNavigationBarObjSt cupertinoNavigationBarCupertinoNavigationBar(ffi.Pointer<DartObj> leading, ffi.Pointer<ffi.Int> automaticallyImplyLeading, ffi.Pointer<ffi.Int> automaticallyImplyMiddle, ffi.Pointer<ffi.Char> previousPageTitle, ffi.Pointer<DartObj> middle, ffi.Pointer<DartObj> trailing, ffi.Pointer<DartObj> border, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<ffi.Int> automaticBackgroundVisibility, ffi.Pointer<ffi.Int> enableBackgroundFilterBlur, ffi.Pointer<ffi.Int> brightness, ffi.Pointer<ffi.Int> transitionBetweenRoutes, ffi.Pointer<DartObj> bottom) {
-  final w = CupertinoNavigationBar(leading: leading.objOrNul(),
+  final w = border == ffi.nullptr
+      ? CupertinoNavigationBar(leading: leading.objOrNul(),
       automaticallyImplyLeading: automaticallyImplyLeading.boolOr(true),
       automaticallyImplyMiddle: automaticallyImplyMiddle.boolOr(true),
       previousPageTitle: previousPageTitle.strOrNul(),
       middle: middle.objOrNul(),
       trailing: trailing.objOrNul(),
-      border: border.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      automaticBackgroundVisibility: automaticBackgroundVisibility.boolOr(true),
+      enableBackgroundFilterBlur: enableBackgroundFilterBlur.boolOr(true),
+      brightness: brightness.enumOrNul(Brightness.values),
+      transitionBetweenRoutes: transitionBetweenRoutes.boolOr(true),
+      bottom: bottom.objOrNul())
+      : CupertinoNavigationBar(leading: leading.objOrNul(),
+      automaticallyImplyLeading: automaticallyImplyLeading.boolOr(true),
+      automaticallyImplyMiddle: automaticallyImplyMiddle.boolOr(true),
+      previousPageTitle: previousPageTitle.strOrNul(),
+      middle: middle.objOrNul(),
+      trailing: trailing.objOrNul(),
+      border: (border.isExplicitNull ? null : border.objOrNul()),
       backgroundColor: backgroundColor.objOrNul(),
       automaticBackgroundVisibility: automaticBackgroundVisibility.boolOr(true),
       enableBackgroundFilterBlur: enableBackgroundFilterBlur.boolOr(true),
@@ -13272,13 +13368,26 @@ CupertinoNavigationBarObjSt cupertinoNavigationBarCupertinoNavigationBar(ffi.Poi
   return _createCupertinoNavigationBarObjSt(w);
 }
 CupertinoNavigationBarObjSt cupertinoNavigationBarLarge(ffi.Pointer<DartObj> largeTitle, ffi.Pointer<DartObj> leading, ffi.Pointer<ffi.Int> automaticallyImplyLeading, ffi.Pointer<ffi.Int> automaticallyImplyTitle, ffi.Pointer<ffi.Char> previousPageTitle, ffi.Pointer<DartObj> trailing, ffi.Pointer<DartObj> border, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<ffi.Int> automaticBackgroundVisibility, ffi.Pointer<ffi.Int> enableBackgroundFilterBlur, ffi.Pointer<ffi.Int> brightness, ffi.Pointer<ffi.Int> transitionBetweenRoutes, ffi.Pointer<DartObj> bottom) {
-  final w = CupertinoNavigationBar.large(largeTitle: largeTitle.objOrNul(),
+  final w = border == ffi.nullptr
+      ? CupertinoNavigationBar.large(largeTitle: largeTitle.objOrNul(),
       leading: leading.objOrNul(),
       automaticallyImplyLeading: automaticallyImplyLeading.boolOr(true),
       automaticallyImplyTitle: automaticallyImplyTitle.boolOr(true),
       previousPageTitle: previousPageTitle.strOrNul(),
       trailing: trailing.objOrNul(),
-      border: border.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      automaticBackgroundVisibility: automaticBackgroundVisibility.boolOr(true),
+      enableBackgroundFilterBlur: enableBackgroundFilterBlur.boolOr(true),
+      brightness: brightness.enumOrNul(Brightness.values),
+      transitionBetweenRoutes: transitionBetweenRoutes.boolOr(true),
+      bottom: bottom.objOrNul())
+      : CupertinoNavigationBar.large(largeTitle: largeTitle.objOrNul(),
+      leading: leading.objOrNul(),
+      automaticallyImplyLeading: automaticallyImplyLeading.boolOr(true),
+      automaticallyImplyTitle: automaticallyImplyTitle.boolOr(true),
+      previousPageTitle: previousPageTitle.strOrNul(),
+      trailing: trailing.objOrNul(),
+      border: (border.isExplicitNull ? null : border.objOrNul()),
       backgroundColor: backgroundColor.objOrNul(),
       automaticBackgroundVisibility: automaticBackgroundVisibility.boolOr(true),
       enableBackgroundFilterBlur: enableBackgroundFilterBlur.boolOr(true),
@@ -13313,7 +13422,8 @@ void _setupCupertinoSliverNavigationBar(WidgetFactories f) {
   f.cupertinoSliverNavigationBar.search = ffi.Pointer.fromFunction(cupertinoSliverNavigationBarSearch);
 }
 CupertinoSliverNavigationBarObjSt cupertinoSliverNavigationBarCupertinoSliverNavigationBar(ffi.Pointer<DartObj> largeTitle, ffi.Pointer<DartObj> leading, ffi.Pointer<ffi.Int> automaticallyImplyLeading, ffi.Pointer<ffi.Int> automaticallyImplyTitle, ffi.Pointer<ffi.Int> alwaysShowMiddle, ffi.Pointer<ffi.Char> previousPageTitle, ffi.Pointer<DartObj> middle, ffi.Pointer<DartObj> trailing, ffi.Pointer<DartObj> border, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<ffi.Int> automaticBackgroundVisibility, ffi.Pointer<ffi.Int> enableBackgroundFilterBlur, ffi.Pointer<ffi.Int> brightness, ffi.Pointer<ffi.Int> transitionBetweenRoutes, ffi.Pointer<ffi.Int> stretch, ffi.Pointer<DartObj> bottom, ffi.Pointer<ffi.Int> bottomMode) {
-  final w = CupertinoSliverNavigationBar(largeTitle: largeTitle.objOrNul(),
+  final w = border == ffi.nullptr
+      ? CupertinoSliverNavigationBar(largeTitle: largeTitle.objOrNul(),
       leading: leading.objOrNul(),
       automaticallyImplyLeading: automaticallyImplyLeading.boolOr(true),
       automaticallyImplyTitle: automaticallyImplyTitle.boolOr(true),
@@ -13321,7 +13431,23 @@ CupertinoSliverNavigationBarObjSt cupertinoSliverNavigationBarCupertinoSliverNav
       previousPageTitle: previousPageTitle.strOrNul(),
       middle: middle.objOrNul(),
       trailing: trailing.objOrNul(),
-      border: border.objOrNul(),
+      backgroundColor: backgroundColor.objOrNul(),
+      automaticBackgroundVisibility: automaticBackgroundVisibility.boolOr(true),
+      enableBackgroundFilterBlur: enableBackgroundFilterBlur.boolOr(true),
+      brightness: brightness.enumOrNul(Brightness.values),
+      transitionBetweenRoutes: transitionBetweenRoutes.boolOr(true),
+      stretch: stretch.boolOr(false),
+      bottom: bottom.objOrNul(),
+      bottomMode: bottomMode.enumOrNul(NavigationBarBottomMode.values))
+      : CupertinoSliverNavigationBar(largeTitle: largeTitle.objOrNul(),
+      leading: leading.objOrNul(),
+      automaticallyImplyLeading: automaticallyImplyLeading.boolOr(true),
+      automaticallyImplyTitle: automaticallyImplyTitle.boolOr(true),
+      alwaysShowMiddle: alwaysShowMiddle.boolOr(true),
+      previousPageTitle: previousPageTitle.strOrNul(),
+      middle: middle.objOrNul(),
+      trailing: trailing.objOrNul(),
+      border: (border.isExplicitNull ? null : border.objOrNul()),
       backgroundColor: backgroundColor.objOrNul(),
       automaticBackgroundVisibility: automaticBackgroundVisibility.boolOr(true),
       enableBackgroundFilterBlur: enableBackgroundFilterBlur.boolOr(true),
@@ -13333,7 +13459,8 @@ CupertinoSliverNavigationBarObjSt cupertinoSliverNavigationBarCupertinoSliverNav
   return _createCupertinoSliverNavigationBarObjSt(w);
 }
 CupertinoSliverNavigationBarObjSt cupertinoSliverNavigationBarSearch(DartDartObj searchField, ffi.Pointer<DartObj> largeTitle, ffi.Pointer<DartObj> leading, ffi.Pointer<ffi.Int> automaticallyImplyLeading, ffi.Pointer<ffi.Int> automaticallyImplyTitle, ffi.Pointer<ffi.Int> alwaysShowMiddle, ffi.Pointer<ffi.Char> previousPageTitle, ffi.Pointer<DartObj> middle, ffi.Pointer<DartObj> trailing, ffi.Pointer<DartObj> border, ffi.Pointer<DartObj> backgroundColor, ffi.Pointer<ffi.Int> automaticBackgroundVisibility, ffi.Pointer<ffi.Int> enableBackgroundFilterBlur, ffi.Pointer<ffi.Int> brightness, ffi.Pointer<ffi.Int> transitionBetweenRoutes, ffi.Pointer<ffi.Int> stretch, ffi.Pointer<ffi.Int> bottomMode, ffi.Pointer<ValueChangedForBoolFFI> onSearchableBottomTap) {
-  final w = CupertinoSliverNavigationBar.search(searchField: _widgetsMap[searchField]! as Widget,
+  final w = border == ffi.nullptr
+      ? CupertinoSliverNavigationBar.search(searchField: _widgetsMap[searchField]! as Widget,
       largeTitle: largeTitle.objOrNul(),
       leading: leading.objOrNul(),
       automaticallyImplyLeading: automaticallyImplyLeading.boolOr(true),
@@ -13342,14 +13469,31 @@ CupertinoSliverNavigationBarObjSt cupertinoSliverNavigationBarSearch(DartDartObj
       previousPageTitle: previousPageTitle.strOrNul(),
       middle: middle.objOrNul(),
       trailing: trailing.objOrNul(),
-      border: border.objOrNul(),
       backgroundColor: backgroundColor.objOrNul(),
       automaticBackgroundVisibility: automaticBackgroundVisibility.boolOr(true),
       enableBackgroundFilterBlur: enableBackgroundFilterBlur.boolOr(true),
       brightness: brightness.enumOrNul(Brightness.values),
       transitionBetweenRoutes: transitionBetweenRoutes.boolOr(true),
       stretch: stretch.boolOr(false),
-      bottomMode: bottomMode.enumOrNul(NavigationBarBottomMode.values),
+      bottomMode: (bottomMode.isUnset ? NavigationBarBottomMode.automatic : bottomMode.isExplicitNull ? null : bottomMode.enumOrNul(NavigationBarBottomMode.values)),
+      onSearchableBottomTap: onSearchableBottomTap.toValueChangedForBoolFn())
+      : CupertinoSliverNavigationBar.search(searchField: _widgetsMap[searchField]! as Widget,
+      largeTitle: largeTitle.objOrNul(),
+      leading: leading.objOrNul(),
+      automaticallyImplyLeading: automaticallyImplyLeading.boolOr(true),
+      automaticallyImplyTitle: automaticallyImplyTitle.boolOr(true),
+      alwaysShowMiddle: alwaysShowMiddle.boolOr(true),
+      previousPageTitle: previousPageTitle.strOrNul(),
+      middle: middle.objOrNul(),
+      trailing: trailing.objOrNul(),
+      border: (border.isExplicitNull ? null : border.objOrNul()),
+      backgroundColor: backgroundColor.objOrNul(),
+      automaticBackgroundVisibility: automaticBackgroundVisibility.boolOr(true),
+      enableBackgroundFilterBlur: enableBackgroundFilterBlur.boolOr(true),
+      brightness: brightness.enumOrNul(Brightness.values),
+      transitionBetweenRoutes: transitionBetweenRoutes.boolOr(true),
+      stretch: stretch.boolOr(false),
+      bottomMode: (bottomMode.isUnset ? NavigationBarBottomMode.automatic : bottomMode.isExplicitNull ? null : bottomMode.enumOrNul(NavigationBarBottomMode.values)),
       onSearchableBottomTap: onSearchableBottomTap.toValueChangedForBoolFn());
   return _createCupertinoSliverNavigationBarObjSt(w);
 }
@@ -13412,7 +13556,7 @@ CupertinoButtonObjSt cupertinoButtonCupertinoButton(DartDartObj child, ffi.Point
       disabledColor: disabledColor.objOr(CupertinoColors.quaternarySystemFill),
       minSize: minSize.doubleOrNul(),
       minimumSize: minimumSize.objOrNul(),
-      pressedOpacity: pressedOpacity.doubleOrNul(),
+      pressedOpacity: (pressedOpacity.isUnset ? 0.4 : pressedOpacity.isExplicitNull ? null : pressedOpacity.doubleOrNul()),
       borderRadius: borderRadius.objOrNul(),
       alignment: alignment.objOr(Alignment.center),
       focusColor: focusColor.objOrNul(),
@@ -13431,7 +13575,7 @@ CupertinoButtonObjSt cupertinoButtonTinted(DartDartObj child, ffi.Pointer<ffi.In
       disabledColor: disabledColor.objOr(CupertinoColors.tertiarySystemFill),
       minSize: minSize.doubleOrNul(),
       minimumSize: minimumSize.objOrNul(),
-      pressedOpacity: pressedOpacity.doubleOrNul(),
+      pressedOpacity: (pressedOpacity.isUnset ? 0.4 : pressedOpacity.isExplicitNull ? null : pressedOpacity.doubleOrNul()),
       borderRadius: borderRadius.objOrNul(),
       alignment: alignment.objOr(Alignment.center),
       focusColor: focusColor.objOrNul(),
@@ -13450,7 +13594,7 @@ CupertinoButtonObjSt cupertinoButtonFilled(DartDartObj child, ffi.Pointer<ffi.In
       foregroundColor: foregroundColor.objOrNul(),
       minSize: minSize.doubleOrNul(),
       minimumSize: minimumSize.objOrNul(),
-      pressedOpacity: pressedOpacity.doubleOrNul(),
+      pressedOpacity: (pressedOpacity.isUnset ? 0.4 : pressedOpacity.isExplicitNull ? null : pressedOpacity.doubleOrNul()),
       borderRadius: borderRadius.objOrNul(),
       alignment: alignment.objOr(Alignment.center),
       focusColor: focusColor.objOrNul(),
@@ -13667,7 +13811,7 @@ CupertinoListSectionObjSt cupertinoListSectionCupertinoListSection(ffi.Pointer<A
       clipBehavior: clipBehavior.enumOr(Clip.values, Clip.none),
       dividerMargin: dividerMargin.doubleOr(20.0),
       additionalDividerMargin: additionalDividerMargin.doubleOrNul(),
-      topMargin: topMargin.doubleOrNul(),
+      topMargin: (topMargin.isUnset ? 22.0 : topMargin.isExplicitNull ? null : topMargin.doubleOrNul()),
       hasLeading: hasLeading.boolOr(true),
       separatorColor: separatorColor.objOrNul());
   return _createCupertinoListSectionObjSt(w);
@@ -13843,7 +13987,7 @@ CupertinoPickerObjSt cupertinoPickerCupertinoPicker(ffi.Pointer<ffi.Double> diam
       itemExtent: itemExtent,
       onSelectedItemChanged: onSelectedItemChanged.toValueChangedForIntFn(),
       children: children.listOrEmpty(),
-      selectionOverlay: selectionOverlay.objOrNul(),
+      selectionOverlay: (selectionOverlay.isUnset ? const CupertinoPickerDefaultSelectionOverlay() : selectionOverlay.isExplicitNull ? null : selectionOverlay.objOrNul()),
       looping: looping.boolOr(false));
   return _createCupertinoPickerObjSt(w);
 }
@@ -13859,7 +14003,7 @@ CupertinoPickerObjSt cupertinoPickerBuilder(ffi.Pointer<ffi.Double> diameterRati
       onSelectedItemChanged: onSelectedItemChanged.toValueChangedForIntFn(),
       itemBuilder: itemBuilder.toNullableIndexedWidgetBuilderFn(),
       childCount: childCount.intOrNul(),
-      selectionOverlay: selectionOverlay.objOrNul());
+      selectionOverlay: (selectionOverlay.isUnset ? const CupertinoPickerDefaultSelectionOverlay() : selectionOverlay.isExplicitNull ? null : selectionOverlay.objOrNul()));
   return _createCupertinoPickerObjSt(w);
 }
 CupertinoPickerObjSt _createCupertinoPickerObjSt(CupertinoPicker? w) {
@@ -13969,11 +14113,11 @@ void _setupCupertinoTextField(WidgetFactories f) {
   f.cupertinoTextField.borderless = ffi.Pointer.fromFunction(cupertinoTextFieldBorderless);
 }
 CupertinoTextFieldObjSt cupertinoTextFieldCupertinoTextField(ffi.Pointer<DartObj> groupId, ffi.Pointer<DartObj> decoration, ffi.Pointer<DartObj> padding, ffi.Pointer<ffi.Char> placeholder, ffi.Pointer<DartObj> placeholderStyle, ffi.Pointer<DartObj> prefix, ffi.Pointer<ffi.Int> prefixMode, ffi.Pointer<DartObj> suffix, ffi.Pointer<ffi.Int> suffixMode, ffi.Pointer<ffi.Int> crossAxisAlignment, ffi.Pointer<ffi.Int> clearButtonMode, ffi.Pointer<ffi.Char> clearButtonSemanticLabel, ffi.Pointer<ffi.Int> textInputAction, ffi.Pointer<ffi.Int> textCapitalization, ffi.Pointer<DartObj> style, ffi.Pointer<ffi.Int> textAlign, ffi.Pointer<ffi.Int> textDirection, ffi.Pointer<ffi.Int> readOnly, ffi.Pointer<ffi.Int> showCursor, ffi.Pointer<ffi.Int> autofocus, ffi.Pointer<ffi.Char> obscuringCharacter, ffi.Pointer<ffi.Int> obscureText, ffi.Pointer<ffi.Int> autocorrect, ffi.Pointer<ffi.Int> smartDashesType, ffi.Pointer<ffi.Int> smartQuotesType, ffi.Pointer<ffi.Int> enableSuggestions, ffi.Pointer<ffi.Int> maxLines, ffi.Pointer<ffi.Int> minLines, ffi.Pointer<ffi.Int> expands, ffi.Pointer<ffi.Int> maxLength, ffi.Pointer<ffi.Int> maxLengthEnforcement, ffi.Pointer<ValueChangedForStringFFI> onChanged, ffi.Pointer<VoidCallbackFFI> onEditingComplete, ffi.Pointer<ValueChangedForStringFFI> onSubmitted, ffi.Pointer<TapRegionCallbackFFI> onTapOutside, ffi.Pointer<TapRegionCallbackFFI> onTapUpOutside, ffi.Pointer<ffi.Int> enabled, ffi.Pointer<ffi.Double> cursorWidth, ffi.Pointer<ffi.Double> cursorHeight, ffi.Pointer<DartObj> cursorRadius, ffi.Pointer<ffi.Int> cursorOpacityAnimates, ffi.Pointer<DartObj> cursorColor, ffi.Pointer<ffi.Int> selectionHeightStyle, ffi.Pointer<ffi.Int> selectionWidthStyle, ffi.Pointer<ffi.Int> keyboardAppearance, ffi.Pointer<DartObj> scrollPadding, ffi.Pointer<ffi.Int> dragStartBehavior, ffi.Pointer<ffi.Int> enableInteractiveSelection, ffi.Pointer<ffi.Int> selectAllOnFocus, ffi.Pointer<GestureTapCallbackFFI> onTap, ffi.Pointer<ffi.Pointer<ffi.Pointer<ffi.Char>>> autofillHints, ffi.Pointer<ffi.Int> clipBehavior, ffi.Pointer<ffi.Char> restorationId, ffi.Pointer<ffi.Int> scribbleEnabled, ffi.Pointer<ffi.Int> stylusHandwritingEnabled, ffi.Pointer<ffi.Int> enableIMEPersonalizedLearning, ffi.Pointer<ffi.Int> enableInlinePrediction) {
-  final w = CupertinoTextField(groupId: groupId.objOr(EditableText),
-      decoration: decoration.objOrNul(),
+  final w = decoration == ffi.nullptr
+      ? CupertinoTextField(groupId: groupId.objOr(EditableText),
       padding: padding.objOr(const EdgeInsets.all(7.0)),
       placeholder: placeholder.strOrNul(),
-      placeholderStyle: placeholderStyle.objOrNul(),
+      placeholderStyle: (placeholderStyle.isUnset ? const TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText) : placeholderStyle.isExplicitNull ? null : placeholderStyle.objOrNul()),
       prefix: prefix.objOrNul(),
       prefixMode: prefixMode.enumOr(OverlayVisibilityMode.values, OverlayVisibilityMode.always),
       suffix: suffix.objOrNul(),
@@ -13991,11 +14135,11 @@ CupertinoTextFieldObjSt cupertinoTextFieldCupertinoTextField(ffi.Pointer<DartObj
       autofocus: autofocus.boolOr(false),
       obscuringCharacter: obscuringCharacter.strOr('•'),
       obscureText: obscureText.boolOr(false),
-      autocorrect: autocorrect.boolOrNul(),
+      autocorrect: (autocorrect.isUnset ? true : autocorrect.isExplicitNull ? null : autocorrect.boolOrNul()),
       smartDashesType: smartDashesType.enumOrNul(SmartDashesType.values),
       smartQuotesType: smartQuotesType.enumOrNul(SmartQuotesType.values),
       enableSuggestions: enableSuggestions.boolOr(true),
-      maxLines: maxLines.intOrNul(),
+      maxLines: (maxLines.isUnset ? 1 : maxLines.isExplicitNull ? null : maxLines.intOrNul()),
       minLines: minLines.intOrNul(),
       expands: expands.boolOr(false),
       maxLength: maxLength.intOrNul(),
@@ -14019,7 +14163,64 @@ CupertinoTextFieldObjSt cupertinoTextFieldCupertinoTextField(ffi.Pointer<DartObj
       enableInteractiveSelection: enableInteractiveSelection.boolOrNul(),
       selectAllOnFocus: selectAllOnFocus.boolOrNul(),
       onTap: onTap.toGestureTapCallbackFn(),
-      autofillHints: autofillHints.listOrNul(),
+      autofillHints: (autofillHints.isUnset ? const <String>[] : autofillHints.isExplicitNull ? null : autofillHints.listOrNul()),
+      clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
+      restorationId: restorationId.strOrNul(),
+      scribbleEnabled: scribbleEnabled.boolOr(true),
+      stylusHandwritingEnabled: stylusHandwritingEnabled.boolOr(EditableText.defaultStylusHandwritingEnabled),
+      enableIMEPersonalizedLearning: enableIMEPersonalizedLearning.boolOr(true),
+      enableInlinePrediction: enableInlinePrediction.boolOrNul())
+      : CupertinoTextField(groupId: groupId.objOr(EditableText),
+      decoration: (decoration.isExplicitNull ? null : decoration.objOrNul()),
+      padding: padding.objOr(const EdgeInsets.all(7.0)),
+      placeholder: placeholder.strOrNul(),
+      placeholderStyle: (placeholderStyle.isUnset ? const TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText) : placeholderStyle.isExplicitNull ? null : placeholderStyle.objOrNul()),
+      prefix: prefix.objOrNul(),
+      prefixMode: prefixMode.enumOr(OverlayVisibilityMode.values, OverlayVisibilityMode.always),
+      suffix: suffix.objOrNul(),
+      suffixMode: suffixMode.enumOr(OverlayVisibilityMode.values, OverlayVisibilityMode.always),
+      crossAxisAlignment: crossAxisAlignment.enumOr(CrossAxisAlignment.values, CrossAxisAlignment.center),
+      clearButtonMode: clearButtonMode.enumOr(OverlayVisibilityMode.values, OverlayVisibilityMode.never),
+      clearButtonSemanticLabel: clearButtonSemanticLabel.strOrNul(),
+      textInputAction: textInputAction.enumOrNul(TextInputAction.values),
+      textCapitalization: textCapitalization.enumOr(TextCapitalization.values, TextCapitalization.none),
+      style: style.objOrNul(),
+      textAlign: textAlign.enumOr(TextAlign.values, TextAlign.start),
+      textDirection: textDirection.enumOrNul(TextDirection.values),
+      readOnly: readOnly.boolOr(false),
+      showCursor: showCursor.boolOrNul(),
+      autofocus: autofocus.boolOr(false),
+      obscuringCharacter: obscuringCharacter.strOr('•'),
+      obscureText: obscureText.boolOr(false),
+      autocorrect: (autocorrect.isUnset ? true : autocorrect.isExplicitNull ? null : autocorrect.boolOrNul()),
+      smartDashesType: smartDashesType.enumOrNul(SmartDashesType.values),
+      smartQuotesType: smartQuotesType.enumOrNul(SmartQuotesType.values),
+      enableSuggestions: enableSuggestions.boolOr(true),
+      maxLines: (maxLines.isUnset ? 1 : maxLines.isExplicitNull ? null : maxLines.intOrNul()),
+      minLines: minLines.intOrNul(),
+      expands: expands.boolOr(false),
+      maxLength: maxLength.intOrNul(),
+      maxLengthEnforcement: maxLengthEnforcement.enumOrNul(MaxLengthEnforcement.values),
+      onChanged: onChanged.toValueChangedForStringFn(),
+      onEditingComplete: onEditingComplete.toVoidCallbackFn(),
+      onSubmitted: onSubmitted.toValueChangedForStringFn(),
+      onTapOutside: onTapOutside.toTapRegionCallbackFn(),
+      onTapUpOutside: onTapUpOutside.toTapRegionCallbackFn(),
+      enabled: enabled.boolOr(true),
+      cursorWidth: cursorWidth.doubleOr(2.0),
+      cursorHeight: cursorHeight.doubleOrNul(),
+      cursorRadius: cursorRadius.objOr(const Radius.circular(2.0)),
+      cursorOpacityAnimates: cursorOpacityAnimates.boolOr(true),
+      cursorColor: cursorColor.objOrNul(),
+      selectionHeightStyle: selectionHeightStyle.enumOrNul(BoxHeightStyle.values),
+      selectionWidthStyle: selectionWidthStyle.enumOrNul(BoxWidthStyle.values),
+      keyboardAppearance: keyboardAppearance.enumOrNul(Brightness.values),
+      scrollPadding: scrollPadding.objOr(const EdgeInsets.all(20.0)),
+      dragStartBehavior: dragStartBehavior.enumOr(DragStartBehavior.values, DragStartBehavior.start),
+      enableInteractiveSelection: enableInteractiveSelection.boolOrNul(),
+      selectAllOnFocus: selectAllOnFocus.boolOrNul(),
+      onTap: onTap.toGestureTapCallbackFn(),
+      autofillHints: (autofillHints.isUnset ? const <String>[] : autofillHints.isExplicitNull ? null : autofillHints.listOrNul()),
       clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
       restorationId: restorationId.strOrNul(),
       scribbleEnabled: scribbleEnabled.boolOr(true),
@@ -14033,7 +14234,7 @@ CupertinoTextFieldObjSt cupertinoTextFieldBorderless(ffi.Pointer<DartObj> groupI
       decoration: decoration.objOrNul(),
       padding: padding.objOr(const EdgeInsets.all(7.0)),
       placeholder: placeholder.strOrNul(),
-      placeholderStyle: placeholderStyle.objOrNul(),
+      placeholderStyle: (placeholderStyle.isUnset ? TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText) : placeholderStyle.isExplicitNull ? null : placeholderStyle.objOrNul()),
       prefix: prefix.objOrNul(),
       prefixMode: prefixMode.enumOr(OverlayVisibilityMode.values, OverlayVisibilityMode.always),
       suffix: suffix.objOrNul(),
@@ -14055,7 +14256,7 @@ CupertinoTextFieldObjSt cupertinoTextFieldBorderless(ffi.Pointer<DartObj> groupI
       smartDashesType: smartDashesType.enumOrNul(SmartDashesType.values),
       smartQuotesType: smartQuotesType.enumOrNul(SmartQuotesType.values),
       enableSuggestions: enableSuggestions.boolOr(true),
-      maxLines: maxLines.intOrNul(),
+      maxLines: (maxLines.isUnset ? 1 : maxLines.isExplicitNull ? null : maxLines.intOrNul()),
       minLines: minLines.intOrNul(),
       expands: expands.boolOr(false),
       maxLength: maxLength.intOrNul(),
@@ -14079,7 +14280,7 @@ CupertinoTextFieldObjSt cupertinoTextFieldBorderless(ffi.Pointer<DartObj> groupI
       enableInteractiveSelection: enableInteractiveSelection.boolOrNul(),
       selectAllOnFocus: selectAllOnFocus.boolOrNul(),
       onTap: onTap.toGestureTapCallbackFn(),
-      autofillHints: autofillHints.listOrNul(),
+      autofillHints: (autofillHints.isUnset ? const <String>[] : autofillHints.isExplicitNull ? null : autofillHints.listOrNul()),
       clipBehavior: clipBehavior.enumOr(Clip.values, Clip.hardEdge),
       restorationId: restorationId.strOrNul(),
       scribbleEnabled: scribbleEnabled.boolOr(true),
@@ -14262,7 +14463,7 @@ CupertinoTabBarObjSt cupertinoTabBarCupertinoTabBar(ArrayC items, ffi.Pointer<Va
       inactiveColor: inactiveColor.objOr(CupertinoColors.inactiveGray),
       iconSize: iconSize.doubleOr(30.0),
       height: height.doubleOr(50.0),
-      border: border.objOrNul());
+      border: (border.isUnset ? const Border(top: BorderSide(color: CupertinoDynamicColor.withBrightness(color: Color(0x4D000000), darkColor: Color(0x29000000)), width: 0.0)) : border.isExplicitNull ? null : border.objOrNul()));
   return _createCupertinoTabBarObjSt(w);
 }
 CupertinoTabBarObjSt _createCupertinoTabBarObjSt(CupertinoTabBar? w) {
@@ -17566,7 +17767,7 @@ CupertinoTextFormFieldRowObjSt cupertinoTextFormFieldRowCupertinoTextFormFieldRo
       smartDashesType: smartDashesType.enumOrNul(SmartDashesType.values),
       smartQuotesType: smartQuotesType.enumOrNul(SmartQuotesType.values),
       enableSuggestions: enableSuggestions.boolOr(true),
-      maxLines: maxLines.intOrNul(),
+      maxLines: (maxLines.isUnset ? 1 : maxLines.isExplicitNull ? null : maxLines.intOrNul()),
       minLines: minLines.intOrNul(),
       expands: expands.boolOr(false),
       maxLength: maxLength.intOrNul(),
@@ -17586,7 +17787,7 @@ CupertinoTextFormFieldRowObjSt cupertinoTextFormFieldRowCupertinoTextFormFieldRo
       autofillHints: autofillHints.listOrNul(),
       autovalidateMode: autovalidateMode.enumOr(AutovalidateMode.values, AutovalidateMode.disabled),
       placeholder: placeholder.strOrNul(),
-      placeholderStyle: placeholderStyle.objOrNul(),
+      placeholderStyle: (placeholderStyle.isUnset ? const TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText) : placeholderStyle.isExplicitNull ? null : placeholderStyle.objOrNul()),
       selectionHeightStyle: selectionHeightStyle.enumOrNul(BoxHeightStyle.values),
       selectionWidthStyle: selectionWidthStyle.enumOrNul(BoxWidthStyle.values),
       restorationId: restorationId.strOrNul());

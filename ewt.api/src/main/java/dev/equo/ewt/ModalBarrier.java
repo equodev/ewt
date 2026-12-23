@@ -11,7 +11,7 @@ public class ModalBarrier extends StatelessWidget implements ModalBarrierI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static ModalBarrier modalBarrierModalBarrier(Optional<ColorI> color, Optional<Boolean> dismissible, Optional<Runnable> onDismiss, Optional<String> semanticsLabel, Optional<Boolean> barrierSemanticsDismissible, Optional<String> semanticsOnTapHint) {
+  static ModalBarrier modalBarrierModalBarrier(Optional<ColorI> color, Optional<Boolean> dismissible, Optional<Runnable> onDismiss, Optional<String> semanticsLabel, @dev.equo.ewt.util.DefaultWhenUnset Optional<Boolean> barrierSemanticsDismissible, Optional<String> semanticsOnTapHint) {
     int id = factories.modalBarrierModalBarrier(color.map(ColorI::build),
       dismissible,
       onDismiss,

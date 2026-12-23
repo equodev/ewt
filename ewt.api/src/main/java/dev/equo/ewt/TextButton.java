@@ -11,7 +11,7 @@ public class TextButton extends ButtonStyleButton implements TextButtonI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static TextButton textButtonTextButton(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, Optional<Boolean> isSemanticButton, WidgetI child) {
+  static TextButton textButtonTextButton(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, @dev.equo.ewt.util.DefaultWhenUnset Optional<Boolean> isSemanticButton, WidgetI child) {
     int id = factories.textButtonTextButton(onPressed,
       onLongPress,
       onHover,
@@ -27,7 +27,7 @@ public class TextButton extends ButtonStyleButton implements TextButtonI {
     return TextButtonTextButtonBuilder.textButtonTextButton();
   }
   @Builder.Factory
-  static TextButton textButtonIcon(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, Optional<WidgetI> icon, WidgetI label, Optional<IconAlignment> iconAlignment) {
+  static TextButton textButtonIcon(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, @dev.equo.ewt.util.DefaultWhenUnset Optional<Clip> clipBehavior, Optional<WidgetI> icon, WidgetI label, Optional<IconAlignment> iconAlignment) {
     int id = factories.textButtonIcon(onPressed,
       onLongPress,
       onHover,

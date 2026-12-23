@@ -11,7 +11,7 @@ public class RefreshProgressIndicator extends CircularProgressIndicator implemen
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static RefreshProgressIndicator refreshProgressIndicatorRefreshProgressIndicator(OptionalDouble value, Optional<ColorI> backgroundColor, Optional<ColorI> color, Optional<AnimationI> valueColor, OptionalDouble strokeWidth, OptionalDouble strokeAlign, Optional<String> semanticsLabel, Optional<String> semanticsValue, Optional<StrokeCap> strokeCap, OptionalDouble elevation, Optional<EdgeInsetsGeometryI> indicatorMargin, Optional<EdgeInsetsGeometryI> indicatorPadding) {
+  static RefreshProgressIndicator refreshProgressIndicatorRefreshProgressIndicator(OptionalDouble value, Optional<ColorI> backgroundColor, Optional<ColorI> color, Optional<AnimationI> valueColor, @dev.equo.ewt.util.DefaultWhenUnset OptionalDouble strokeWidth, OptionalDouble strokeAlign, Optional<String> semanticsLabel, Optional<String> semanticsValue, Optional<StrokeCap> strokeCap, OptionalDouble elevation, Optional<EdgeInsetsGeometryI> indicatorMargin, Optional<EdgeInsetsGeometryI> indicatorPadding) {
     int id = factories.refreshProgressIndicatorRefreshProgressIndicator(value,
       backgroundColor.map(ColorI::build),
       color.map(ColorI::build),

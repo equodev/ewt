@@ -11,7 +11,7 @@ public class CupertinoTabBar extends StatelessWidget implements PreferredSizeWid
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static CupertinoTabBar cupertinoTabBarCupertinoTabBar(@Builder.Parameter List<BottomNavigationBarItemI> items, Optional<Consumer<Integer>> onTap, OptionalInt currentIndex, Optional<ColorI> backgroundColor, Optional<ColorI> activeColor, Optional<ColorI> inactiveColor, OptionalDouble iconSize, OptionalDouble height, Optional<BorderI> border) {
+  static CupertinoTabBar cupertinoTabBarCupertinoTabBar(@Builder.Parameter List<BottomNavigationBarItemI> items, Optional<Consumer<Integer>> onTap, OptionalInt currentIndex, Optional<ColorI> backgroundColor, Optional<ColorI> activeColor, Optional<ColorI> inactiveColor, OptionalDouble iconSize, OptionalDouble height, @dev.equo.ewt.util.DefaultWhenUnset Optional<BorderI> border) {
     int id = factories.cupertinoTabBarCupertinoTabBar(items.stream().map(BottomNavigationBarItemI::build).collect(java.util.stream.Collectors.toList()),
       onTap,
       currentIndex,
@@ -20,7 +20,7 @@ public class CupertinoTabBar extends StatelessWidget implements PreferredSizeWid
       inactiveColor.map(ColorI::build),
       iconSize,
       height,
-      border.map(BorderI::build));
+      (border == null ? null : border.map(BorderI::build)));
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoTabBar");
     return new CupertinoTabBar(id);
   }

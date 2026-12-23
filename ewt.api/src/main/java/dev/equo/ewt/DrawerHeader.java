@@ -11,9 +11,9 @@ public class DrawerHeader extends StatelessWidget implements DrawerHeaderI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static DrawerHeader drawerHeaderDrawerHeader(Optional<DecorationI> decoration, Optional<EdgeInsetsGeometryI> margin, Optional<EdgeInsetsGeometryI> padding, Optional<DurationI> duration, Optional<CurveI> curve, Optional<WidgetI> child) {
+  static DrawerHeader drawerHeaderDrawerHeader(Optional<DecorationI> decoration, @dev.equo.ewt.util.DefaultWhenUnset Optional<EdgeInsetsGeometryI> margin, Optional<EdgeInsetsGeometryI> padding, Optional<DurationI> duration, Optional<CurveI> curve, Optional<WidgetI> child) {
     int id = factories.drawerHeaderDrawerHeader(decoration.map(DecorationI::build),
-      margin.map(EdgeInsetsGeometryI::build),
+      (margin == null ? null : margin.map(EdgeInsetsGeometryI::build)),
       padding.map(EdgeInsetsGeometryI::build),
       duration.map(DurationI::build),
       curve.map(CurveI::build),

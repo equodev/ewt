@@ -265,6 +265,15 @@ class Types {
   String type4D(DartType namedType) => TypeMapping(this).resolve(namedType).dart;
 
   String paramValue4FFM(Types types, FormalParameterElement param) {
+    final value = _paramValue4FFM(types, param);
+    // null (unset) and an empty Optional (explicit null) each get their own
+    // pointer; only a present value is marshaled.
+    return Params.defaultWhenUnset(param)
+        ? 'orUnset(${Params.escape4J(types, param)}, () -> $value)'
+        : value;
+  }
+
+  String _paramValue4FFM(Types types, FormalParameterElement param) {
     final t = param.type;
     var value = Params.escape4J(types, param);
     final h = getHandler(t);

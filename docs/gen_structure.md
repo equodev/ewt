@@ -77,10 +77,30 @@ Fully hand-written; never touched by the generator.
 
 | Package | Contents |
 |---|---|
-| `dev/equo/ewt/util/` | `Tri*`/`Quad*`/`Penta*` `Function`/`Consumer` interfaces — arity extensions beyond `java.util.function.BiFunction`. Consumed by generated code (e.g., `PentaFunction` is what `Hero.flightShuttleBuilder` compiles to). |
+| `dev/equo/ewt/util/` | `Tri*`/`Quad*`/`Penta*` `Function`/`Consumer` interfaces — arity extensions beyond `java.util.function.BiFunction`. Consumed by generated code (e.g., `PentaFunction` is what `Hero.flightShuttleBuilder` compiles to). Also `DefaultWhenUnset`, the mark the generator puts on a factory param that Flutter types as nullable and still gives a default; the annotation processor reads it (see below). |
 | `dev/equo/ewt/internal/` | `EmbedBridge` (EWT↔Evolve same-surface integration), `HotReloadRoot` (JDWP-triggered `reassembleApplication` wrapper). |
 | `dev/equo/ewt/web/` | Web-transport plumbing: `EwtWebTransport`, `EwtNode`, `EwtNodeJson`, `EwtDiff`, `Patch`, `SetParamsOp`. Reads/writes the JSON diff protocol used by `widgets_web`. |
 | `dev/equo/ewt/evolve/` | `EvolveBundleExtractor` — unpacks the combined EWT+Evolve native bundle at runtime. |
+
+### 1d-bis. What the annotation processor rewrites
+
+The Immutables builders (`build/generated/sources/immutables/`, not tracked)
+are rewritten as text by `BuilderModifierProcessor` so that a builder reads
+like the Flutter constructor call: leave a param out, pass a value, or pass
+`null`.
+
+- The builder extends `Widget` and implements `<Class>I`.
+- The setters that take an `Optional` become private; with both public,
+  `.x(null)` is ambiguous and does not compile.
+- `x(T)` stores `Optional.ofNullable`, so it takes `null`.
+- Next to `x(int|double|long|boolean)` a boxed `x(Integer|Double|…)` is added,
+  which takes `null`. The primitive one stays: `.width(100)` needs it.
+- The field of a `@DefaultWhenUnset` param starts at `null`, so the factory can
+  tell "never set" (Flutter's default) from "set to null". The build fails if
+  such a field, or the factory that carries the marks, cannot be found.
+
+What `null` means is Flutter's: a null where Flutter types the param as
+nullable, "not set" (the default) where it does not.
 
 ### 1e. Elsewhere in the repo
 

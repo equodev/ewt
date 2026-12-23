@@ -11,7 +11,7 @@ public class CupertinoListSection extends StatelessWidget implements CupertinoLi
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static CupertinoListSection cupertinoListSectionCupertinoListSection(Optional<List<WidgetI>> children, Optional<WidgetI> header, Optional<WidgetI> footer, Optional<EdgeInsetsGeometryI> margin, Optional<ColorI> backgroundColor, Optional<BoxDecorationI> decoration, Optional<Clip> clipBehavior, OptionalDouble dividerMargin, OptionalDouble additionalDividerMargin, OptionalDouble topMargin, Optional<Boolean> hasLeading, Optional<ColorI> separatorColor) {
+  static CupertinoListSection cupertinoListSectionCupertinoListSection(Optional<List<WidgetI>> children, Optional<WidgetI> header, Optional<WidgetI> footer, Optional<EdgeInsetsGeometryI> margin, Optional<ColorI> backgroundColor, Optional<BoxDecorationI> decoration, Optional<Clip> clipBehavior, OptionalDouble dividerMargin, OptionalDouble additionalDividerMargin, @dev.equo.ewt.util.DefaultWhenUnset OptionalDouble topMargin, Optional<Boolean> hasLeading, Optional<ColorI> separatorColor) {
     int id = factories.cupertinoListSectionCupertinoListSection(children.map(i -> i.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList())),
       header.map(WidgetI::build),
       footer.map(WidgetI::build),

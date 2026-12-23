@@ -1085,7 +1085,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     var fn = WidgetFactories.TransformSt.rotate(st);
     return retain(WidgetFactories.TransformSt.rotate.invoke(fn, arena, angle,
       ptrObj(origin),
-      ptrObj(alignment),
+      orUnset(alignment, () -> ptrObj(alignment)),
       ptrBool(transformHitTests),
       ptrEnum(filterQuality),
       ptrObj(child)), TransformObjSt::id);
@@ -1105,7 +1105,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptr(scaleX),
       ptr(scaleY),
       ptrObj(origin),
-      ptrObj(alignment),
+      orUnset(alignment, () -> ptrObj(alignment)),
       ptrBool(transformHitTests),
       ptrEnum(filterQuality),
       ptrObj(child)), TransformObjSt::id);
@@ -1425,10 +1425,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int positionedFill(OptionalDouble left, OptionalDouble top, OptionalDouble right, OptionalDouble bottom, Widget child) {
     var st = WidgetFactories.positioned(factories);
     var fn = WidgetFactories.PositionedSt.fill(st);
-    return retain(WidgetFactories.PositionedSt.fill.invoke(fn, arena, ptr(left),
-      ptr(top),
-      ptr(right),
-      ptr(bottom),
+    return retain(WidgetFactories.PositionedSt.fill.invoke(fn, arena, orUnset(left, () -> ptr(left)),
+      orUnset(top, () -> ptr(top)),
+      orUnset(right, () -> ptr(right)),
+      orUnset(bottom, () -> ptr(bottom)),
       child.build().getId()), PositionedObjSt::id);
   }
   public int positionedDirectional(TextDirection textDirection, OptionalDouble start, OptionalDouble top, OptionalDouble end, OptionalDouble bottom, OptionalDouble width, OptionalDouble height, Widget child) {
@@ -4087,7 +4087,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrEnum(textDirection),
       ptrEnum(clipBehavior),
       ptrEnum(sizing),
-      ptr(index),
+      orUnset(index, () -> ptr(index)),
       ptrList(children)), IndexedStackObjSt::id);
   }
   public AlignmentGeometry IndexedStack_readBack_alignment(Object __stObj) {
@@ -5121,7 +5121,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     var st = WidgetFactories.drawerHeader(factories);
     var fn = WidgetFactories.DrawerHeaderSt.drawerHeader(st);
     return retain(WidgetFactories.DrawerHeaderSt.drawerHeader.invoke(fn, arena, ptrObj(decoration),
-      ptrObj(margin),
+      orUnset(margin, () -> ptrObj(margin)),
       ptrObj(padding),
       ptrObj(duration),
       ptrObj(curve),
@@ -5200,7 +5200,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(dismissible),
       onDismiss.isPresent() ? ptrHolder(ptrVoidCallbackFn(onDismiss.get())) : MemorySegment.NULL,
       ptrStr(semanticsLabel),
-      ptrBool(barrierSemanticsDismissible),
+      orUnset(barrierSemanticsDismissible, () -> ptrBool(barrierSemanticsDismissible)),
       ptrStr(semanticsOnTapHint)), ModalBarrierObjSt::id);
   }
   public Color ModalBarrier_readBack_color(Object __stObj) {
@@ -6510,7 +6510,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(backgroundColor),
       ptrObj(color),
       ptrObj(valueColor),
-      ptr(strokeWidth),
+      orUnset(strokeWidth, () -> ptr(strokeWidth)),
       ptr(strokeAlign),
       ptrStr(semanticsLabel),
       ptrStr(semanticsValue),
@@ -6724,11 +6724,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(maintainHintHeight),
       ptrBool(maintainHintSize),
       ptrBool(maintainLabelSize),
-      ptrBool(filled),
+      orUnset(filled, () -> ptrBool(filled)),
       ptrObj(fillColor),
       ptrObj(focusColor),
       ptrObj(hoverColor),
-      ptrObj(border),
+      orUnset(border, () -> ptrObj(border)),
       ptrBool(enabled),
       ptrObj(constraints)), InputDecorationObjSt::id);
   }
@@ -6970,7 +6970,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     var st = WidgetFactories.userAccountsDrawerHeader(factories);
     var fn = WidgetFactories.UserAccountsDrawerHeaderSt.userAccountsDrawerHeader(st);
     return retain(WidgetFactories.UserAccountsDrawerHeaderSt.userAccountsDrawerHeader.invoke(fn, arena, ptrObj(decoration),
-      ptrObj(margin),
+      orUnset(margin, () -> ptrObj(margin)),
       ptrObj(currentAccountPicture),
       ptrList(otherAccountsPictures),
       ptrObj(currentAccountPictureSize),
@@ -7485,7 +7485,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onTapUpInside.isPresent() ? ptrHolder(ptrTapRegionUpCallbackFn(onTapUpInside.get())) : MemorySegment.NULL,
       ptrBool(consumeOutsideTaps),
       ptrStr(debugLabel),
-      ptrObj(groupId)), TextFieldTapRegionObjSt::id);
+      orUnset(groupId, () -> ptrObj(groupId))), TextFieldTapRegionObjSt::id);
   }
 
   public int colorSchemeColorScheme(Brightness brightness, Color primary, Color onPrimary, Optional<Color> primaryContainer, Optional<Color> onPrimaryContainer, Optional<Color> primaryFixed, Optional<Color> primaryFixedDim, Optional<Color> onPrimaryFixed, Optional<Color> onPrimaryFixedVariant, Color secondary, Color onSecondary, Optional<Color> secondaryContainer, Optional<Color> onSecondaryContainer, Optional<Color> secondaryFixed, Optional<Color> secondaryFixedDim, Optional<Color> onSecondaryFixed, Optional<Color> onSecondaryFixedVariant, Optional<Color> tertiary, Optional<Color> onTertiary, Optional<Color> tertiaryContainer, Optional<Color> onTertiaryContainer, Optional<Color> tertiaryFixed, Optional<Color> tertiaryFixedDim, Optional<Color> onTertiaryFixed, Optional<Color> onTertiaryFixedVariant, Color error, Color onError, Optional<Color> errorContainer, Optional<Color> onErrorContainer, Color surface, Color onSurface, Optional<Color> surfaceDim, Optional<Color> surfaceBright, Optional<Color> surfaceContainerLowest, Optional<Color> surfaceContainerLow, Optional<Color> surfaceContainer, Optional<Color> surfaceContainerHigh, Optional<Color> surfaceContainerHighest, Optional<Color> onSurfaceVariant, Optional<Color> outline, Optional<Color> outlineVariant, Optional<Color> shadow, Optional<Color> scrim, Optional<Color> inverseSurface, Optional<Color> onInverseSurface, Optional<Color> inversePrimary, Optional<Color> surfaceTint, Optional<Color> background, Optional<Color> onBackground, Optional<Color> surfaceVariant) {
@@ -7649,8 +7649,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(onInverseSurface),
       ptrObj(inversePrimary),
       ptrObj(surfaceTint),
-      ptrObj(background),
-      ptrObj(onBackground),
+      orUnset(background, () -> ptrObj(background)),
+      orUnset(onBackground, () -> ptrObj(onBackground)),
       ptrObj(surfaceVariant)), ColorSchemeObjSt::id);
   }
   public int colorSchemeDark(Optional<Brightness> brightness, Optional<Color> primary, Optional<Color> onPrimary, Optional<Color> primaryContainer, Optional<Color> onPrimaryContainer, Optional<Color> primaryFixed, Optional<Color> primaryFixedDim, Optional<Color> onPrimaryFixed, Optional<Color> onPrimaryFixedVariant, Optional<Color> secondary, Optional<Color> onSecondary, Optional<Color> secondaryContainer, Optional<Color> onSecondaryContainer, Optional<Color> secondaryFixed, Optional<Color> secondaryFixedDim, Optional<Color> onSecondaryFixed, Optional<Color> onSecondaryFixedVariant, Optional<Color> tertiary, Optional<Color> onTertiary, Optional<Color> tertiaryContainer, Optional<Color> onTertiaryContainer, Optional<Color> tertiaryFixed, Optional<Color> tertiaryFixedDim, Optional<Color> onTertiaryFixed, Optional<Color> onTertiaryFixedVariant, Optional<Color> error, Optional<Color> onError, Optional<Color> errorContainer, Optional<Color> onErrorContainer, Optional<Color> surface, Optional<Color> onSurface, Optional<Color> surfaceDim, Optional<Color> surfaceBright, Optional<Color> surfaceContainerLowest, Optional<Color> surfaceContainerLow, Optional<Color> surfaceContainer, Optional<Color> surfaceContainerHigh, Optional<Color> surfaceContainerHighest, Optional<Color> onSurfaceVariant, Optional<Color> outline, Optional<Color> outlineVariant, Optional<Color> shadow, Optional<Color> scrim, Optional<Color> inverseSurface, Optional<Color> onInverseSurface, Optional<Color> inversePrimary, Optional<Color> surfaceTint, Optional<Color> background, Optional<Color> onBackground, Optional<Color> surfaceVariant) {
@@ -7703,8 +7703,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(onInverseSurface),
       ptrObj(inversePrimary),
       ptrObj(surfaceTint),
-      ptrObj(background),
-      ptrObj(onBackground),
+      orUnset(background, () -> ptrObj(background)),
+      orUnset(onBackground, () -> ptrObj(onBackground)),
       ptrObj(surfaceVariant)), ColorSchemeObjSt::id);
   }
   public int colorSchemeHighContrastLight(Optional<Brightness> brightness, Optional<Color> primary, Optional<Color> onPrimary, Optional<Color> primaryContainer, Optional<Color> onPrimaryContainer, Optional<Color> primaryFixed, Optional<Color> primaryFixedDim, Optional<Color> onPrimaryFixed, Optional<Color> onPrimaryFixedVariant, Optional<Color> secondary, Optional<Color> onSecondary, Optional<Color> secondaryContainer, Optional<Color> onSecondaryContainer, Optional<Color> secondaryFixed, Optional<Color> secondaryFixedDim, Optional<Color> onSecondaryFixed, Optional<Color> onSecondaryFixedVariant, Optional<Color> tertiary, Optional<Color> onTertiary, Optional<Color> tertiaryContainer, Optional<Color> onTertiaryContainer, Optional<Color> tertiaryFixed, Optional<Color> tertiaryFixedDim, Optional<Color> onTertiaryFixed, Optional<Color> onTertiaryFixedVariant, Optional<Color> error, Optional<Color> onError, Optional<Color> errorContainer, Optional<Color> onErrorContainer, Optional<Color> surface, Optional<Color> onSurface, Optional<Color> surfaceDim, Optional<Color> surfaceBright, Optional<Color> surfaceContainerLowest, Optional<Color> surfaceContainerLow, Optional<Color> surfaceContainer, Optional<Color> surfaceContainerHigh, Optional<Color> surfaceContainerHighest, Optional<Color> onSurfaceVariant, Optional<Color> outline, Optional<Color> outlineVariant, Optional<Color> shadow, Optional<Color> scrim, Optional<Color> inverseSurface, Optional<Color> onInverseSurface, Optional<Color> inversePrimary, Optional<Color> surfaceTint, Optional<Color> background, Optional<Color> onBackground, Optional<Color> surfaceVariant) {
@@ -7757,8 +7757,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(onInverseSurface),
       ptrObj(inversePrimary),
       ptrObj(surfaceTint),
-      ptrObj(background),
-      ptrObj(onBackground),
+      orUnset(background, () -> ptrObj(background)),
+      orUnset(onBackground, () -> ptrObj(onBackground)),
       ptrObj(surfaceVariant)), ColorSchemeObjSt::id);
   }
   public int colorSchemeHighContrastDark(Optional<Brightness> brightness, Optional<Color> primary, Optional<Color> onPrimary, Optional<Color> primaryContainer, Optional<Color> onPrimaryContainer, Optional<Color> primaryFixed, Optional<Color> primaryFixedDim, Optional<Color> onPrimaryFixed, Optional<Color> onPrimaryFixedVariant, Optional<Color> secondary, Optional<Color> onSecondary, Optional<Color> secondaryContainer, Optional<Color> onSecondaryContainer, Optional<Color> secondaryFixed, Optional<Color> secondaryFixedDim, Optional<Color> onSecondaryFixed, Optional<Color> onSecondaryFixedVariant, Optional<Color> tertiary, Optional<Color> onTertiary, Optional<Color> tertiaryContainer, Optional<Color> onTertiaryContainer, Optional<Color> tertiaryFixed, Optional<Color> tertiaryFixedDim, Optional<Color> onTertiaryFixed, Optional<Color> onTertiaryFixedVariant, Optional<Color> error, Optional<Color> onError, Optional<Color> errorContainer, Optional<Color> onErrorContainer, Optional<Color> surface, Optional<Color> onSurface, Optional<Color> surfaceDim, Optional<Color> surfaceBright, Optional<Color> surfaceContainerLowest, Optional<Color> surfaceContainerLow, Optional<Color> surfaceContainer, Optional<Color> surfaceContainerHigh, Optional<Color> surfaceContainerHighest, Optional<Color> onSurfaceVariant, Optional<Color> outline, Optional<Color> outlineVariant, Optional<Color> shadow, Optional<Color> scrim, Optional<Color> inverseSurface, Optional<Color> onInverseSurface, Optional<Color> inversePrimary, Optional<Color> surfaceTint, Optional<Color> background, Optional<Color> onBackground, Optional<Color> surfaceVariant) {
@@ -7811,8 +7811,8 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(onInverseSurface),
       ptrObj(inversePrimary),
       ptrObj(surfaceTint),
-      ptrObj(background),
-      ptrObj(onBackground),
+      orUnset(background, () -> ptrObj(background)),
+      orUnset(onBackground, () -> ptrObj(onBackground)),
       ptrObj(surfaceVariant)), ColorSchemeObjSt::id);
   }
   public int colorSchemeFromSwatch(Optional<MaterialColor> primarySwatch, Optional<Color> accentColor, Optional<Color> cardColor, Optional<Color> backgroundColor, Optional<Color> errorColor, Optional<Brightness> brightness) {
@@ -11957,14 +11957,14 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     return retain(WidgetFactories.MaterialAppSt.materialApp.invoke(fn, arena, ptrObj(home),
       ptrStr(initialRoute),
       builder.isPresent() ? ptrHolder(ptrTransitionBuilderFn(builder.get())) : MemorySegment.NULL,
-      ptrStr(title),
+      orUnset(title, () -> ptrStr(title)),
       onGenerateTitle.isPresent() ? ptrHolder(ptrGenerateAppTitleFn(onGenerateTitle.get())) : MemorySegment.NULL,
       ptrObj(color),
       ptrObj(theme),
       ptrObj(darkTheme),
       ptrObj(highContrastTheme),
       ptrObj(highContrastDarkTheme),
-      ptrEnum(themeMode),
+      orUnset(themeMode, () -> ptrEnum(themeMode)),
       ptrObj(themeAnimationDuration),
       ptrObj(themeAnimationCurve),
       ptrBool(debugShowMaterialGrid),
@@ -11987,7 +11987,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(darkTheme),
       ptrObj(highContrastTheme),
       ptrObj(highContrastDarkTheme),
-      ptrEnum(themeMode),
+      orUnset(themeMode, () -> ptrEnum(themeMode)),
       ptrObj(themeAnimationDuration),
       ptrObj(themeAnimationCurve),
       ptrBool(debugShowMaterialGrid),
@@ -12086,7 +12086,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(focusColor),
       ptrObj(hoverColor),
       ptrObj(splashColor),
-      ptrObj(heroTag),
+      orUnset(heroTag, () -> ptrObj(heroTag)),
       ptr(elevation),
       ptr(focusElevation),
       ptr(hoverElevation),
@@ -12111,7 +12111,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(focusColor),
       ptrObj(hoverColor),
       ptrObj(splashColor),
-      ptrObj(heroTag),
+      orUnset(heroTag, () -> ptrObj(heroTag)),
       ptr(elevation),
       ptr(focusElevation),
       ptr(hoverElevation),
@@ -12134,7 +12134,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(focusColor),
       ptrObj(hoverColor),
       ptrObj(splashColor),
-      ptrObj(heroTag),
+      orUnset(heroTag, () -> ptrObj(heroTag)),
       ptr(elevation),
       ptr(focusElevation),
       ptr(hoverElevation),
@@ -12155,7 +12155,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(backgroundColor),
       ptrObj(focusColor),
       ptrObj(hoverColor),
-      ptrObj(heroTag),
+      orUnset(heroTag, () -> ptrObj(heroTag)),
       ptr(elevation),
       ptr(focusElevation),
       ptr(hoverElevation),
@@ -12313,7 +12313,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onHover.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onHover.get())) : MemorySegment.NULL,
       onFocusChange.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onFocusChange.get())) : MemorySegment.NULL,
       ptrBool(autofocus),
-      ptrEnum(clipBehavior),
+      orUnset(clipBehavior, () -> ptrEnum(clipBehavior)),
       ptrObj(icon),
       label.build().getId(),
       ptrEnum(iconAlignment)), ElevatedButtonObjSt::id);
@@ -12353,7 +12353,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onFocusChange.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onFocusChange.get())) : MemorySegment.NULL,
       ptrBool(autofocus),
       ptrEnum(clipBehavior),
-      ptrBool(isSemanticButton),
+      orUnset(isSemanticButton, () -> ptrBool(isSemanticButton)),
       child.build().getId()), TextButtonObjSt::id);
   }
   public int textButtonIcon(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, Optional<Widget> icon, Widget label, Optional<IconAlignment> iconAlignment) {
@@ -12364,7 +12364,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onHover.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onHover.get())) : MemorySegment.NULL,
       onFocusChange.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onFocusChange.get())) : MemorySegment.NULL,
       ptrBool(autofocus),
-      ptrEnum(clipBehavior),
+      orUnset(clipBehavior, () -> ptrEnum(clipBehavior)),
       ptrObj(icon),
       label.build().getId(),
       ptrEnum(iconAlignment)), TextButtonObjSt::id);
@@ -12664,7 +12664,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     var st = WidgetFactories.textField(factories);
     var fn = WidgetFactories.TextFieldSt.textField(st);
     return retain(WidgetFactories.TextFieldSt.textField.invoke(fn, arena, ptrObj(groupId),
-      ptrObj(decoration),
+      orUnset(decoration, () -> ptrObj(decoration)),
       ptrEnum(textInputAction),
       ptrEnum(textCapitalization),
       ptrObj(style),
@@ -12679,7 +12679,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrEnum(smartDashesType),
       ptrEnum(smartQuotesType),
       ptrBool(enableSuggestions),
-      ptr(maxLines),
+      orUnset(maxLines, () -> ptr(maxLines)),
       ptr(minLines),
       ptrBool(expands),
       ptr(maxLength),
@@ -12707,7 +12707,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onTapOutside.isPresent() ? ptrHolder(ptrTapRegionCallbackFn(onTapOutside.get())) : MemorySegment.NULL,
       onTapUpOutside.isPresent() ? ptrHolder(ptrTapRegionUpCallbackFn(onTapUpOutside.get())) : MemorySegment.NULL,
       buildCounter.isPresent() ? ptrHolder(ptrInputCounterWidgetBuilderFn(buildCounter.get())) : MemorySegment.NULL,
-      ptrStrList(autofillHints),
+      orUnset(autofillHints, () -> ptrStrList(autofillHints)),
       ptrEnum(clipBehavior),
       ptrStr(restorationId),
       ptrBool(scribbleEnabled),
@@ -12943,7 +12943,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onHover.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onHover.get())) : MemorySegment.NULL,
       onFocusChange.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onFocusChange.get())) : MemorySegment.NULL,
       ptrBool(autofocus),
-      ptrEnum(clipBehavior),
+      orUnset(clipBehavior, () -> ptrEnum(clipBehavior)),
       ptrObj(child)), FilledButtonObjSt::id);
   }
   public int filledButtonIcon(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, Optional<Widget> icon, Widget label, Optional<IconAlignment> iconAlignment) {
@@ -12954,7 +12954,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onHover.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onHover.get())) : MemorySegment.NULL,
       onFocusChange.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onFocusChange.get())) : MemorySegment.NULL,
       ptrBool(autofocus),
-      ptrEnum(clipBehavior),
+      orUnset(clipBehavior, () -> ptrEnum(clipBehavior)),
       ptrObj(icon),
       label.build().getId(),
       ptrEnum(iconAlignment)), FilledButtonObjSt::id);
@@ -12967,7 +12967,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onHover.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onHover.get())) : MemorySegment.NULL,
       onFocusChange.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onFocusChange.get())) : MemorySegment.NULL,
       ptrBool(autofocus),
-      ptrEnum(clipBehavior),
+      orUnset(clipBehavior, () -> ptrEnum(clipBehavior)),
       ptrObj(child)), FilledButtonObjSt::id);
   }
   public int filledButtonTonalIcon(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, Optional<Widget> icon, Widget label, Optional<IconAlignment> iconAlignment) {
@@ -12978,7 +12978,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onHover.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onHover.get())) : MemorySegment.NULL,
       onFocusChange.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onFocusChange.get())) : MemorySegment.NULL,
       ptrBool(autofocus),
-      ptrEnum(clipBehavior),
+      orUnset(clipBehavior, () -> ptrEnum(clipBehavior)),
       ptrObj(icon),
       label.build().getId(),
       ptrEnum(iconAlignment)), FilledButtonObjSt::id);
@@ -15459,7 +15459,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptr(iconSize),
       ptrBool(isDense),
       ptrBool(isExpanded),
-      ptr(itemHeight),
+      orUnset(itemHeight, () -> ptr(itemHeight)),
       ptr(menuWidth),
       ptrObj(focusColor),
       ptrBool(autofocus),
@@ -15892,7 +15892,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(splashColor),
       ptrObj(visualDensity),
       ptr(minTileHeight),
-      ptrBool(enableFeedback),
+      orUnset(enableFeedback, () -> ptrBool(enableFeedback)),
       ptrBool(enabled),
       ptrBool(internalAddSemanticForOnTap)), ExpansionTileObjSt::id);
   }
@@ -16322,7 +16322,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(indicatorColor),
       ptrObj(indicatorShape),
       onDestinationSelected.isPresent() ? ptrHolder(ptrValueChangedForIntFn(onDestinationSelected.get())) : MemorySegment.NULL,
-      ptr(selectedIndex),
+      orUnset(selectedIndex, () -> ptr(selectedIndex)),
       ptrObj(tilePadding)), NavigationDrawerObjSt::id);
   }
   public Color NavigationDrawer_readBack_backgroundColor(Object __stObj) {
@@ -16690,7 +16690,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
   public int menuAnchorMenuAnchor(Optional<Offset> alignmentOffset, Optional<EdgeInsetsGeometry> reservedPadding, Optional<Clip> clipBehavior, Optional<Boolean> anchorTapClosesMenu, Optional<Boolean> consumeOutsideTap, Optional<Runnable> onOpen, Optional<Runnable> onClose, Optional<Boolean> crossAxisUnconstrained, Optional<Boolean> useRootOverlay, Optional<Boolean> animated, Optional<Consumer<AnimationStatus>> onAnimationStatusChanged, List<Widget> menuChildren, Optional<Widget> child) {
     var st = WidgetFactories.menuAnchor(factories);
     var fn = WidgetFactories.MenuAnchorSt.menuAnchor(st);
-    return retain(WidgetFactories.MenuAnchorSt.menuAnchor.invoke(fn, arena, ptrObj(alignmentOffset),
+    return retain(WidgetFactories.MenuAnchorSt.menuAnchor.invoke(fn, arena, orUnset(alignmentOffset, () -> ptrObj(alignmentOffset)),
       ptrObj(reservedPadding),
       ptrEnum(clipBehavior),
       ptrBool(anchorTapClosesMenu),
@@ -17530,7 +17530,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrStr(previousPageTitle),
       ptrObj(middle),
       ptrObj(trailing),
-      ptrObj(border),
+      orUnset(border, () -> ptrObj(border)),
       ptrObj(backgroundColor),
       ptrBool(automaticBackgroundVisibility),
       ptrBool(enableBackgroundFilterBlur),
@@ -17547,7 +17547,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(automaticallyImplyTitle),
       ptrStr(previousPageTitle),
       ptrObj(trailing),
-      ptrObj(border),
+      orUnset(border, () -> ptrObj(border)),
       ptrObj(backgroundColor),
       ptrBool(automaticBackgroundVisibility),
       ptrBool(enableBackgroundFilterBlur),
@@ -17623,7 +17623,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrStr(previousPageTitle),
       ptrObj(middle),
       ptrObj(trailing),
-      ptrObj(border),
+      orUnset(border, () -> ptrObj(border)),
       ptrObj(backgroundColor),
       ptrBool(automaticBackgroundVisibility),
       ptrBool(enableBackgroundFilterBlur),
@@ -17645,14 +17645,14 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrStr(previousPageTitle),
       ptrObj(middle),
       ptrObj(trailing),
-      ptrObj(border),
+      orUnset(border, () -> ptrObj(border)),
       ptrObj(backgroundColor),
       ptrBool(automaticBackgroundVisibility),
       ptrBool(enableBackgroundFilterBlur),
       ptrEnum(brightness),
       ptrBool(transitionBetweenRoutes),
       ptrBool(stretch),
-      ptrEnum(bottomMode),
+      orUnset(bottomMode, () -> ptrEnum(bottomMode)),
       onSearchableBottomTap.isPresent() ? ptrHolder(ptrValueChangedForBoolFn(onSearchableBottomTap.get())) : MemorySegment.NULL), CupertinoSliverNavigationBarObjSt::id);
   }
   public Widget CupertinoSliverNavigationBar_readBack_largeTitle(Object __stObj) {
@@ -17759,7 +17759,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(disabledColor),
       ptr(minSize),
       ptrObj(minimumSize),
-      ptr(pressedOpacity),
+      orUnset(pressedOpacity, () -> ptr(pressedOpacity)),
       ptrObj(borderRadius),
       ptrObj(alignment),
       ptrObj(focusColor),
@@ -17779,7 +17779,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(disabledColor),
       ptr(minSize),
       ptrObj(minimumSize),
-      ptr(pressedOpacity),
+      orUnset(pressedOpacity, () -> ptr(pressedOpacity)),
       ptrObj(borderRadius),
       ptrObj(alignment),
       ptrObj(focusColor),
@@ -17799,7 +17799,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(foregroundColor),
       ptr(minSize),
       ptrObj(minimumSize),
-      ptr(pressedOpacity),
+      orUnset(pressedOpacity, () -> ptr(pressedOpacity)),
       ptrObj(borderRadius),
       ptrObj(alignment),
       ptrObj(focusColor),
@@ -18165,7 +18165,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrEnum(clipBehavior),
       ptr(dividerMargin),
       ptr(additionalDividerMargin),
-      ptr(topMargin),
+      orUnset(topMargin, () -> ptr(topMargin)),
       ptrBool(hasLeading),
       ptrObj(separatorColor)), CupertinoListSectionObjSt::id);
   }
@@ -18397,7 +18397,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       itemExtent,
       onSelectedItemChanged.isPresent() ? ptrHolder(ptrValueChangedForIntFn(onSelectedItemChanged.get())) : MemorySegment.NULL,
       ptrList(children),
-      ptrObj(selectionOverlay),
+      orUnset(selectionOverlay, () -> ptrObj(selectionOverlay)),
       ptrBool(looping)), CupertinoPickerObjSt::id);
   }
   public int cupertinoPickerBuilder(OptionalDouble diameterRatio, Optional<Color> backgroundColor, OptionalDouble offAxisFraction, Optional<Boolean> useMagnifier, OptionalDouble magnification, OptionalDouble squeeze, Optional<ChangeReportingBehavior> changeReportingBehavior, double itemExtent, Optional<Consumer<Integer>> onSelectedItemChanged, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt childCount, Optional<Widget> selectionOverlay) {
@@ -18414,7 +18414,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       onSelectedItemChanged.isPresent() ? ptrHolder(ptrValueChangedForIntFn(onSelectedItemChanged.get())) : MemorySegment.NULL,
       ptrNullableIndexedWidgetBuilderFn(itemBuilder),
       ptr(childCount),
-      ptrObj(selectionOverlay)), CupertinoPickerObjSt::id);
+      orUnset(selectionOverlay, () -> ptrObj(selectionOverlay))), CupertinoPickerObjSt::id);
   }
   public double CupertinoPicker_readBack_diameterRatio(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -18556,10 +18556,10 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
     var st = WidgetFactories.cupertinoTextField(factories);
     var fn = WidgetFactories.CupertinoTextFieldSt.cupertinoTextField(st);
     return retain(WidgetFactories.CupertinoTextFieldSt.cupertinoTextField.invoke(fn, arena, ptrObj(groupId),
-      ptrObj(decoration),
+      orUnset(decoration, () -> ptrObj(decoration)),
       ptrObj(padding),
       ptrStr(placeholder),
-      ptrObj(placeholderStyle),
+      orUnset(placeholderStyle, () -> ptrObj(placeholderStyle)),
       ptrObj(prefix),
       ptrEnum(prefixMode),
       ptrObj(suffix),
@@ -18577,11 +18577,11 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(autofocus),
       ptrStr(obscuringCharacter),
       ptrBool(obscureText),
-      ptrBool(autocorrect),
+      orUnset(autocorrect, () -> ptrBool(autocorrect)),
       ptrEnum(smartDashesType),
       ptrEnum(smartQuotesType),
       ptrBool(enableSuggestions),
-      ptr(maxLines),
+      orUnset(maxLines, () -> ptr(maxLines)),
       ptr(minLines),
       ptrBool(expands),
       ptr(maxLength),
@@ -18605,7 +18605,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(enableInteractiveSelection),
       ptrBool(selectAllOnFocus),
       onTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onTap.get())) : MemorySegment.NULL,
-      ptrStrList(autofillHints),
+      orUnset(autofillHints, () -> ptrStrList(autofillHints)),
       ptrEnum(clipBehavior),
       ptrStr(restorationId),
       ptrBool(scribbleEnabled),
@@ -18620,7 +18620,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(decoration),
       ptrObj(padding),
       ptrStr(placeholder),
-      ptrObj(placeholderStyle),
+      orUnset(placeholderStyle, () -> ptrObj(placeholderStyle)),
       ptrObj(prefix),
       ptrEnum(prefixMode),
       ptrObj(suffix),
@@ -18642,7 +18642,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrEnum(smartDashesType),
       ptrEnum(smartQuotesType),
       ptrBool(enableSuggestions),
-      ptr(maxLines),
+      orUnset(maxLines, () -> ptr(maxLines)),
       ptr(minLines),
       ptrBool(expands),
       ptr(maxLength),
@@ -18666,7 +18666,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrBool(enableInteractiveSelection),
       ptrBool(selectAllOnFocus),
       onTap.isPresent() ? ptrHolder(ptrGestureTapCallbackFn(onTap.get())) : MemorySegment.NULL,
-      ptrStrList(autofillHints),
+      orUnset(autofillHints, () -> ptrStrList(autofillHints)),
       ptrEnum(clipBehavior),
       ptrStr(restorationId),
       ptrBool(scribbleEnabled),
@@ -19031,7 +19031,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrObj(inactiveColor),
       ptr(iconSize),
       ptr(height),
-      ptrObj(border)), CupertinoTabBarObjSt::id);
+      orUnset(border, () -> ptrObj(border))), CupertinoTabBarObjSt::id);
   }
   public int CupertinoTabBar_readBack_currentIndex(Object __stObj) {
     java.lang.foreign.MemorySegment st = (java.lang.foreign.MemorySegment) __stObj;
@@ -22853,7 +22853,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrEnum(smartDashesType),
       ptrEnum(smartQuotesType),
       ptrBool(enableSuggestions),
-      ptr(maxLines),
+      orUnset(maxLines, () -> ptr(maxLines)),
       ptr(minLines),
       ptrBool(expands),
       ptr(maxLength),
@@ -22873,7 +22873,7 @@ class FfmWidgetConstructors extends WidgetConstructorsBase implements WidgetCons
       ptrStrList(autofillHints),
       ptrEnum(autovalidateMode),
       ptrStr(placeholder),
-      ptrObj(placeholderStyle),
+      orUnset(placeholderStyle, () -> ptrObj(placeholderStyle)),
       ptrEnum(selectionHeightStyle),
       ptrEnum(selectionWidthStyle),
       ptrStr(restorationId)), CupertinoTextFormFieldRowObjSt::id);

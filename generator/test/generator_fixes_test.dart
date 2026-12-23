@@ -259,6 +259,59 @@ Future<void> main() async {
     });
   });
 
+  group('a nullable param with a Flutter default (#119)', () {
+    test('a non-nullable param with a default keeps its plain reader', () {
+      // Offstage({this.offstage = true}): Java cannot ask for null here, so two states are enough.
+      final dart = dartFactory('Offstage', 'offstageOffstage');
+      expect(dart, contains('offstage.boolOr(true)'));
+      expect(dart, isNot(contains('isUnset')));
+    });
+
+    test('is a three-state param only on a constructor, for a nullable type with a default', () {
+      final rotate = cls('Transform').constructors.firstWhere((c) => c.name == 'rotate');
+      FormalParameterElement p(String name) => rotate.formalParameters.firstWhere((p) => p.name == name);
+      expect(Params.defaultWhenUnset(p('alignment')), isTrue); // AlignmentGeometry? = Alignment.center
+      expect(Params.defaultWhenUnset(p('origin')), isFalse); // Offset?, no default
+      expect(Params.defaultWhenUnset(p('transformHitTests')), isFalse); // bool = true, not nullable
+      expect(Params.unsetDefaultCode(p('alignment')), 'Alignment.center');
+    });
+
+    test('the Dart factory, the Java factory and the web decoder each carry the three states', () {
+      final gen = generated('Transform');
+      final dart = gen.genDartFactories();
+      expect(dart, contains(
+          'alignment: (alignment.isUnset ? Alignment.center : alignment.isExplicitNull ? null : alignment.objOrNul())'));
+      final java = gen.genJavaClass();
+      expect(java, contains('@dev.equo.ewt.util.DefaultWhenUnset Optional<AlignmentGeometryI> alignment'));
+      expect(java, contains('(alignment == null ? null : alignment.map(AlignmentGeometryI::build))'));
+    });
+
+    test('MaterialApp.title stays with the host on web, and gets its default natively', () {
+      // WidgetsApp leaves <title> alone on web for a null title; '' would blank the host page's tab.
+      final gen = generated('MaterialApp');
+      expect(gen.genDartFactories(), contains("title: (title.isUnset ? '' : title.isExplicitNull ? null : title.strOrNul())"));
+      final web = gen.ctx.dartWebDecoders.toString();
+      expect(web, contains("title: p['title'] as String?,"));
+      expect(web, isNot(contains("p.containsKey('title')")));
+      // Another param of the same constructor still gets its default on web.
+      expect(web, contains("p.containsKey('themeMode')"));
+    });
+
+    test('a default private to Flutter is left out of the call when unset', () {
+      // FloatingActionButton({this.heroTag = const _DefaultHeroTag()})
+      final heroTag = cls('FloatingActionButton')
+          .unnamedConstructor!
+          .formalParameters
+          .firstWhere((p) => p.name == 'heroTag');
+      expect(Params.defaultWhenUnset(heroTag), isTrue);
+      expect(Params.unsetDefaultCode(heroTag), isNull);
+      final dart = dartFactory('FloatingActionButton', 'floatingActionButtonFloatingActionButton');
+      expect(dart, contains('final w = heroTag == ffi.nullptr'));
+      expect(dart, contains('heroTag: (heroTag.isExplicitNull ? null : heroTag.objOrNul())'));
+      expect('heroTag: '.allMatches(dart).length, 1);
+    });
+  });
+
   group('enum constants (#116)', () {
     test('a trailing private constant is not offered to Java', () {
       final sensitivity = cls('SensitiveContent')
