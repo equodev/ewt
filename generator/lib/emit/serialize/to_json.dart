@@ -34,6 +34,9 @@ class JsonToDart extends SerializeStrategy {
       if (_valueCallbackJavaType(t) != null) {
         return nullable ? 'ewtWireValueCallback($read)' : 'ewtWireValueCallback($read) ?? (_) {}';
       }
+      if (_pointerEventCallbackType(t) != null) {
+        return nullable ? 'ewtWirePointerCallback($read)' : 'ewtWirePointerCallback($read) ?? (_) {}';
+      }
       const inert = '([Object? a, Object? b, Object? c]) {}';
       return nullable ? '$read == null ? null : $inert' : inert;
     }

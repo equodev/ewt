@@ -365,6 +365,56 @@ Future<void> main() async {
     });
   });
 
+  group('Web wiring — pointer-event callbacks', () {
+    late List<ClassElement> pointerWidgets;
+    late Types pointerTypes;
+    WidgetGen genFor(String name) {
+      final cls = pointerWidgets.firstWhere((w) => w.name == name);
+      return WidgetGen(pointerTypes, cls)..gen();
+    }
+
+    setUpAll(() async {
+      final (classes, _) = await widgetsToGenerate('test/fixtures/index_web_pointer.dart');
+      pointerWidgets = classes.toList();
+      pointerTypes = Types(pointerWidgets);
+    });
+
+    test('InkWell.onHover, a ValueChanged<bool>, is wired on both sides', () {
+      final gen = genFor('InkWell');
+      expect(gen.ctx.dartWebDecoders.toString(), contains("onHover: ewtWireValueCallback(p['onHover'])"));
+      expect(gen.ctx.javaSerializer.toString(), contains('callbacks.put(__cb_onHover'));
+    });
+
+    for (final key in ['onEnter', 'onExit', 'onHover']) {
+      test('MouseRegion.$key decodes to a closure that reaches the callback sink', () {
+        final web = genFor('MouseRegion').ctx.dartWebDecoders.toString();
+        expect(web, contains("'mouseRegionMouseRegion': (p) => MouseRegion("));
+        expect(web, contains("$key: ewtWirePointerCallback(p['$key'])"));
+      });
+
+      test('MouseRegion.$key keeps its Java handler under the id it sends', () {
+        final java = genFor('MouseRegion').ctx.javaSerializer.toString();
+        expect(java, contains('p.put("$key", __cb_$key)'));
+        expect(java, contains('callbacks.put(__cb_$key'));
+      });
+    }
+
+    test('every pointer factory a site calls is emitted, overriding each PointerEvent getter', () {
+      final java = genFor('MouseRegion').ctx.javaSerializer.toString();
+      final events = webPointerEventsJava(pointerTypes.webPointerEvents,
+          pointerWidgets.firstWhere((w) => w.name == 'PointerEventMethods'));
+      final called = RegExp(r'EwtWebPointerEvents\.(\w+)\(v\)').allMatches(java).map((m) => m[1]!).toSet();
+      expect(called, {'pointerEnterEvent', 'pointerExitEvent', 'pointerHoverEvent'});
+      for (final f in called) {
+        expect(events, contains(' $f(Object payload)'));
+      }
+      for (final g in ['position', 'delta', 'pointer', 'buttons', 'down', 'pressure', 'distance', 'size']) {
+        expect(RegExp('@Override public \\w+ $g\\(\\) \\{ return f\\.\\w+\\("$g"\\); \\}').allMatches(events).length,
+            called.length, reason: g);
+      }
+    });
+  });
+
   // No top-level Generation.gen() smoke test: gen() calls WidgetGen.write()
   // via processWidget, which writes directly to ../ewt.api/src/main/java/…
   // regardless of which fixture drives it. Running it here rewrote the real

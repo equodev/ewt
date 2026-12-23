@@ -451,6 +451,7 @@ class Generation {
     _writeJ('FfmWidgetConstructors', javaFactories.toString());
     _writeJ('EWT', javaStatics.toString());
     _writeJ('SerializingWidgetConstructors', _buildSerializingClass(javaSerializer.toString()));
+    _writeJ('EwtWebPointerEvents', webPointerEventsJava(types.webPointerEvents, methodsCompanions['PointerEvent']));
     _writeWW('factories_web_gen.dart', _buildWebDecoders(dartWebDecoders.toString()));
 
     for (var t in types.unsupportedTypes) {

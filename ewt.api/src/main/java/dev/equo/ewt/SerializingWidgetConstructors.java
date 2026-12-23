@@ -582,8 +582,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     text.ifPresent(v -> p.put("text", v));
     children.ifPresent(v -> p.put("children", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
     style.ifPresent(v -> p.put("style", node(v)));
-    if (onEnter.isPresent()) { p.put("onEnter", nextCallbackId++); }
-    if (onExit.isPresent()) { p.put("onExit", nextCallbackId++); }
+    if (onEnter.isPresent()) { int __cb_onEnter = nextCallbackId++; p.put("onEnter", __cb_onEnter); java.util.function.Consumer<PointerEnterEvent> __h_onEnter = onEnter.get(); callbacks.put(__cb_onEnter, (java.util.function.Consumer<Object>)(v -> __h_onEnter.accept(EwtWebPointerEvents.pointerEnterEvent(v)))); }
+    if (onExit.isPresent()) { int __cb_onExit = nextCallbackId++; p.put("onExit", __cb_onExit); java.util.function.Consumer<PointerExitEvent> __h_onExit = onExit.get(); callbacks.put(__cb_onExit, (java.util.function.Consumer<Object>)(v -> __h_onExit.accept(EwtWebPointerEvents.pointerExitEvent(v)))); }
     semanticsLabel.ifPresent(v -> p.put("semanticsLabel", v));
     semanticsIdentifier.ifPresent(v -> p.put("semanticsIdentifier", v));
     spellOut.ifPresent(v -> p.put("spellOut", v));
@@ -2551,9 +2551,9 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public int mouseRegionMouseRegion(Optional<Consumer<PointerEnterEvent>> onEnter, Optional<Consumer<PointerExitEvent>> onExit, Optional<Consumer<PointerHoverEvent>> onHover, Optional<Boolean> opaque, Optional<HitTestBehavior> hitTestBehavior, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    if (onEnter.isPresent()) { p.put("onEnter", nextCallbackId++); }
-    if (onExit.isPresent()) { p.put("onExit", nextCallbackId++); }
-    if (onHover.isPresent()) { p.put("onHover", nextCallbackId++); }
+    if (onEnter.isPresent()) { int __cb_onEnter = nextCallbackId++; p.put("onEnter", __cb_onEnter); java.util.function.Consumer<PointerEnterEvent> __h_onEnter = onEnter.get(); callbacks.put(__cb_onEnter, (java.util.function.Consumer<Object>)(v -> __h_onEnter.accept(EwtWebPointerEvents.pointerEnterEvent(v)))); }
+    if (onExit.isPresent()) { int __cb_onExit = nextCallbackId++; p.put("onExit", __cb_onExit); java.util.function.Consumer<PointerExitEvent> __h_onExit = onExit.get(); callbacks.put(__cb_onExit, (java.util.function.Consumer<Object>)(v -> __h_onExit.accept(EwtWebPointerEvents.pointerExitEvent(v)))); }
+    if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<PointerHoverEvent> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept(EwtWebPointerEvents.pointerHoverEvent(v)))); }
     opaque.ifPresent(v -> p.put("opaque", v));
     hitTestBehavior.ifPresent(v -> p.put("hitTestBehavior", v.ordinal()));
     child.ifPresent(v -> p.put("child", node(v)));
@@ -4286,9 +4286,9 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public int listenerListener(Optional<Consumer<PointerDownEvent>> onPointerDown, Optional<Consumer<PointerUpEvent>> onPointerUp, Optional<Consumer<PointerHoverEvent>> onPointerHover, Optional<HitTestBehavior> behavior, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    if (onPointerDown.isPresent()) { p.put("onPointerDown", nextCallbackId++); }
-    if (onPointerUp.isPresent()) { p.put("onPointerUp", nextCallbackId++); }
-    if (onPointerHover.isPresent()) { p.put("onPointerHover", nextCallbackId++); }
+    if (onPointerDown.isPresent()) { int __cb_onPointerDown = nextCallbackId++; p.put("onPointerDown", __cb_onPointerDown); java.util.function.Consumer<PointerDownEvent> __h_onPointerDown = onPointerDown.get(); callbacks.put(__cb_onPointerDown, (java.util.function.Consumer<Object>)(v -> __h_onPointerDown.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
+    if (onPointerUp.isPresent()) { int __cb_onPointerUp = nextCallbackId++; p.put("onPointerUp", __cb_onPointerUp); java.util.function.Consumer<PointerUpEvent> __h_onPointerUp = onPointerUp.get(); callbacks.put(__cb_onPointerUp, (java.util.function.Consumer<Object>)(v -> __h_onPointerUp.accept(EwtWebPointerEvents.pointerUpEvent(v)))); }
+    if (onPointerHover.isPresent()) { int __cb_onPointerHover = nextCallbackId++; p.put("onPointerHover", __cb_onPointerHover); java.util.function.Consumer<PointerHoverEvent> __h_onPointerHover = onPointerHover.get(); callbacks.put(__cb_onPointerHover, (java.util.function.Consumer<Object>)(v -> __h_onPointerHover.accept(EwtWebPointerEvents.pointerHoverEvent(v)))); }
     behavior.ifPresent(v -> p.put("behavior", v.ordinal()));
     child.ifPresent(v -> p.put("child", node(v)));
     record(id, "listenerListener", p);
@@ -5330,10 +5330,10 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     child.ifPresent(v -> p.put("child", node(v)));
     enabled.ifPresent(v -> p.put("enabled", v));
     behavior.ifPresent(v -> p.put("behavior", v.ordinal()));
-    if (onTapOutside.isPresent()) { p.put("onTapOutside", nextCallbackId++); }
-    if (onTapInside.isPresent()) { p.put("onTapInside", nextCallbackId++); }
-    if (onTapUpOutside.isPresent()) { p.put("onTapUpOutside", nextCallbackId++); }
-    if (onTapUpInside.isPresent()) { p.put("onTapUpInside", nextCallbackId++); }
+    if (onTapOutside.isPresent()) { int __cb_onTapOutside = nextCallbackId++; p.put("onTapOutside", __cb_onTapOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapOutside = onTapOutside.get(); callbacks.put(__cb_onTapOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
+    if (onTapInside.isPresent()) { int __cb_onTapInside = nextCallbackId++; p.put("onTapInside", __cb_onTapInside); java.util.function.Consumer<PointerDownEvent> __h_onTapInside = onTapInside.get(); callbacks.put(__cb_onTapInside, (java.util.function.Consumer<Object>)(v -> __h_onTapInside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
+    if (onTapUpOutside.isPresent()) { int __cb_onTapUpOutside = nextCallbackId++; p.put("onTapUpOutside", __cb_onTapUpOutside); java.util.function.Consumer<PointerUpEvent> __h_onTapUpOutside = onTapUpOutside.get(); callbacks.put(__cb_onTapUpOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpOutside.accept(EwtWebPointerEvents.pointerUpEvent(v)))); }
+    if (onTapUpInside.isPresent()) { int __cb_onTapUpInside = nextCallbackId++; p.put("onTapUpInside", __cb_onTapUpInside); java.util.function.Consumer<PointerUpEvent> __h_onTapUpInside = onTapUpInside.get(); callbacks.put(__cb_onTapUpInside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpInside.accept(EwtWebPointerEvents.pointerUpEvent(v)))); }
     groupId.ifPresent(v -> p.put("groupId", node(v)));
     consumeOutsideTaps.ifPresent(v -> p.put("consumeOutsideTaps", v));
     debugLabel.ifPresent(v -> p.put("debugLabel", v));
@@ -5347,10 +5347,10 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     child.ifPresent(v -> p.put("child", node(v)));
     enabled.ifPresent(v -> p.put("enabled", v));
-    if (onTapOutside.isPresent()) { p.put("onTapOutside", nextCallbackId++); }
-    if (onTapInside.isPresent()) { p.put("onTapInside", nextCallbackId++); }
-    if (onTapUpOutside.isPresent()) { p.put("onTapUpOutside", nextCallbackId++); }
-    if (onTapUpInside.isPresent()) { p.put("onTapUpInside", nextCallbackId++); }
+    if (onTapOutside.isPresent()) { int __cb_onTapOutside = nextCallbackId++; p.put("onTapOutside", __cb_onTapOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapOutside = onTapOutside.get(); callbacks.put(__cb_onTapOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
+    if (onTapInside.isPresent()) { int __cb_onTapInside = nextCallbackId++; p.put("onTapInside", __cb_onTapInside); java.util.function.Consumer<PointerDownEvent> __h_onTapInside = onTapInside.get(); callbacks.put(__cb_onTapInside, (java.util.function.Consumer<Object>)(v -> __h_onTapInside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
+    if (onTapUpOutside.isPresent()) { int __cb_onTapUpOutside = nextCallbackId++; p.put("onTapUpOutside", __cb_onTapUpOutside); java.util.function.Consumer<PointerUpEvent> __h_onTapUpOutside = onTapUpOutside.get(); callbacks.put(__cb_onTapUpOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpOutside.accept(EwtWebPointerEvents.pointerUpEvent(v)))); }
+    if (onTapUpInside.isPresent()) { int __cb_onTapUpInside = nextCallbackId++; p.put("onTapUpInside", __cb_onTapUpInside); java.util.function.Consumer<PointerUpEvent> __h_onTapUpInside = onTapUpInside.get(); callbacks.put(__cb_onTapUpInside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpInside.accept(EwtWebPointerEvents.pointerUpEvent(v)))); }
     consumeOutsideTaps.ifPresent(v -> p.put("consumeOutsideTaps", v));
     debugLabel.ifPresent(v -> p.put("debugLabel", v));
     if (groupId != null) { if (groupId.isEmpty()) p.put("groupId", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { groupId.ifPresent(v -> p.put("groupId", node(v))); } }
@@ -8046,8 +8046,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     selectAllOnFocus.ifPresent(v -> p.put("selectAllOnFocus", v));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
     onTapAlwaysCalled.ifPresent(v -> p.put("onTapAlwaysCalled", v));
-    if (onTapOutside.isPresent()) { p.put("onTapOutside", nextCallbackId++); }
-    if (onTapUpOutside.isPresent()) { p.put("onTapUpOutside", nextCallbackId++); }
+    if (onTapOutside.isPresent()) { int __cb_onTapOutside = nextCallbackId++; p.put("onTapOutside", __cb_onTapOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapOutside = onTapOutside.get(); callbacks.put(__cb_onTapOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
+    if (onTapUpOutside.isPresent()) { int __cb_onTapUpOutside = nextCallbackId++; p.put("onTapUpOutside", __cb_onTapUpOutside); java.util.function.Consumer<PointerUpEvent> __h_onTapUpOutside = onTapUpOutside.get(); callbacks.put(__cb_onTapUpOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpOutside.accept(EwtWebPointerEvents.pointerUpEvent(v)))); }
     if (buildCounter.isPresent()) { p.put("buildCounter", nextCallbackId++); }
     if (autofillHints != null) { if (autofillHints.isEmpty()) p.put("autofillHints", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList()))); } }
     clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
@@ -10007,7 +10007,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     leading.ifPresent(v -> p.put("leading", node(v)));
     trailing.ifPresent(v -> p.put("trailing", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
-    if (onTapOutside.isPresent()) { p.put("onTapOutside", nextCallbackId++); }
+    if (onTapOutside.isPresent()) { int __cb_onTapOutside = nextCallbackId++; p.put("onTapOutside", __cb_onTapOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapOutside = onTapOutside.get(); callbacks.put(__cb_onTapOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
     if (onChanged.isPresent()) { int __cb_onChanged = nextCallbackId++; p.put("onChanged", __cb_onChanged); java.util.function.Consumer<String> __h_onChanged = onChanged.get(); callbacks.put(__cb_onChanged, (java.util.function.Consumer<Object>)(v -> __h_onChanged.accept((String) v))); }
     if (onSubmitted.isPresent()) { int __cb_onSubmitted = nextCallbackId++; p.put("onSubmitted", __cb_onSubmitted); java.util.function.Consumer<String> __h_onSubmitted = onSubmitted.get(); callbacks.put(__cb_onSubmitted, (java.util.function.Consumer<Object>)(v -> __h_onSubmitted.accept((String) v))); }
     constraints.ifPresent(v -> p.put("constraints", node(v)));
@@ -10652,8 +10652,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onChanged.isPresent()) { int __cb_onChanged = nextCallbackId++; p.put("onChanged", __cb_onChanged); java.util.function.Consumer<String> __h_onChanged = onChanged.get(); callbacks.put(__cb_onChanged, (java.util.function.Consumer<Object>)(v -> __h_onChanged.accept((String) v))); }
     if (onEditingComplete.isPresent()) { int __cb_onEditingComplete = nextCallbackId++; p.put("onEditingComplete", __cb_onEditingComplete); callbacks.put(__cb_onEditingComplete, onEditingComplete.get()); }
     if (onSubmitted.isPresent()) { int __cb_onSubmitted = nextCallbackId++; p.put("onSubmitted", __cb_onSubmitted); java.util.function.Consumer<String> __h_onSubmitted = onSubmitted.get(); callbacks.put(__cb_onSubmitted, (java.util.function.Consumer<Object>)(v -> __h_onSubmitted.accept((String) v))); }
-    if (onTapOutside.isPresent()) { p.put("onTapOutside", nextCallbackId++); }
-    if (onTapUpOutside.isPresent()) { p.put("onTapUpOutside", nextCallbackId++); }
+    if (onTapOutside.isPresent()) { int __cb_onTapOutside = nextCallbackId++; p.put("onTapOutside", __cb_onTapOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapOutside = onTapOutside.get(); callbacks.put(__cb_onTapOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
+    if (onTapUpOutside.isPresent()) { int __cb_onTapUpOutside = nextCallbackId++; p.put("onTapUpOutside", __cb_onTapUpOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapUpOutside = onTapUpOutside.get(); callbacks.put(__cb_onTapUpOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
     enabled.ifPresent(v -> p.put("enabled", v));
     if (cursorWidth.isPresent()) { p.put("cursorWidth", cursorWidth.getAsDouble()); }
     if (cursorHeight.isPresent()) { p.put("cursorHeight", cursorHeight.getAsDouble()); }
@@ -10716,8 +10716,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onChanged.isPresent()) { int __cb_onChanged = nextCallbackId++; p.put("onChanged", __cb_onChanged); java.util.function.Consumer<String> __h_onChanged = onChanged.get(); callbacks.put(__cb_onChanged, (java.util.function.Consumer<Object>)(v -> __h_onChanged.accept((String) v))); }
     if (onEditingComplete.isPresent()) { int __cb_onEditingComplete = nextCallbackId++; p.put("onEditingComplete", __cb_onEditingComplete); callbacks.put(__cb_onEditingComplete, onEditingComplete.get()); }
     if (onSubmitted.isPresent()) { int __cb_onSubmitted = nextCallbackId++; p.put("onSubmitted", __cb_onSubmitted); java.util.function.Consumer<String> __h_onSubmitted = onSubmitted.get(); callbacks.put(__cb_onSubmitted, (java.util.function.Consumer<Object>)(v -> __h_onSubmitted.accept((String) v))); }
-    if (onTapOutside.isPresent()) { p.put("onTapOutside", nextCallbackId++); }
-    if (onTapUpOutside.isPresent()) { p.put("onTapUpOutside", nextCallbackId++); }
+    if (onTapOutside.isPresent()) { int __cb_onTapOutside = nextCallbackId++; p.put("onTapOutside", __cb_onTapOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapOutside = onTapOutside.get(); callbacks.put(__cb_onTapOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
+    if (onTapUpOutside.isPresent()) { int __cb_onTapUpOutside = nextCallbackId++; p.put("onTapUpOutside", __cb_onTapUpOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapUpOutside = onTapUpOutside.get(); callbacks.put(__cb_onTapUpOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
     enabled.ifPresent(v -> p.put("enabled", v));
     if (cursorWidth.isPresent()) { p.put("cursorWidth", cursorWidth.getAsDouble()); }
     if (cursorHeight.isPresent()) { p.put("cursorHeight", cursorHeight.getAsDouble()); }
