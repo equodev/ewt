@@ -10,6 +10,13 @@ import java.util.Map;
  */
 public final class EwtNodeJson {
 
+  /**
+   * Param value for "the caller asked for null" where Flutter declares a default: written as a
+   * JSON {@code null} under its key, so the decoder can tell it from a key that is missing (unset,
+   * Flutter's default). A plain {@code null} value is still skipped.
+   */
+  public static final Object EXPLICIT_NULL = new Object();
+
   private EwtNodeJson() {}
 
   public static String encode(EwtNode root) {
@@ -38,6 +45,14 @@ public final class EwtNodeJson {
     boolean first = true;
     for (Map.Entry<String, Object> e : n.params().entrySet()) {
       Object val = e.getValue();
+      if (val == EXPLICIT_NULL) {
+        // The caller asked for null where Flutter has a default: the key has to be there.
+        if (!first) sb.append(',');
+        first = false;
+        writeString(sb, e.getKey());
+        sb.append(":null");
+        continue;
+      }
       if (val == null) continue; // skip null params (e.g. unresolved node refs)
       // Absent optionals are omitted entirely (same as if the param was not set).
       if (val instanceof java.util.Optional<?> && ((java.util.Optional<?>) val).isEmpty()) continue;
@@ -89,6 +104,9 @@ public final class EwtNodeJson {
       java.util.Optional<?> opt = (java.util.Optional<?>) v;
       if (opt.isPresent()) writeValue(sb, opt.get(), visited, depth);
       else sb.append("null");
+    } else if (v == EXPLICIT_NULL) {
+      // Reached from a patch op: a param changed to an explicit null between two builds.
+      sb.append("null");
     } else {
       throw new IllegalArgumentException("Unsupported param value type: " + v.getClass());
     }

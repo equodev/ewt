@@ -11,7 +11,7 @@ public class TextFieldTapRegion extends TapRegion implements TextFieldTapRegionI
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static TextFieldTapRegion textFieldTapRegionTextFieldTapRegion(Optional<WidgetI> child, Optional<Boolean> enabled, Optional<Consumer<PointerDownEvent>> onTapOutside, Optional<Consumer<PointerDownEvent>> onTapInside, Optional<Consumer<PointerUpEvent>> onTapUpOutside, Optional<Consumer<PointerUpEvent>> onTapUpInside, Optional<Boolean> consumeOutsideTaps, Optional<String> debugLabel, Optional<NativeObj.I> groupId) {
+  static TextFieldTapRegion textFieldTapRegionTextFieldTapRegion(Optional<WidgetI> child, Optional<Boolean> enabled, Optional<Consumer<PointerDownEvent>> onTapOutside, Optional<Consumer<PointerDownEvent>> onTapInside, Optional<Consumer<PointerUpEvent>> onTapUpOutside, Optional<Consumer<PointerUpEvent>> onTapUpInside, Optional<Boolean> consumeOutsideTaps, Optional<String> debugLabel, @dev.equo.ewt.util.DefaultWhenUnset Optional<NativeObj.I> groupId) {
     int id = factories.textFieldTapRegionTextFieldTapRegion(child.map(WidgetI::build),
       enabled,
       onTapOutside,
@@ -20,7 +20,7 @@ public class TextFieldTapRegion extends TapRegion implements TextFieldTapRegionI
       onTapUpInside,
       consumeOutsideTaps,
       debugLabel,
-      groupId.map(NativeObj.I::build));
+      (groupId == null ? null : groupId.map(NativeObj.I::build)));
     if (id <= 0) throw new RuntimeException("Failed to created widget TextFieldTapRegion");
     return new TextFieldTapRegion(id);
   }

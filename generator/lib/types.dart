@@ -267,6 +267,15 @@ class Types {
   String type4D(DartType namedType) => TypeMapping(this).resolve(namedType).dart;
 
   String paramValue4FFM(Types types, FormalParameterElement param) {
+    final value = _paramValue4FFM(types, param);
+    // null (unset) and an empty Optional (explicit null) each get their own
+    // pointer; only a present value is marshaled.
+    return Params.defaultWhenUnset(param)
+        ? 'orUnset(${Params.escape4J(types, param)}, () -> $value)'
+        : value;
+  }
+
+  String _paramValue4FFM(Types types, FormalParameterElement param) {
     final t = param.type;
     var value = Params.escape4J(types, param);
     final h = getHandler(t);
@@ -375,7 +384,9 @@ class Types {
       // }
       else if (!isPrimitive(t)) {
         if (t.nullabilitySuffix == NullabilitySuffix.question) {
-          value = '$value != null ? $value.build().getId() : null';
+          // Id 0 is null on the Dart side; `: null` unboxed into the upcall's int and threw,
+          // which ends the JVM (ListView.builder's itemBuilder returning null at the end).
+          value = '$value != null ? $value.build().getId() : 0';
         } else {
           value = '$value.build().getId()';
         }

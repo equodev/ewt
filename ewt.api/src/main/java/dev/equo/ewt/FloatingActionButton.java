@@ -11,7 +11,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static FloatingActionButton floatingActionButtonFloatingActionButton(Optional<WidgetI> child, Optional<String> tooltip, Optional<ColorI> foregroundColor, Optional<ColorI> backgroundColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, Optional<ColorI> splashColor, Optional<NativeObj.I> heroTag, OptionalDouble elevation, OptionalDouble focusElevation, OptionalDouble hoverElevation, OptionalDouble highlightElevation, OptionalDouble disabledElevation, Optional<Runnable> onPressed, Optional<Boolean> mini, Optional<ShapeBorderI> shape, Optional<Clip> clipBehavior, Optional<Boolean> autofocus, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Boolean> isExtended, Optional<Boolean> enableFeedback) {
+  static FloatingActionButton floatingActionButtonFloatingActionButton(Optional<WidgetI> child, Optional<String> tooltip, Optional<ColorI> foregroundColor, Optional<ColorI> backgroundColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, Optional<ColorI> splashColor, @dev.equo.ewt.util.DefaultWhenUnset Optional<NativeObj.I> heroTag, OptionalDouble elevation, OptionalDouble focusElevation, OptionalDouble hoverElevation, OptionalDouble highlightElevation, OptionalDouble disabledElevation, Optional<Runnable> onPressed, Optional<Boolean> mini, Optional<ShapeBorderI> shape, Optional<Clip> clipBehavior, Optional<Boolean> autofocus, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Boolean> isExtended, Optional<Boolean> enableFeedback) {
     int id = factories.floatingActionButtonFloatingActionButton(child.map(WidgetI::build),
       tooltip,
       foregroundColor.map(ColorI::build),
@@ -19,7 +19,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
       focusColor.map(ColorI::build),
       hoverColor.map(ColorI::build),
       splashColor.map(ColorI::build),
-      heroTag.map(NativeObj.I::build),
+      (heroTag == null ? null : heroTag.map(NativeObj.I::build)),
       elevation,
       focusElevation,
       hoverElevation,
@@ -40,7 +40,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
     return FloatingActionButtonFloatingActionButtonBuilder.floatingActionButtonFloatingActionButton();
   }
   @Builder.Factory
-  static FloatingActionButton floatingActionButtonSmall(Optional<WidgetI> child, Optional<String> tooltip, Optional<ColorI> foregroundColor, Optional<ColorI> backgroundColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, Optional<ColorI> splashColor, Optional<NativeObj.I> heroTag, OptionalDouble elevation, OptionalDouble focusElevation, OptionalDouble hoverElevation, OptionalDouble highlightElevation, OptionalDouble disabledElevation, Optional<Runnable> onPressed, Optional<ShapeBorderI> shape, Optional<Clip> clipBehavior, Optional<Boolean> autofocus, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Boolean> enableFeedback) {
+  static FloatingActionButton floatingActionButtonSmall(Optional<WidgetI> child, Optional<String> tooltip, Optional<ColorI> foregroundColor, Optional<ColorI> backgroundColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, Optional<ColorI> splashColor, @dev.equo.ewt.util.DefaultWhenUnset Optional<NativeObj.I> heroTag, OptionalDouble elevation, OptionalDouble focusElevation, OptionalDouble hoverElevation, OptionalDouble highlightElevation, OptionalDouble disabledElevation, Optional<Runnable> onPressed, Optional<ShapeBorderI> shape, Optional<Clip> clipBehavior, Optional<Boolean> autofocus, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Boolean> enableFeedback) {
     int id = factories.floatingActionButtonSmall(child.map(WidgetI::build),
       tooltip,
       foregroundColor.map(ColorI::build),
@@ -48,7 +48,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
       focusColor.map(ColorI::build),
       hoverColor.map(ColorI::build),
       splashColor.map(ColorI::build),
-      heroTag.map(NativeObj.I::build),
+      (heroTag == null ? null : heroTag.map(NativeObj.I::build)),
       elevation,
       focusElevation,
       hoverElevation,
@@ -67,7 +67,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
     return FloatingActionButtonSmallBuilder.floatingActionButtonSmall();
   }
   @Builder.Factory
-  static FloatingActionButton floatingActionButtonLarge(Optional<WidgetI> child, Optional<String> tooltip, Optional<ColorI> foregroundColor, Optional<ColorI> backgroundColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, Optional<ColorI> splashColor, Optional<NativeObj.I> heroTag, OptionalDouble elevation, OptionalDouble focusElevation, OptionalDouble hoverElevation, OptionalDouble highlightElevation, OptionalDouble disabledElevation, Optional<Runnable> onPressed, Optional<ShapeBorderI> shape, Optional<Clip> clipBehavior, Optional<Boolean> autofocus, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Boolean> enableFeedback) {
+  static FloatingActionButton floatingActionButtonLarge(Optional<WidgetI> child, Optional<String> tooltip, Optional<ColorI> foregroundColor, Optional<ColorI> backgroundColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, Optional<ColorI> splashColor, @dev.equo.ewt.util.DefaultWhenUnset Optional<NativeObj.I> heroTag, OptionalDouble elevation, OptionalDouble focusElevation, OptionalDouble hoverElevation, OptionalDouble highlightElevation, OptionalDouble disabledElevation, Optional<Runnable> onPressed, Optional<ShapeBorderI> shape, Optional<Clip> clipBehavior, Optional<Boolean> autofocus, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Boolean> enableFeedback) {
     int id = factories.floatingActionButtonLarge(child.map(WidgetI::build),
       tooltip,
       foregroundColor.map(ColorI::build),
@@ -75,7 +75,7 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
       focusColor.map(ColorI::build),
       hoverColor.map(ColorI::build),
       splashColor.map(ColorI::build),
-      heroTag.map(NativeObj.I::build),
+      (heroTag == null ? null : heroTag.map(NativeObj.I::build)),
       elevation,
       focusElevation,
       hoverElevation,
@@ -94,13 +94,13 @@ public class FloatingActionButton extends StatelessWidget implements FloatingAct
     return FloatingActionButtonLargeBuilder.floatingActionButtonLarge();
   }
   @Builder.Factory
-  static FloatingActionButton floatingActionButtonExtended(Optional<String> tooltip, Optional<ColorI> foregroundColor, Optional<ColorI> backgroundColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, Optional<NativeObj.I> heroTag, OptionalDouble elevation, OptionalDouble focusElevation, OptionalDouble hoverElevation, Optional<ColorI> splashColor, OptionalDouble highlightElevation, OptionalDouble disabledElevation, Optional<Runnable> onPressed, Optional<ShapeBorderI> shape, Optional<Boolean> isExtended, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Clip> clipBehavior, Optional<Boolean> autofocus, OptionalDouble extendedIconLabelSpacing, Optional<EdgeInsetsGeometryI> extendedPadding, Optional<TextStyleI> extendedTextStyle, Optional<WidgetI> icon, WidgetI label, Optional<Boolean> enableFeedback) {
+  static FloatingActionButton floatingActionButtonExtended(Optional<String> tooltip, Optional<ColorI> foregroundColor, Optional<ColorI> backgroundColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, @dev.equo.ewt.util.DefaultWhenUnset Optional<NativeObj.I> heroTag, OptionalDouble elevation, OptionalDouble focusElevation, OptionalDouble hoverElevation, Optional<ColorI> splashColor, OptionalDouble highlightElevation, OptionalDouble disabledElevation, Optional<Runnable> onPressed, Optional<ShapeBorderI> shape, Optional<Boolean> isExtended, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Clip> clipBehavior, Optional<Boolean> autofocus, OptionalDouble extendedIconLabelSpacing, Optional<EdgeInsetsGeometryI> extendedPadding, Optional<TextStyleI> extendedTextStyle, Optional<WidgetI> icon, WidgetI label, Optional<Boolean> enableFeedback) {
     int id = factories.floatingActionButtonExtended(tooltip,
       foregroundColor.map(ColorI::build),
       backgroundColor.map(ColorI::build),
       focusColor.map(ColorI::build),
       hoverColor.map(ColorI::build),
-      heroTag.map(NativeObj.I::build),
+      (heroTag == null ? null : heroTag.map(NativeObj.I::build)),
       elevation,
       focusElevation,
       hoverElevation,

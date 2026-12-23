@@ -233,3 +233,21 @@ void _writeWW(String file, String content) {
   File(target).writeAsStringSync(content);
   GenTrace.current?.wrote(target);
 }
+
+
+/// Each param a constructor call leaves out doubles the calls the factory
+/// emits (one with it, one without), so there is a cap.
+const maxOmittable = 3;
+
+/// The params of [node] whose argument the emitted constructor call leaves
+/// out when the caller did not set them ([Params.hasNoDefaultToPass]), so
+/// that Flutter applies its own default. Empty when there are more than
+/// [maxOmittable]: then none is left out and each is passed as it arrives.
+///
+/// One answer for the emitter and for the default-parity audit, which has to
+/// know when a default it expects to be left to Flutter is passed as null.
+List<FormalParameterElement> omittableParams(Types types, FunctionTypedElement node,
+    {String Function(Types, FormalParameterElement) paramValue = Params.paramValue4D}) {
+  final omittable = Params._omittable(types, node, paramValue);
+  return omittable.length > maxOmittable ? const [] : omittable;
+}

@@ -15,11 +15,11 @@ public final class DraggableVariants {
   }
 
   public static Widget draggable_allSet() {
-    return Scaffold.scaffold().body(Draggable.draggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).axis(Axis.horizontal).childWhenDragging(SizedBox().width(1.0).height(1.0).build()).feedbackOffset(Offset.zero()).affinity(Axis.horizontal).maxSimultaneousDrags(1).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDraggableCanceled((_a0, _a1) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).ignoringFeedbackSemantics(true).ignoringFeedbackPointer(true).rootOverlay(true).hitTestBehavior(HitTestBehavior.deferToChild).build()).build();
+    return Scaffold.scaffold().body(Draggable.draggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).data(EwtValue("hello").build()).axis(Axis.horizontal).childWhenDragging(SizedBox().width(1.0).height(1.0).build()).feedbackOffset(Offset.zero()).affinity(Axis.horizontal).maxSimultaneousDrags(1).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDraggableCanceled((_a0, _a1) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).ignoringFeedbackSemantics(true).ignoringFeedbackPointer(true).rootOverlay(true).hitTestBehavior(HitTestBehavior.deferToChild).build()).build();
   }
 
   public static Widget draggable_boundary() {
-    return Scaffold.scaffold().body(Draggable.draggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).axis(Axis.horizontal).childWhenDragging(SizedBox().width(1.0).height(1.0).build()).feedbackOffset(Offset.zero()).affinity(Axis.horizontal).maxSimultaneousDrags(0).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDraggableCanceled((_a0, _a1) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).ignoringFeedbackSemantics(false).ignoringFeedbackPointer(false).rootOverlay(false).hitTestBehavior(HitTestBehavior.deferToChild).build()).build();
+    return Scaffold.scaffold().body(Draggable.draggable(SizedBox().width(1.0).height(1.0).build(), SizedBox().width(1.0).height(1.0).build()).data(EwtValue("hello").build()).axis(Axis.horizontal).childWhenDragging(SizedBox().width(1.0).height(1.0).build()).feedbackOffset(Offset.zero()).affinity(Axis.horizontal).maxSimultaneousDrags(0).onDragStarted(() -> {}).onDragUpdate((_a0) -> {}).onDraggableCanceled((_a0, _a1) -> {}).onDragEnd((_a0) -> {}).onDragCompleted(() -> {}).ignoringFeedbackSemantics(false).ignoringFeedbackPointer(false).rootOverlay(false).hitTestBehavior(HitTestBehavior.deferToChild).build()).build();
   }
 
   public static Widget draggable_callbackWired() {

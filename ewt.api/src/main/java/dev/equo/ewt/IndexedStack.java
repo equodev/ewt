@@ -11,7 +11,7 @@ public class IndexedStack extends StatelessWidget implements IndexedStackI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static IndexedStack indexedStackIndexedStack(Optional<AlignmentGeometryI> alignment, Optional<TextDirection> textDirection, Optional<Clip> clipBehavior, Optional<StackFit> sizing, OptionalInt index, Optional<List<WidgetI>> children) {
+  static IndexedStack indexedStackIndexedStack(Optional<AlignmentGeometryI> alignment, Optional<TextDirection> textDirection, Optional<Clip> clipBehavior, Optional<StackFit> sizing, @dev.equo.ewt.util.DefaultWhenUnset OptionalInt index, Optional<List<WidgetI>> children) {
     int id = factories.indexedStackIndexedStack(alignment.map(AlignmentGeometryI::build),
       textDirection,
       clipBehavior,

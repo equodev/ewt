@@ -42,4 +42,8 @@ public final class CupertinoTextSelectionToolbarButtonVariants {
     return CupertinoTextSelectionToolbarButton.createText().text("hello").onPressed(() -> {}).build();
   }
 
+  public static Widget buttonItem_required() {
+    return CupertinoTextSelectionToolbarButton.buttonItem(ContextMenuButtonItem.contextMenuButtonItem().build()).build();
+  }
+
 }

@@ -12,8 +12,8 @@ public final class DropdownMenuItemVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("dropdownMenuItem_allSet", List.of(PropExpectation.equalTo("enabled", true), PropExpectation.notNull("alignment"))),
-          Map.entry("dropdownMenuItem_boundary", List.of(PropExpectation.equalTo("enabled", false), PropExpectation.notNull("alignment")))
+          Map.entry("dropdownMenuItem_allSet", List.of(PropExpectation.notNull("value"), PropExpectation.equalTo("enabled", true), PropExpectation.notNull("alignment"))),
+          Map.entry("dropdownMenuItem_boundary", List.of(PropExpectation.notNull("value"), PropExpectation.equalTo("enabled", false), PropExpectation.notNull("alignment")))
       );
 
   public static Widget dropdownMenuItem_required() {
@@ -21,11 +21,11 @@ public final class DropdownMenuItemVariants {
   }
 
   public static Widget dropdownMenuItem_allSet() {
-    return DropdownMenuItem.dropdownMenuItem().child(SizedBox().width(1.0).height(1.0).build()).onTap(() -> {}).enabled(true).alignment(Alignment.center()).build();
+    return DropdownMenuItem.dropdownMenuItem().child(SizedBox().width(1.0).height(1.0).build()).onTap(() -> {}).value(EwtValue("hello").build()).enabled(true).alignment(Alignment.center()).build();
   }
 
   public static Widget dropdownMenuItem_boundary() {
-    return DropdownMenuItem.dropdownMenuItem().child(SizedBox().width(1.0).height(1.0).build()).onTap(() -> {}).enabled(false).alignment(Alignment.center()).build();
+    return DropdownMenuItem.dropdownMenuItem().child(SizedBox().width(1.0).height(1.0).build()).onTap(() -> {}).value(EwtValue("hello").build()).enabled(false).alignment(Alignment.center()).build();
   }
 
   public static Widget dropdownMenuItem_callbackWired() {

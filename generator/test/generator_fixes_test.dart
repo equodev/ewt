@@ -7,6 +7,7 @@ import 'package:analyzer/dart/element/type.dart';
 import 'package:analyzer/src/generated/utilities_dart.dart' show ParameterKind;
 import 'package:generator/gen.dart';
 import 'package:generator/types.dart';
+import 'package:generator/emit/variants_gen.dart';
 import 'package:test/test.dart';
 
 import '../bin/generator.dart' show widgetsToGenerate;
@@ -146,6 +147,15 @@ Future<void> main() async {
           types, paramElement('jFnRet', callback.returnType, ParameterKind.REQUIRED));
     }
 
+    test('returns id 0, which Dart reads as null, for an object type that is nullable', () {
+      // NullableIndexedWidgetBuilder: Widget? Function(BuildContext, int); null ends a
+      // SliverList.builder. `: null` unboxed into the upcall's int and ended the JVM.
+      final callback = cls('SliverList').getNamedConstructor('builder')!
+          .formalParameters.firstWhere((p) => p.name == 'itemBuilder').type as FunctionType;
+      expect(types.paramValue4FFM(types, paramElement('jFnRet', callback.returnType, ParameterKind.REQUIRED)),
+          'jFnRet != null ? jFnRet.build().getId() : 0');
+    });
+
     test('returns a null pointer for null when the type is String?', () {
       // FormFieldValidator<T>: String? Function(T?); null is the "valid" answer, and
       // arena.allocateFrom(null) throws inside the upcall, which ends the JVM.
@@ -156,6 +166,149 @@ Future<void> main() async {
     test('passes a String that cannot be null as is', () {
       // SemanticFormatterCallback: String Function(double)
       expect(returned('Slider', 'semanticFormatterCallback'), 'arena.allocateFrom(jFnRet)');
+    });
+  });
+
+  group('a value typed by a type parameter (#115)', () {
+    // Radio<T>({required T value, T? groupValue, ...}); DropdownMenuItem<T>({T? value, ...}).
+    // The value Flutter compares (value == groupValue, item.value == the field's value) has
+    // to be the object Java passed, and every widget of a group has to have the same T.
+    test('reaches Flutter as the object Java passed, not the id or the pointer', () {
+      final radio = dartFactory('Radio', 'radioRadio');
+      expect(radio, contains('value: _widgetsMap[value]!,'));
+      expect(radio, contains('groupValue: groupValue.objOrNul(),'));
+      expect(dartFactory('DropdownMenuItem', 'dropdownMenuItemDropdownMenuItem'),
+          contains('value: value.objOrNul(),'));
+    });
+
+    test('instantiates the class over Object, whatever Java passed', () {
+      expect(dartFactory('Radio', 'radioRadio'), contains('final w = Radio<Object>('));
+      expect(dartFactory('Radio', 'radioAdaptive'), contains('final w = Radio<Object>.adaptive('));
+      expect(dartFactory('DropdownMenuItem', 'dropdownMenuItemDropdownMenuItem'),
+          contains('final w = DropdownMenuItem<Object>('));
+      // The group finds its radios by their exact type: both are over Object.
+      expect(dartFactory('RadioGroup', 'radioGroupRadioGroup'), contains('final w = RadioGroup<Object>('));
+    });
+
+    test('a web list of items generic over it takes their type from the call', () {
+      // `as DropdownMenuItem` makes a List<DropdownMenuItem<dynamic>>, which is not a
+      // List<DropdownMenuItem<Object>>.
+      expect(generated('DropdownButton').ctx.dartWebDecoders.toString(),
+          contains("DropdownButton<Object>(items: ((p['items'] as List?) ?? const [])"
+              ".map((e) => decodeEwtNode(e as Map<String,dynamic>) as DropdownMenuItem).toList().cast(),"));
+    });
+
+    test('crosses the web transport as a node', () {
+      final radio = generated('Radio');
+      expect(radio.ctx.javaSerializer.toString(), contains('p.put("value", node(value));'));
+      expect(radio.ctx.javaSerializer.toString(),
+          contains('groupValue.ifPresent(v -> p.put("groupValue", node(v)));'));
+      final web = radio.ctx.dartWebDecoders.toString();
+      expect(web, contains("Radio<Object>(value: decodeEwtNode(p['value'] as Map<String,dynamic>)!,"));
+      expect(web,
+          contains("groupValue: p['groupValue'] == null ? null : decodeEwtNode(p['groupValue'] as Map<String,dynamic>),"));
+    });
+  });
+
+  group('a variant sample for a class EWT generates', () {
+    VariantsEmitter emitter() => VariantsEmitter(widgets, (params) => Params.positionalNames(types, params),
+        (c) => (types.getGen(c) as WidgetGen).javaGetterNames(), types.supportsQuietly);
+
+    test('of an abstract class is one of its generated subclasses', () {
+      // FocusTraversalOrder(FocusOrder order, ...) had no variant: FocusOrder is abstract.
+      expect(emitter().sampleReturnFor(cls('FocusOrder').thisType),
+          'NumericFocusOrder.numericFocusOrder(1.0).build()');
+    });
+
+    test('passes a callback that may return null', () {
+      // CallbackAction<T extends Intent>({required Object? Function(T) onInvoke}), generic over
+      // its own type parameter.
+      expect(emitter().sampleReturnFor(cls('CallbackAction').thisType),
+          'CallbackAction.callbackAction((_a0) -> null).build()');
+    });
+  });
+
+  group('a constant of a type Java has no class for', () {
+    test('is not emitted', () {
+      // WidgetsApp._defaultShortcuts is a Map<ShortcutActivator, Intent>.
+      expect(generated('WidgetsApp').genJavaClass(), isNot(contains('_defaultShortcuts')));
+    });
+  });
+
+  group('the variants registry (#124)', () {
+    // One Stream.of with every variant passed the JVM's 64 KB limit on a method's code.
+    test('spreads its entries over methods of a bounded size, in their order', () {
+      final java = VariantsEmitter.chunkedStream('allVariants', ['a', 'b', 'c', 'd', 'e'], chunk: 2);
+      expect(java, contains('return Stream.<Stream<Arguments>>of(allVariants0(), allVariants1(), allVariants2())'
+          '.flatMap(s -> s);'));
+      expect(java, contains('private static Stream<Arguments> allVariants0() {\n    return Stream.of(\n'
+          '        a,\n        b\n    );'));
+      expect(java, contains('private static Stream<Arguments> allVariants2() {\n    return Stream.of(\n'
+          '        e\n    );'));
+      expect(java, isNot(contains('allVariants3')));
+    });
+  });
+
+  group('a String a method returns', () {
+    // The Dart side returns a C string; the FFM side threw "java-11 split v1 gap" instead of
+    // reading it (EwtValue.text(), Navigator.restorablePushNamed).
+    test('is read on the FFM side', () {
+      final ffm = generated('Navigator').ctx.javaFactories.toString();
+      expect(ffm, contains('return memToStr(WidgetFactories.NavigatorSt.restorablePushNamed.invoke(fn, '));
+      expect(ffm, isNot(contains('java-11 split v1 gap')));
+    });
+  });
+
+  group('a nullable param with a Flutter default (#119)', () {
+    test('a non-nullable param with a default keeps its plain reader', () {
+      // Offstage({this.offstage = true}): Java cannot ask for null here, so two states are enough.
+      final dart = dartFactory('Offstage', 'offstageOffstage');
+      expect(dart, contains('offstage.boolOr(true)'));
+      expect(dart, isNot(contains('isUnset')));
+    });
+
+    test('is a three-state param only on a constructor, for a nullable type with a default', () {
+      final rotate = cls('Transform').constructors.firstWhere((c) => c.name == 'rotate');
+      FormalParameterElement p(String name) => rotate.formalParameters.firstWhere((p) => p.name == name);
+      expect(Params.defaultWhenUnset(p('alignment')), isTrue); // AlignmentGeometry? = Alignment.center
+      expect(Params.defaultWhenUnset(p('origin')), isFalse); // Offset?, no default
+      expect(Params.defaultWhenUnset(p('transformHitTests')), isFalse); // bool = true, not nullable
+      expect(Params.unsetDefaultCode(p('alignment')), 'Alignment.center');
+    });
+
+    test('the Dart factory, the Java factory and the web decoder each carry the three states', () {
+      final gen = generated('Transform');
+      final dart = gen.genDartFactories();
+      expect(dart, contains(
+          'alignment: (alignment.isUnset ? Alignment.center : alignment.isExplicitNull ? null : alignment.objOrNul())'));
+      final java = gen.genJavaClass();
+      expect(java, contains('@dev.equo.ewt.util.DefaultWhenUnset Optional<AlignmentGeometryI> alignment'));
+      expect(java, contains('(alignment == null ? null : alignment.map(AlignmentGeometryI::build))'));
+    });
+
+    test('MaterialApp.title stays with the host on web, and gets its default natively', () {
+      // WidgetsApp leaves <title> alone on web for a null title; '' would blank the host page's tab.
+      final gen = generated('MaterialApp');
+      expect(gen.genDartFactories(), contains("title: (title.isUnset ? '' : title.isExplicitNull ? null : title.strOrNul())"));
+      final web = gen.ctx.dartWebDecoders.toString();
+      expect(web, contains("title: p['title'] as String?,"));
+      expect(web, isNot(contains("p.containsKey('title')")));
+      // Another param of the same constructor still gets its default on web.
+      expect(web, contains("p.containsKey('themeMode')"));
+    });
+
+    test('a default private to Flutter is left out of the call when unset', () {
+      // FloatingActionButton({this.heroTag = const _DefaultHeroTag()})
+      final heroTag = cls('FloatingActionButton')
+          .unnamedConstructor!
+          .formalParameters
+          .firstWhere((p) => p.name == 'heroTag');
+      expect(Params.defaultWhenUnset(heroTag), isTrue);
+      expect(Params.unsetDefaultCode(heroTag), isNull);
+      final dart = dartFactory('FloatingActionButton', 'floatingActionButtonFloatingActionButton');
+      expect(dart, contains('final w = heroTag == ffi.nullptr'));
+      expect(dart, contains('heroTag: (heroTag.isExplicitNull ? null : heroTag.objOrNul())'));
+      expect('heroTag: '.allMatches(dart).length, 1);
     });
   });
 

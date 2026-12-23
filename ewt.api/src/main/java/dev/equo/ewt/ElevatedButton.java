@@ -26,7 +26,7 @@ public class ElevatedButton extends ButtonStyleButton implements ElevatedButtonI
     return ElevatedButtonElevatedButtonBuilder.elevatedButtonElevatedButton();
   }
   @Builder.Factory
-  static ElevatedButton elevatedButtonIcon(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, Optional<WidgetI> icon, WidgetI label, Optional<IconAlignment> iconAlignment) {
+  static ElevatedButton elevatedButtonIcon(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, @dev.equo.ewt.util.DefaultWhenUnset Optional<Clip> clipBehavior, Optional<WidgetI> icon, WidgetI label, Optional<IconAlignment> iconAlignment) {
     int id = factories.elevatedButtonIcon(onPressed,
       onLongPress,
       onHover,

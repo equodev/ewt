@@ -26,6 +26,12 @@ class TypeSamples {
     if (t.isDartCoreDouble) return '1.0';
     if (t.isDartCoreBool) return 'true';
 
+    // A type parameter Java fills with any object (Radio<T>.value): EWT's plain value (#115).
+    if (t is TypeParameterType) {
+      final bound = t.bound;
+      return bound is DynamicType || bound.isDartCoreObject ? 'EwtValue("hello").build()' : null;
+    }
+
     // Named Flutter / widgets types
     final n = t.element?.name;
     switch (n) {

@@ -637,6 +637,7 @@ ewt_native_render:
     - xvfb-run -a ./gradlew :ewt.api:test -DrunNativeTests=1 -DskipFlutterBuild
         --tests dev.equo.ewt.NativeRenderSmokeTest
         --tests dev.equo.ewt.WidgetNativeRenderTest
+        --tests dev.equo.ewt.GeneratorFixesNativeTest
         --build-cache --no-daemon
   artifacts:
     when: always

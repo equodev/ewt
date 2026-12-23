@@ -876,12 +876,21 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int ewtValueEwtValue(String text) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("text", text);
+    record(id, "ewtValueEwtValue", p);
+    return id;
+  }
+
+  @Override
   public int transformRotate(double angle, Optional<Offset> origin, Optional<AlignmentGeometry> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("angle", angle);
     origin.ifPresent(v -> p.put("origin", node(v)));
-    alignment.ifPresent(v -> p.put("alignment", node(v)));
+    if (alignment != null) { if (alignment.isEmpty()) p.put("alignment", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { alignment.ifPresent(v -> p.put("alignment", node(v))); } }
     transformHitTests.ifPresent(v -> p.put("transformHitTests", v));
     filterQuality.ifPresent(v -> p.put("filterQuality", v.ordinal()));
     child.ifPresent(v -> p.put("child", node(v)));
@@ -907,7 +916,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (scaleX.isPresent()) { p.put("scaleX", scaleX.getAsDouble()); }
     if (scaleY.isPresent()) { p.put("scaleY", scaleY.getAsDouble()); }
     origin.ifPresent(v -> p.put("origin", node(v)));
-    alignment.ifPresent(v -> p.put("alignment", node(v)));
+    if (alignment != null) { if (alignment.isEmpty()) p.put("alignment", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { alignment.ifPresent(v -> p.put("alignment", node(v))); } }
     transformHitTests.ifPresent(v -> p.put("transformHitTests", v));
     filterQuality.ifPresent(v -> p.put("filterQuality", v.ordinal()));
     child.ifPresent(v -> p.put("child", node(v)));
@@ -1172,10 +1181,10 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public int positionedFill(OptionalDouble left, OptionalDouble top, OptionalDouble right, OptionalDouble bottom, Widget child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    if (left.isPresent()) { p.put("left", left.getAsDouble()); }
-    if (top.isPresent()) { p.put("top", top.getAsDouble()); }
-    if (right.isPresent()) { p.put("right", right.getAsDouble()); }
-    if (bottom.isPresent()) { p.put("bottom", bottom.getAsDouble()); }
+    if (left != null) { if (left.isEmpty()) p.put("left", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (left.isPresent()) { p.put("left", left.getAsDouble()); } } }
+    if (top != null) { if (top.isEmpty()) p.put("top", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (top.isPresent()) { p.put("top", top.getAsDouble()); } } }
+    if (right != null) { if (right.isEmpty()) p.put("right", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (right.isPresent()) { p.put("right", right.getAsDouble()); } } }
+    if (bottom != null) { if (bottom.isEmpty()) p.put("bottom", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (bottom.isPresent()) { p.put("bottom", bottom.getAsDouble()); } } }
     p.put("child", node(child));
     record(id, "positionedFill", p);
     return id;
@@ -1708,6 +1717,73 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int tapDragDownDetailsTapDragDownDetails(Offset globalPosition, Offset localPosition, Optional<PointerDeviceKind> kind, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("globalPosition", node(globalPosition));
+    p.put("localPosition", node(localPosition));
+    kind.ifPresent(v -> p.put("kind", v.ordinal()));
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragDownDetailsTapDragDownDetails", p);
+    return id;
+  }
+
+  @Override
+  public int tapDragUpDetailsTapDragUpDetails(Offset globalPosition, Offset localPosition, PointerDeviceKind kind, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("globalPosition", node(globalPosition));
+    p.put("localPosition", node(localPosition));
+    p.put("kind", kind.ordinal());
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragUpDetailsTapDragUpDetails", p);
+    return id;
+  }
+
+  @Override
+  public int tapDragStartDetailsTapDragStartDetails(Offset globalPosition, Offset localPosition, Optional<Duration> sourceTimeStamp, Optional<PointerDeviceKind> kind, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("globalPosition", node(globalPosition));
+    p.put("localPosition", node(localPosition));
+    sourceTimeStamp.ifPresent(v -> p.put("sourceTimeStamp", node(v)));
+    kind.ifPresent(v -> p.put("kind", v.ordinal()));
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragStartDetailsTapDragStartDetails", p);
+    return id;
+  }
+
+  @Override
+  public int tapDragUpdateDetailsTapDragUpdateDetails(Offset globalPosition, Offset localPosition, Optional<Duration> sourceTimeStamp, Optional<Offset> delta, OptionalDouble primaryDelta, Optional<PointerDeviceKind> kind, Offset offsetFromOrigin, Offset localOffsetFromOrigin, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("globalPosition", node(globalPosition));
+    p.put("localPosition", node(localPosition));
+    sourceTimeStamp.ifPresent(v -> p.put("sourceTimeStamp", node(v)));
+    delta.ifPresent(v -> p.put("delta", node(v)));
+    if (primaryDelta.isPresent()) { p.put("primaryDelta", primaryDelta.getAsDouble()); }
+    kind.ifPresent(v -> p.put("kind", v.ordinal()));
+    p.put("offsetFromOrigin", node(offsetFromOrigin));
+    p.put("localOffsetFromOrigin", node(localOffsetFromOrigin));
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragUpdateDetailsTapDragUpdateDetails", p);
+    return id;
+  }
+
+  @Override
+  public int tapDragEndDetailsTapDragEndDetails(Optional<Offset> globalPosition, Optional<Offset> localPosition, Optional<Velocity> velocity, OptionalDouble primaryVelocity, int consecutiveTapCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    globalPosition.ifPresent(v -> p.put("globalPosition", node(v)));
+    localPosition.ifPresent(v -> p.put("localPosition", node(v)));
+    velocity.ifPresent(v -> p.put("velocity", node(v)));
+    if (primaryVelocity.isPresent()) { p.put("primaryVelocity", primaryVelocity.getAsDouble()); }
+    p.put("consecutiveTapCount", consecutiveTapCount);
+    record(id, "tapDragEndDetailsTapDragEndDetails", p);
+    return id;
+  }
+
+  @Override
   public int longPressDownDetailsLongPressDownDetails(Optional<Offset> globalPosition, Optional<Offset> localPosition, Optional<PointerDeviceKind> kind) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
@@ -2194,7 +2270,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int dragTargetDetailsDragTargetDetails(NativeObj data, Offset offset) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("data", data);
+    p.put("data", node(data));
     p.put("offset", node(offset));
     record(id, "dragTargetDetailsDragTargetDetails", p);
     return id;
@@ -3112,6 +3188,55 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int gridViewGridView(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, SliverGridDelegate gridDelegate, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalDouble cacheExtent, Optional<List<Widget>> children, OptionalInt semanticChildCount, Optional<DragStartBehavior> dragStartBehavior, Optional<Clip> clipBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<HitTestBehavior> hitTestBehavior) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    scrollDirection.ifPresent(v -> p.put("scrollDirection", v.ordinal()));
+    reverse.ifPresent(v -> p.put("reverse", v));
+    primary.ifPresent(v -> p.put("primary", v));
+    shrinkWrap.ifPresent(v -> p.put("shrinkWrap", v));
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    p.put("gridDelegate", node(gridDelegate));
+    addAutomaticKeepAlives.ifPresent(v -> p.put("addAutomaticKeepAlives", v));
+    addRepaintBoundaries.ifPresent(v -> p.put("addRepaintBoundaries", v));
+    addSemanticIndexes.ifPresent(v -> p.put("addSemanticIndexes", v));
+    if (cacheExtent.isPresent()) { p.put("cacheExtent", cacheExtent.getAsDouble()); }
+    children.ifPresent(v -> p.put("children", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
+    if (semanticChildCount.isPresent()) { p.put("semanticChildCount", semanticChildCount.getAsInt()); }
+    dragStartBehavior.ifPresent(v -> p.put("dragStartBehavior", v.ordinal()));
+    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    keyboardDismissBehavior.ifPresent(v -> p.put("keyboardDismissBehavior", v.ordinal()));
+    restorationId.ifPresent(v -> p.put("restorationId", v));
+    hitTestBehavior.ifPresent(v -> p.put("hitTestBehavior", v.ordinal()));
+    record(id, "gridViewGridView", p);
+    return id;
+  }
+  @Override
+  public int gridViewBuilder(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, SliverGridDelegate gridDelegate, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalDouble cacheExtent, OptionalInt semanticChildCount, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    scrollDirection.ifPresent(v -> p.put("scrollDirection", v.ordinal()));
+    reverse.ifPresent(v -> p.put("reverse", v));
+    primary.ifPresent(v -> p.put("primary", v));
+    shrinkWrap.ifPresent(v -> p.put("shrinkWrap", v));
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    p.put("gridDelegate", node(gridDelegate));
+    p.put("itemBuilder", nextCallbackId++);
+    if (itemCount.isPresent()) { p.put("itemCount", itemCount.getAsInt()); }
+    addAutomaticKeepAlives.ifPresent(v -> p.put("addAutomaticKeepAlives", v));
+    addRepaintBoundaries.ifPresent(v -> p.put("addRepaintBoundaries", v));
+    addSemanticIndexes.ifPresent(v -> p.put("addSemanticIndexes", v));
+    if (cacheExtent.isPresent()) { p.put("cacheExtent", cacheExtent.getAsDouble()); }
+    if (semanticChildCount.isPresent()) { p.put("semanticChildCount", semanticChildCount.getAsInt()); }
+    dragStartBehavior.ifPresent(v -> p.put("dragStartBehavior", v.ordinal()));
+    keyboardDismissBehavior.ifPresent(v -> p.put("keyboardDismissBehavior", v.ordinal()));
+    restorationId.ifPresent(v -> p.put("restorationId", v));
+    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    hitTestBehavior.ifPresent(v -> p.put("hitTestBehavior", v.ordinal()));
+    record(id, "gridViewBuilder", p);
+    return id;
+  }
+  @Override
   public int gridViewCount(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometry> padding, int crossAxisCount, OptionalDouble mainAxisSpacing, OptionalDouble crossAxisSpacing, OptionalDouble childAspectRatio, OptionalDouble mainAxisExtent, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalDouble cacheExtent, Optional<List<Widget>> children, OptionalInt semanticChildCount, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
@@ -3342,7 +3467,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     textDirection.ifPresent(v -> p.put("textDirection", v.ordinal()));
     clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
     sizing.ifPresent(v -> p.put("sizing", v.ordinal()));
-    if (index.isPresent()) { p.put("index", index.getAsInt()); }
+    if (index != null) { if (index.isEmpty()) p.put("index", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (index.isPresent()) { p.put("index", index.getAsInt()); } } }
     children.ifPresent(v -> p.put("children", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
     record(id, "indexedStackIndexedStack", p);
     return id;
@@ -3378,7 +3503,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("child", node(child));
     p.put("feedback", node(feedback));
-    p.put("data", data);
+    data.ifPresent(v -> p.put("data", node(v)));
     axis.ifPresent(v -> p.put("axis", v.ordinal()));
     childWhenDragging.ifPresent(v -> p.put("childWhenDragging", node(v)));
     feedbackOffset.ifPresent(v -> p.put("feedbackOffset", node(v)));
@@ -4090,7 +4215,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     decoration.ifPresent(v -> p.put("decoration", node(v)));
-    margin.ifPresent(v -> p.put("margin", node(v)));
+    if (margin != null) { if (margin.isEmpty()) p.put("margin", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { margin.ifPresent(v -> p.put("margin", node(v))); } }
     padding.ifPresent(v -> p.put("padding", node(v)));
     duration.ifPresent(v -> p.put("duration", node(v)));
     curve.ifPresent(v -> p.put("curve", node(v)));
@@ -4151,7 +4276,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     dismissible.ifPresent(v -> p.put("dismissible", v));
     if (onDismiss.isPresent()) { int __cb_onDismiss = nextCallbackId++; p.put("onDismiss", __cb_onDismiss); callbacks.put(__cb_onDismiss, onDismiss.get()); }
     semanticsLabel.ifPresent(v -> p.put("semanticsLabel", v));
-    barrierSemanticsDismissible.ifPresent(v -> p.put("barrierSemanticsDismissible", v));
+    if (barrierSemanticsDismissible != null) { if (barrierSemanticsDismissible.isEmpty()) p.put("barrierSemanticsDismissible", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { barrierSemanticsDismissible.ifPresent(v -> p.put("barrierSemanticsDismissible", v)); } }
     semanticsOnTapHint.ifPresent(v -> p.put("semanticsOnTapHint", v));
     record(id, "modalBarrierModalBarrier", p);
     return id;
@@ -4823,7 +4948,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     backgroundColor.ifPresent(v -> p.put("backgroundColor", node(v)));
     color.ifPresent(v -> p.put("color", node(v)));
     valueColor.ifPresent(v -> p.put("valueColor", node(v)));
-    if (strokeWidth.isPresent()) { p.put("strokeWidth", strokeWidth.getAsDouble()); }
+    if (strokeWidth != null) { if (strokeWidth.isEmpty()) p.put("strokeWidth", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (strokeWidth.isPresent()) { p.put("strokeWidth", strokeWidth.getAsDouble()); } } }
     if (strokeAlign.isPresent()) { p.put("strokeAlign", strokeAlign.getAsDouble()); }
     semanticsLabel.ifPresent(v -> p.put("semanticsLabel", v));
     semanticsValue.ifPresent(v -> p.put("semanticsValue", v));
@@ -4979,11 +5104,11 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     maintainHintHeight.ifPresent(v -> p.put("maintainHintHeight", v));
     maintainHintSize.ifPresent(v -> p.put("maintainHintSize", v));
     maintainLabelSize.ifPresent(v -> p.put("maintainLabelSize", v));
-    filled.ifPresent(v -> p.put("filled", v));
+    if (filled != null) { if (filled.isEmpty()) p.put("filled", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { filled.ifPresent(v -> p.put("filled", v)); } }
     fillColor.ifPresent(v -> p.put("fillColor", node(v)));
     focusColor.ifPresent(v -> p.put("focusColor", node(v)));
     hoverColor.ifPresent(v -> p.put("hoverColor", node(v)));
-    border.ifPresent(v -> p.put("border", node(v)));
+    if (border != null) { if (border.isEmpty()) p.put("border", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { border.ifPresent(v -> p.put("border", node(v))); } }
     enabled.ifPresent(v -> p.put("enabled", v));
     constraints.ifPresent(v -> p.put("constraints", node(v)));
     record(id, "inputDecorationCollapsed", p);
@@ -5003,7 +5128,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     decoration.ifPresent(v -> p.put("decoration", node(v)));
-    margin.ifPresent(v -> p.put("margin", node(v)));
+    if (margin != null) { if (margin.isEmpty()) p.put("margin", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { margin.ifPresent(v -> p.put("margin", node(v))); } }
     currentAccountPicture.ifPresent(v -> p.put("currentAccountPicture", node(v)));
     otherAccountsPictures.ifPresent(v -> p.put("otherAccountsPictures", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
     currentAccountPictureSize.ifPresent(v -> p.put("currentAccountPictureSize", node(v)));
@@ -5228,7 +5353,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onTapUpInside.isPresent()) { int __cb_onTapUpInside = nextCallbackId++; p.put("onTapUpInside", __cb_onTapUpInside); java.util.function.Consumer<PointerUpEvent> __h_onTapUpInside = onTapUpInside.get(); callbacks.put(__cb_onTapUpInside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpInside.accept(EwtWebPointerEvents.pointerUpEvent(v)))); }
     consumeOutsideTaps.ifPresent(v -> p.put("consumeOutsideTaps", v));
     debugLabel.ifPresent(v -> p.put("debugLabel", v));
-    groupId.ifPresent(v -> p.put("groupId", node(v)));
+    if (groupId != null) { if (groupId.isEmpty()) p.put("groupId", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { groupId.ifPresent(v -> p.put("groupId", node(v))); } }
     record(id, "textFieldTapRegionTextFieldTapRegion", p);
     return id;
   }
@@ -5401,8 +5526,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     onInverseSurface.ifPresent(v -> p.put("onInverseSurface", node(v)));
     inversePrimary.ifPresent(v -> p.put("inversePrimary", node(v)));
     surfaceTint.ifPresent(v -> p.put("surfaceTint", node(v)));
-    background.ifPresent(v -> p.put("background", node(v)));
-    onBackground.ifPresent(v -> p.put("onBackground", node(v)));
+    if (background != null) { if (background.isEmpty()) p.put("background", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { background.ifPresent(v -> p.put("background", node(v))); } }
+    if (onBackground != null) { if (onBackground.isEmpty()) p.put("onBackground", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { onBackground.ifPresent(v -> p.put("onBackground", node(v))); } }
     surfaceVariant.ifPresent(v -> p.put("surfaceVariant", node(v)));
     record(id, "colorSchemeLight", p);
     return id;
@@ -5458,8 +5583,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     onInverseSurface.ifPresent(v -> p.put("onInverseSurface", node(v)));
     inversePrimary.ifPresent(v -> p.put("inversePrimary", node(v)));
     surfaceTint.ifPresent(v -> p.put("surfaceTint", node(v)));
-    background.ifPresent(v -> p.put("background", node(v)));
-    onBackground.ifPresent(v -> p.put("onBackground", node(v)));
+    if (background != null) { if (background.isEmpty()) p.put("background", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { background.ifPresent(v -> p.put("background", node(v))); } }
+    if (onBackground != null) { if (onBackground.isEmpty()) p.put("onBackground", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { onBackground.ifPresent(v -> p.put("onBackground", node(v))); } }
     surfaceVariant.ifPresent(v -> p.put("surfaceVariant", node(v)));
     record(id, "colorSchemeDark", p);
     return id;
@@ -5515,8 +5640,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     onInverseSurface.ifPresent(v -> p.put("onInverseSurface", node(v)));
     inversePrimary.ifPresent(v -> p.put("inversePrimary", node(v)));
     surfaceTint.ifPresent(v -> p.put("surfaceTint", node(v)));
-    background.ifPresent(v -> p.put("background", node(v)));
-    onBackground.ifPresent(v -> p.put("onBackground", node(v)));
+    if (background != null) { if (background.isEmpty()) p.put("background", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { background.ifPresent(v -> p.put("background", node(v))); } }
+    if (onBackground != null) { if (onBackground.isEmpty()) p.put("onBackground", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { onBackground.ifPresent(v -> p.put("onBackground", node(v))); } }
     surfaceVariant.ifPresent(v -> p.put("surfaceVariant", node(v)));
     record(id, "colorSchemeHighContrastLight", p);
     return id;
@@ -5572,8 +5697,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     onInverseSurface.ifPresent(v -> p.put("onInverseSurface", node(v)));
     inversePrimary.ifPresent(v -> p.put("inversePrimary", node(v)));
     surfaceTint.ifPresent(v -> p.put("surfaceTint", node(v)));
-    background.ifPresent(v -> p.put("background", node(v)));
-    onBackground.ifPresent(v -> p.put("onBackground", node(v)));
+    if (background != null) { if (background.isEmpty()) p.put("background", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { background.ifPresent(v -> p.put("background", node(v))); } }
+    if (onBackground != null) { if (onBackground.isEmpty()) p.put("onBackground", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { onBackground.ifPresent(v -> p.put("onBackground", node(v))); } }
     surfaceVariant.ifPresent(v -> p.put("surfaceVariant", node(v)));
     record(id, "colorSchemeHighContrastDark", p);
     return id;
@@ -5681,7 +5806,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
-  public int themeDataThemeData(Optional<Boolean> applyElevationOverlayColor, Optional<NoDefaultCupertinoThemeData> cupertinoOverrideTheme, Optional<NativeObj> inputDecorationTheme, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<TargetPlatform> platform, Optional<Boolean> useMaterial3, Optional<Boolean> useSystemColors, Optional<VisualDensity> visualDensity, Optional<ColorScheme> colorScheme, Optional<Brightness> brightness, Optional<Color> colorSchemeSeed, Optional<Color> canvasColor, Optional<Color> cardColor, Optional<Color> disabledColor, Optional<Color> dividerColor, Optional<Color> focusColor, Optional<Color> highlightColor, Optional<Color> hintColor, Optional<Color> hoverColor, Optional<Color> primaryColor, Optional<Color> primaryColorDark, Optional<Color> primaryColorLight, Optional<MaterialColor> primarySwatch, Optional<Color> scaffoldBackgroundColor, Optional<Color> secondaryHeaderColor, Optional<Color> shadowColor, Optional<Color> splashColor, Optional<Color> unselectedWidgetColor, Optional<String> fontFamily, Optional<List<String>> fontFamilyFallback, Optional<String> _package, Optional<IconThemeData> iconTheme, Optional<IconThemeData> primaryIconTheme, Optional<TextTheme> primaryTextTheme, Optional<TextTheme> textTheme, Optional<ActionIconThemeData> actionIconTheme, Optional<NativeObj> appBarTheme, Optional<BadgeThemeData> badgeTheme, Optional<MaterialBannerThemeData> bannerTheme, Optional<BottomAppBarThemeData> bottomAppBarTheme, Optional<BottomNavigationBarThemeData> bottomNavigationBarTheme, Optional<BottomSheetThemeData> bottomSheetTheme, Optional<ButtonThemeData> buttonTheme, Optional<CardThemeData> cardTheme, Optional<CarouselViewThemeData> carouselViewTheme, Optional<CheckboxThemeData> checkboxTheme, Optional<ChipThemeData> chipTheme, Optional<DataTableThemeData> dataTableTheme, Optional<DatePickerThemeData> datePickerTheme, Optional<DialogThemeData> dialogTheme, Optional<DividerThemeData> dividerTheme, Optional<DrawerThemeData> drawerTheme, Optional<DropdownMenuThemeData> dropdownMenuTheme, Optional<ElevatedButtonThemeData> elevatedButtonTheme, Optional<ExpansionTileThemeData> expansionTileTheme, Optional<FilledButtonThemeData> filledButtonTheme, Optional<FloatingActionButtonThemeData> floatingActionButtonTheme, Optional<IconButtonThemeData> iconButtonTheme, Optional<MenuBarThemeData> menuBarTheme, Optional<MenuButtonThemeData> menuButtonTheme, Optional<MenuThemeData> menuTheme, Optional<NavigationBarThemeData> navigationBarTheme, Optional<NavigationDrawerThemeData> navigationDrawerTheme, Optional<NavigationRailThemeData> navigationRailTheme, Optional<OutlinedButtonThemeData> outlinedButtonTheme, Optional<PopupMenuThemeData> popupMenuTheme, Optional<ProgressIndicatorThemeData> progressIndicatorTheme, Optional<RadioThemeData> radioTheme, Optional<SearchBarThemeData> searchBarTheme, Optional<SearchViewThemeData> searchViewTheme, Optional<SegmentedButtonThemeData> segmentedButtonTheme, Optional<SliderThemeData> sliderTheme, Optional<SnackBarThemeData> snackBarTheme, Optional<SwitchThemeData> switchTheme, Optional<TabBarThemeData> tabBarTheme, Optional<TextButtonThemeData> textButtonTheme, Optional<TextSelectionThemeData> textSelectionTheme, Optional<TimePickerThemeData> timePickerTheme, Optional<ToggleButtonsThemeData> toggleButtonsTheme, Optional<TooltipThemeData> tooltipTheme, Optional<Color> dialogBackgroundColor, Optional<Color> indicatorColor) {
+  public int themeDataThemeData(Optional<Boolean> applyElevationOverlayColor, Optional<NoDefaultCupertinoThemeData> cupertinoOverrideTheme, Optional<NativeObj> inputDecorationTheme, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<TargetPlatform> platform, Optional<Boolean> useMaterial3, Optional<Boolean> useSystemColors, Optional<VisualDensity> visualDensity, Optional<ColorScheme> colorScheme, Optional<Brightness> brightness, Optional<Color> colorSchemeSeed, Optional<Color> canvasColor, Optional<Color> cardColor, Optional<Color> disabledColor, Optional<Color> dividerColor, Optional<Color> focusColor, Optional<Color> highlightColor, Optional<Color> hintColor, Optional<Color> hoverColor, Optional<Color> primaryColor, Optional<Color> primaryColorDark, Optional<Color> primaryColorLight, Optional<MaterialColor> primarySwatch, Optional<Color> scaffoldBackgroundColor, Optional<Color> secondaryHeaderColor, Optional<Color> shadowColor, Optional<Color> splashColor, Optional<Color> unselectedWidgetColor, Optional<String> fontFamily, Optional<List<String>> fontFamilyFallback, Optional<String> _package, Optional<IconThemeData> iconTheme, Optional<IconThemeData> primaryIconTheme, Optional<TextTheme> primaryTextTheme, Optional<TextTheme> textTheme, Optional<ActionIconThemeData> actionIconTheme, Optional<NativeObj> appBarTheme, Optional<BadgeThemeData> badgeTheme, Optional<MaterialBannerThemeData> bannerTheme, Optional<BottomAppBarThemeData> bottomAppBarTheme, Optional<BottomNavigationBarThemeData> bottomNavigationBarTheme, Optional<BottomSheetThemeData> bottomSheetTheme, Optional<ButtonThemeData> buttonTheme, Optional<CardThemeData> cardTheme, Optional<CarouselViewThemeData> carouselViewTheme, Optional<CheckboxThemeData> checkboxTheme, Optional<ChipThemeData> chipTheme, Optional<DataTableThemeData> dataTableTheme, Optional<DatePickerThemeData> datePickerTheme, Optional<DialogThemeData> dialogTheme, Optional<DividerThemeData> dividerTheme, Optional<DrawerThemeData> drawerTheme, Optional<DropdownMenuThemeData> dropdownMenuTheme, Optional<ElevatedButtonThemeData> elevatedButtonTheme, Optional<ExpansionTileThemeData> expansionTileTheme, Optional<FilledButtonThemeData> filledButtonTheme, Optional<FloatingActionButtonThemeData> floatingActionButtonTheme, Optional<IconButtonThemeData> iconButtonTheme, Optional<MenuBarThemeData> menuBarTheme, Optional<MenuButtonThemeData> menuButtonTheme, Optional<MenuThemeData> menuTheme, Optional<NavigationBarThemeData> navigationBarTheme, Optional<NavigationDrawerThemeData> navigationDrawerTheme, Optional<NavigationRailThemeData> navigationRailTheme, Optional<OutlinedButtonThemeData> outlinedButtonTheme, Optional<PopupMenuThemeData> popupMenuTheme, Optional<ProgressIndicatorThemeData> progressIndicatorTheme, Optional<RadioThemeData> radioTheme, Optional<SearchBarThemeData> searchBarTheme, Optional<SearchViewThemeData> searchViewTheme, Optional<SegmentedButtonThemeData> segmentedButtonTheme, Optional<SliderThemeData> sliderTheme, Optional<SnackBarThemeData> snackBarTheme, Optional<SwitchThemeData> switchTheme, Optional<TabBarThemeData> tabBarTheme, Optional<TextButtonThemeData> textButtonTheme, Optional<TextSelectionThemeData> textSelectionTheme, Optional<TimePickerThemeData> timePickerTheme, Optional<ToggleButtonsThemeData> toggleButtonsTheme, Optional<TooltipThemeData> tooltipTheme, Optional<ButtonBarThemeData> buttonBarTheme, Optional<Color> dialogBackgroundColor, Optional<Color> indicatorColor) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     applyElevationOverlayColor.ifPresent(v -> p.put("applyElevationOverlayColor", v));
@@ -5764,6 +5889,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     timePickerTheme.ifPresent(v -> p.put("timePickerTheme", node(v)));
     toggleButtonsTheme.ifPresent(v -> p.put("toggleButtonsTheme", node(v)));
     tooltipTheme.ifPresent(v -> p.put("tooltipTheme", node(v)));
+    buttonBarTheme.ifPresent(v -> p.put("buttonBarTheme", node(v)));
     dialogBackgroundColor.ifPresent(v -> p.put("dialogBackgroundColor", node(v)));
     indicatorColor.ifPresent(v -> p.put("indicatorColor", node(v)));
     record(id, "themeDataThemeData", p);
@@ -7098,6 +7224,33 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int buttonBarThemeDataButtonBarThemeData(Optional<MainAxisAlignment> alignment, Optional<MainAxisSize> mainAxisSize, Optional<ButtonTextTheme> buttonTextTheme, OptionalDouble buttonMinWidth, OptionalDouble buttonHeight, Optional<EdgeInsetsGeometry> buttonPadding, Optional<Boolean> buttonAlignedDropdown, Optional<ButtonBarLayoutBehavior> layoutBehavior, Optional<VerticalDirection> overflowDirection) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    alignment.ifPresent(v -> p.put("alignment", v.ordinal()));
+    mainAxisSize.ifPresent(v -> p.put("mainAxisSize", v.ordinal()));
+    buttonTextTheme.ifPresent(v -> p.put("buttonTextTheme", v.ordinal()));
+    if (buttonMinWidth.isPresent()) { p.put("buttonMinWidth", buttonMinWidth.getAsDouble()); }
+    if (buttonHeight.isPresent()) { p.put("buttonHeight", buttonHeight.getAsDouble()); }
+    buttonPadding.ifPresent(v -> p.put("buttonPadding", node(v)));
+    buttonAlignedDropdown.ifPresent(v -> p.put("buttonAlignedDropdown", v));
+    layoutBehavior.ifPresent(v -> p.put("layoutBehavior", v.ordinal()));
+    overflowDirection.ifPresent(v -> p.put("overflowDirection", v.ordinal()));
+    record(id, "buttonBarThemeDataButtonBarThemeData", p);
+    return id;
+  }
+  @Override
+  public int buttonBarThemeDataLerp(ButtonBarThemeData a, ButtonBarThemeData b, double t) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("a", node(a));
+    p.put("b", node(b));
+    p.put("t", t);
+    record(id, "buttonBarThemeDataLerp", p);
+    return id;
+  }
+
+  @Override
   public int appBarThemeDataAppBarThemeData(Optional<Color> backgroundColor, Optional<Color> foregroundColor, Optional<Color> color, OptionalDouble elevation, OptionalDouble scrolledUnderElevation, Optional<Color> shadowColor, Optional<Color> surfaceTintColor, Optional<ShapeBorder> shape, Optional<IconThemeData> iconTheme, Optional<IconThemeData> actionsIconTheme, Optional<Boolean> centerTitle, OptionalDouble titleSpacing, OptionalDouble leadingWidth, OptionalDouble toolbarHeight, Optional<TextStyle> toolbarTextStyle, Optional<TextStyle> titleTextStyle, Optional<EdgeInsetsGeometry> actionsPadding) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
@@ -7399,14 +7552,14 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     home.ifPresent(v -> p.put("home", node(v)));
     initialRoute.ifPresent(v -> p.put("initialRoute", v));
     if (builder.isPresent()) { p.put("builder", nextCallbackId++); }
-    title.ifPresent(v -> p.put("title", v));
+    if (title != null) { if (title.isEmpty()) p.put("title", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { title.ifPresent(v -> p.put("title", v)); } }
     if (onGenerateTitle.isPresent()) { p.put("onGenerateTitle", nextCallbackId++); }
     color.ifPresent(v -> p.put("color", node(v)));
     theme.ifPresent(v -> p.put("theme", node(v)));
     darkTheme.ifPresent(v -> p.put("darkTheme", node(v)));
     highContrastTheme.ifPresent(v -> p.put("highContrastTheme", node(v)));
     highContrastDarkTheme.ifPresent(v -> p.put("highContrastDarkTheme", node(v)));
-    themeMode.ifPresent(v -> p.put("themeMode", v.ordinal()));
+    if (themeMode != null) { if (themeMode.isEmpty()) p.put("themeMode", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { themeMode.ifPresent(v -> p.put("themeMode", v.ordinal())); } }
     themeAnimationDuration.ifPresent(v -> p.put("themeAnimationDuration", node(v)));
     themeAnimationCurve.ifPresent(v -> p.put("themeAnimationCurve", node(v)));
     debugShowMaterialGrid.ifPresent(v -> p.put("debugShowMaterialGrid", v));
@@ -7432,7 +7585,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     darkTheme.ifPresent(v -> p.put("darkTheme", node(v)));
     highContrastTheme.ifPresent(v -> p.put("highContrastTheme", node(v)));
     highContrastDarkTheme.ifPresent(v -> p.put("highContrastDarkTheme", node(v)));
-    themeMode.ifPresent(v -> p.put("themeMode", v.ordinal()));
+    if (themeMode != null) { if (themeMode.isEmpty()) p.put("themeMode", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { themeMode.ifPresent(v -> p.put("themeMode", v.ordinal())); } }
     themeAnimationDuration.ifPresent(v -> p.put("themeAnimationDuration", node(v)));
     themeAnimationCurve.ifPresent(v -> p.put("themeAnimationCurve", node(v)));
     debugShowMaterialGrid.ifPresent(v -> p.put("debugShowMaterialGrid", v));
@@ -7458,7 +7611,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     focusColor.ifPresent(v -> p.put("focusColor", node(v)));
     hoverColor.ifPresent(v -> p.put("hoverColor", node(v)));
     splashColor.ifPresent(v -> p.put("splashColor", node(v)));
-    heroTag.ifPresent(v -> p.put("heroTag", node(v)));
+    if (heroTag != null) { if (heroTag.isEmpty()) p.put("heroTag", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { heroTag.ifPresent(v -> p.put("heroTag", node(v))); } }
     if (elevation.isPresent()) { p.put("elevation", elevation.getAsDouble()); }
     if (focusElevation.isPresent()) { p.put("focusElevation", focusElevation.getAsDouble()); }
     if (hoverElevation.isPresent()) { p.put("hoverElevation", hoverElevation.getAsDouble()); }
@@ -7486,7 +7639,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     focusColor.ifPresent(v -> p.put("focusColor", node(v)));
     hoverColor.ifPresent(v -> p.put("hoverColor", node(v)));
     splashColor.ifPresent(v -> p.put("splashColor", node(v)));
-    heroTag.ifPresent(v -> p.put("heroTag", node(v)));
+    if (heroTag != null) { if (heroTag.isEmpty()) p.put("heroTag", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { heroTag.ifPresent(v -> p.put("heroTag", node(v))); } }
     if (elevation.isPresent()) { p.put("elevation", elevation.getAsDouble()); }
     if (focusElevation.isPresent()) { p.put("focusElevation", focusElevation.getAsDouble()); }
     if (hoverElevation.isPresent()) { p.put("hoverElevation", hoverElevation.getAsDouble()); }
@@ -7512,7 +7665,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     focusColor.ifPresent(v -> p.put("focusColor", node(v)));
     hoverColor.ifPresent(v -> p.put("hoverColor", node(v)));
     splashColor.ifPresent(v -> p.put("splashColor", node(v)));
-    heroTag.ifPresent(v -> p.put("heroTag", node(v)));
+    if (heroTag != null) { if (heroTag.isEmpty()) p.put("heroTag", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { heroTag.ifPresent(v -> p.put("heroTag", node(v))); } }
     if (elevation.isPresent()) { p.put("elevation", elevation.getAsDouble()); }
     if (focusElevation.isPresent()) { p.put("focusElevation", focusElevation.getAsDouble()); }
     if (hoverElevation.isPresent()) { p.put("hoverElevation", hoverElevation.getAsDouble()); }
@@ -7536,7 +7689,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     backgroundColor.ifPresent(v -> p.put("backgroundColor", node(v)));
     focusColor.ifPresent(v -> p.put("focusColor", node(v)));
     hoverColor.ifPresent(v -> p.put("hoverColor", node(v)));
-    heroTag.ifPresent(v -> p.put("heroTag", node(v)));
+    if (heroTag != null) { if (heroTag.isEmpty()) p.put("heroTag", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { heroTag.ifPresent(v -> p.put("heroTag", node(v))); } }
     if (elevation.isPresent()) { p.put("elevation", elevation.getAsDouble()); }
     if (focusElevation.isPresent()) { p.put("focusElevation", focusElevation.getAsDouble()); }
     if (hoverElevation.isPresent()) { p.put("hoverElevation", hoverElevation.getAsDouble()); }
@@ -7616,7 +7769,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
     if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
     autofocus.ifPresent(v -> p.put("autofocus", v));
-    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    if (clipBehavior != null) { if (clipBehavior.isEmpty()) p.put("clipBehavior", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal())); } }
     icon.ifPresent(v -> p.put("icon", node(v)));
     p.put("label", node(label));
     iconAlignment.ifPresent(v -> p.put("iconAlignment", v.ordinal()));
@@ -7665,7 +7818,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
     autofocus.ifPresent(v -> p.put("autofocus", v));
     clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
-    isSemanticButton.ifPresent(v -> p.put("isSemanticButton", v));
+    if (isSemanticButton != null) { if (isSemanticButton.isEmpty()) p.put("isSemanticButton", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { isSemanticButton.ifPresent(v -> p.put("isSemanticButton", v)); } }
     p.put("child", node(child));
     record(id, "textButtonTextButton", p);
     return id;
@@ -7679,7 +7832,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
     if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
     autofocus.ifPresent(v -> p.put("autofocus", v));
-    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    if (clipBehavior != null) { if (clipBehavior.isEmpty()) p.put("clipBehavior", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal())); } }
     icon.ifPresent(v -> p.put("icon", node(v)));
     p.put("label", node(label));
     iconAlignment.ifPresent(v -> p.put("iconAlignment", v.ordinal()));
@@ -7725,7 +7878,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("context", node(context));
     p.put("routeName", routeName);
-    p.put("result", result);
+    result.ifPresent(v -> p.put("result", node(v)));
     arguments.ifPresent(v -> p.put("arguments", node(v)));
     record(id, "navigatorPushReplacementNamed", p);
     return id;
@@ -7736,7 +7889,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("context", node(context));
     p.put("routeName", routeName);
-    p.put("result", result);
+    result.ifPresent(v -> p.put("result", node(v)));
     arguments.ifPresent(v -> p.put("arguments", node(v)));
     record(id, "navigatorPopAndPushNamed", p);
     return id;
@@ -7754,7 +7907,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("context", node(context));
-    p.put("result", result);
+    result.ifPresent(v -> p.put("result", node(v)));
     record(id, "navigatorMaybePop", p);
     return id;
   }
@@ -7853,7 +8006,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     groupId.ifPresent(v -> p.put("groupId", node(v)));
-    decoration.ifPresent(v -> p.put("decoration", node(v)));
+    if (decoration != null) { if (decoration.isEmpty()) p.put("decoration", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { decoration.ifPresent(v -> p.put("decoration", node(v))); } }
     textInputAction.ifPresent(v -> p.put("textInputAction", v.ordinal()));
     textCapitalization.ifPresent(v -> p.put("textCapitalization", v.ordinal()));
     style.ifPresent(v -> p.put("style", node(v)));
@@ -7868,7 +8021,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     smartDashesType.ifPresent(v -> p.put("smartDashesType", v.ordinal()));
     smartQuotesType.ifPresent(v -> p.put("smartQuotesType", v.ordinal()));
     enableSuggestions.ifPresent(v -> p.put("enableSuggestions", v));
-    if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); }
+    if (maxLines != null) { if (maxLines.isEmpty()) p.put("maxLines", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); } } }
     if (minLines.isPresent()) { p.put("minLines", minLines.getAsInt()); }
     expands.ifPresent(v -> p.put("expands", v));
     if (maxLength.isPresent()) { p.put("maxLength", maxLength.getAsInt()); }
@@ -7896,7 +8049,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onTapOutside.isPresent()) { int __cb_onTapOutside = nextCallbackId++; p.put("onTapOutside", __cb_onTapOutside); java.util.function.Consumer<PointerDownEvent> __h_onTapOutside = onTapOutside.get(); callbacks.put(__cb_onTapOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapOutside.accept(EwtWebPointerEvents.pointerDownEvent(v)))); }
     if (onTapUpOutside.isPresent()) { int __cb_onTapUpOutside = nextCallbackId++; p.put("onTapUpOutside", __cb_onTapUpOutside); java.util.function.Consumer<PointerUpEvent> __h_onTapUpOutside = onTapUpOutside.get(); callbacks.put(__cb_onTapUpOutside, (java.util.function.Consumer<Object>)(v -> __h_onTapUpOutside.accept(EwtWebPointerEvents.pointerUpEvent(v)))); }
     if (buildCounter.isPresent()) { p.put("buildCounter", nextCallbackId++); }
-    autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList())));
+    if (autofillHints != null) { if (autofillHints.isEmpty()) p.put("autofillHints", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList()))); } }
     clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
     restorationId.ifPresent(v -> p.put("restorationId", v));
     scribbleEnabled.ifPresent(v -> p.put("scribbleEnabled", v));
@@ -7941,7 +8094,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
     if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
     autofocus.ifPresent(v -> p.put("autofocus", v));
-    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    if (clipBehavior != null) { if (clipBehavior.isEmpty()) p.put("clipBehavior", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal())); } }
     child.ifPresent(v -> p.put("child", node(v)));
     record(id, "filledButtonFilledButton", p);
     return id;
@@ -7955,7 +8108,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
     if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
     autofocus.ifPresent(v -> p.put("autofocus", v));
-    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    if (clipBehavior != null) { if (clipBehavior.isEmpty()) p.put("clipBehavior", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal())); } }
     icon.ifPresent(v -> p.put("icon", node(v)));
     p.put("label", node(label));
     iconAlignment.ifPresent(v -> p.put("iconAlignment", v.ordinal()));
@@ -7971,7 +8124,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
     if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
     autofocus.ifPresent(v -> p.put("autofocus", v));
-    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    if (clipBehavior != null) { if (clipBehavior.isEmpty()) p.put("clipBehavior", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal())); } }
     child.ifPresent(v -> p.put("child", node(v)));
     record(id, "filledButtonTonal", p);
     return id;
@@ -7985,7 +8138,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
     if (onFocusChange.isPresent()) { int __cb_onFocusChange = nextCallbackId++; p.put("onFocusChange", __cb_onFocusChange); java.util.function.Consumer<Boolean> __h_onFocusChange = onFocusChange.get(); callbacks.put(__cb_onFocusChange, (java.util.function.Consumer<Object>)(v -> __h_onFocusChange.accept((Boolean) v))); }
     autofocus.ifPresent(v -> p.put("autofocus", v));
-    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    if (clipBehavior != null) { if (clipBehavior.isEmpty()) p.put("clipBehavior", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal())); } }
     icon.ifPresent(v -> p.put("icon", node(v)));
     p.put("label", node(label));
     iconAlignment.ifPresent(v -> p.put("iconAlignment", v.ordinal()));
@@ -9070,7 +9223,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int dropdownMenuEntryDropdownMenuEntry(NativeObj value, String label, Optional<Widget> labelWidget, Optional<Widget> leadingIcon, Optional<Widget> trailingIcon, Optional<Boolean> enabled) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
+    p.put("value", node(value));
     p.put("label", label);
     labelWidget.ifPresent(v -> p.put("labelWidget", node(v)));
     leadingIcon.ifPresent(v -> p.put("leadingIcon", node(v)));
@@ -9085,7 +9238,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
-    p.put("value", value);
+    value.ifPresent(v -> p.put("value", node(v)));
     enabled.ifPresent(v -> p.put("enabled", v));
     alignment.ifPresent(v -> p.put("alignment", node(v)));
     p.put("child", node(child));
@@ -9099,7 +9252,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     items.ifPresent(v -> p.put("items", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
     if (selectedItemBuilder.isPresent()) { p.put("selectedItemBuilder", nextCallbackId++); }
-    p.put("value", value);
+    value.ifPresent(v -> p.put("value", node(v)));
     hint.ifPresent(v -> p.put("hint", node(v)));
     disabledHint.ifPresent(v -> p.put("disabledHint", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
@@ -9113,7 +9266,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (iconSize.isPresent()) { p.put("iconSize", iconSize.getAsDouble()); }
     isDense.ifPresent(v -> p.put("isDense", v));
     isExpanded.ifPresent(v -> p.put("isExpanded", v));
-    if (itemHeight.isPresent()) { p.put("itemHeight", itemHeight.getAsDouble()); }
+    if (itemHeight != null) { if (itemHeight.isEmpty()) p.put("itemHeight", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (itemHeight.isPresent()) { p.put("itemHeight", itemHeight.getAsDouble()); } } }
     if (menuWidth.isPresent()) { p.put("menuWidth", menuWidth.getAsDouble()); }
     focusColor.ifPresent(v -> p.put("focusColor", node(v)));
     autofocus.ifPresent(v -> p.put("autofocus", v));
@@ -9132,8 +9285,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int radioRadio(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> focusColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<VisualDensity> visualDensity, Optional<Boolean> autofocus, Optional<Boolean> enabled, Optional<Color> backgroundColor, Optional<BorderSide> side, OptionalDouble innerRadius) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -9156,8 +9309,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int radioAdaptive(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> focusColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<VisualDensity> visualDensity, Optional<Boolean> autofocus, Optional<Boolean> useCupertinoCheckmarkStyle, Optional<Boolean> enabled, Optional<Color> backgroundColor, Optional<BorderSide> side, OptionalDouble innerRadius) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -9179,11 +9332,22 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public <T> int radioGroupRadioGroup(Optional<NativeObj> groupValue, Consumer<NativeObj> onChanged, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
+    p.put("onChanged", nextCallbackId++);
+    p.put("child", node(child));
+    record(id, "radioGroupRadioGroup", p);
+    return id;
+  }
+
+  @Override
   public <T> int radioListTileRadioListTile(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Widget> title, Optional<Widget> subtitle, Optional<Boolean> isThreeLine, Optional<Boolean> dense, Optional<Widget> secondary, Optional<Boolean> selected, Optional<ListTileControlAffinity> controlAffinity, Optional<Boolean> autofocus, Optional<EdgeInsetsGeometry> contentPadding, Optional<ShapeBorder> shape, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<VisualDensity> visualDensity, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, OptionalDouble radioScaleFactor, Optional<ListTileTitleAlignment> titleAlignment, Optional<Boolean> enabled, Optional<Boolean> internalAddSemanticForOnTap, Optional<Color> radioBackgroundColor, Optional<BorderSide> radioSide, OptionalDouble radioInnerRadius) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -9225,8 +9389,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int radioListTileAdaptive(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> fillColor, Optional<Color> hoverColor, Optional<Color> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<Widget> title, Optional<Widget> subtitle, Optional<Boolean> isThreeLine, Optional<Boolean> dense, Optional<Widget> secondary, Optional<Boolean> selected, Optional<ListTileControlAffinity> controlAffinity, Optional<Boolean> autofocus, Optional<EdgeInsetsGeometry> contentPadding, Optional<ShapeBorder> shape, Optional<Color> tileColor, Optional<Color> selectedTileColor, Optional<VisualDensity> visualDensity, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> enableFeedback, OptionalDouble horizontalTitleGap, OptionalDouble minVerticalPadding, OptionalDouble minLeadingWidth, OptionalDouble minTileHeight, OptionalDouble radioScaleFactor, Optional<Boolean> enabled, Optional<Boolean> useCupertinoCheckmarkStyle, Optional<ListTileTitleAlignment> titleAlignment, Optional<Boolean> internalAddSemanticForOnTap, Optional<Color> radioBackgroundColor, Optional<BorderSide> radioSide, OptionalDouble radioInnerRadius) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -9297,7 +9461,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     splashColor.ifPresent(v -> p.put("splashColor", node(v)));
     visualDensity.ifPresent(v -> p.put("visualDensity", node(v)));
     if (minTileHeight.isPresent()) { p.put("minTileHeight", minTileHeight.getAsDouble()); }
-    enableFeedback.ifPresent(v -> p.put("enableFeedback", v));
+    if (enableFeedback != null) { if (enableFeedback.isEmpty()) p.put("enableFeedback", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { enableFeedback.ifPresent(v -> p.put("enableFeedback", v)); } }
     enabled.ifPresent(v -> p.put("enabled", v));
     internalAddSemanticForOnTap.ifPresent(v -> p.put("internalAddSemanticForOnTap", v));
     record(id, "expansionTileExpansionTile", p);
@@ -9469,7 +9633,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     indicatorColor.ifPresent(v -> p.put("indicatorColor", node(v)));
     indicatorShape.ifPresent(v -> p.put("indicatorShape", node(v)));
     if (onDestinationSelected.isPresent()) { int __cb_onDestinationSelected = nextCallbackId++; p.put("onDestinationSelected", __cb_onDestinationSelected); java.util.function.Consumer<Integer> __h_onDestinationSelected = onDestinationSelected.get(); callbacks.put(__cb_onDestinationSelected, (java.util.function.Consumer<Object>)(v -> __h_onDestinationSelected.accept(((Number) v).intValue()))); }
-    if (selectedIndex.isPresent()) { p.put("selectedIndex", selectedIndex.getAsInt()); }
+    if (selectedIndex != null) { if (selectedIndex.isEmpty()) p.put("selectedIndex", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (selectedIndex.isPresent()) { p.put("selectedIndex", selectedIndex.getAsInt()); } } }
     tilePadding.ifPresent(v -> p.put("tilePadding", node(v)));
     record(id, "navigationDrawerNavigationDrawer", p);
     return id;
@@ -9493,7 +9657,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("itemBuilder", nextCallbackId++);
-    p.put("initialValue", initialValue);
+    initialValue.ifPresent(v -> p.put("initialValue", node(v)));
     if (onOpened.isPresent()) { int __cb_onOpened = nextCallbackId++; p.put("onOpened", __cb_onOpened); callbacks.put(__cb_onOpened, onOpened.get()); }
     if (onSelected.isPresent()) { p.put("onSelected", nextCallbackId++); }
     if (onCanceled.isPresent()) { int __cb_onCanceled = nextCallbackId++; p.put("onCanceled", __cb_onCanceled); callbacks.put(__cb_onCanceled, onCanceled.get()); }
@@ -9527,7 +9691,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int popupMenuItemPopupMenuItem(Optional<NativeObj> value, Optional<Runnable> onTap, Optional<Boolean> enabled, OptionalDouble height, Optional<EdgeInsets> padding, Optional<TextStyle> textStyle, Optional<TextStyle> labelTextStyle, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
+    value.ifPresent(v -> p.put("value", node(v)));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
     enabled.ifPresent(v -> p.put("enabled", v));
     if (height.isPresent()) { p.put("height", height.getAsDouble()); }
@@ -9557,7 +9721,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int checkedPopupMenuItemCheckedPopupMenuItem(Optional<NativeObj> value, Optional<Boolean> checked, Optional<Boolean> enabled, Optional<EdgeInsets> padding, OptionalDouble height, Optional<TextStyle> labelTextStyle, Optional<Widget> child, Optional<Runnable> onTap) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
+    value.ifPresent(v -> p.put("value", node(v)));
     checked.ifPresent(v -> p.put("checked", v));
     enabled.ifPresent(v -> p.put("enabled", v));
     padding.ifPresent(v -> p.put("padding", node(v)));
@@ -9612,7 +9776,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public int menuAnchorMenuAnchor(Optional<Offset> alignmentOffset, Optional<EdgeInsetsGeometry> reservedPadding, Optional<Clip> clipBehavior, Optional<Boolean> anchorTapClosesMenu, Optional<Boolean> consumeOutsideTap, Optional<Runnable> onOpen, Optional<Runnable> onClose, Optional<Boolean> crossAxisUnconstrained, Optional<Boolean> useRootOverlay, Optional<Boolean> animated, Optional<Consumer<AnimationStatus>> onAnimationStatusChanged, List<Widget> menuChildren, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    alignmentOffset.ifPresent(v -> p.put("alignmentOffset", node(v)));
+    if (alignmentOffset != null) { if (alignmentOffset.isEmpty()) p.put("alignmentOffset", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { alignmentOffset.ifPresent(v -> p.put("alignmentOffset", node(v))); } }
     reservedPadding.ifPresent(v -> p.put("reservedPadding", node(v)));
     clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
     anchorTapClosesMenu.ifPresent(v -> p.put("anchorTapClosesMenu", v));
@@ -9694,8 +9858,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int radioMenuButtonRadioMenuButton(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Clip> clipBehavior, Optional<Widget> trailingIcon, Optional<Boolean> closeOnActivate, Optional<Widget> child) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     if (onHover.isPresent()) { int __cb_onHover = nextCallbackId++; p.put("onHover", __cb_onHover); java.util.function.Consumer<Boolean> __h_onHover = onHover.get(); callbacks.put(__cb_onHover, (java.util.function.Consumer<Object>)(v -> __h_onHover.accept((Boolean) v))); }
@@ -9963,7 +10127,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     previousPageTitle.ifPresent(v -> p.put("previousPageTitle", v));
     middle.ifPresent(v -> p.put("middle", node(v)));
     trailing.ifPresent(v -> p.put("trailing", node(v)));
-    border.ifPresent(v -> p.put("border", node(v)));
+    if (border != null) { if (border.isEmpty()) p.put("border", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { border.ifPresent(v -> p.put("border", node(v))); } }
     backgroundColor.ifPresent(v -> p.put("backgroundColor", node(v)));
     automaticBackgroundVisibility.ifPresent(v -> p.put("automaticBackgroundVisibility", v));
     enableBackgroundFilterBlur.ifPresent(v -> p.put("enableBackgroundFilterBlur", v));
@@ -9983,7 +10147,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     automaticallyImplyTitle.ifPresent(v -> p.put("automaticallyImplyTitle", v));
     previousPageTitle.ifPresent(v -> p.put("previousPageTitle", v));
     trailing.ifPresent(v -> p.put("trailing", node(v)));
-    border.ifPresent(v -> p.put("border", node(v)));
+    if (border != null) { if (border.isEmpty()) p.put("border", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { border.ifPresent(v -> p.put("border", node(v))); } }
     backgroundColor.ifPresent(v -> p.put("backgroundColor", node(v)));
     automaticBackgroundVisibility.ifPresent(v -> p.put("automaticBackgroundVisibility", v));
     enableBackgroundFilterBlur.ifPresent(v -> p.put("enableBackgroundFilterBlur", v));
@@ -10006,7 +10170,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     previousPageTitle.ifPresent(v -> p.put("previousPageTitle", v));
     middle.ifPresent(v -> p.put("middle", node(v)));
     trailing.ifPresent(v -> p.put("trailing", node(v)));
-    border.ifPresent(v -> p.put("border", node(v)));
+    if (border != null) { if (border.isEmpty()) p.put("border", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { border.ifPresent(v -> p.put("border", node(v))); } }
     backgroundColor.ifPresent(v -> p.put("backgroundColor", node(v)));
     automaticBackgroundVisibility.ifPresent(v -> p.put("automaticBackgroundVisibility", v));
     enableBackgroundFilterBlur.ifPresent(v -> p.put("enableBackgroundFilterBlur", v));
@@ -10031,14 +10195,14 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     previousPageTitle.ifPresent(v -> p.put("previousPageTitle", v));
     middle.ifPresent(v -> p.put("middle", node(v)));
     trailing.ifPresent(v -> p.put("trailing", node(v)));
-    border.ifPresent(v -> p.put("border", node(v)));
+    if (border != null) { if (border.isEmpty()) p.put("border", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { border.ifPresent(v -> p.put("border", node(v))); } }
     backgroundColor.ifPresent(v -> p.put("backgroundColor", node(v)));
     automaticBackgroundVisibility.ifPresent(v -> p.put("automaticBackgroundVisibility", v));
     enableBackgroundFilterBlur.ifPresent(v -> p.put("enableBackgroundFilterBlur", v));
     brightness.ifPresent(v -> p.put("brightness", v.ordinal()));
     transitionBetweenRoutes.ifPresent(v -> p.put("transitionBetweenRoutes", v));
     stretch.ifPresent(v -> p.put("stretch", v));
-    bottomMode.ifPresent(v -> p.put("bottomMode", v.ordinal()));
+    if (bottomMode != null) { if (bottomMode.isEmpty()) p.put("bottomMode", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { bottomMode.ifPresent(v -> p.put("bottomMode", v.ordinal())); } }
     if (onSearchableBottomTap.isPresent()) { int __cb_onSearchableBottomTap = nextCallbackId++; p.put("onSearchableBottomTap", __cb_onSearchableBottomTap); java.util.function.Consumer<Boolean> __h_onSearchableBottomTap = onSearchableBottomTap.get(); callbacks.put(__cb_onSearchableBottomTap, (java.util.function.Consumer<Object>)(v -> __h_onSearchableBottomTap.accept((Boolean) v))); }
     record(id, "cupertinoSliverNavigationBarSearch", p);
     return id;
@@ -10067,7 +10231,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     disabledColor.ifPresent(v -> p.put("disabledColor", node(v)));
     if (minSize.isPresent()) { p.put("minSize", minSize.getAsDouble()); }
     minimumSize.ifPresent(v -> p.put("minimumSize", node(v)));
-    if (pressedOpacity.isPresent()) { p.put("pressedOpacity", pressedOpacity.getAsDouble()); }
+    if (pressedOpacity != null) { if (pressedOpacity.isEmpty()) p.put("pressedOpacity", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (pressedOpacity.isPresent()) { p.put("pressedOpacity", pressedOpacity.getAsDouble()); } } }
     borderRadius.ifPresent(v -> p.put("borderRadius", node(v)));
     alignment.ifPresent(v -> p.put("alignment", node(v)));
     focusColor.ifPresent(v -> p.put("focusColor", node(v)));
@@ -10090,7 +10254,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     disabledColor.ifPresent(v -> p.put("disabledColor", node(v)));
     if (minSize.isPresent()) { p.put("minSize", minSize.getAsDouble()); }
     minimumSize.ifPresent(v -> p.put("minimumSize", node(v)));
-    if (pressedOpacity.isPresent()) { p.put("pressedOpacity", pressedOpacity.getAsDouble()); }
+    if (pressedOpacity != null) { if (pressedOpacity.isEmpty()) p.put("pressedOpacity", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (pressedOpacity.isPresent()) { p.put("pressedOpacity", pressedOpacity.getAsDouble()); } } }
     borderRadius.ifPresent(v -> p.put("borderRadius", node(v)));
     alignment.ifPresent(v -> p.put("alignment", node(v)));
     focusColor.ifPresent(v -> p.put("focusColor", node(v)));
@@ -10113,7 +10277,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     foregroundColor.ifPresent(v -> p.put("foregroundColor", node(v)));
     if (minSize.isPresent()) { p.put("minSize", minSize.getAsDouble()); }
     minimumSize.ifPresent(v -> p.put("minimumSize", node(v)));
-    if (pressedOpacity.isPresent()) { p.put("pressedOpacity", pressedOpacity.getAsDouble()); }
+    if (pressedOpacity != null) { if (pressedOpacity.isEmpty()) p.put("pressedOpacity", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (pressedOpacity.isPresent()) { p.put("pressedOpacity", pressedOpacity.getAsDouble()); } } }
     borderRadius.ifPresent(v -> p.put("borderRadius", node(v)));
     alignment.ifPresent(v -> p.put("alignment", node(v)));
     focusColor.ifPresent(v -> p.put("focusColor", node(v)));
@@ -10247,7 +10411,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
     if (dividerMargin.isPresent()) { p.put("dividerMargin", dividerMargin.getAsDouble()); }
     if (additionalDividerMargin.isPresent()) { p.put("additionalDividerMargin", additionalDividerMargin.getAsDouble()); }
-    if (topMargin.isPresent()) { p.put("topMargin", topMargin.getAsDouble()); }
+    if (topMargin != null) { if (topMargin.isEmpty()) p.put("topMargin", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (topMargin.isPresent()) { p.put("topMargin", topMargin.getAsDouble()); } } }
     hasLeading.ifPresent(v -> p.put("hasLeading", v));
     separatorColor.ifPresent(v -> p.put("separatorColor", node(v)));
     record(id, "cupertinoListSectionCupertinoListSection", p);
@@ -10374,7 +10538,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     p.put("itemExtent", itemExtent);
     if (onSelectedItemChanged.isPresent()) { int __cb_onSelectedItemChanged = nextCallbackId++; p.put("onSelectedItemChanged", __cb_onSelectedItemChanged); java.util.function.Consumer<Integer> __h_onSelectedItemChanged = onSelectedItemChanged.get(); callbacks.put(__cb_onSelectedItemChanged, (java.util.function.Consumer<Object>)(v -> __h_onSelectedItemChanged.accept(((Number) v).intValue()))); }
     p.put("children", children.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
-    selectionOverlay.ifPresent(v -> p.put("selectionOverlay", node(v)));
+    if (selectionOverlay != null) { if (selectionOverlay.isEmpty()) p.put("selectionOverlay", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { selectionOverlay.ifPresent(v -> p.put("selectionOverlay", node(v))); } }
     looping.ifPresent(v -> p.put("looping", v));
     record(id, "cupertinoPickerCupertinoPicker", p);
     return id;
@@ -10394,7 +10558,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onSelectedItemChanged.isPresent()) { int __cb_onSelectedItemChanged = nextCallbackId++; p.put("onSelectedItemChanged", __cb_onSelectedItemChanged); java.util.function.Consumer<Integer> __h_onSelectedItemChanged = onSelectedItemChanged.get(); callbacks.put(__cb_onSelectedItemChanged, (java.util.function.Consumer<Object>)(v -> __h_onSelectedItemChanged.accept(((Number) v).intValue()))); }
     p.put("itemBuilder", nextCallbackId++);
     if (childCount.isPresent()) { p.put("childCount", childCount.getAsInt()); }
-    selectionOverlay.ifPresent(v -> p.put("selectionOverlay", node(v)));
+    if (selectionOverlay != null) { if (selectionOverlay.isEmpty()) p.put("selectionOverlay", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { selectionOverlay.ifPresent(v -> p.put("selectionOverlay", node(v))); } }
     record(id, "cupertinoPickerBuilder", p);
     return id;
   }
@@ -10455,10 +10619,10 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     groupId.ifPresent(v -> p.put("groupId", node(v)));
-    decoration.ifPresent(v -> p.put("decoration", node(v)));
+    if (decoration != null) { if (decoration.isEmpty()) p.put("decoration", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { decoration.ifPresent(v -> p.put("decoration", node(v))); } }
     padding.ifPresent(v -> p.put("padding", node(v)));
     placeholder.ifPresent(v -> p.put("placeholder", v));
-    placeholderStyle.ifPresent(v -> p.put("placeholderStyle", node(v)));
+    if (placeholderStyle != null) { if (placeholderStyle.isEmpty()) p.put("placeholderStyle", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { placeholderStyle.ifPresent(v -> p.put("placeholderStyle", node(v))); } }
     prefix.ifPresent(v -> p.put("prefix", node(v)));
     prefixMode.ifPresent(v -> p.put("prefixMode", v.ordinal()));
     suffix.ifPresent(v -> p.put("suffix", node(v)));
@@ -10476,11 +10640,11 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     autofocus.ifPresent(v -> p.put("autofocus", v));
     obscuringCharacter.ifPresent(v -> p.put("obscuringCharacter", v));
     obscureText.ifPresent(v -> p.put("obscureText", v));
-    autocorrect.ifPresent(v -> p.put("autocorrect", v));
+    if (autocorrect != null) { if (autocorrect.isEmpty()) p.put("autocorrect", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { autocorrect.ifPresent(v -> p.put("autocorrect", v)); } }
     smartDashesType.ifPresent(v -> p.put("smartDashesType", v.ordinal()));
     smartQuotesType.ifPresent(v -> p.put("smartQuotesType", v.ordinal()));
     enableSuggestions.ifPresent(v -> p.put("enableSuggestions", v));
-    if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); }
+    if (maxLines != null) { if (maxLines.isEmpty()) p.put("maxLines", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); } } }
     if (minLines.isPresent()) { p.put("minLines", minLines.getAsInt()); }
     expands.ifPresent(v -> p.put("expands", v));
     if (maxLength.isPresent()) { p.put("maxLength", maxLength.getAsInt()); }
@@ -10504,7 +10668,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     enableInteractiveSelection.ifPresent(v -> p.put("enableInteractiveSelection", v));
     selectAllOnFocus.ifPresent(v -> p.put("selectAllOnFocus", v));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
-    autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList())));
+    if (autofillHints != null) { if (autofillHints.isEmpty()) p.put("autofillHints", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList()))); } }
     clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
     restorationId.ifPresent(v -> p.put("restorationId", v));
     scribbleEnabled.ifPresent(v -> p.put("scribbleEnabled", v));
@@ -10522,7 +10686,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     decoration.ifPresent(v -> p.put("decoration", node(v)));
     padding.ifPresent(v -> p.put("padding", node(v)));
     placeholder.ifPresent(v -> p.put("placeholder", v));
-    placeholderStyle.ifPresent(v -> p.put("placeholderStyle", node(v)));
+    if (placeholderStyle != null) { if (placeholderStyle.isEmpty()) p.put("placeholderStyle", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { placeholderStyle.ifPresent(v -> p.put("placeholderStyle", node(v))); } }
     prefix.ifPresent(v -> p.put("prefix", node(v)));
     prefixMode.ifPresent(v -> p.put("prefixMode", v.ordinal()));
     suffix.ifPresent(v -> p.put("suffix", node(v)));
@@ -10544,7 +10708,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     smartDashesType.ifPresent(v -> p.put("smartDashesType", v.ordinal()));
     smartQuotesType.ifPresent(v -> p.put("smartQuotesType", v.ordinal()));
     enableSuggestions.ifPresent(v -> p.put("enableSuggestions", v));
-    if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); }
+    if (maxLines != null) { if (maxLines.isEmpty()) p.put("maxLines", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); } } }
     if (minLines.isPresent()) { p.put("minLines", minLines.getAsInt()); }
     expands.ifPresent(v -> p.put("expands", v));
     if (maxLength.isPresent()) { p.put("maxLength", maxLength.getAsInt()); }
@@ -10568,7 +10732,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     enableInteractiveSelection.ifPresent(v -> p.put("enableInteractiveSelection", v));
     selectAllOnFocus.ifPresent(v -> p.put("selectAllOnFocus", v));
     if (onTap.isPresent()) { int __cb_onTap = nextCallbackId++; p.put("onTap", __cb_onTap); callbacks.put(__cb_onTap, onTap.get()); }
-    autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList())));
+    if (autofillHints != null) { if (autofillHints.isEmpty()) p.put("autofillHints", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList()))); } }
     clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
     restorationId.ifPresent(v -> p.put("restorationId", v));
     scribbleEnabled.ifPresent(v -> p.put("scribbleEnabled", v));
@@ -10652,7 +10816,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     inactiveColor.ifPresent(v -> p.put("inactiveColor", node(v)));
     if (iconSize.isPresent()) { p.put("iconSize", iconSize.getAsDouble()); }
     if (height.isPresent()) { p.put("height", height.getAsDouble()); }
-    border.ifPresent(v -> p.put("border", node(v)));
+    if (border != null) { if (border.isEmpty()) p.put("border", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { border.ifPresent(v -> p.put("border", node(v))); } }
     record(id, "cupertinoTabBarCupertinoTabBar", p);
     return id;
   }
@@ -12247,6 +12411,20 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   }
 
   @Override
+  public int sliverGridBuilder(SliverGridDelegate gridDelegate, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalInt semanticIndexOffset) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("gridDelegate", node(gridDelegate));
+    p.put("itemBuilder", nextCallbackId++);
+    if (itemCount.isPresent()) { p.put("itemCount", itemCount.getAsInt()); }
+    addAutomaticKeepAlives.ifPresent(v -> p.put("addAutomaticKeepAlives", v));
+    addRepaintBoundaries.ifPresent(v -> p.put("addRepaintBoundaries", v));
+    addSemanticIndexes.ifPresent(v -> p.put("addSemanticIndexes", v));
+    if (semanticIndexOffset.isPresent()) { p.put("semanticIndexOffset", semanticIndexOffset.getAsInt()); }
+    record(id, "sliverGridBuilder", p);
+    return id;
+  }
+  @Override
   public int sliverGridCount(int crossAxisCount, OptionalDouble mainAxisSpacing, OptionalDouble crossAxisSpacing, OptionalDouble childAspectRatio, Optional<List<Widget>> children) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
@@ -12268,6 +12446,19 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (childAspectRatio.isPresent()) { p.put("childAspectRatio", childAspectRatio.getAsDouble()); }
     children.ifPresent(v -> p.put("children", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
     record(id, "sliverGridExtent", p);
+    return id;
+  }
+  @Override
+  public int sliverGridList(SliverGridDelegate gridDelegate, List<Widget> children, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalInt semanticIndexOffset) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("gridDelegate", node(gridDelegate));
+    p.put("children", children.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
+    addAutomaticKeepAlives.ifPresent(v -> p.put("addAutomaticKeepAlives", v));
+    addRepaintBoundaries.ifPresent(v -> p.put("addRepaintBoundaries", v));
+    addSemanticIndexes.ifPresent(v -> p.put("addSemanticIndexes", v));
+    if (semanticIndexOffset.isPresent()) { p.put("semanticIndexOffset", semanticIndexOffset.getAsInt()); }
+    record(id, "sliverGridList", p);
     return id;
   }
 
@@ -13025,8 +13216,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   public <T> int cupertinoRadioCupertinoRadio(NativeObj value, Optional<NativeObj> groupValue, Optional<Consumer<NativeObj>> onChanged, Optional<Boolean> toggleable, Optional<Color> activeColor, Optional<Color> inactiveColor, Optional<Color> fillColor, Optional<Color> focusColor, Optional<Boolean> autofocus, Optional<Boolean> useCheckmarkStyle, Optional<Boolean> enabled) {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    p.put("value", value);
-    p.put("groupValue", groupValue);
+    p.put("value", node(value));
+    groupValue.ifPresent(v -> p.put("groupValue", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
     toggleable.ifPresent(v -> p.put("toggleable", v));
     activeColor.ifPresent(v -> p.put("activeColor", node(v)));
@@ -13062,7 +13253,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     smartDashesType.ifPresent(v -> p.put("smartDashesType", v.ordinal()));
     smartQuotesType.ifPresent(v -> p.put("smartQuotesType", v.ordinal()));
     enableSuggestions.ifPresent(v -> p.put("enableSuggestions", v));
-    if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); }
+    if (maxLines != null) { if (maxLines.isEmpty()) p.put("maxLines", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { if (maxLines.isPresent()) { p.put("maxLines", maxLines.getAsInt()); } } }
     if (minLines.isPresent()) { p.put("minLines", minLines.getAsInt()); }
     expands.ifPresent(v -> p.put("expands", v));
     if (maxLength.isPresent()) { p.put("maxLength", maxLength.getAsInt()); }
@@ -13082,7 +13273,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     autofillHints.ifPresent(v -> p.put("autofillHints", v.stream().map(e -> e).collect(java.util.stream.Collectors.toList())));
     autovalidateMode.ifPresent(v -> p.put("autovalidateMode", v.ordinal()));
     placeholder.ifPresent(v -> p.put("placeholder", v));
-    placeholderStyle.ifPresent(v -> p.put("placeholderStyle", node(v)));
+    if (placeholderStyle != null) { if (placeholderStyle.isEmpty()) p.put("placeholderStyle", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { placeholderStyle.ifPresent(v -> p.put("placeholderStyle", node(v))); } }
     selectionHeightStyle.ifPresent(v -> p.put("selectionHeightStyle", v.ordinal()));
     selectionWidthStyle.ifPresent(v -> p.put("selectionWidthStyle", v.ordinal()));
     restorationId.ifPresent(v -> p.put("restorationId", v));
@@ -13429,7 +13620,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     p.put("child", node(child));
     p.put("feedback", node(feedback));
-    p.put("data", data);
+    data.ifPresent(v -> p.put("data", node(v)));
     axis.ifPresent(v -> p.put("axis", v.ordinal()));
     childWhenDragging.ifPresent(v -> p.put("childWhenDragging", node(v)));
     feedbackOffset.ifPresent(v -> p.put("feedbackOffset", node(v)));
@@ -13808,6 +13999,25 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     record(id, "cupertinoTextSelectionToolbarButtonText", p);
     return id;
   }
+  @Override
+  public int cupertinoTextSelectionToolbarButtonButtonItem(ContextMenuButtonItem buttonItem) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("buttonItem", node(buttonItem));
+    record(id, "cupertinoTextSelectionToolbarButtonButtonItem", p);
+    return id;
+  }
+
+  @Override
+  public int contextMenuButtonItemContextMenuButtonItem(Optional<Runnable> onPressed, Optional<ContextMenuButtonType> type, Optional<String> label) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (onPressed.isPresent()) { int __cb_onPressed = nextCallbackId++; p.put("onPressed", __cb_onPressed); callbacks.put(__cb_onPressed, onPressed.get()); }
+    type.ifPresent(v -> p.put("type", v.ordinal()));
+    label.ifPresent(v -> p.put("label", v));
+    record(id, "contextMenuButtonItemContextMenuButtonItem", p);
+    return id;
+  }
 
   @Override
   public int cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(Optional<Runnable> onPressed, Widget child) {
@@ -13825,6 +14035,14 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (onPressed.isPresent()) { int __cb_onPressed = nextCallbackId++; p.put("onPressed", __cb_onPressed); callbacks.put(__cb_onPressed, onPressed.get()); }
     text.ifPresent(v -> p.put("text", v));
     record(id, "cupertinoDesktopTextSelectionToolbarButtonText", p);
+    return id;
+  }
+  @Override
+  public int cupertinoDesktopTextSelectionToolbarButtonButtonItem(ContextMenuButtonItem buttonItem) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("buttonItem", node(buttonItem));
+    record(id, "cupertinoDesktopTextSelectionToolbarButtonButtonItem", p);
     return id;
   }
 
@@ -14009,8 +14227,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     items.ifPresent(v -> p.put("items", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
     if (selectedItemBuilder.isPresent()) { p.put("selectedItemBuilder", nextCallbackId++); }
-    p.put("value", value);
-    p.put("initialValue", initialValue);
+    value.ifPresent(v -> p.put("value", node(v)));
+    initialValue.ifPresent(v -> p.put("initialValue", node(v)));
     hint.ifPresent(v -> p.put("hint", node(v)));
     disabledHint.ifPresent(v -> p.put("disabledHint", node(v)));
     if (onChanged.isPresent()) { p.put("onChanged", nextCallbackId++); }
@@ -14218,6 +14436,240 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     int id = nextId++;
     java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
     record(id, "rawTooltipDismissAllToolTips", p);
+    return id;
+  }
+
+  @Override
+  public int textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<TapDragDownDetails>> onTapDown, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Consumer<TapDragUpDetails>> onSingleTapUp, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Consumer<TapDragDownDetails>> onDoubleTapDown, Optional<Consumer<TapDragDownDetails>> onTripleTapDown, Optional<Consumer<TapDragStartDetails>> onDragSelectionStart, Optional<Consumer<TapDragUpdateDetails>> onDragSelectionUpdate, Optional<Consumer<TapDragEndDetails>> onDragSelectionEnd, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    if (onTapTrackStart.isPresent()) { int __cb_onTapTrackStart = nextCallbackId++; p.put("onTapTrackStart", __cb_onTapTrackStart); callbacks.put(__cb_onTapTrackStart, onTapTrackStart.get()); }
+    if (onTapTrackReset.isPresent()) { int __cb_onTapTrackReset = nextCallbackId++; p.put("onTapTrackReset", __cb_onTapTrackReset); callbacks.put(__cb_onTapTrackReset, onTapTrackReset.get()); }
+    if (onTapDown.isPresent()) { p.put("onTapDown", nextCallbackId++); }
+    if (onForcePressStart.isPresent()) { p.put("onForcePressStart", nextCallbackId++); }
+    if (onForcePressEnd.isPresent()) { p.put("onForcePressEnd", nextCallbackId++); }
+    if (onSecondaryTap.isPresent()) { int __cb_onSecondaryTap = nextCallbackId++; p.put("onSecondaryTap", __cb_onSecondaryTap); callbacks.put(__cb_onSecondaryTap, onSecondaryTap.get()); }
+    if (onSecondaryTapDown.isPresent()) { p.put("onSecondaryTapDown", nextCallbackId++); }
+    if (onSingleTapUp.isPresent()) { p.put("onSingleTapUp", nextCallbackId++); }
+    if (onSingleTapCancel.isPresent()) { int __cb_onSingleTapCancel = nextCallbackId++; p.put("onSingleTapCancel", __cb_onSingleTapCancel); callbacks.put(__cb_onSingleTapCancel, onSingleTapCancel.get()); }
+    if (onUserTap.isPresent()) { int __cb_onUserTap = nextCallbackId++; p.put("onUserTap", __cb_onUserTap); callbacks.put(__cb_onUserTap, onUserTap.get()); }
+    if (onSingleLongTapStart.isPresent()) { p.put("onSingleLongTapStart", nextCallbackId++); }
+    if (onSingleLongTapMoveUpdate.isPresent()) { p.put("onSingleLongTapMoveUpdate", nextCallbackId++); }
+    if (onSingleLongTapEnd.isPresent()) { p.put("onSingleLongTapEnd", nextCallbackId++); }
+    if (onSingleLongTapCancel.isPresent()) { int __cb_onSingleLongTapCancel = nextCallbackId++; p.put("onSingleLongTapCancel", __cb_onSingleLongTapCancel); callbacks.put(__cb_onSingleLongTapCancel, onSingleLongTapCancel.get()); }
+    if (onDoubleTapDown.isPresent()) { p.put("onDoubleTapDown", nextCallbackId++); }
+    if (onTripleTapDown.isPresent()) { p.put("onTripleTapDown", nextCallbackId++); }
+    if (onDragSelectionStart.isPresent()) { p.put("onDragSelectionStart", nextCallbackId++); }
+    if (onDragSelectionUpdate.isPresent()) { p.put("onDragSelectionUpdate", nextCallbackId++); }
+    if (onDragSelectionEnd.isPresent()) { p.put("onDragSelectionEnd", nextCallbackId++); }
+    onUserTapAlwaysCalled.ifPresent(v -> p.put("onUserTapAlwaysCalled", v));
+    behavior.ifPresent(v -> p.put("behavior", v.ordinal()));
+    p.put("child", node(child));
+    record(id, "textSelectionGestureDetectorTextSelectionGestureDetector", p);
+    return id;
+  }
+
+  @Override
+  public int activateIntentActivateIntent() {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    record(id, "activateIntentActivateIntent", p);
+    return id;
+  }
+
+  @Override
+  public <T extends Intent> int callbackActionCallbackAction(Function<NativeObj, NativeObj> onInvoke) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("onInvoke", nextCallbackId++);
+    record(id, "callbackActionCallbackAction", p);
+    return id;
+  }
+
+  @Override
+  public int actionListenerActionListener(Consumer<Action> listener, Action action, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("listener", nextCallbackId++);
+    p.put("action", node(action));
+    p.put("child", node(child));
+    record(id, "actionListenerActionListener", p);
+    return id;
+  }
+
+  @Override
+  public int textSelectionToolbarAnchorsTextSelectionToolbarAnchors(Offset primaryAnchor, Optional<Offset> secondaryAnchor) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("primaryAnchor", node(primaryAnchor));
+    secondaryAnchor.ifPresent(v -> p.put("secondaryAnchor", node(v)));
+    record(id, "textSelectionToolbarAnchorsTextSelectionToolbarAnchors", p);
+    return id;
+  }
+
+  @Override
+  public int cupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbar(Optional<List<Widget>> children, TextSelectionToolbarAnchors anchors) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    children.ifPresent(v -> p.put("children", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
+    p.put("anchors", node(anchors));
+    record(id, "cupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbar", p);
+    return id;
+  }
+  @Override
+  public int cupertinoAdaptiveTextSelectionToolbarButtonItems(Optional<List<ContextMenuButtonItem>> buttonItems, TextSelectionToolbarAnchors anchors) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    buttonItems.ifPresent(v -> p.put("buttonItems", v.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList())));
+    p.put("anchors", node(anchors));
+    record(id, "cupertinoAdaptiveTextSelectionToolbarButtonItems", p);
+    return id;
+  }
+  @Override
+  public int cupertinoAdaptiveTextSelectionToolbarEditable(ClipboardStatus clipboardStatus, Optional<Runnable> onCopy, Optional<Runnable> onCut, Optional<Runnable> onPaste, Optional<Runnable> onSelectAll, Optional<Runnable> onLookUp, Optional<Runnable> onSearchWeb, Optional<Runnable> onShare, Optional<Runnable> onLiveTextInput, TextSelectionToolbarAnchors anchors) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("clipboardStatus", clipboardStatus.ordinal());
+    if (onCopy.isPresent()) { int __cb_onCopy = nextCallbackId++; p.put("onCopy", __cb_onCopy); callbacks.put(__cb_onCopy, onCopy.get()); }
+    if (onCut.isPresent()) { int __cb_onCut = nextCallbackId++; p.put("onCut", __cb_onCut); callbacks.put(__cb_onCut, onCut.get()); }
+    if (onPaste.isPresent()) { int __cb_onPaste = nextCallbackId++; p.put("onPaste", __cb_onPaste); callbacks.put(__cb_onPaste, onPaste.get()); }
+    if (onSelectAll.isPresent()) { int __cb_onSelectAll = nextCallbackId++; p.put("onSelectAll", __cb_onSelectAll); callbacks.put(__cb_onSelectAll, onSelectAll.get()); }
+    if (onLookUp.isPresent()) { int __cb_onLookUp = nextCallbackId++; p.put("onLookUp", __cb_onLookUp); callbacks.put(__cb_onLookUp, onLookUp.get()); }
+    if (onSearchWeb.isPresent()) { int __cb_onSearchWeb = nextCallbackId++; p.put("onSearchWeb", __cb_onSearchWeb); callbacks.put(__cb_onSearchWeb, onSearchWeb.get()); }
+    if (onShare.isPresent()) { int __cb_onShare = nextCallbackId++; p.put("onShare", __cb_onShare); callbacks.put(__cb_onShare, onShare.get()); }
+    if (onLiveTextInput.isPresent()) { int __cb_onLiveTextInput = nextCallbackId++; p.put("onLiveTextInput", __cb_onLiveTextInput); callbacks.put(__cb_onLiveTextInput, onLiveTextInput.get()); }
+    p.put("anchors", node(anchors));
+    record(id, "cupertinoAdaptiveTextSelectionToolbarEditable", p);
+    return id;
+  }
+
+  @Override
+  public int spellCheckSuggestionsToolbarSpellCheckSuggestionsToolbar(Offset anchor, List<ContextMenuButtonItem> buttonItems) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("anchor", node(anchor));
+    p.put("buttonItems", buttonItems.stream().map(e -> node(e)).collect(java.util.stream.Collectors.toList()));
+    record(id, "spellCheckSuggestionsToolbarSpellCheckSuggestionsToolbar", p);
+    return id;
+  }
+  @Override
+  public int spellCheckSuggestionsToolbarGetToolbarAnchor(TextSelectionToolbarAnchors anchors) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("anchors", node(anchors));
+    record(id, "spellCheckSuggestionsToolbarGetToolbarAnchor", p);
+    return id;
+  }
+
+  @Override
+  public int sliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCount(int crossAxisCount, OptionalDouble mainAxisSpacing, OptionalDouble crossAxisSpacing, OptionalDouble childAspectRatio, OptionalDouble mainAxisExtent) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("crossAxisCount", crossAxisCount);
+    if (mainAxisSpacing.isPresent()) { p.put("mainAxisSpacing", mainAxisSpacing.getAsDouble()); }
+    if (crossAxisSpacing.isPresent()) { p.put("crossAxisSpacing", crossAxisSpacing.getAsDouble()); }
+    if (childAspectRatio.isPresent()) { p.put("childAspectRatio", childAspectRatio.getAsDouble()); }
+    if (mainAxisExtent.isPresent()) { p.put("mainAxisExtent", mainAxisExtent.getAsDouble()); }
+    record(id, "sliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCount", p);
+    return id;
+  }
+
+  @Override
+  public int sliverAnimatedGridSliverAnimatedGrid(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, SliverGridDelegate gridDelegate, OptionalInt initialItemCount) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("itemBuilder", nextCallbackId++);
+    p.put("gridDelegate", node(gridDelegate));
+    if (initialItemCount.isPresent()) { p.put("initialItemCount", initialItemCount.getAsInt()); }
+    record(id, "sliverAnimatedGridSliverAnimatedGrid", p);
+    return id;
+  }
+
+  @Override
+  public int animatedGridAnimatedGrid(TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, SliverGridDelegate gridDelegate, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<EdgeInsetsGeometry> padding, Optional<Clip> clipBehavior) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("itemBuilder", nextCallbackId++);
+    p.put("gridDelegate", node(gridDelegate));
+    if (initialItemCount.isPresent()) { p.put("initialItemCount", initialItemCount.getAsInt()); }
+    scrollDirection.ifPresent(v -> p.put("scrollDirection", v.ordinal()));
+    reverse.ifPresent(v -> p.put("reverse", v));
+    primary.ifPresent(v -> p.put("primary", v));
+    padding.ifPresent(v -> p.put("padding", node(v)));
+    clipBehavior.ifPresent(v -> p.put("clipBehavior", v.ordinal()));
+    record(id, "animatedGridAnimatedGrid", p);
+    return id;
+  }
+
+  @Override
+  public int buttonBarThemeButtonBarTheme(ButtonBarThemeData data, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("data", node(data));
+    p.put("child", node(child));
+    record(id, "buttonBarThemeButtonBarTheme", p);
+    return id;
+  }
+  @Override
+  public int buttonBarThemeOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "buttonBarThemeOf", p);
+    return id;
+  }
+
+  @Override
+  public int desktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegate(Offset anchor) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("anchor", node(anchor));
+    record(id, "desktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegate", p);
+    return id;
+  }
+
+  @Override
+  public int customSingleChildLayoutCustomSingleChildLayout(SingleChildLayoutDelegate delegate, Optional<Widget> child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("delegate", node(delegate));
+    child.ifPresent(v -> p.put("child", node(v)));
+    record(id, "customSingleChildLayoutCustomSingleChildLayout", p);
+    return id;
+  }
+
+  @Override
+  public int numericFocusOrderNumericFocusOrder(double order) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("order", order);
+    record(id, "numericFocusOrderNumericFocusOrder", p);
+    return id;
+  }
+
+  @Override
+  public int focusTraversalOrderFocusTraversalOrder(FocusOrder order, Widget child) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("order", node(order));
+    p.put("child", node(child));
+    record(id, "focusTraversalOrderFocusTraversalOrder", p);
+    return id;
+  }
+  @Override
+  public int focusTraversalOrderOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "focusTraversalOrderOf", p);
+    return id;
+  }
+  @Override
+  public int focusTraversalOrderMaybeOf(BuildContext context) {
+    int id = nextId++;
+    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
+    p.put("context", node(context));
+    record(id, "focusTraversalOrderMaybeOf", p);
     return id;
   }
 

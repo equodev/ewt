@@ -10,6 +10,18 @@ public final class SliverGridVariants {
 
   private SliverGridVariants() {}
 
+  public static Widget builder_required() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverGrid.builder(SliverGridDelegateWithFixedCrossAxisCount.sliverGridDelegateWithFixedCrossAxisCount(1).build(), (_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).build())).build();
+  }
+
+  public static Widget builder_allSet() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverGrid.builder(SliverGridDelegateWithFixedCrossAxisCount.sliverGridDelegateWithFixedCrossAxisCount(1).build(), (_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).itemCount(1).addAutomaticKeepAlives(true).addRepaintBoundaries(true).addSemanticIndexes(true).semanticIndexOffset(1).build())).build();
+  }
+
+  public static Widget builder_boundary() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverGrid.builder(SliverGridDelegateWithFixedCrossAxisCount.sliverGridDelegateWithFixedCrossAxisCount(1).build(), (_a0, _a1) -> SizedBox().width(1.0).height(1.0).build()).itemCount(0).addAutomaticKeepAlives(false).addRepaintBoundaries(false).addSemanticIndexes(false).semanticIndexOffset(0).build())).build();
+  }
+
   public static Widget count_required() {
     return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverGrid.count(1).children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build())).build();
   }
@@ -32,6 +44,18 @@ public final class SliverGridVariants {
 
   public static Widget extent_boundary() {
     return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverGrid.extent(1.0).children(List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).mainAxisSpacing(0.0).crossAxisSpacing(0.0).childAspectRatio(1.0).build())).build();
+  }
+
+  public static Widget list_required() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverGrid.list(SliverGridDelegateWithFixedCrossAxisCount.sliverGridDelegateWithFixedCrossAxisCount(1).build(), List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).build())).build();
+  }
+
+  public static Widget list_allSet() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverGrid.list(SliverGridDelegateWithFixedCrossAxisCount.sliverGridDelegateWithFixedCrossAxisCount(1).build(), List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).addAutomaticKeepAlives(true).addRepaintBoundaries(true).addSemanticIndexes(true).semanticIndexOffset(1).build())).build();
+  }
+
+  public static Widget list_boundary() {
+    return CustomScrollView.customScrollView().slivers(List.<WidgetI>of(SliverGrid.list(SliverGridDelegateWithFixedCrossAxisCount.sliverGridDelegateWithFixedCrossAxisCount(1).build(), List.<WidgetI>of(SizedBox().width(1.0).height(1.0).build())).addAutomaticKeepAlives(false).addRepaintBoundaries(false).addSemanticIndexes(false).semanticIndexOffset(0).build())).build();
   }
 
 }

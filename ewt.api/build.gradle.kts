@@ -951,7 +951,8 @@ tasks.register<Exec>("jextract") {
     val header = "../widgets/example/native/Starter.h"
     val output = "./src/main/java"
     args("-t", "dev.equo.ewt.ffm", "--header-class-name", "StarterBridge", "--output", output, header)
-    inputs.files(header, "../widgets/src/common.h", "../widgets/src/factories.h", "../widgets/src/objects.h")
+    inputs.files(header, "../widgets/src/common.h", "../widgets/src/factories.h", "../widgets/src/objects.h",
+        "../widgets/src/typedefs.h")
     outputs.dir("$output/dev/equo/ewt/ffm")
 
     doLast {

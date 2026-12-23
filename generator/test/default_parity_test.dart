@@ -29,16 +29,14 @@ Future<void> main() async {
 
   bool reports(String param) => losses.any((l) => l.startsWith('$param: '));
 
-  test('a nullable param with a non-null default is reported: unset passes null', () {
-    // Transform.rotate({..., this.alignment = Alignment.center, ...}) on an AlignmentGeometry? field.
-    expect(losses, contains('Transform.rotate(alignment): default Alignment.center, unset passes null'));
-    // Positioned.fill({this.left = 0.0, ...}) on double? fields.
-    expect(reports('Positioned.fill(left)'), isTrue);
-  });
-
-  test('a nullable enum with a default is reported too', () {
-    // FilledButton({..., super.clipBehavior = Clip.none, ...}) on a Clip? param.
-    expect(reports('FilledButton(clipBehavior)'), isTrue);
+  test('a nullable param with a default gets the default when unset, so it is not reported', () {
+    // Transform.rotate({..., this.alignment = Alignment.center, ...}) on an AlignmentGeometry? field,
+    // Positioned.fill({this.left = 0.0, ...}) on double? fields, FilledButton's Clip? clipBehavior.
+    // All three were on the list before #119 was fixed.
+    expect(reports('Transform.rotate(alignment)'), isFalse);
+    expect(reports('Positioned.fill(left)'), isFalse);
+    expect(reports('FilledButton(clipBehavior)'), isFalse);
+    expect(losses, isEmpty);
   });
 
   test('a non-nullable param keeps its default and is not reported', () {

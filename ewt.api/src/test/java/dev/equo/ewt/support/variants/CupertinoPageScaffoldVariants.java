@@ -12,7 +12,7 @@ public final class CupertinoPageScaffoldVariants {
 
   public static final Map<String, List<PropExpectation>> EXPECTATIONS =
       Map.ofEntries(
-          Map.entry("cupertinoPageScaffold_allSet", List.of(PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("resizeToAvoidBottomInset", true))),
+          Map.entry("cupertinoPageScaffold_allSet", List.of(PropExpectation.notNull("navigationBar"), PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("resizeToAvoidBottomInset", true))),
           Map.entry("cupertinoPageScaffold_boundary", List.of(PropExpectation.notNull("backgroundColor"), PropExpectation.equalTo("resizeToAvoidBottomInset", false)))
       );
 
@@ -21,7 +21,7 @@ public final class CupertinoPageScaffoldVariants {
   }
 
   public static Widget cupertinoPageScaffold_allSet() {
-    return CupertinoPageScaffold.cupertinoPageScaffold().child(SizedBox().width(1.0).height(1.0).build()).backgroundColor(Color(0xff0000ff).build()).resizeToAvoidBottomInset(true).build();
+    return CupertinoPageScaffold.cupertinoPageScaffold().child(SizedBox().width(1.0).height(1.0).build()).navigationBar(CupertinoNavigationBar.cupertinoNavigationBar().build()).backgroundColor(Color(0xff0000ff).build()).resizeToAvoidBottomInset(true).build();
   }
 
   public static Widget cupertinoPageScaffold_boundary() {

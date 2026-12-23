@@ -16,6 +16,22 @@ class FfiToDart extends SerializeStrategy {
       value = h.value4D(param);
     } else if (t is InterfaceType) {
       value = dispatchInterface(types, param, t);
+    } else if (t is TypeParameterType) {
+      // A value typed by a type parameter (Radio.value, DropdownMenuItem.value) is any object
+      // Java made: its id when required, a pointer to the id when optional. Flutter compares
+      // these values, so it gets the object itself (#115).
+      value = param.isOptional ? '${param.callName}.objOrNul()' : '_widgetsMap[${param.callName}]!';
+    }
+    if (Params.defaultWhenUnset(param)) {
+      // Three states on the pointer: unset is Flutter's default, the
+      // explicit-null address is null, anything else is read as before. With
+      // a default we cannot name, the constructor call leaves the argument
+      // out when unset (Params.hasNoDefaultToPass), so only two remain here.
+      final ptr = param.callName;
+      final def = Params.unsetDefaultCode(param);
+      value = def != null
+          ? '($ptr.isUnset ? $def : $ptr.isExplicitNull ? null : $value)'
+          : '($ptr.isExplicitNull ? null : $value)';
     }
     if (param.isNamed) value = '${param.callName}: $value';
     return value;

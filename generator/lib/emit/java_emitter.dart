@@ -192,7 +192,7 @@ extension _JavaEmit on WidgetGen {
     var invoke = 'WidgetFactories.${widgetClass}St.$factory.invoke(${['fn${useArena ? ', arena' : ''}', jParamsFFM.names.nullIfEmpty].nonNulls.join(', ')})';
     var tp = JLang().methodTypeParameters(node.type);
     // java-11 split: String returns marshal a C-string MemorySegment; keep them off the foreign-free
-    // interface by returning the Java type and treating them as a v1 gap (niche: navigatorRestorable*).
+    // interface by returning the Java type, converted inside the FFM impl (as for top-level functions).
     var isStringRet = type4ffmRet == 'MemorySegment';
     var retIface = isStringRet ? types.type4J(node.returnType) : type4ffmRet;
     // States (SubclassGen) keep an id->struct entry so setState/widget can read back the native
@@ -200,7 +200,10 @@ extension _JavaEmit on WidgetGen {
     var isState = useArena && types.getGen(node.returnType.element!) is SubclassGen;
     ctx.javaFactories..writeln('  public $tp$retIface $factoryName(${jParams.decl}) {');
     if (isStringRet) {
-      ctx.javaFactories.writeln('    throw new UnsupportedOperationException("$factoryName (String return) is a java-11 split v1 gap");');
+      ctx.javaFactories
+        ..writeln('    var st = WidgetFactories.$widgetField(factories);')
+        ..writeln('    var fn = WidgetFactories.${widgetClass}St.$factory(st);')
+        ..writeln('    return memToStr($invoke);');
     } else if (isState) {
       ctx.javaFactories
         ..writeln('    var st = WidgetFactories.$widgetField(factories);')

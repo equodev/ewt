@@ -76,7 +76,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
     return InputDecorationInputDecorationBuilder.inputDecorationInputDecoration();
   }
   @Builder.Factory
-  static InputDecoration inputDecorationCollapsed(Optional<String> hintText, Optional<FloatingLabelBehavior> floatingLabelBehavior, Optional<TextStyleI> hintStyle, Optional<WidgetI> hint, Optional<TextDirection> hintTextDirection, OptionalInt hintMaxLines, Optional<DurationI> hintFadeDuration, Optional<Boolean> maintainHintHeight, Optional<Boolean> maintainHintSize, Optional<Boolean> maintainLabelSize, Optional<Boolean> filled, Optional<ColorI> fillColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, Optional<InputBorderI> border, Optional<Boolean> enabled, Optional<BoxConstraintsI> constraints) {
+  static InputDecoration inputDecorationCollapsed(Optional<String> hintText, Optional<FloatingLabelBehavior> floatingLabelBehavior, Optional<TextStyleI> hintStyle, Optional<WidgetI> hint, Optional<TextDirection> hintTextDirection, OptionalInt hintMaxLines, Optional<DurationI> hintFadeDuration, Optional<Boolean> maintainHintHeight, Optional<Boolean> maintainHintSize, Optional<Boolean> maintainLabelSize, @dev.equo.ewt.util.DefaultWhenUnset Optional<Boolean> filled, Optional<ColorI> fillColor, Optional<ColorI> focusColor, Optional<ColorI> hoverColor, @dev.equo.ewt.util.DefaultWhenUnset Optional<InputBorderI> border, Optional<Boolean> enabled, Optional<BoxConstraintsI> constraints) {
     int id = factories.inputDecorationCollapsed(hintText,
       floatingLabelBehavior,
       hintStyle.map(TextStyleI::build),
@@ -91,7 +91,7 @@ public class InputDecoration extends NativeObj.Base implements InputDecorationI 
       fillColor.map(ColorI::build),
       focusColor.map(ColorI::build),
       hoverColor.map(ColorI::build),
-      border.map(InputBorderI::build),
+      (border == null ? null : border.map(InputBorderI::build)),
       enabled,
       constraints.map(BoxConstraintsI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget InputDecoration");

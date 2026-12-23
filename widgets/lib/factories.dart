@@ -154,6 +154,15 @@ extension on int {
 extension on bool {
   int toInt() => this == true ? 1 : 0;
 }
+/// The states of an optional pointer param whose Flutter default is not null
+/// (`Params.defaultWhenUnset` in the generator). Java sends address 0 when the
+/// builder's setter was never called, and address 1, which is never
+/// dereferenced, when it was called with an empty Optional: an explicit null.
+extension UnsetOrNull on ffi.Pointer {
+  bool get isUnset => address == 0;
+  bool get isExplicitNull => address == 1;
+}
+
 extension on ffi.Pointer<ffi.Int> {
   int? intOrNul() => this == ffi.nullptr ? null : value;
   int intOr(int def) => this == ffi.nullptr ? def : value;
@@ -171,7 +180,8 @@ extension on ffi.Pointer<ffi.Char> {
   String strOr(String def) => this == ffi.nullptr ? def : cast<Utf8>().toDartString();
 }
 extension Obj<T> on int? {
-  T? objOrNul() => this == null ? null : _widgetsMap[this]! as T;
+  // Id 0 is null: what _addWidget(null) returns, and what a Java callback returns for null.
+  T? objOrNul() => this == null || this == 0 ? null : _widgetsMap[this]! as T;
 }
 /// Wraps a nullable inner value in a constant `WidgetStateProperty`, or
 /// returns null if the inner value is null. Used by the generator's

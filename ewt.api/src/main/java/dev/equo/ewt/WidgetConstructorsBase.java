@@ -130,6 +130,28 @@ class WidgetConstructorsBase implements AutoCloseable {
     return list;
   }
 
+  /**
+   * The pointer Dart reads as "explicitly null": address 1, never dereferenced. Address 0 is
+   * "unset". Only params marked {@code @DefaultWhenUnset} use the distinction.
+   */
+  static final MemorySegment EXPLICIT_NULL = MemorySegment.ofAddress(1);
+
+  /**
+   * The three states of a {@code @DefaultWhenUnset} param: {@code null} is unset (Dart applies
+   * Flutter's default), an empty Optional is an explicit null, a present one is marshaled by
+   * {@code ptr}.
+   */
+  MemorySegment orUnset(Object opt, java.util.function.Supplier<MemorySegment> ptr) {
+    if (opt == null) return MemorySegment.NULL;
+    boolean empty;
+    if (opt instanceof Optional<?> o) empty = o.isEmpty();
+    else if (opt instanceof OptionalInt i) empty = i.isEmpty();
+    else if (opt instanceof OptionalDouble d) empty = d.isEmpty();
+    else if (opt instanceof OptionalLong l) empty = l.isEmpty();
+    else throw new IllegalArgumentException("Not an Optional: " + opt.getClass());
+    return empty ? EXPLICIT_NULL : ptr.get();
+  }
+
   MemorySegment ptr(OptionalInt opt) {
     return opt.isPresent() ? arena.allocateFrom(StarterBridge.C_INT, opt.getAsInt()) : MemorySegment.NULL;
   }

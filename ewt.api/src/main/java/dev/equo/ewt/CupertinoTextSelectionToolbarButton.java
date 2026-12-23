@@ -30,9 +30,31 @@ public class CupertinoTextSelectionToolbarButton extends StatefulWidget implemen
   public static CupertinoTextSelectionToolbarButtonTextBuilder createText() {
     return CupertinoTextSelectionToolbarButtonTextBuilder.cupertinoTextSelectionToolbarButtonText();
   }
+  @Builder.Factory
+  static CupertinoTextSelectionToolbarButton cupertinoTextSelectionToolbarButtonButtonItem(@Builder.Parameter ContextMenuButtonItemI buttonItem) {
+    int id = factories.cupertinoTextSelectionToolbarButtonButtonItem(buttonItem.build());
+    if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoTextSelectionToolbarButton");
+    return new CupertinoTextSelectionToolbarButton(id);
+  }
+  public static CupertinoTextSelectionToolbarButtonButtonItemBuilder buttonItem(ContextMenuButtonItemI buttonItem) {
+    return CupertinoTextSelectionToolbarButtonButtonItemBuilder.cupertinoTextSelectionToolbarButtonButtonItem(buttonItem);
+  }
+  public static String getButtonLabel(BuildContextI context, ContextMenuButtonItemI buttonItem) {
+    var id = factories.cupertinoTextSelectionToolbarButtonGetButtonLabel(context.build(),
+      buttonItem.build());
+    return id;
+  }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoTextSelectionToolbarButtonChild not supported on web");
     return factories.CupertinoTextSelectionToolbarButton_readBack_child(nativeStruct);
+  }
+  public ContextMenuButtonItem buttonItem() {
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      int __nid = __s.recordAccessor("cupertinoTextSelectionToolbarButtonButtonItem", this);
+      return new ContextMenuButtonItem(__nid);
+    }
+    return factories.CupertinoTextSelectionToolbarButton_readBack_buttonItem(nativeStruct);
   }
   public String text() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoTextSelectionToolbarButtonText not supported on web");

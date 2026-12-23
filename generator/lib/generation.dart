@@ -241,7 +241,15 @@ class Generation {
         }
         for (final p in allParams) _collectTp(p.type);
         _collectTp(fnType.returnType);
-        var tp = _tpList.map((t) => t.getDisplayString(withNullability: false)).join(', ');
+        // With its bound, which the typedef's own (OnInvokeCallback<T extends Intent>) requires.
+        String tpDecl(DartType t) {
+          final name = t.getDisplayString(withNullability: false);
+          final bound = (t as TypeParameterType).element.bound;
+          final unbounded = bound == null || bound is DynamicType ||
+              (bound.isDartCoreObject && bound.nullabilitySuffix == NullabilitySuffix.question);
+          return unbounded ? name : '$name extends ${bound.getDisplayString()}';
+        }
+        var tp = _tpList.map(tpDecl).join(', ');
         var rtp = td.typeArguments.isEmpty ? '' : '<${td.typeArguments.join(', ')}>';
         tp = tp.isEmpty ? '' : '<$tp>';
           var retType = td.isFlutterAlias ? '${td.name}$rtp' : fnType; // custom aliases

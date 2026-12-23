@@ -11,7 +11,7 @@ public class CupertinoPicker extends StatefulWidget implements CupertinoPickerI 
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static CupertinoPicker cupertinoPickerCupertinoPicker(OptionalDouble diameterRatio, Optional<ColorI> backgroundColor, OptionalDouble offAxisFraction, Optional<Boolean> useMagnifier, OptionalDouble magnification, OptionalDouble squeeze, Optional<ChangeReportingBehavior> changeReportingBehavior, double itemExtent, Optional<Consumer<Integer>> onSelectedItemChanged, List<WidgetI> children, Optional<WidgetI> selectionOverlay, Optional<Boolean> looping) {
+  static CupertinoPicker cupertinoPickerCupertinoPicker(OptionalDouble diameterRatio, Optional<ColorI> backgroundColor, OptionalDouble offAxisFraction, Optional<Boolean> useMagnifier, OptionalDouble magnification, OptionalDouble squeeze, Optional<ChangeReportingBehavior> changeReportingBehavior, double itemExtent, Optional<Consumer<Integer>> onSelectedItemChanged, List<WidgetI> children, @dev.equo.ewt.util.DefaultWhenUnset Optional<WidgetI> selectionOverlay, Optional<Boolean> looping) {
     int id = factories.cupertinoPickerCupertinoPicker(diameterRatio,
       backgroundColor.map(ColorI::build),
       offAxisFraction,
@@ -22,7 +22,7 @@ public class CupertinoPicker extends StatefulWidget implements CupertinoPickerI 
       itemExtent,
       onSelectedItemChanged,
       children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
-      selectionOverlay.map(WidgetI::build),
+      (selectionOverlay == null ? null : selectionOverlay.map(WidgetI::build)),
       looping);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoPicker");
     return new CupertinoPicker(id);
@@ -31,7 +31,7 @@ public class CupertinoPicker extends StatefulWidget implements CupertinoPickerI 
     return CupertinoPickerCupertinoPickerBuilder.cupertinoPickerCupertinoPicker();
   }
   @Builder.Factory
-  static CupertinoPicker cupertinoPickerBuilder(OptionalDouble diameterRatio, Optional<ColorI> backgroundColor, OptionalDouble offAxisFraction, Optional<Boolean> useMagnifier, OptionalDouble magnification, OptionalDouble squeeze, Optional<ChangeReportingBehavior> changeReportingBehavior, double itemExtent, Optional<Consumer<Integer>> onSelectedItemChanged, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt childCount, Optional<WidgetI> selectionOverlay) {
+  static CupertinoPicker cupertinoPickerBuilder(OptionalDouble diameterRatio, Optional<ColorI> backgroundColor, OptionalDouble offAxisFraction, Optional<Boolean> useMagnifier, OptionalDouble magnification, OptionalDouble squeeze, Optional<ChangeReportingBehavior> changeReportingBehavior, double itemExtent, Optional<Consumer<Integer>> onSelectedItemChanged, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt childCount, @dev.equo.ewt.util.DefaultWhenUnset Optional<WidgetI> selectionOverlay) {
     int id = factories.cupertinoPickerBuilder(diameterRatio,
       backgroundColor.map(ColorI::build),
       offAxisFraction,
@@ -43,7 +43,7 @@ public class CupertinoPicker extends StatefulWidget implements CupertinoPickerI 
       onSelectedItemChanged,
       itemBuilder,
       childCount,
-      selectionOverlay.map(WidgetI::build));
+      (selectionOverlay == null ? null : selectionOverlay.map(WidgetI::build)));
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoPicker");
     return new CupertinoPicker(id);
   }

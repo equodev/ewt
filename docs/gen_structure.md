@@ -77,10 +77,30 @@ Fully hand-written; never touched by the generator.
 
 | Package | Contents |
 |---|---|
-| `dev/equo/ewt/util/` | `Tri*`/`Quad*`/`Penta*` `Function`/`Consumer` interfaces — arity extensions beyond `java.util.function.BiFunction`. Consumed by generated code (e.g., `PentaFunction` is what `Hero.flightShuttleBuilder` compiles to). |
+| `dev/equo/ewt/util/` | `Tri*`/`Quad*`/`Penta*` `Function`/`Consumer` interfaces — arity extensions beyond `java.util.function.BiFunction`. Consumed by generated code (e.g., `PentaFunction` is what `Hero.flightShuttleBuilder` compiles to). Also `DefaultWhenUnset`, the mark the generator puts on a factory param that Flutter types as nullable and still gives a default; the annotation processor reads it (see below). |
 | `dev/equo/ewt/internal/` | `EmbedBridge` (EWT↔Evolve same-surface integration), `HotReloadRoot` (JDWP-triggered `reassembleApplication` wrapper). |
 | `dev/equo/ewt/web/` | Web-transport plumbing: `EwtWebTransport`, `EwtNode`, `EwtNodeJson`, `EwtDiff`, `Patch`, `SetParamsOp`. Reads/writes the JSON diff protocol used by `widgets_web`. |
 | `dev/equo/ewt/evolve/` | `EvolveBundleExtractor` — unpacks the combined EWT+Evolve native bundle at runtime. |
+
+### 1d-bis. What the annotation processor rewrites
+
+The Immutables builders (`build/generated/sources/immutables/`, not tracked)
+are rewritten as text by `BuilderModifierProcessor` so that a builder reads
+like the Flutter constructor call: leave a param out, pass a value, or pass
+`null`.
+
+- The builder extends `Widget` and implements `<Class>I`.
+- The setters that take an `Optional` become private; with both public,
+  `.x(null)` is ambiguous and does not compile.
+- `x(T)` stores `Optional.ofNullable`, so it takes `null`.
+- Next to `x(int|double|long|boolean)` a boxed `x(Integer|Double|…)` is added,
+  which takes `null`. The primitive one stays: `.width(100)` needs it.
+- The field of a `@DefaultWhenUnset` param starts at `null`, so the factory can
+  tell "never set" (Flutter's default) from "set to null". The build fails if
+  such a field, or the factory that carries the marks, cannot be found.
+
+What `null` means is Flutter's: a null where Flutter types the param as
+nullable, "not set" (the default) where it does not.
 
 ### 1e. Elsewhere in the repo
 
@@ -378,6 +398,16 @@ callbacks whose parameters are `List<T>` of an ObjSt-emitted type can
 round-trip. Same infrastructure would unblock any future widget with a
 callback taking a widget list.
 
+### `DropdownMenuFormField`
+
+Issue #126.
+
+**Why:** the same `filterCallback` and `searchCallback` as `DropdownMenu<T>`:
+their `List<DropdownMenuEntry<T>>` argument reaches the Java function as the
+raw `MemorySegment`, which javac rejects.
+
+**To enable:** as for `DropdownMenu<T>`.
+
 ### Curve serialization on the web transport
 
 **What works today.** Any `Future<T>`-returning companion method (e.g.
@@ -478,13 +508,16 @@ Dart side, in `FunctionHandler` for both transports.
 
 Issue #105.
 
-**Why:** required `T value` with an unbounded type parameter. The factory is
-emitted (`AnnotatedRegion(WidgetI child, NativeObj value)`), but there is no
-sample for `T`, so it gets no native variant and has never rendered. Same gap
-as the `Radio` family.
+**Why:** the framework finds a region only by the exact type it is over
+(`AnnotatedRegionLayer` compares `T == S`; the system UI looks for
+`AnnotatedRegion<SystemUiOverlayStyle>`). EWT instantiates every class that
+takes a type-parameter value over `Object` (ADR 0013), and does not generate
+`SystemUiOverlayStyle`, so a region built from Java would render and never be
+found. (Its other gap, no sample for `T`, is closed: an `EwtValue`.)
 
-**To enable:** a sample for a bare type parameter in `type_samples.dart`,
-chosen per widget (for `AnnotatedRegion`, a `SystemUiOverlayStyle`).
+**To enable:** `SystemUiOverlayStyle` in the index, and a per-class type
+argument in `WidgetGen.valueTypeArguments` that instantiates `AnnotatedRegion`
+over the value's own type.
 
 ### `CupertinoFullscreenDialogTransition`
 
@@ -589,18 +622,6 @@ builds, so the native variant fails. Left out with the platform views.
 **To enable:** nothing to do in the generator; it would need a web-only
 variant suite.
 
-### `RadioGroup`
-
-Issue #115.
-
-**Why:** it generates, compiles and renders (the variant mismatch of #112 is
-fixed), but it cannot work: `groupValue` is a type-parameter value and reaches
-Flutter as the raw FFI pointer, so Dart infers `RadioGroup<Pointer<DartObj>>`,
-no `Radio` built from Java finds the group, and `onChanged` never fires.
-
-**To enable:** #115 (decode type-parameter values on both `RadioGroup` and
-`Radio`), with a test that taps a radio under a group.
-
 ### `ValueListenableBuilder`
 
 Issue #113.
@@ -610,6 +631,31 @@ Issue #113.
 (`no sample for required ValueListenable<T> valueListenable`).
 
 **To enable:** the `ValueNotifier` shape (controller-or-state), with its sample.
+
+### `TextFormField`
+
+Issue #119, fixed by MR !177.
+
+**Why:** `decoration` (default `const InputDecoration()`) and `maxLines`
+(default 1) are nullable with a non-null default. Left unset in Java, the
+emitted factory passes null, which Flutter takes as "no decoration" and "no
+line limit" (the default-parity check, H10). `TextField` has the same two
+params and the same gap on main.
+
+**To enable:** once !177 lands, put `m.TextFormField? textFormField;` back in
+the index.
+
+### `WidgetsApp`
+
+Issue #127.
+
+**Why:** `moveExitWidgetSelectionButtonBuilder` (the widget inspector's, debug
+builds only) has an optional named `bool usesDefaultAlignment`. It crosses as
+a pointer, and the Java upcall converter reads it as an int, which javac
+rejects.
+
+**To enable:** read an optional callback param through its pointer in the
+upcall converter, falling back to its declared default.
 
 ### `WidgetToRenderBoxAdapter`
 

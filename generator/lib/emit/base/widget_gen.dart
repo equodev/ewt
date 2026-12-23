@@ -129,6 +129,34 @@ class WidgetGen implements AGen {
   /// (prefix with `_Tracked` — see factories.dart for the tracked variant).
   String dartFactoryCtorClass(FunctionTypedElement node) => widgetClass;
 
+  /// The type arguments a constructor call of [node] spells out: `<Object>`, or each type
+  /// parameter's bound, when [node] takes a value typed by one of its class's type parameters
+  /// (`Radio<T>.value`, `DropdownMenuItem<T>.value`). Java passes any object there, so an
+  /// inferred T would be whatever the decoded argument's static type is; and the widgets of
+  /// one group have to agree on T (a `RadioGroup<T>` finds its radios by their exact type).
+  /// Empty for every other call, and when a bound refers to a type parameter.
+  String valueTypeArguments(FunctionTypedElement node) {
+    if (node is! ConstructorElement || dartFactoryCtorClass(node) != widgetClass) return '';
+    final typeParams = dartClass.typeParameters;
+    final takesValue = node.formalParameters.any((p) {
+      final t = p.type;
+      return t is TypeParameterType && typeParams.any((tp) => tp.name == t.element.name);
+    });
+    if (!takesValue) return '';
+    final args = <String>[];
+    for (final tp in typeParams) {
+      final bound = tp.bound;
+      if (bound == null || bound.isDartCoreObject) {
+        args.add('Object');
+      } else if (bound is InterfaceType && bound.typeArguments.isEmpty) {
+        args.add(bound.element.name!);
+      } else {
+        return '';
+      }
+    }
+    return '<${args.join(', ')}>';
+  }
+
   /// Custom writer for the whole `@Override ... $factoryName(...)` body in
   /// [EmitContext.javaSerializer]. Return true to short-circuit the default
   /// emission. Default: false. Used by widgets whose serializer body is not
@@ -602,7 +630,10 @@ class WidgetGen implements AGen {
     final invoke = 'WidgetFactories.${widgetClass}St.$factory.invoke(${['fn${useArena ? ', arena' : ''}', jParamsFFM.names.nullIfEmpty].nonNulls.join(', ')})';
     ctx.javaFactories..writeln('  public $retIface $factoryName(${jParams.decl}) {');
     if (isStringRet) {
-      ctx.javaFactories.writeln('    throw new UnsupportedOperationException("$factoryName (String return) is a java-11 split v1 gap");');
+      ctx.javaFactories
+        ..writeln('    var st = WidgetFactories.$widgetField(factories);')
+        ..writeln('    var fn = WidgetFactories.${widgetClass}St.$factory(st);')
+        ..writeln('    return memToStr($invoke);');
     } else {
       ctx.javaFactories
         ..writeln('    var st = WidgetFactories.$widgetField(factories);')
@@ -648,7 +679,7 @@ class WidgetGen implements AGen {
     // _create*ObjSt(null) yields an empty struct (id 0) and paramValueDtoC
     // falls back to 0 / nullptr for a null value.
     final ctorClass = dartFactoryCtorClass(node);
-    final ctorName = '$ctorClass${factoryElementName(node).isEmpty ? '' : '.$factory'}';
+    final ctorName = '$ctorClass${valueTypeArguments(node)}${factoryElementName(node).isEmpty ? '' : '.$factory'}';
     ctx.dartFns
       ..writeln('${types.type4DRet(node.returnType)} $factoryName(${dartParams.decl}) {')
       ..writeln('  ${gen == null ? '' : 'final w = '}${_dartCtorCall(ctorName, node)};');
@@ -668,16 +699,17 @@ class WidgetGen implements AGen {
   /// A param that can only be left out ([Params.hasNoDefaultToPass]) cannot
   /// be part of a single argument list, so the call is emitted once with it
   /// and once without, selected on whether the caller set it.
-  String _dartCtorCall(String ctorName, FunctionTypedElement node) {
-    final omittable = node.formalParameters
-        .where((p) => types.supportedType(p.type) && !hasPrivateDefault(p))
-        .where((p) => Params.hasNoDefaultToPass(types, p))
-        .toList();
-    // Each one doubles the emitted calls; no Flutter constructor comes close.
-    if (omittable.length > 3) {
-      warn('$ctorName: ${omittable.length} non-nullable params with no default; '
-          'the factory throws unless the caller sets them all');
-      omittable.clear();
+  ///
+  /// [paramValue] writes each argument and [unset] the test for "the caller
+  /// did not set this param": the FFI pointers by default, the JSON map for
+  /// the web decoder.
+  String _dartCtorCall(String ctorName, FunctionTypedElement node,
+      {String Function(Types, FormalParameterElement) paramValue = Params.paramValue4D,
+      String Function(FormalParameterElement) unset = _unsetPointer}) {
+    final omittable = omittableParams(types, node, paramValue: paramValue);
+    if (Params.omittableCount(types, node, paramValue) > maxOmittable) {
+      warn('$ctorName: more than $maxOmittable params that can only be left out; '
+          'the factory passes null for them unless the caller sets them all');
     }
 
     String call(Set<FormalParameterElement> omitted) {
@@ -685,20 +717,22 @@ class WidgetGen implements AGen {
           types,
           node.formalParameters.where((p) => !omitted.contains(p)).toList(),
           Params.paramDef4D,
-          paramValue: Params.paramValue4D);
+          paramValue: paramValue);
       return '$ctorName(${params.names})';
     }
 
     String select(int i, Set<FormalParameterElement> omitted) {
       if (i == omittable.length) return call(omitted);
       final p = omittable[i];
-      return '${p.callName} == ffi.nullptr\n'
+      return '${unset(p)}\n'
           '      ? ${select(i + 1, {...omitted, p})}\n'
           '      : ${select(i + 1, omitted)}';
     }
 
     return select(0, const {});
   }
+
+  static String _unsetPointer(FormalParameterElement p) => '${p.callName} == ffi.nullptr';
 
   void writeJavaFactory(FunctionTypedElement node, String factoryName, String builderClass, String factory) {
     String builderFactory = factoryName;
@@ -832,6 +866,9 @@ class WidgetGen implements AGen {
 
   void writeConst(FieldElement fld, int constId) {
     final javaType = constJavaType(fld);
+    // A constant of a type Java has no class for (WidgetsApp._defaultShortcuts, a
+    // Map<ShortcutActivator, Intent>) would name classes that do not exist.
+    if (!types.supportsQuietly(javaType)) return;
     String factory = _escape4D(fld.name!);
     var initializer = fld.constantInitializer;
     // Dart `int` is unbounded but Java `int` is 32-bit; large numeric consts

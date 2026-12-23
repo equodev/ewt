@@ -55,6 +55,10 @@ ext.EwtGraphView? ewtGraphView;
 // via the single-arg String callback `onCameraMoved` — the shape that round-trips
 // over comm. Markers are a List<Widget>; everything else is marshalable Strings.
 ext.EwtMapView? ewtMapView;
+// A plain value for params typed by a type parameter (DropdownMenuItem.value,
+// Radio.value): equal when its text is, so a rebuilt value matches the kept one (#115).
+ext.EwtValue? ewtValue;
+ext.EwtValueMethods? ewtValueMethods;
 w.BuildContext? buildContext;
 w.Color? color;
 w.Transform? transform;
@@ -84,6 +88,11 @@ w.Velocity? velocity;
 w.TapDownDetails? tapDownDetails;
 w.TapUpDetails? tapUpDetails;
 g.TapMoveDetails? tapMoveDetails;
+g.TapDragDownDetails? tapDragDownDetails;
+g.TapDragUpDetails? tapDragUpDetails;
+g.TapDragStartDetails? tapDragStartDetails;
+g.TapDragUpdateDetails? tapDragUpdateDetails;
+g.TapDragEndDetails? tapDragEndDetails;
 g.LongPressDownDetails? longPressDownDetails;
 w.LongPressStartDetails? longPressStartDetails;
 w.LongPressMoveUpdateDetails? longPressMoveUpdateDetails;
@@ -347,6 +356,7 @@ m.DropdownMenuEntry? dropdownMenuEntry;
 m.DropdownMenuItem? dropdownMenuItem;
 m.DropdownButton? dropdownButton;
 m.Radio? radio;
+w.RadioGroup? radioGroup;
 m.RadioListTile? radioListTile;
 m.ExpansionTile? expansionTile;
 m.ExpansionPanel? expansionPanel;
@@ -713,6 +723,23 @@ m.ReorderableListView? reorderableListView;
 w.AnimatedList? animatedList;
 w.SliverAnimatedList? sliverAnimatedList;
 w.RawTooltip? rawTooltip;
+w.TextSelectionGestureDetector? textSelectionGestureDetector;
+w.ActivateIntent? activateIntent;
+w.CallbackAction? callbackAction;
+w.ActionListener? actionListener;
+w.TextSelectionToolbarAnchors? textSelectionToolbarAnchors;
+c.CupertinoAdaptiveTextSelectionToolbar? cupertinoAdaptiveTextSelectionToolbar;
+w.ContextMenuButtonItem? contextMenuButtonItem;
+m.SpellCheckSuggestionsToolbar? spellCheckSuggestionsToolbar;
+w.SliverGridDelegateWithFixedCrossAxisCount? sliverGridDelegateWithFixedCrossAxisCount;
+w.SliverAnimatedGrid? sliverAnimatedGrid;
+w.AnimatedGrid? animatedGrid;
+m.ButtonBarThemeData? buttonBarThemeData;
+m.ButtonBarTheme? buttonBarTheme;
+w.DesktopTextSelectionToolbarLayoutDelegate? desktopTextSelectionToolbarLayoutDelegate;
+w.CustomSingleChildLayout? customSingleChildLayout;
+w.NumericFocusOrder? numericFocusOrder;
+w.FocusTraversalOrder? focusTraversalOrder;
 
 s.SubState? subState;
 s.SubStatefulWidget? subStatefulWidget;
