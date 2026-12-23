@@ -8,11 +8,11 @@ public class AspectRatio extends SingleChildRenderObjectWidget implements Aspect
   AspectRatio(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AspectRatio");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AspectRatio aspectRatioAspectRatio(@Builder.Parameter double aspectRatio, Optional<WidgetI> child) {
-    int id = factories.aspectRatioAspectRatio(aspectRatio,
+    int id = factories().aspectRatioAspectRatio(aspectRatio,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget AspectRatio");
     return new AspectRatio(id);
@@ -22,7 +22,7 @@ public class AspectRatio extends SingleChildRenderObjectWidget implements Aspect
   }
   public double aspectRatio() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("aspectRatioAspectRatio not supported on web");
-    return factories.AspectRatio_readBack_aspectRatio(nativeStruct);
+    return factories().AspectRatio_readBack_aspectRatio(nativeStruct);
   }
   @Override
   public AspectRatio build() {

@@ -8,11 +8,11 @@ public class IgnorePointer extends SingleChildRenderObjectWidget implements Igno
   IgnorePointer(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget IgnorePointer");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static IgnorePointer ignorePointerIgnorePointer(Optional<Boolean> ignoring, Optional<WidgetI> child) {
-    int id = factories.ignorePointerIgnorePointer(ignoring,
+    int id = factories().ignorePointerIgnorePointer(ignoring,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget IgnorePointer");
     return new IgnorePointer(id);
@@ -22,7 +22,7 @@ public class IgnorePointer extends SingleChildRenderObjectWidget implements Igno
   }
   public boolean ignoring() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("ignorePointerIgnoring not supported on web");
-    return factories.IgnorePointer_readBack_ignoring(nativeStruct);
+    return factories().IgnorePointer_readBack_ignoring(nativeStruct);
   }
   @Override
   public IgnorePointer build() {

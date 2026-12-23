@@ -8,11 +8,11 @@ public class BackButtonListener extends StatefulWidget implements BackButtonList
   BackButtonListener(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget BackButtonListener");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static BackButtonListener backButtonListenerBackButtonListener(@Builder.Parameter WidgetI child, @Builder.Parameter Supplier<Future<Boolean>> onBackButtonPressed) {
-    int id = factories.backButtonListenerBackButtonListener(child.build(),
+    int id = factories().backButtonListenerBackButtonListener(child.build(),
       onBackButtonPressed);
     if (id <= 0) throw new RuntimeException("Failed to created widget BackButtonListener");
     return new BackButtonListener(id);
@@ -22,7 +22,7 @@ public class BackButtonListener extends StatefulWidget implements BackButtonList
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("backButtonListenerChild not supported on web");
-    return factories.BackButtonListener_readBack_child(nativeStruct);
+    return factories().BackButtonListener_readBack_child(nativeStruct);
   }
   @Override
   public BackButtonListener build() {

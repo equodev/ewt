@@ -8,11 +8,11 @@ public class ScaleTransition extends MatrixTransition implements ScaleTransition
   ScaleTransition(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ScaleTransition");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ScaleTransition scaleTransitionScaleTransition(@Builder.Parameter AnimationI scale, Optional<AlignmentI> alignment, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
-    int id = factories.scaleTransitionScaleTransition(scale.build(),
+    int id = factories().scaleTransitionScaleTransition(scale.build(),
       alignment.map(AlignmentI::build),
       filterQuality,
       child.map(WidgetI::build));
@@ -24,7 +24,7 @@ public class ScaleTransition extends MatrixTransition implements ScaleTransition
   }
   public Animation scale() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("scaleTransitionScale not supported on web");
-    return factories.ScaleTransition_readBack_scale(nativeStruct);
+    return factories().ScaleTransition_readBack_scale(nativeStruct);
   }
   @Override
   public ScaleTransition build() {

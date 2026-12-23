@@ -8,11 +8,11 @@ public class MenuItemButton extends StatefulWidget implements MenuItemButtonI {
   MenuItemButton(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuItemButton");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static MenuItemButton menuItemButtonMenuItemButton(Optional<Runnable> onPressed, Optional<Consumer<Boolean>> onHover, Optional<Boolean> requestFocusOnHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<String> semanticsLabel, Optional<Clip> clipBehavior, Optional<WidgetI> leadingIcon, Optional<WidgetI> trailingIcon, Optional<Boolean> closeOnActivate, Optional<Axis> overflowAxis, Optional<WidgetI> child) {
-    int id = factories.menuItemButtonMenuItemButton(onPressed,
+    int id = factories().menuItemButtonMenuItemButton(onPressed,
       onHover,
       requestFocusOnHover,
       onFocusChange,
@@ -32,43 +32,43 @@ public class MenuItemButton extends StatefulWidget implements MenuItemButtonI {
   }
   public boolean requestFocusOnHover() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonRequestFocusOnHover not supported on web");
-    return factories.MenuItemButton_readBack_requestFocusOnHover(nativeStruct);
+    return factories().MenuItemButton_readBack_requestFocusOnHover(nativeStruct);
   }
   public boolean autofocus() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonAutofocus not supported on web");
-    return factories.MenuItemButton_readBack_autofocus(nativeStruct);
+    return factories().MenuItemButton_readBack_autofocus(nativeStruct);
   }
   public String semanticsLabel() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonSemanticsLabel not supported on web");
-    return factories.MenuItemButton_readBack_semanticsLabel(nativeStruct);
+    return factories().MenuItemButton_readBack_semanticsLabel(nativeStruct);
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonClipBehavior not supported on web");
-    return factories.MenuItemButton_readBack_clipBehavior(nativeStruct);
+    return factories().MenuItemButton_readBack_clipBehavior(nativeStruct);
   }
   public Widget leadingIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonLeadingIcon not supported on web");
-    return factories.MenuItemButton_readBack_leadingIcon(nativeStruct);
+    return factories().MenuItemButton_readBack_leadingIcon(nativeStruct);
   }
   public Widget trailingIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonTrailingIcon not supported on web");
-    return factories.MenuItemButton_readBack_trailingIcon(nativeStruct);
+    return factories().MenuItemButton_readBack_trailingIcon(nativeStruct);
   }
   public boolean closeOnActivate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonCloseOnActivate not supported on web");
-    return factories.MenuItemButton_readBack_closeOnActivate(nativeStruct);
+    return factories().MenuItemButton_readBack_closeOnActivate(nativeStruct);
   }
   public Axis overflowAxis() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonOverflowAxis not supported on web");
-    return factories.MenuItemButton_readBack_overflowAxis(nativeStruct);
+    return factories().MenuItemButton_readBack_overflowAxis(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonChild not supported on web");
-    return factories.MenuItemButton_readBack_child(nativeStruct);
+    return factories().MenuItemButton_readBack_child(nativeStruct);
   }
   public boolean enabled() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuItemButtonEnabled not supported on web");
-    return factories.MenuItemButton_readBack_enabled(nativeStruct);
+    return factories().MenuItemButton_readBack_enabled(nativeStruct);
   }
   @Override
   public MenuItemButton build() {

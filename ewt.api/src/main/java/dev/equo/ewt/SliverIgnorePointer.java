@@ -8,11 +8,11 @@ public class SliverIgnorePointer extends SingleChildRenderObjectWidget implement
   SliverIgnorePointer(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverIgnorePointer");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverIgnorePointer sliverIgnorePointerSliverIgnorePointer(Optional<Boolean> ignoring, Optional<WidgetI> sliver) {
-    int id = factories.sliverIgnorePointerSliverIgnorePointer(ignoring,
+    int id = factories().sliverIgnorePointerSliverIgnorePointer(ignoring,
       sliver.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverIgnorePointer");
     return new SliverIgnorePointer(id);
@@ -22,7 +22,7 @@ public class SliverIgnorePointer extends SingleChildRenderObjectWidget implement
   }
   public boolean ignoring() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverIgnorePointerIgnoring not supported on web");
-    return factories.SliverIgnorePointer_readBack_ignoring(nativeStruct);
+    return factories().SliverIgnorePointer_readBack_ignoring(nativeStruct);
   }
   @Override
   public SliverIgnorePointer build() {

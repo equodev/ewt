@@ -61,8 +61,9 @@ implement the base classes and mixins the generated widgets depend on:
 | `Widget.java`, `StatefulWidget.java`, `StatelessWidget.java`, `State.java` | Flutter-analog base classes for user code. |
 | `SubStatefulWidget.java`, `SubStatelessWidget.java`, `SubState.java`, `SubAnimatedState.java` | EWT subclass-in-Java pattern — the four classes users extend to build custom widgets with Java-side overrides. |
 | `SubclassedInJava.java` | Marker interface consumed by the generator's `SubclassGen` code path — routing lives in `Types.getGen` (see §2b). |
+| `Factories.java` | The `WidgetConstructors` each thread builds with, which generated code reaches as `factories()`. A capture installs its own serializer for its thread only, so regions on different threads build at the same time. |
 | `BuildContext.java` | Small interface wrapper around the generated `BuildContextI`. |
-| `WidgetConstructorsBase.java` | Base class extended by the generated `WidgetConstructors` — holds the `factories` field and other cross-widget statics. |
+| `WidgetConstructorsBase.java` | Base class extended by the generated `WidgetConstructors` — holds the native `factories` pointer and other cross-widget statics. |
 | `SerializingWidgetConstructors.java` | Web-transport equivalent of `WidgetConstructors`; serializes widget calls into a JSON message the web runtime replays. |
 | `EwtCapture.java`, `EwtWebCapture.java`, `EwtWebState.java`, `EWTStyle.java` | Web-integration helpers used from the web transport path. |
 | `NativeLibLoader.java` | Picks the correct native library set per-OS / per-mode (standalone vs. Evolve attach). |

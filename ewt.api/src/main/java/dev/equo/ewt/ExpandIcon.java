@@ -8,11 +8,11 @@ public class ExpandIcon extends StatefulWidget implements ExpandIconI {
   ExpandIcon(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ExpandIcon");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ExpandIcon expandIconExpandIcon(Optional<Boolean> isExpanded, OptionalDouble size, Optional<Consumer<Boolean>> onPressed, Optional<EdgeInsetsGeometryI> padding, Optional<ColorI> color, Optional<ColorI> disabledColor, Optional<ColorI> expandedColor, Optional<ColorI> splashColor, Optional<ColorI> highlightColor) {
-    int id = factories.expandIconExpandIcon(isExpanded,
+    int id = factories().expandIconExpandIcon(isExpanded,
       size,
       onPressed,
       padding.map(EdgeInsetsGeometryI::build),
@@ -29,55 +29,55 @@ public class ExpandIcon extends StatefulWidget implements ExpandIconI {
   }
   public boolean isExpanded() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("expandIconIsExpanded not supported on web");
-    return factories.ExpandIcon_readBack_isExpanded(nativeStruct);
+    return factories().ExpandIcon_readBack_isExpanded(nativeStruct);
   }
   public double size() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("expandIconSize not supported on web");
-    return factories.ExpandIcon_readBack_size(nativeStruct);
+    return factories().ExpandIcon_readBack_size(nativeStruct);
   }
   public EdgeInsetsGeometry padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("expandIconPadding not supported on web");
-    return factories.ExpandIcon_readBack_padding(nativeStruct);
+    return factories().ExpandIcon_readBack_padding(nativeStruct);
   }
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("expandIconColor", this);
       return new Color(__nid);
     }
-    return factories.ExpandIcon_readBack_color(nativeStruct);
+    return factories().ExpandIcon_readBack_color(nativeStruct);
   }
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("expandIconDisabledColor", this);
       return new Color(__nid);
     }
-    return factories.ExpandIcon_readBack_disabledColor(nativeStruct);
+    return factories().ExpandIcon_readBack_disabledColor(nativeStruct);
   }
   public Color expandedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("expandIconExpandedColor", this);
       return new Color(__nid);
     }
-    return factories.ExpandIcon_readBack_expandedColor(nativeStruct);
+    return factories().ExpandIcon_readBack_expandedColor(nativeStruct);
   }
   public Color splashColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("expandIconSplashColor", this);
       return new Color(__nid);
     }
-    return factories.ExpandIcon_readBack_splashColor(nativeStruct);
+    return factories().ExpandIcon_readBack_splashColor(nativeStruct);
   }
   public Color highlightColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("expandIconHighlightColor", this);
       return new Color(__nid);
     }
-    return factories.ExpandIcon_readBack_highlightColor(nativeStruct);
+    return factories().ExpandIcon_readBack_highlightColor(nativeStruct);
   }
   @Override
   public ExpandIcon build() {

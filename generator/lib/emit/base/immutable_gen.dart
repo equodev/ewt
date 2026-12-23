@@ -26,7 +26,7 @@ class ImmutableGen extends ObjStGen {
         ..writeln('    if (id <= 0) throw new RuntimeException("Failed to created widget $widgetClass");')
         // java-11 split: adopt the native struct the FFM factory just built (null on comm / bare-id
         // construction), so read-back getters can hand it back to the FFM impl. GC'd with this widget.
-        ..writeln('    this.nativeStruct = factories.takeLastStruct();')
+        ..writeln('    this.nativeStruct = factories().takeLastStruct();')
         ..writeln('  }');
     }
   }
@@ -39,10 +39,10 @@ class ImmutableGen extends ObjStGen {
     }
     if (node.returnType is VoidType) {
       ctx.javaFile
-        .writeln('    factories.$factoryName(${jParams.names});');
+        .writeln('    factories().$factoryName(${jParams.names});');
     } else {
       // Factory returns a foreign-free int id (see type4FFMRet); build via the int ctor.
-      ctx.javaFile.writeln('    int id = factories.$factoryName(${jParams.names});');
+      ctx.javaFile.writeln('    int id = factories().$factoryName(${jParams.names});');
       writeJavaReturnCheck(node.returnType, 'Failed to created widget $widgetClass');
       ctx.javaFile
         ..writeln(

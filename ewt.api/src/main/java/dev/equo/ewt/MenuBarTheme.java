@@ -8,11 +8,11 @@ public class MenuBarTheme extends InheritedTheme implements MenuBarThemeI {
   MenuBarTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuBarTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static MenuBarTheme menuBarThemeMenuBarTheme(@Builder.Parameter MenuBarThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.menuBarThemeMenuBarTheme(data.build(),
+    int id = factories().menuBarThemeMenuBarTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuBarTheme");
     return new MenuBarTheme(id);
@@ -21,17 +21,17 @@ public class MenuBarTheme extends InheritedTheme implements MenuBarThemeI {
     return MenuBarThemeMenuBarThemeBuilder.menuBarThemeMenuBarTheme(data, child);
   }
   public static MenuBarThemeData of(BuildContextI context) {
-    int id = factories.menuBarThemeOf(context.build());
+    int id = factories().menuBarThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuBarThemeData");
     return new MenuBarThemeData(id);
   }
   public MenuBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("menuBarThemeData", this);
       return new MenuBarThemeData(__nid);
     }
-    return factories.MenuBarTheme_readBack_data(nativeStruct);
+    return factories().MenuBarTheme_readBack_data(nativeStruct);
   }
   @Override
   public MenuBarTheme build() {

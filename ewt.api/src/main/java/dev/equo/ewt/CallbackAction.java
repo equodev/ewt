@@ -12,7 +12,7 @@ public class CallbackAction<T extends Intent> extends Action<T> implements Callb
   static { NativeObj.register("CallbackAction", CallbackAction::byId); }
   @Builder.Factory
   static <T extends Intent> CallbackAction<T> callbackActionCallbackAction(@Builder.Parameter Function<NativeObj, NativeObj> onInvoke) {
-    var id = factories.callbackActionCallbackAction(onInvoke);
+    var id = factories().callbackActionCallbackAction(onInvoke);
     if (id <= 0) throw new RuntimeException("Failed to created widget CallbackAction<T>");
     return new CallbackAction(id);
   }

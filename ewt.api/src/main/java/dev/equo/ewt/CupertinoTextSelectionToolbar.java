@@ -8,11 +8,11 @@ public class CupertinoTextSelectionToolbar extends StatelessWidget implements Cu
   CupertinoTextSelectionToolbar(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoTextSelectionToolbar");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoTextSelectionToolbar cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(@Builder.Parameter OffsetI anchorAbove, @Builder.Parameter OffsetI anchorBelow, @Builder.Parameter List<WidgetI> children, Optional<QuadFunction<BuildContext, Offset, Offset, Widget, Widget>> toolbarBuilder) {
-    int id = factories.cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(anchorAbove.build(),
+    int id = factories().cupertinoTextSelectionToolbarCupertinoTextSelectionToolbar(anchorAbove.build(),
       anchorBelow.build(),
       children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       toolbarBuilder);
@@ -24,19 +24,19 @@ public class CupertinoTextSelectionToolbar extends StatelessWidget implements Cu
   }
   public Offset anchorAbove() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoTextSelectionToolbarAnchorAbove", this);
       return new Offset(__nid);
     }
-    return factories.CupertinoTextSelectionToolbar_readBack_anchorAbove(nativeStruct);
+    return factories().CupertinoTextSelectionToolbar_readBack_anchorAbove(nativeStruct);
   }
   public Offset anchorBelow() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoTextSelectionToolbarAnchorBelow", this);
       return new Offset(__nid);
     }
-    return factories.CupertinoTextSelectionToolbar_readBack_anchorBelow(nativeStruct);
+    return factories().CupertinoTextSelectionToolbar_readBack_anchorBelow(nativeStruct);
   }
   public static double kToolbarScreenPadding() {
     return 8.0;

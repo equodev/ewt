@@ -8,11 +8,11 @@ public class LimitedBox extends SingleChildRenderObjectWidget implements Limited
   LimitedBox(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget LimitedBox");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static LimitedBox limitedBoxLimitedBox(OptionalDouble maxWidth, OptionalDouble maxHeight, Optional<WidgetI> child) {
-    int id = factories.limitedBoxLimitedBox(maxWidth,
+    int id = factories().limitedBoxLimitedBox(maxWidth,
       maxHeight,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget LimitedBox");
@@ -23,11 +23,11 @@ public class LimitedBox extends SingleChildRenderObjectWidget implements Limited
   }
   public double maxWidth() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("limitedBoxMaxWidth not supported on web");
-    return factories.LimitedBox_readBack_maxWidth(nativeStruct);
+    return factories().LimitedBox_readBack_maxWidth(nativeStruct);
   }
   public double maxHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("limitedBoxMaxHeight not supported on web");
-    return factories.LimitedBox_readBack_maxHeight(nativeStruct);
+    return factories().LimitedBox_readBack_maxHeight(nativeStruct);
   }
   @Override
   public LimitedBox build() {

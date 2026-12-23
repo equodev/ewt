@@ -8,11 +8,11 @@ public class DropdownButton<T> extends StatefulWidget implements DropdownButtonI
   DropdownButton(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DropdownButton");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static <T extends NativeObj> DropdownButton<T> dropdownButtonDropdownButton(Optional<List<DropdownMenuItemI>> items, Optional<Function<BuildContext, List<Widget>>> selectedItemBuilder, Optional<NativeObj> value, Optional<WidgetI> hint, Optional<WidgetI> disabledHint, Optional<Consumer<NativeObj>> onChanged, Optional<Runnable> onTap, OptionalInt elevation, Optional<TextStyleI> style, Optional<WidgetI> underline, Optional<WidgetI> icon, Optional<ColorI> iconDisabledColor, Optional<ColorI> iconEnabledColor, OptionalDouble iconSize, Optional<Boolean> isDense, Optional<Boolean> isExpanded, @dev.equo.ewt.util.DefaultWhenUnset OptionalDouble itemHeight, OptionalDouble menuWidth, Optional<ColorI> focusColor, Optional<Boolean> autofocus, Optional<ColorI> dropdownColor, OptionalDouble menuMaxHeight, Optional<Boolean> enableFeedback, Optional<AlignmentGeometryI> alignment, Optional<BorderRadiusI> borderRadius, Optional<EdgeInsetsGeometryI> padding, Optional<Boolean> barrierDismissible) {
-    int id = factories.dropdownButtonDropdownButton(items.map(i -> i.stream().map(DropdownMenuItemI::build).collect(java.util.stream.Collectors.toList())),
+    int id = factories().dropdownButtonDropdownButton(items.map(i -> i.stream().map(DropdownMenuItemI::build).collect(java.util.stream.Collectors.toList())),
       selectedItemBuilder,
       value,
       hint.map(WidgetI::build),
@@ -47,115 +47,115 @@ public class DropdownButton<T> extends StatefulWidget implements DropdownButtonI
   }
   public Widget hint() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonHint not supported on web");
-    return factories.DropdownButton_readBack_hint(nativeStruct);
+    return factories().DropdownButton_readBack_hint(nativeStruct);
   }
   public Widget disabledHint() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonDisabledHint not supported on web");
-    return factories.DropdownButton_readBack_disabledHint(nativeStruct);
+    return factories().DropdownButton_readBack_disabledHint(nativeStruct);
   }
   public int elevation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonElevation not supported on web");
-    return factories.DropdownButton_readBack_elevation(nativeStruct);
+    return factories().DropdownButton_readBack_elevation(nativeStruct);
   }
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("dropdownButtonStyle", this);
       return new TextStyle(__nid);
     }
-    return factories.DropdownButton_readBack_style(nativeStruct);
+    return factories().DropdownButton_readBack_style(nativeStruct);
   }
   public Widget underline() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonUnderline not supported on web");
-    return factories.DropdownButton_readBack_underline(nativeStruct);
+    return factories().DropdownButton_readBack_underline(nativeStruct);
   }
   public Widget icon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonIcon not supported on web");
-    return factories.DropdownButton_readBack_icon(nativeStruct);
+    return factories().DropdownButton_readBack_icon(nativeStruct);
   }
   public Color iconDisabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("dropdownButtonIconDisabledColor", this);
       return new Color(__nid);
     }
-    return factories.DropdownButton_readBack_iconDisabledColor(nativeStruct);
+    return factories().DropdownButton_readBack_iconDisabledColor(nativeStruct);
   }
   public Color iconEnabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("dropdownButtonIconEnabledColor", this);
       return new Color(__nid);
     }
-    return factories.DropdownButton_readBack_iconEnabledColor(nativeStruct);
+    return factories().DropdownButton_readBack_iconEnabledColor(nativeStruct);
   }
   public double iconSize() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonIconSize not supported on web");
-    return factories.DropdownButton_readBack_iconSize(nativeStruct);
+    return factories().DropdownButton_readBack_iconSize(nativeStruct);
   }
   public boolean isDense() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonIsDense not supported on web");
-    return factories.DropdownButton_readBack_isDense(nativeStruct);
+    return factories().DropdownButton_readBack_isDense(nativeStruct);
   }
   public boolean isExpanded() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonIsExpanded not supported on web");
-    return factories.DropdownButton_readBack_isExpanded(nativeStruct);
+    return factories().DropdownButton_readBack_isExpanded(nativeStruct);
   }
   public double itemHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonItemHeight not supported on web");
-    return factories.DropdownButton_readBack_itemHeight(nativeStruct);
+    return factories().DropdownButton_readBack_itemHeight(nativeStruct);
   }
   public double menuWidth() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonMenuWidth not supported on web");
-    return factories.DropdownButton_readBack_menuWidth(nativeStruct);
+    return factories().DropdownButton_readBack_menuWidth(nativeStruct);
   }
   public Color focusColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("dropdownButtonFocusColor", this);
       return new Color(__nid);
     }
-    return factories.DropdownButton_readBack_focusColor(nativeStruct);
+    return factories().DropdownButton_readBack_focusColor(nativeStruct);
   }
   public boolean autofocus() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonAutofocus not supported on web");
-    return factories.DropdownButton_readBack_autofocus(nativeStruct);
+    return factories().DropdownButton_readBack_autofocus(nativeStruct);
   }
   public Color dropdownColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("dropdownButtonDropdownColor", this);
       return new Color(__nid);
     }
-    return factories.DropdownButton_readBack_dropdownColor(nativeStruct);
+    return factories().DropdownButton_readBack_dropdownColor(nativeStruct);
   }
   public EdgeInsetsGeometry padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonPadding not supported on web");
-    return factories.DropdownButton_readBack_padding(nativeStruct);
+    return factories().DropdownButton_readBack_padding(nativeStruct);
   }
   public double menuMaxHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonMenuMaxHeight not supported on web");
-    return factories.DropdownButton_readBack_menuMaxHeight(nativeStruct);
+    return factories().DropdownButton_readBack_menuMaxHeight(nativeStruct);
   }
   public boolean enableFeedback() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonEnableFeedback not supported on web");
-    return factories.DropdownButton_readBack_enableFeedback(nativeStruct);
+    return factories().DropdownButton_readBack_enableFeedback(nativeStruct);
   }
   public AlignmentGeometry alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonAlignment not supported on web");
-    return factories.DropdownButton_readBack_alignment(nativeStruct);
+    return factories().DropdownButton_readBack_alignment(nativeStruct);
   }
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("dropdownButtonBorderRadius", this);
       return new BorderRadius(__nid);
     }
-    return factories.DropdownButton_readBack_borderRadius(nativeStruct);
+    return factories().DropdownButton_readBack_borderRadius(nativeStruct);
   }
   public boolean barrierDismissible() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownButtonBarrierDismissible not supported on web");
-    return factories.DropdownButton_readBack_barrierDismissible(nativeStruct);
+    return factories().DropdownButton_readBack_barrierDismissible(nativeStruct);
   }
   @Override
   public DropdownButton build() {

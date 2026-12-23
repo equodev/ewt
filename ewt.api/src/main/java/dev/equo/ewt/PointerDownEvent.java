@@ -8,11 +8,11 @@ public class PointerDownEvent extends PointerEvent implements PointerDownEventI 
   PointerDownEvent(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget PointerDownEvent");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static PointerDownEvent pointerDownEventPointerDownEvent(OptionalInt viewId, Optional<DurationI> timeStamp, OptionalInt pointer, Optional<PointerDeviceKind> kind, OptionalInt device, Optional<OffsetI> position, OptionalInt buttons, Optional<Boolean> obscured, OptionalDouble pressure, OptionalDouble pressureMin, OptionalDouble pressureMax, OptionalDouble distanceMax, OptionalDouble size, OptionalDouble radiusMajor, OptionalDouble radiusMinor, OptionalDouble radiusMin, OptionalDouble radiusMax, OptionalDouble orientation, OptionalDouble tilt, OptionalInt embedderId) {
-    int id = factories.pointerDownEventPointerDownEvent(viewId,
+    int id = factories().pointerDownEventPointerDownEvent(viewId,
       timeStamp.map(DurationI::build),
       pointer,
       kind,

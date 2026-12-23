@@ -8,11 +8,11 @@ public class MenuThemeData extends NativeObj.Base implements MenuThemeDataI {
   MenuThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static MenuThemeData menuThemeDataMenuThemeData(Optional<WidgetI> submenuIcon) {
-    int id = factories.menuThemeDataMenuThemeData(submenuIcon.map(WidgetI::build));
+    int id = factories().menuThemeDataMenuThemeData(submenuIcon.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuThemeData");
     return new MenuThemeData(id);
   }
@@ -20,7 +20,7 @@ public class MenuThemeData extends NativeObj.Base implements MenuThemeDataI {
     return MenuThemeDataMenuThemeDataBuilder.menuThemeDataMenuThemeData();
   }
   public static MenuThemeData lerp(MenuThemeDataI a, MenuThemeDataI b, double t) {
-    int id = factories.menuThemeDataLerp(a.build(),
+    int id = factories().menuThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;

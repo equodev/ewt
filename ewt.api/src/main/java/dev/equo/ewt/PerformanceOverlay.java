@@ -8,11 +8,11 @@ public class PerformanceOverlay extends LeafRenderObjectWidget implements Perfor
   PerformanceOverlay(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget PerformanceOverlay");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static PerformanceOverlay performanceOverlayPerformanceOverlay(OptionalInt optionsMask) {
-    int id = factories.performanceOverlayPerformanceOverlay(optionsMask);
+    int id = factories().performanceOverlayPerformanceOverlay(optionsMask);
     if (id <= 0) throw new RuntimeException("Failed to created widget PerformanceOverlay");
     return new PerformanceOverlay(id);
   }
@@ -21,7 +21,7 @@ public class PerformanceOverlay extends LeafRenderObjectWidget implements Perfor
   }
   @Builder.Factory
   static PerformanceOverlay performanceOverlayAllEnabled() {
-    int id = factories.performanceOverlayAllEnabled();
+    int id = factories().performanceOverlayAllEnabled();
     if (id <= 0) throw new RuntimeException("Failed to created widget PerformanceOverlay");
     return new PerformanceOverlay(id);
   }
@@ -30,7 +30,7 @@ public class PerformanceOverlay extends LeafRenderObjectWidget implements Perfor
   }
   public int optionsMask() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("performanceOverlayOptionsMask not supported on web");
-    return factories.PerformanceOverlay_readBack_optionsMask(nativeStruct);
+    return factories().PerformanceOverlay_readBack_optionsMask(nativeStruct);
   }
   @Override
   public PerformanceOverlay build() {

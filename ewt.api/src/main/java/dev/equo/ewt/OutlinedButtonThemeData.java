@@ -8,11 +8,11 @@ public class OutlinedButtonThemeData extends NativeObj.Base implements OutlinedB
   OutlinedButtonThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget OutlinedButtonThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static OutlinedButtonThemeData outlinedButtonThemeDataOutlinedButtonThemeData() {
-    int id = factories.outlinedButtonThemeDataOutlinedButtonThemeData();
+    int id = factories().outlinedButtonThemeDataOutlinedButtonThemeData();
     if (id <= 0) throw new RuntimeException("Failed to created widget OutlinedButtonThemeData");
     return new OutlinedButtonThemeData(id);
   }
@@ -20,7 +20,7 @@ public class OutlinedButtonThemeData extends NativeObj.Base implements OutlinedB
     return OutlinedButtonThemeDataOutlinedButtonThemeDataBuilder.outlinedButtonThemeDataOutlinedButtonThemeData();
   }
   public static OutlinedButtonThemeData lerp(OutlinedButtonThemeDataI a, OutlinedButtonThemeDataI b, double t) {
-    int id = factories.outlinedButtonThemeDataLerp(a.build(),
+    int id = factories().outlinedButtonThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;

@@ -8,11 +8,11 @@ public class PageView extends StatefulWidget implements PageViewI {
   PageView(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget PageView");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static PageView pageViewPageView(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> pageSnapping, Optional<Consumer<Integer>> onPageChanged, Optional<List<WidgetI>> children, Optional<DragStartBehavior> dragStartBehavior, Optional<Boolean> allowImplicitScrolling, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior, Optional<Boolean> padEnds) {
-    int id = factories.pageViewPageView(scrollDirection,
+    int id = factories().pageViewPageView(scrollDirection,
       reverse,
       pageSnapping,
       onPageChanged,
@@ -31,7 +31,7 @@ public class PageView extends StatefulWidget implements PageViewI {
   }
   @Builder.Factory
   static PageView pageViewBuilder(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> pageSnapping, Optional<Consumer<Integer>> onPageChanged, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt itemCount, Optional<DragStartBehavior> dragStartBehavior, Optional<Boolean> allowImplicitScrolling, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior, Optional<Boolean> padEnds) {
-    int id = factories.pageViewBuilder(scrollDirection,
+    int id = factories().pageViewBuilder(scrollDirection,
       reverse,
       pageSnapping,
       onPageChanged,
@@ -51,39 +51,39 @@ public class PageView extends StatefulWidget implements PageViewI {
   }
   public boolean allowImplicitScrolling() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageViewAllowImplicitScrolling not supported on web");
-    return factories.PageView_readBack_allowImplicitScrolling(nativeStruct);
+    return factories().PageView_readBack_allowImplicitScrolling(nativeStruct);
   }
   public String restorationId() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageViewRestorationId not supported on web");
-    return factories.PageView_readBack_restorationId(nativeStruct);
+    return factories().PageView_readBack_restorationId(nativeStruct);
   }
   public Axis scrollDirection() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageViewScrollDirection not supported on web");
-    return factories.PageView_readBack_scrollDirection(nativeStruct);
+    return factories().PageView_readBack_scrollDirection(nativeStruct);
   }
   public boolean reverse() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageViewReverse not supported on web");
-    return factories.PageView_readBack_reverse(nativeStruct);
+    return factories().PageView_readBack_reverse(nativeStruct);
   }
   public boolean pageSnapping() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageViewPageSnapping not supported on web");
-    return factories.PageView_readBack_pageSnapping(nativeStruct);
+    return factories().PageView_readBack_pageSnapping(nativeStruct);
   }
   public DragStartBehavior dragStartBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageViewDragStartBehavior not supported on web");
-    return factories.PageView_readBack_dragStartBehavior(nativeStruct);
+    return factories().PageView_readBack_dragStartBehavior(nativeStruct);
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageViewClipBehavior not supported on web");
-    return factories.PageView_readBack_clipBehavior(nativeStruct);
+    return factories().PageView_readBack_clipBehavior(nativeStruct);
   }
   public HitTestBehavior hitTestBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageViewHitTestBehavior not supported on web");
-    return factories.PageView_readBack_hitTestBehavior(nativeStruct);
+    return factories().PageView_readBack_hitTestBehavior(nativeStruct);
   }
   public boolean padEnds() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageViewPadEnds not supported on web");
-    return factories.PageView_readBack_padEnds(nativeStruct);
+    return factories().PageView_readBack_padEnds(nativeStruct);
   }
   @Override
   public PageView build() {

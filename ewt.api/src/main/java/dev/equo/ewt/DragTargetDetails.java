@@ -12,7 +12,7 @@ public class DragTargetDetails<T> extends NativeObj.Base implements DragTargetDe
   static { NativeObj.register("DragTargetDetails", DragTargetDetails::byId); }
   @Builder.Factory
   static <T extends NativeObj> DragTargetDetails<T> dragTargetDetailsDragTargetDetails(@Builder.Parameter NativeObj data, @Builder.Parameter OffsetI offset) {
-    var id = factories.dragTargetDetailsDragTargetDetails(data,
+    var id = factories().dragTargetDetailsDragTargetDetails(data,
       offset.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DragTargetDetails<T>");
     return new DragTargetDetails(id);

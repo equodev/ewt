@@ -7,10 +7,8 @@ import org.junit.jupiter.api.Test;
 class CallbackCaptureTest {
   @Test
   void zeroArgCallbackIsStoredUnderItsReservedId() throws Exception {
-    WidgetConstructors previous = NativeObj.Base.factories;
     SerializingWidgetConstructors s = new SerializingWidgetConstructors();
-    NativeObj.Base.factories = s;
-    try {
+    try (Factories.Scope scope = Factories.use(s)) {
       boolean[] ran = {false};
       // FilledButton().onPressed(Runnable).child(Text) — onPressed is nullable-required
       // in Flutter, so it's Optional-wrapped on the Java surface (issue #44).
@@ -24,18 +22,14 @@ class CallbackCaptureTest {
       assertInstanceOf(Runnable.class, cb);
       ((Runnable) cb).run();
       assertTrue(ran[0], "stored Runnable is the original onPressed");
-    } finally {
-      NativeObj.Base.factories = previous;
     }
   }
 
   @Test
   @SuppressWarnings("unchecked")
   void valueCallbackStoresACoercingConsumer() throws Exception {
-    WidgetConstructors previous = NativeObj.Base.factories;
     SerializingWidgetConstructors s = new SerializingWidgetConstructors();
-    NativeObj.Base.factories = s;
-    try {
+    try (Factories.Scope scope = Factories.use(s)) {
       Boolean[] got = {null};
       // FilledButton().onPressed(...).onHover(bool).child(Text) — onHover is Consumer<Boolean>.
       EWT.FilledButton()
@@ -53,8 +47,6 @@ class CallbackCaptureTest {
       assertNotNull(stored, "onHover Consumer stored");
       stored.accept(Boolean.TRUE);
       assertEquals(Boolean.TRUE, got[0], "adapter calls the original Consumer<Boolean> with the value");
-    } finally {
-      NativeObj.Base.factories = previous;
     }
   }
 }

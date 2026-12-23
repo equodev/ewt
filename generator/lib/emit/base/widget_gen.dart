@@ -608,10 +608,10 @@ class WidgetGen implements AGen {
     ctx.javaFile
         .writeln('  public static ${types.type4J(ret)} $factory(${jParamsDecl.decl}) {');
     if (ret is VoidType) {
-      ctx.javaFile.writeln('    factories.$factoryName(${jParamsCall.names});');
+      ctx.javaFile.writeln('    factories().$factoryName(${jParamsCall.names});');
     } else {
       final retFFM = types.type4FFMRet(ret);
-      ctx.javaFile.writeln('    var id = factories.$factoryName(${jParamsCall.names});'); // java-11 split: int handle (or String for niche String-returns)
+      ctx.javaFile.writeln('    var id = factories().$factoryName(${jParamsCall.names});'); // java-11 split: int handle (or String for niche String-returns)
       if (retFFM == 'int') {
         writeJavaReturnCheck(ret, 'Failed to call $factory');
       }
@@ -814,9 +814,9 @@ class WidgetGen implements AGen {
   void writeJavaInstanceBody(String factoryName, Params jParams, FunctionTypedElement node) {
     final retType = types.type4FFMRet(node.returnType);
     if (node.returnType is VoidType) {
-      ctx.javaFile.writeln('    factories.$factoryName(${jParams.names});');
+      ctx.javaFile.writeln('    factories().$factoryName(${jParams.names});');
     } else {
-      ctx.javaFile.writeln('    var id = factories.$factoryName(${jParams.names});'); // java-11 split: int handle
+      ctx.javaFile.writeln('    var id = factories().$factoryName(${jParams.names});'); // java-11 split: int handle
     }
     if (retType == 'int') {
       writeJavaReturnCheck(node.returnType, 'Failed to created widget ${node.returnType}');
@@ -932,7 +932,7 @@ class WidgetGen implements AGen {
       ctx.dartAssigns
           .writeln('  f.$widgetField.$factory = _addWidget($widgetClass.${fld.name});');
       ctx.javaFile
-        ..writeln('    int id = factories.$factoryName();')
+        ..writeln('    int id = factories().$factoryName();')
         ..writeln('    if (id <= 0) throw new RuntimeException("Failed to create const $factory");')
         ..writeln('    return ${types.paramValueFFMtoJ(types, paramElement('id', fld.type))};');
       writeJavaConstMethod(factoryName, factory, fld);

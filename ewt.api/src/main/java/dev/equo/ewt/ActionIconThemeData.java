@@ -8,11 +8,11 @@ public class ActionIconThemeData extends NativeObj.Base implements ActionIconThe
   ActionIconThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ActionIconThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ActionIconThemeData actionIconThemeDataActionIconThemeData(Optional<Function<BuildContext, Widget>> backButtonIconBuilder, Optional<Function<BuildContext, Widget>> closeButtonIconBuilder, Optional<Function<BuildContext, Widget>> drawerButtonIconBuilder, Optional<Function<BuildContext, Widget>> endDrawerButtonIconBuilder) {
-    int id = factories.actionIconThemeDataActionIconThemeData(backButtonIconBuilder,
+    int id = factories().actionIconThemeDataActionIconThemeData(backButtonIconBuilder,
       closeButtonIconBuilder,
       drawerButtonIconBuilder,
       endDrawerButtonIconBuilder);
@@ -23,7 +23,7 @@ public class ActionIconThemeData extends NativeObj.Base implements ActionIconThe
     return ActionIconThemeDataActionIconThemeDataBuilder.actionIconThemeDataActionIconThemeData();
   }
   public static ActionIconThemeData lerp(ActionIconThemeDataI a, ActionIconThemeDataI b, double t) {
-    int id = factories.actionIconThemeDataLerp(a.build(),
+    int id = factories().actionIconThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;

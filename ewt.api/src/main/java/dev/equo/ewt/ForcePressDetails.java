@@ -13,7 +13,7 @@ public class ForcePressDetails extends NativeObj.Base implements ForcePressDetai
   static { NativeObj.register("ForcePressDetails", ForcePressDetails::byId); }
   @Builder.Factory
   static ForcePressDetails forcePressDetailsForcePressDetails(@Builder.Parameter OffsetI globalPosition, Optional<OffsetI> localPosition, double pressure) {
-    var id = factories.forcePressDetailsForcePressDetails(globalPosition.build(),
+    var id = factories().forcePressDetailsForcePressDetails(globalPosition.build(),
       localPosition.map(OffsetI::build),
       pressure);
     if (id <= 0) throw new RuntimeException("Failed to created widget ForcePressDetails");
@@ -23,17 +23,17 @@ public class ForcePressDetails extends NativeObj.Base implements ForcePressDetai
     return ForcePressDetailsForcePressDetailsBuilder.forcePressDetailsForcePressDetails(globalPosition);
   }
   public Offset globalPosition() {
-    var id = factories.forcePressDetailsGlobalPosition(this);
+    var id = factories().forcePressDetailsGlobalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call globalPosition");
     return new Offset(id);
   }
   public Offset localPosition() {
-    var id = factories.forcePressDetailsLocalPosition(this);
+    var id = factories().forcePressDetailsLocalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call localPosition");
     return new Offset(id);
   }
   public double pressure() {
-    var id = factories.forcePressDetailsPressure(this);
+    var id = factories().forcePressDetailsPressure(this);
     return id;
   }
   @Override

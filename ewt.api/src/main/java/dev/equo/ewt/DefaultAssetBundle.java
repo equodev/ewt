@@ -8,7 +8,7 @@ public class DefaultAssetBundle extends InheritedWidget implements DefaultAssetB
   DefaultAssetBundle(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DefaultAssetBundle");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Override
   public DefaultAssetBundle build() {

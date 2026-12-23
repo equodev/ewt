@@ -8,11 +8,11 @@ public class AnimatedGrid extends StatefulWidget implements AnimatedGridI {
   AnimatedGrid(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedGrid");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedGrid animatedGridAnimatedGrid(@Builder.Parameter TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, @Builder.Parameter SliverGridDelegateI gridDelegate, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<EdgeInsetsGeometryI> padding, Optional<Clip> clipBehavior) {
-    int id = factories.animatedGridAnimatedGrid(itemBuilder,
+    int id = factories().animatedGridAnimatedGrid(itemBuilder,
       gridDelegate.build(),
       initialItemCount,
       scrollDirection,
@@ -28,7 +28,7 @@ public class AnimatedGrid extends StatefulWidget implements AnimatedGridI {
   }
   public SliverGridDelegate gridDelegate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedGridGridDelegate not supported on web");
-    return factories.AnimatedGrid_readBack_gridDelegate(nativeStruct);
+    return factories().AnimatedGrid_readBack_gridDelegate(nativeStruct);
   }
   @Override
   public AnimatedGrid build() {

@@ -8,11 +8,11 @@ public class ClipOval extends SingleChildRenderObjectWidget implements ClipOvalI
   ClipOval(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ClipOval");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ClipOval clipOvalClipOval(Optional<Clip> clipBehavior, Optional<WidgetI> child) {
-    int id = factories.clipOvalClipOval(clipBehavior,
+    int id = factories().clipOvalClipOval(clipBehavior,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget ClipOval");
     return new ClipOval(id);
@@ -22,7 +22,7 @@ public class ClipOval extends SingleChildRenderObjectWidget implements ClipOvalI
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("clipOvalClipBehavior not supported on web");
-    return factories.ClipOval_readBack_clipBehavior(nativeStruct);
+    return factories().ClipOval_readBack_clipBehavior(nativeStruct);
   }
   @Override
   public ClipOval build() {

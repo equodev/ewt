@@ -8,11 +8,11 @@ public class OrientationBuilder extends StatelessWidget implements OrientationBu
   OrientationBuilder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget OrientationBuilder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static OrientationBuilder orientationBuilderOrientationBuilder(@Builder.Parameter BiFunction<BuildContext, Orientation, Widget> builder) {
-    int id = factories.orientationBuilderOrientationBuilder(builder);
+    int id = factories().orientationBuilderOrientationBuilder(builder);
     if (id <= 0) throw new RuntimeException("Failed to created widget OrientationBuilder");
     return new OrientationBuilder(id);
   }

@@ -8,11 +8,11 @@ public class ShortcutRegistrar extends StatefulWidget implements ShortcutRegistr
   ShortcutRegistrar(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ShortcutRegistrar");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ShortcutRegistrar shortcutRegistrarShortcutRegistrar(@Builder.Parameter WidgetI child) {
-    int id = factories.shortcutRegistrarShortcutRegistrar(child.build());
+    int id = factories().shortcutRegistrarShortcutRegistrar(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ShortcutRegistrar");
     return new ShortcutRegistrar(id);
   }
@@ -21,7 +21,7 @@ public class ShortcutRegistrar extends StatefulWidget implements ShortcutRegistr
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("shortcutRegistrarChild not supported on web");
-    return factories.ShortcutRegistrar_readBack_child(nativeStruct);
+    return factories().ShortcutRegistrar_readBack_child(nativeStruct);
   }
   @Override
   public ShortcutRegistrar build() {

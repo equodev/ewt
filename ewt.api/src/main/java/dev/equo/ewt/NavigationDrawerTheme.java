@@ -8,11 +8,11 @@ public class NavigationDrawerTheme extends InheritedTheme implements NavigationD
   NavigationDrawerTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationDrawerTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static NavigationDrawerTheme navigationDrawerThemeNavigationDrawerTheme(@Builder.Parameter NavigationDrawerThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.navigationDrawerThemeNavigationDrawerTheme(data.build(),
+    int id = factories().navigationDrawerThemeNavigationDrawerTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationDrawerTheme");
     return new NavigationDrawerTheme(id);
@@ -21,17 +21,17 @@ public class NavigationDrawerTheme extends InheritedTheme implements NavigationD
     return NavigationDrawerThemeNavigationDrawerThemeBuilder.navigationDrawerThemeNavigationDrawerTheme(data, child);
   }
   public static NavigationDrawerThemeData of(BuildContextI context) {
-    int id = factories.navigationDrawerThemeOf(context.build());
+    int id = factories().navigationDrawerThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationDrawerThemeData");
     return new NavigationDrawerThemeData(id);
   }
   public NavigationDrawerThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationDrawerThemeData", this);
       return new NavigationDrawerThemeData(__nid);
     }
-    return factories.NavigationDrawerTheme_readBack_data(nativeStruct);
+    return factories().NavigationDrawerTheme_readBack_data(nativeStruct);
   }
   @Override
   public NavigationDrawerTheme build() {

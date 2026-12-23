@@ -8,11 +8,11 @@ public class EndDrawerButton extends IconButton implements EndDrawerButtonI {
   EndDrawerButton(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget EndDrawerButton");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static EndDrawerButton endDrawerButtonEndDrawerButton(Optional<ColorI> color, Optional<Runnable> onPressed) {
-    int id = factories.endDrawerButtonEndDrawerButton(color.map(ColorI::build),
+    int id = factories().endDrawerButtonEndDrawerButton(color.map(ColorI::build),
       onPressed);
     if (id <= 0) throw new RuntimeException("Failed to created widget EndDrawerButton");
     return new EndDrawerButton(id);

@@ -8,11 +8,11 @@ public class TabBarView extends StatefulWidget implements TabBarViewI {
   TabBarView(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TabBarView");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TabBarView tabBarViewTabBarView(@Builder.Parameter List<WidgetI> children, Optional<DragStartBehavior> dragStartBehavior, OptionalDouble viewportFraction, Optional<Clip> clipBehavior) {
-    int id = factories.tabBarViewTabBarView(children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
+    int id = factories().tabBarViewTabBarView(children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       dragStartBehavior,
       viewportFraction,
       clipBehavior);
@@ -24,15 +24,15 @@ public class TabBarView extends StatefulWidget implements TabBarViewI {
   }
   public DragStartBehavior dragStartBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tabBarViewDragStartBehavior not supported on web");
-    return factories.TabBarView_readBack_dragStartBehavior(nativeStruct);
+    return factories().TabBarView_readBack_dragStartBehavior(nativeStruct);
   }
   public double viewportFraction() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tabBarViewViewportFraction not supported on web");
-    return factories.TabBarView_readBack_viewportFraction(nativeStruct);
+    return factories().TabBarView_readBack_viewportFraction(nativeStruct);
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tabBarViewClipBehavior not supported on web");
-    return factories.TabBarView_readBack_clipBehavior(nativeStruct);
+    return factories().TabBarView_readBack_clipBehavior(nativeStruct);
   }
   @Override
   public TabBarView build() {

@@ -8,11 +8,11 @@ public class SegmentedButtonThemeData extends NativeObj.Base implements Segmente
   SegmentedButtonThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SegmentedButtonThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SegmentedButtonThemeData segmentedButtonThemeDataSegmentedButtonThemeData(Optional<WidgetI> selectedIcon) {
-    int id = factories.segmentedButtonThemeDataSegmentedButtonThemeData(selectedIcon.map(WidgetI::build));
+    int id = factories().segmentedButtonThemeDataSegmentedButtonThemeData(selectedIcon.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget SegmentedButtonThemeData");
     return new SegmentedButtonThemeData(id);
   }
@@ -20,7 +20,7 @@ public class SegmentedButtonThemeData extends NativeObj.Base implements Segmente
     return SegmentedButtonThemeDataSegmentedButtonThemeDataBuilder.segmentedButtonThemeDataSegmentedButtonThemeData();
   }
   public static SegmentedButtonThemeData lerp(SegmentedButtonThemeDataI a, SegmentedButtonThemeDataI b, double t) {
-    int id = factories.segmentedButtonThemeDataLerp(a.build(),
+    int id = factories().segmentedButtonThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id <= 0) throw new RuntimeException("Failed to created widget SegmentedButtonThemeData");
@@ -28,7 +28,7 @@ public class SegmentedButtonThemeData extends NativeObj.Base implements Segmente
   }
   public Widget selectedIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("segmentedButtonThemeDataSelectedIcon not supported on web");
-    return factories.SegmentedButtonThemeData_readBack_selectedIcon(nativeStruct);
+    return factories().SegmentedButtonThemeData_readBack_selectedIcon(nativeStruct);
   }
   @Override
   public SegmentedButtonThemeData build() {

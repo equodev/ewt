@@ -8,11 +8,11 @@ public class AnimatedFractionallySizedBox extends ImplicitlyAnimatedWidget imple
   AnimatedFractionallySizedBox(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedFractionallySizedBox");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedFractionallySizedBox animatedFractionallySizedBoxAnimatedFractionallySizedBox(Optional<AlignmentGeometryI> alignment, Optional<WidgetI> child, OptionalDouble heightFactor, OptionalDouble widthFactor, Optional<CurveI> curve, DurationI duration, Optional<Runnable> onEnd) {
-    int id = factories.animatedFractionallySizedBoxAnimatedFractionallySizedBox(alignment.map(AlignmentGeometryI::build),
+    int id = factories().animatedFractionallySizedBoxAnimatedFractionallySizedBox(alignment.map(AlignmentGeometryI::build),
       child.map(WidgetI::build),
       heightFactor,
       widthFactor,
@@ -27,19 +27,19 @@ public class AnimatedFractionallySizedBox extends ImplicitlyAnimatedWidget imple
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedFractionallySizedBoxChild not supported on web");
-    return factories.AnimatedFractionallySizedBox_readBack_child(nativeStruct);
+    return factories().AnimatedFractionallySizedBox_readBack_child(nativeStruct);
   }
   public double heightFactor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedFractionallySizedBoxHeightFactor not supported on web");
-    return factories.AnimatedFractionallySizedBox_readBack_heightFactor(nativeStruct);
+    return factories().AnimatedFractionallySizedBox_readBack_heightFactor(nativeStruct);
   }
   public double widthFactor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedFractionallySizedBoxWidthFactor not supported on web");
-    return factories.AnimatedFractionallySizedBox_readBack_widthFactor(nativeStruct);
+    return factories().AnimatedFractionallySizedBox_readBack_widthFactor(nativeStruct);
   }
   public AlignmentGeometry alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedFractionallySizedBoxAlignment not supported on web");
-    return factories.AnimatedFractionallySizedBox_readBack_alignment(nativeStruct);
+    return factories().AnimatedFractionallySizedBox_readBack_alignment(nativeStruct);
   }
   @Override
   public AnimatedFractionallySizedBox build() {

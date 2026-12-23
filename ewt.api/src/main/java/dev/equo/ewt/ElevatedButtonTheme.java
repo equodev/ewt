@@ -8,11 +8,11 @@ public class ElevatedButtonTheme extends InheritedTheme implements ElevatedButto
   ElevatedButtonTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ElevatedButtonTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ElevatedButtonTheme elevatedButtonThemeElevatedButtonTheme(@Builder.Parameter ElevatedButtonThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.elevatedButtonThemeElevatedButtonTheme(data.build(),
+    int id = factories().elevatedButtonThemeElevatedButtonTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ElevatedButtonTheme");
     return new ElevatedButtonTheme(id);
@@ -21,17 +21,17 @@ public class ElevatedButtonTheme extends InheritedTheme implements ElevatedButto
     return ElevatedButtonThemeElevatedButtonThemeBuilder.elevatedButtonThemeElevatedButtonTheme(data, child);
   }
   public static ElevatedButtonThemeData of(BuildContextI context) {
-    int id = factories.elevatedButtonThemeOf(context.build());
+    int id = factories().elevatedButtonThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ElevatedButtonThemeData");
     return new ElevatedButtonThemeData(id);
   }
   public ElevatedButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("elevatedButtonThemeData", this);
       return new ElevatedButtonThemeData(__nid);
     }
-    return factories.ElevatedButtonTheme_readBack_data(nativeStruct);
+    return factories().ElevatedButtonTheme_readBack_data(nativeStruct);
   }
   @Override
   public ElevatedButtonTheme build() {

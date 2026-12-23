@@ -8,11 +8,11 @@ public class CupertinoPickerDefaultSelectionOverlay extends StatelessWidget impl
   CupertinoPickerDefaultSelectionOverlay(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoPickerDefaultSelectionOverlay");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoPickerDefaultSelectionOverlay cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay(Optional<ColorI> background, Optional<Boolean> capStartEdge, Optional<Boolean> capEndEdge) {
-    int id = factories.cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay(background.map(ColorI::build),
+    int id = factories().cupertinoPickerDefaultSelectionOverlayCupertinoPickerDefaultSelectionOverlay(background.map(ColorI::build),
       capStartEdge,
       capEndEdge);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoPickerDefaultSelectionOverlay");
@@ -23,19 +23,19 @@ public class CupertinoPickerDefaultSelectionOverlay extends StatelessWidget impl
   }
   public boolean capStartEdge() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerDefaultSelectionOverlayCapStartEdge not supported on web");
-    return factories.CupertinoPickerDefaultSelectionOverlay_readBack_capStartEdge(nativeStruct);
+    return factories().CupertinoPickerDefaultSelectionOverlay_readBack_capStartEdge(nativeStruct);
   }
   public boolean capEndEdge() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerDefaultSelectionOverlayCapEndEdge not supported on web");
-    return factories.CupertinoPickerDefaultSelectionOverlay_readBack_capEndEdge(nativeStruct);
+    return factories().CupertinoPickerDefaultSelectionOverlay_readBack_capEndEdge(nativeStruct);
   }
   public Color background() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoPickerDefaultSelectionOverlayBackground", this);
       return new Color(__nid);
     }
-    return factories.CupertinoPickerDefaultSelectionOverlay_readBack_background(nativeStruct);
+    return factories().CupertinoPickerDefaultSelectionOverlay_readBack_background(nativeStruct);
   }
   private static double _defaultSelectionOverlayHorizontalMargin() {
     return 9;

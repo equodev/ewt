@@ -8,11 +8,11 @@ public class DropdownMenuItem<T> extends StatelessWidget implements DropdownMenu
   DropdownMenuItem(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DropdownMenuItem");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static <T extends NativeObj> DropdownMenuItem<T> dropdownMenuItemDropdownMenuItem(Optional<Runnable> onTap, Optional<NativeObj> value, Optional<Boolean> enabled, Optional<AlignmentGeometryI> alignment, WidgetI child) {
-    int id = factories.dropdownMenuItemDropdownMenuItem(onTap,
+    int id = factories().dropdownMenuItemDropdownMenuItem(onTap,
       value,
       enabled,
       alignment.map(AlignmentGeometryI::build),
@@ -25,7 +25,7 @@ public class DropdownMenuItem<T> extends StatelessWidget implements DropdownMenu
   }
   public boolean enabled() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dropdownMenuItemEnabled not supported on web");
-    return factories.DropdownMenuItem_readBack_enabled(nativeStruct);
+    return factories().DropdownMenuItem_readBack_enabled(nativeStruct);
   }
   @Override
   public DropdownMenuItem build() {

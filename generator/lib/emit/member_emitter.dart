@@ -152,7 +152,7 @@ class SubclassMemberEmitter implements MemberEmitter {
         final args = rawParams.names.isEmpty ? 'getId()' : 'getId(), ${rawParams.names}';
         final stateFactory = '${gen.widgetClass.substring(0, 1).toLowerCase()}${gen.widgetClass.substring(1)}SetState';
         gen.ctx.javaFile
-          ..writeln('    factories.$stateFactory($args);')
+          ..writeln('    factories().$stateFactory($args);')
           ..writeln('  }');
       } else {
         gen.ctx.javaFile

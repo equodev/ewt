@@ -8,11 +8,11 @@ public class TabPageSelectorIndicator extends StatelessWidget implements TabPage
   TabPageSelectorIndicator(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TabPageSelectorIndicator");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TabPageSelectorIndicator tabPageSelectorIndicatorTabPageSelectorIndicator(@Builder.Parameter ColorI backgroundColor, @Builder.Parameter ColorI borderColor, @Builder.Parameter double size, Optional<BorderStyle> borderStyle) {
-    int id = factories.tabPageSelectorIndicatorTabPageSelectorIndicator(backgroundColor.build(),
+    int id = factories().tabPageSelectorIndicatorTabPageSelectorIndicator(backgroundColor.build(),
       borderColor.build(),
       size,
       borderStyle);
@@ -24,27 +24,27 @@ public class TabPageSelectorIndicator extends StatelessWidget implements TabPage
   }
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("tabPageSelectorIndicatorBackgroundColor", this);
       return new Color(__nid);
     }
-    return factories.TabPageSelectorIndicator_readBack_backgroundColor(nativeStruct);
+    return factories().TabPageSelectorIndicator_readBack_backgroundColor(nativeStruct);
   }
   public Color borderColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("tabPageSelectorIndicatorBorderColor", this);
       return new Color(__nid);
     }
-    return factories.TabPageSelectorIndicator_readBack_borderColor(nativeStruct);
+    return factories().TabPageSelectorIndicator_readBack_borderColor(nativeStruct);
   }
   public double size() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tabPageSelectorIndicatorSize not supported on web");
-    return factories.TabPageSelectorIndicator_readBack_size(nativeStruct);
+    return factories().TabPageSelectorIndicator_readBack_size(nativeStruct);
   }
   public BorderStyle borderStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tabPageSelectorIndicatorBorderStyle not supported on web");
-    return factories.TabPageSelectorIndicator_readBack_borderStyle(nativeStruct);
+    return factories().TabPageSelectorIndicator_readBack_borderStyle(nativeStruct);
   }
   @Override
   public TabPageSelectorIndicator build() {

@@ -8,11 +8,11 @@ public class DecoratedSliver extends SingleChildRenderObjectWidget implements De
   DecoratedSliver(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DecoratedSliver");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DecoratedSliver decoratedSliverDecoratedSliver(@Builder.Parameter DecorationI decoration, Optional<DecorationPosition> position, Optional<WidgetI> sliver) {
-    int id = factories.decoratedSliverDecoratedSliver(decoration.build(),
+    int id = factories().decoratedSliverDecoratedSliver(decoration.build(),
       position,
       sliver.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget DecoratedSliver");
@@ -23,11 +23,11 @@ public class DecoratedSliver extends SingleChildRenderObjectWidget implements De
   }
   public Decoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("decoratedSliverDecoration not supported on web");
-    return factories.DecoratedSliver_readBack_decoration(nativeStruct);
+    return factories().DecoratedSliver_readBack_decoration(nativeStruct);
   }
   public DecorationPosition position() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("decoratedSliverPosition not supported on web");
-    return factories.DecoratedSliver_readBack_position(nativeStruct);
+    return factories().DecoratedSliver_readBack_position(nativeStruct);
   }
   @Override
   public DecoratedSliver build() {

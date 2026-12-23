@@ -8,11 +8,11 @@ public class SliverList extends SliverMultiBoxAdaptorWidget implements SliverLis
   SliverList(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverList");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverList sliverListBuilder(@Builder.Parameter BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalInt semanticIndexOffset) {
-    int id = factories.sliverListBuilder(itemBuilder,
+    int id = factories().sliverListBuilder(itemBuilder,
       itemCount,
       addAutomaticKeepAlives,
       addRepaintBoundaries,
@@ -26,7 +26,7 @@ public class SliverList extends SliverMultiBoxAdaptorWidget implements SliverLis
   }
   @Builder.Factory
   static SliverList sliverListSeparated(@Builder.Parameter BiFunction<BuildContext, Integer, Widget> itemBuilder, @Builder.Parameter BiFunction<BuildContext, Integer, Widget> separatorBuilder, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes) {
-    int id = factories.sliverListSeparated(itemBuilder,
+    int id = factories().sliverListSeparated(itemBuilder,
       separatorBuilder,
       itemCount,
       addAutomaticKeepAlives,
@@ -40,7 +40,7 @@ public class SliverList extends SliverMultiBoxAdaptorWidget implements SliverLis
   }
   @Builder.Factory
   static SliverList sliverListList(@Builder.Parameter List<WidgetI> children, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes) {
-    int id = factories.sliverListList(children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
+    int id = factories().sliverListList(children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       addAutomaticKeepAlives,
       addRepaintBoundaries,
       addSemanticIndexes);

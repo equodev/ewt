@@ -17,12 +17,8 @@ class ForeignObjectCaptureTest {
 
   /** Builds {@code value} under a serializer of its own, as a static initializer outside any region would. */
   private static <T> T outside(java.util.function.Supplier<T> value) {
-    WidgetConstructors previous = NativeObj.Base.factories;
-    NativeObj.Base.factories = new SerializingWidgetConstructors();
-    try {
+    try (Factories.Scope scope = Factories.use(new SerializingWidgetConstructors())) {
       return value.get();
-    } finally {
-      NativeObj.Base.factories = previous;
     }
   }
 

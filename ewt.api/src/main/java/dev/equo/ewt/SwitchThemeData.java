@@ -8,11 +8,11 @@ public class SwitchThemeData extends NativeObj.Base implements SwitchThemeDataI 
   SwitchThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SwitchThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SwitchThemeData switchThemeDataSwitchThemeData(Optional<ColorI> thumbColor, Optional<ColorI> trackColor, Optional<ColorI> trackOutlineColor, OptionalDouble trackOutlineWidth, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<ColorI> overlayColor, OptionalDouble splashRadius, Optional<IconI> thumbIcon, Optional<EdgeInsetsGeometryI> padding) {
-    int id = factories.switchThemeDataSwitchThemeData(thumbColor.map(ColorI::build),
+    int id = factories().switchThemeDataSwitchThemeData(thumbColor.map(ColorI::build),
       trackColor.map(ColorI::build),
       trackOutlineColor.map(ColorI::build),
       trackOutlineWidth,
@@ -28,7 +28,7 @@ public class SwitchThemeData extends NativeObj.Base implements SwitchThemeDataI 
     return SwitchThemeDataSwitchThemeDataBuilder.switchThemeDataSwitchThemeData();
   }
   public static SwitchThemeData lerp(SwitchThemeDataI a, SwitchThemeDataI b, double t) {
-    int id = factories.switchThemeDataLerp(a.build(),
+    int id = factories().switchThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id <= 0) throw new RuntimeException("Failed to created widget SwitchThemeData");
@@ -36,15 +36,15 @@ public class SwitchThemeData extends NativeObj.Base implements SwitchThemeDataI 
   }
   public MaterialTapTargetSize materialTapTargetSize() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("switchThemeDataMaterialTapTargetSize not supported on web");
-    return factories.SwitchThemeData_readBack_materialTapTargetSize(nativeStruct);
+    return factories().SwitchThemeData_readBack_materialTapTargetSize(nativeStruct);
   }
   public double splashRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("switchThemeDataSplashRadius not supported on web");
-    return factories.SwitchThemeData_readBack_splashRadius(nativeStruct);
+    return factories().SwitchThemeData_readBack_splashRadius(nativeStruct);
   }
   public EdgeInsetsGeometry padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("switchThemeDataPadding not supported on web");
-    return factories.SwitchThemeData_readBack_padding(nativeStruct);
+    return factories().SwitchThemeData_readBack_padding(nativeStruct);
   }
   @Override
   public SwitchThemeData build() {

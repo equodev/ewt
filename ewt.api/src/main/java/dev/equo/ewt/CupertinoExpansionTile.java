@@ -8,11 +8,11 @@ public class CupertinoExpansionTile extends StatefulWidget implements CupertinoE
   CupertinoExpansionTile(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoExpansionTile");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoExpansionTile cupertinoExpansionTileCupertinoExpansionTile(@Builder.Parameter WidgetI title, @Builder.Parameter WidgetI child, Optional<ExpansionTileTransitionMode> transitionMode) {
-    int id = factories.cupertinoExpansionTileCupertinoExpansionTile(title.build(),
+    int id = factories().cupertinoExpansionTileCupertinoExpansionTile(title.build(),
       child.build(),
       transitionMode);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoExpansionTile");
@@ -23,15 +23,15 @@ public class CupertinoExpansionTile extends StatefulWidget implements CupertinoE
   }
   public Widget title() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoExpansionTileTitle not supported on web");
-    return factories.CupertinoExpansionTile_readBack_title(nativeStruct);
+    return factories().CupertinoExpansionTile_readBack_title(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoExpansionTileChild not supported on web");
-    return factories.CupertinoExpansionTile_readBack_child(nativeStruct);
+    return factories().CupertinoExpansionTile_readBack_child(nativeStruct);
   }
   public ExpansionTileTransitionMode transitionMode() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoExpansionTileTransitionMode not supported on web");
-    return factories.CupertinoExpansionTile_readBack_transitionMode(nativeStruct);
+    return factories().CupertinoExpansionTile_readBack_transitionMode(nativeStruct);
   }
   @Override
   public CupertinoExpansionTile build() {

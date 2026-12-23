@@ -8,15 +8,15 @@ public class SnapshotWidget extends SingleChildRenderObjectWidget implements Sna
   SnapshotWidget(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SnapshotWidget");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   public SnapshotMode mode() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("snapshotWidgetMode not supported on web");
-    return factories.SnapshotWidget_readBack_mode(nativeStruct);
+    return factories().SnapshotWidget_readBack_mode(nativeStruct);
   }
   public boolean autoresize() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("snapshotWidgetAutoresize not supported on web");
-    return factories.SnapshotWidget_readBack_autoresize(nativeStruct);
+    return factories().SnapshotWidget_readBack_autoresize(nativeStruct);
   }
   @Override
   public SnapshotWidget build() {

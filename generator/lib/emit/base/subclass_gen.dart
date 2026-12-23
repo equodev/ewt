@@ -55,7 +55,7 @@ class SubclassGen extends ObjStGen {
     // java-11 split: the subclass holds only a foreign-free int id (factory returns int).
     ctx.javaFile
       ..writeln('  protected $widgetClass() {')
-      ..writeln('    id = factories.$factoryName(${fnParams.names});')
+      ..writeln('    id = factories().$factoryName(${fnParams.names});')
       ..writeln('    if (id <= 0) throw new RuntimeException("Failed to created widget $widgetClass");')
       ..writeln('    SubclassedInJava.addSubNatObj(this);')
       ..writeln('  }');

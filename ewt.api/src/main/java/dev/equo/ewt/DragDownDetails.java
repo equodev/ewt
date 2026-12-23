@@ -13,7 +13,7 @@ public class DragDownDetails extends NativeObj.Base implements DragDownDetailsI 
   static { NativeObj.register("DragDownDetails", DragDownDetails::byId); }
   @Builder.Factory
   static DragDownDetails dragDownDetailsDragDownDetails(Optional<OffsetI> globalPosition, Optional<OffsetI> localPosition) {
-    var id = factories.dragDownDetailsDragDownDetails(globalPosition.map(OffsetI::build),
+    var id = factories().dragDownDetailsDragDownDetails(globalPosition.map(OffsetI::build),
       localPosition.map(OffsetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget DragDownDetails");
     return new DragDownDetails(id);
@@ -22,12 +22,12 @@ public class DragDownDetails extends NativeObj.Base implements DragDownDetailsI 
     return DragDownDetailsDragDownDetailsBuilder.dragDownDetailsDragDownDetails();
   }
   public Offset globalPosition() {
-    var id = factories.dragDownDetailsGlobalPosition(this);
+    var id = factories().dragDownDetailsGlobalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call globalPosition");
     return new Offset(id);
   }
   public Offset localPosition() {
-    var id = factories.dragDownDetailsLocalPosition(this);
+    var id = factories().dragDownDetailsLocalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call localPosition");
     return new Offset(id);
   }

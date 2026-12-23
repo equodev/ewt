@@ -8,11 +8,11 @@ public class DefaultSelectionStyle extends InheritedTheme implements DefaultSele
   DefaultSelectionStyle(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DefaultSelectionStyle");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DefaultSelectionStyle defaultSelectionStyleDefaultSelectionStyle(Optional<ColorI> cursorColor, Optional<ColorI> selectionColor, WidgetI child) {
-    int id = factories.defaultSelectionStyleDefaultSelectionStyle(cursorColor.map(ColorI::build),
+    int id = factories().defaultSelectionStyleDefaultSelectionStyle(cursorColor.map(ColorI::build),
       selectionColor.map(ColorI::build),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DefaultSelectionStyle");
@@ -23,7 +23,7 @@ public class DefaultSelectionStyle extends InheritedTheme implements DefaultSele
   }
   @Builder.Factory
   static DefaultSelectionStyle defaultSelectionStyleFallback() {
-    int id = factories.defaultSelectionStyleFallback();
+    int id = factories().defaultSelectionStyleFallback();
     if (id <= 0) throw new RuntimeException("Failed to created widget DefaultSelectionStyle");
     return new DefaultSelectionStyle(id);
   }
@@ -31,32 +31,32 @@ public class DefaultSelectionStyle extends InheritedTheme implements DefaultSele
     return DefaultSelectionStyleFallbackBuilder.defaultSelectionStyleFallback();
   }
   public static Widget merge(WidgetI child) {
-    var id = factories.defaultSelectionStyleMerge(Optional.empty(),
+    var id = factories().defaultSelectionStyleMerge(Optional.empty(),
       Optional.empty(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget Widget");
     return new Widget(id) {};
   }
   public static DefaultSelectionStyle of(BuildContextI context) {
-    int id = factories.defaultSelectionStyleOf(context.build());
+    int id = factories().defaultSelectionStyleOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DefaultSelectionStyle");
     return new DefaultSelectionStyle(id);
   }
   public Color cursorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("defaultSelectionStyleCursorColor", this);
       return new Color(__nid);
     }
-    return factories.DefaultSelectionStyle_readBack_cursorColor(nativeStruct);
+    return factories().DefaultSelectionStyle_readBack_cursorColor(nativeStruct);
   }
   public Color selectionColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("defaultSelectionStyleSelectionColor", this);
       return new Color(__nid);
     }
-    return factories.DefaultSelectionStyle_readBack_selectionColor(nativeStruct);
+    return factories().DefaultSelectionStyle_readBack_selectionColor(nativeStruct);
   }
   public static Color defaultColor() {
     return Color.color(0x80808080).build();

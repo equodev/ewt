@@ -9,7 +9,7 @@ public abstract class EdgeInsetsGeometry extends NativeObj.Base implements EdgeI
     return EdgeInsets.zero();
   }
   public static EdgeInsetsGeometry infinity() {
-    int id = factories.edgeInsetsGeometryInfinity();
+    int id = factories().edgeInsetsGeometryInfinity();
     if (id <= 0) throw new RuntimeException("Failed to create const infinity");
     return new EdgeInsetsGeometry(id) {};
   }

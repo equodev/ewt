@@ -9,20 +9,19 @@ import static org.junit.jupiter.api.Assertions.*;
 class SerializingWidgetConstructorsTest {
 
   private SerializingWidgetConstructors serializing;
-  private WidgetConstructors original;
+  private Factories.Scope scope;
 
   @BeforeEach
   void installSerializing() {
     // java-11 split: WidgetConstructors is now an interface with an FFM and a comm (serializing) impl,
     // selected at runtime. Swap the active impl to the comm one for these serialization assertions.
-    original = NativeObj.Base.factories;
     serializing = new SerializingWidgetConstructors();
-    NativeObj.Base.factories = serializing;
+    scope = Factories.use(serializing);
   }
 
   @AfterEach
   void restore() {
-    NativeObj.Base.factories = original;
+    scope.close();
   }
 
   @Test

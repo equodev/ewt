@@ -6,7 +6,7 @@ public abstract class InputBorder extends ShapeBorder implements InputBorderI {
     this.id = id;
   }
   public static InputBorder none() {
-    int id = factories.inputBorderNone();
+    int id = factories().inputBorderNone();
     if (id <= 0) throw new RuntimeException("Failed to create const none");
     return new InputBorder(id) {};
   }

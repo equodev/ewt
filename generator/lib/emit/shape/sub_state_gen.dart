@@ -37,7 +37,7 @@ class SubStateGen extends SubclassGen {
       ..writeln('    }')
       // java-11 split: on FFM (java22) delegate to the impl, which reads the widget from the state's
       // struct via its id->struct map (the state is foreign-free and holds only the id).
-      ..writeln('    return SubclassedInJava.getSubNatObj(factories.subStateWidget(getId()));')
+      ..writeln('    return SubclassedInJava.getSubNatObj(factories().subStateWidget(getId()));')
       ..writeln('  }');
   }
 

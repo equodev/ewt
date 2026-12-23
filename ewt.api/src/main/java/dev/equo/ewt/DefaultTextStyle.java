@@ -8,11 +8,11 @@ public class DefaultTextStyle extends InheritedTheme implements DefaultTextStyle
   DefaultTextStyle(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DefaultTextStyle");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DefaultTextStyle defaultTextStyleDefaultTextStyle(@Builder.Parameter TextStyleI style, Optional<TextAlign> textAlign, Optional<Boolean> softWrap, Optional<TextOverflow> overflow, OptionalInt maxLines, Optional<TextWidthBasis> textWidthBasis, WidgetI child) {
-    int id = factories.defaultTextStyleDefaultTextStyle(style.build(),
+    int id = factories().defaultTextStyleDefaultTextStyle(style.build(),
       textAlign,
       softWrap,
       overflow,
@@ -27,7 +27,7 @@ public class DefaultTextStyle extends InheritedTheme implements DefaultTextStyle
   }
   @Builder.Factory
   static DefaultTextStyle defaultTextStyleFallback() {
-    int id = factories.defaultTextStyleFallback();
+    int id = factories().defaultTextStyleFallback();
     if (id <= 0) throw new RuntimeException("Failed to created widget DefaultTextStyle");
     return new DefaultTextStyle(id);
   }
@@ -35,7 +35,7 @@ public class DefaultTextStyle extends InheritedTheme implements DefaultTextStyle
     return DefaultTextStyleFallbackBuilder.defaultTextStyleFallback();
   }
   public static Widget merge(WidgetI child) {
-    var id = factories.defaultTextStyleMerge(Optional.empty(),
+    var id = factories().defaultTextStyleMerge(Optional.empty(),
       Optional.empty(),
       Optional.empty(),
       Optional.empty(),
@@ -46,37 +46,37 @@ public class DefaultTextStyle extends InheritedTheme implements DefaultTextStyle
     return new Widget(id) {};
   }
   public static DefaultTextStyle of(BuildContextI context) {
-    int id = factories.defaultTextStyleOf(context.build());
+    int id = factories().defaultTextStyleOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DefaultTextStyle");
     return new DefaultTextStyle(id);
   }
   public TextStyle style() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("defaultTextStyleStyle", this);
       return new TextStyle(__nid);
     }
-    return factories.DefaultTextStyle_readBack_style(nativeStruct);
+    return factories().DefaultTextStyle_readBack_style(nativeStruct);
   }
   public TextAlign textAlign() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("defaultTextStyleTextAlign not supported on web");
-    return factories.DefaultTextStyle_readBack_textAlign(nativeStruct);
+    return factories().DefaultTextStyle_readBack_textAlign(nativeStruct);
   }
   public boolean softWrap() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("defaultTextStyleSoftWrap not supported on web");
-    return factories.DefaultTextStyle_readBack_softWrap(nativeStruct);
+    return factories().DefaultTextStyle_readBack_softWrap(nativeStruct);
   }
   public TextOverflow overflow() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("defaultTextStyleOverflow not supported on web");
-    return factories.DefaultTextStyle_readBack_overflow(nativeStruct);
+    return factories().DefaultTextStyle_readBack_overflow(nativeStruct);
   }
   public int maxLines() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("defaultTextStyleMaxLines not supported on web");
-    return factories.DefaultTextStyle_readBack_maxLines(nativeStruct);
+    return factories().DefaultTextStyle_readBack_maxLines(nativeStruct);
   }
   public TextWidthBasis textWidthBasis() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("defaultTextStyleTextWidthBasis not supported on web");
-    return factories.DefaultTextStyle_readBack_textWidthBasis(nativeStruct);
+    return factories().DefaultTextStyle_readBack_textWidthBasis(nativeStruct);
   }
   @Override
   public DefaultTextStyle build() {

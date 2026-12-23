@@ -8,11 +8,11 @@ public class Cubic extends Curve implements CubicI {
   Cubic(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Cubic");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Cubic cubicCubic(@Builder.Parameter double a, @Builder.Parameter double b, @Builder.Parameter double c, @Builder.Parameter double d) {
-    int id = factories.cubicCubic(a,
+    int id = factories().cubicCubic(a,
       b,
       c,
       d);
@@ -24,19 +24,19 @@ public class Cubic extends Curve implements CubicI {
   }
   public double a() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cubicA not supported on web");
-    return factories.Cubic_readBack_a(nativeStruct);
+    return factories().Cubic_readBack_a(nativeStruct);
   }
   public double b() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cubicB not supported on web");
-    return factories.Cubic_readBack_b(nativeStruct);
+    return factories().Cubic_readBack_b(nativeStruct);
   }
   public double c() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cubicC not supported on web");
-    return factories.Cubic_readBack_c(nativeStruct);
+    return factories().Cubic_readBack_c(nativeStruct);
   }
   public double d() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cubicD not supported on web");
-    return factories.Cubic_readBack_d(nativeStruct);
+    return factories().Cubic_readBack_d(nativeStruct);
   }
   private static double _cubicErrorBound() {
     return 0.001;

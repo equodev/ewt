@@ -8,11 +8,11 @@ public class RadioGroup<T> extends StatefulWidget implements RadioGroupI {
   RadioGroup(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget RadioGroup");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static <T extends NativeObj> RadioGroup<T> radioGroupRadioGroup(Optional<NativeObj> groupValue, Consumer<NativeObj> onChanged, WidgetI child) {
-    int id = factories.radioGroupRadioGroup(groupValue,
+    int id = factories().radioGroupRadioGroup(groupValue,
       onChanged,
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget RadioGroup");
@@ -23,7 +23,7 @@ public class RadioGroup<T> extends StatefulWidget implements RadioGroupI {
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("radioGroupChild not supported on web");
-    return factories.RadioGroup_readBack_child(nativeStruct);
+    return factories().RadioGroup_readBack_child(nativeStruct);
   }
   @Override
   public RadioGroup build() {

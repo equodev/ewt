@@ -13,7 +13,7 @@ public class EwtValue extends NativeObj.Base implements EwtValueI {
   static { NativeObj.register("EwtValue", EwtValue::byId); }
   @Builder.Factory
   static EwtValue ewtValueEwtValue(@Builder.Parameter String text) {
-    var id = factories.ewtValueEwtValue(text);
+    var id = factories().ewtValueEwtValue(text);
     if (id <= 0) throw new RuntimeException("Failed to created widget EwtValue");
     return new EwtValue(id);
   }
@@ -21,7 +21,7 @@ public class EwtValue extends NativeObj.Base implements EwtValueI {
     return EwtValueEwtValueBuilder.ewtValueEwtValue(text);
   }
   public String text() {
-    var id = factories.ewtValueText(this);
+    var id = factories().ewtValueText(this);
     return id;
   }
   @Override

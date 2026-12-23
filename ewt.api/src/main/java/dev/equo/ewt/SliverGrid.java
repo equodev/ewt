@@ -8,11 +8,11 @@ public class SliverGrid extends SliverMultiBoxAdaptorWidget implements SliverGri
   SliverGrid(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverGrid");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverGrid sliverGridBuilder(@Builder.Parameter SliverGridDelegateI gridDelegate, @Builder.Parameter BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalInt semanticIndexOffset) {
-    int id = factories.sliverGridBuilder(gridDelegate.build(),
+    int id = factories().sliverGridBuilder(gridDelegate.build(),
       itemBuilder,
       itemCount,
       addAutomaticKeepAlives,
@@ -27,7 +27,7 @@ public class SliverGrid extends SliverMultiBoxAdaptorWidget implements SliverGri
   }
   @Builder.Factory
   static SliverGrid sliverGridCount(@Builder.Parameter int crossAxisCount, OptionalDouble mainAxisSpacing, OptionalDouble crossAxisSpacing, OptionalDouble childAspectRatio, Optional<List<WidgetI>> children) {
-    int id = factories.sliverGridCount(crossAxisCount,
+    int id = factories().sliverGridCount(crossAxisCount,
       mainAxisSpacing,
       crossAxisSpacing,
       childAspectRatio,
@@ -40,7 +40,7 @@ public class SliverGrid extends SliverMultiBoxAdaptorWidget implements SliverGri
   }
   @Builder.Factory
   static SliverGrid sliverGridExtent(@Builder.Parameter double maxCrossAxisExtent, OptionalDouble mainAxisSpacing, OptionalDouble crossAxisSpacing, OptionalDouble childAspectRatio, Optional<List<WidgetI>> children) {
-    int id = factories.sliverGridExtent(maxCrossAxisExtent,
+    int id = factories().sliverGridExtent(maxCrossAxisExtent,
       mainAxisSpacing,
       crossAxisSpacing,
       childAspectRatio,
@@ -53,7 +53,7 @@ public class SliverGrid extends SliverMultiBoxAdaptorWidget implements SliverGri
   }
   @Builder.Factory
   static SliverGrid sliverGridList(@Builder.Parameter SliverGridDelegateI gridDelegate, @Builder.Parameter List<WidgetI> children, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalInt semanticIndexOffset) {
-    int id = factories.sliverGridList(gridDelegate.build(),
+    int id = factories().sliverGridList(gridDelegate.build(),
       children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       addAutomaticKeepAlives,
       addRepaintBoundaries,
@@ -67,7 +67,7 @@ public class SliverGrid extends SliverMultiBoxAdaptorWidget implements SliverGri
   }
   public SliverGridDelegate gridDelegate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverGridGridDelegate not supported on web");
-    return factories.SliverGrid_readBack_gridDelegate(nativeStruct);
+    return factories().SliverGrid_readBack_gridDelegate(nativeStruct);
   }
   @Override
   public SliverGrid build() {

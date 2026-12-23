@@ -8,11 +8,11 @@ public class NavigationDestination extends StatelessWidget implements Navigation
   NavigationDestination(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationDestination");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static NavigationDestination navigationDestinationNavigationDestination(@Builder.Parameter WidgetI icon, Optional<WidgetI> selectedIcon, String label, Optional<String> tooltip, Optional<Boolean> enabled) {
-    int id = factories.navigationDestinationNavigationDestination(icon.build(),
+    int id = factories().navigationDestinationNavigationDestination(icon.build(),
       selectedIcon.map(WidgetI::build),
       label,
       tooltip,
@@ -25,23 +25,23 @@ public class NavigationDestination extends StatelessWidget implements Navigation
   }
   public Widget icon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationDestinationIcon not supported on web");
-    return factories.NavigationDestination_readBack_icon(nativeStruct);
+    return factories().NavigationDestination_readBack_icon(nativeStruct);
   }
   public Widget selectedIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationDestinationSelectedIcon not supported on web");
-    return factories.NavigationDestination_readBack_selectedIcon(nativeStruct);
+    return factories().NavigationDestination_readBack_selectedIcon(nativeStruct);
   }
   public String label() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationDestinationLabel not supported on web");
-    return factories.NavigationDestination_readBack_label(nativeStruct);
+    return factories().NavigationDestination_readBack_label(nativeStruct);
   }
   public String tooltip() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationDestinationTooltip not supported on web");
-    return factories.NavigationDestination_readBack_tooltip(nativeStruct);
+    return factories().NavigationDestination_readBack_tooltip(nativeStruct);
   }
   public boolean enabled() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationDestinationEnabled not supported on web");
-    return factories.NavigationDestination_readBack_enabled(nativeStruct);
+    return factories().NavigationDestination_readBack_enabled(nativeStruct);
   }
   @Override
   public NavigationDestination build() {

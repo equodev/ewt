@@ -8,11 +8,11 @@ public class TextSelectionGestureDetector extends StatefulWidget implements Text
   TextSelectionGestureDetector(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TextSelectionGestureDetector");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TextSelectionGestureDetector textSelectionGestureDetectorTextSelectionGestureDetector(Optional<Runnable> onTapTrackStart, Optional<Runnable> onTapTrackReset, Optional<Consumer<TapDragDownDetails>> onTapDown, Optional<Consumer<ForcePressDetails>> onForcePressStart, Optional<Consumer<ForcePressDetails>> onForcePressEnd, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<Consumer<TapDragUpDetails>> onSingleTapUp, Optional<Runnable> onSingleTapCancel, Optional<Runnable> onUserTap, Optional<Consumer<LongPressStartDetails>> onSingleLongTapStart, Optional<Consumer<LongPressMoveUpdateDetails>> onSingleLongTapMoveUpdate, Optional<Consumer<LongPressEndDetails>> onSingleLongTapEnd, Optional<Runnable> onSingleLongTapCancel, Optional<Consumer<TapDragDownDetails>> onDoubleTapDown, Optional<Consumer<TapDragDownDetails>> onTripleTapDown, Optional<Consumer<TapDragStartDetails>> onDragSelectionStart, Optional<Consumer<TapDragUpdateDetails>> onDragSelectionUpdate, Optional<Consumer<TapDragEndDetails>> onDragSelectionEnd, Optional<Boolean> onUserTapAlwaysCalled, Optional<HitTestBehavior> behavior, WidgetI child) {
-    int id = factories.textSelectionGestureDetectorTextSelectionGestureDetector(onTapTrackStart,
+    int id = factories().textSelectionGestureDetectorTextSelectionGestureDetector(onTapTrackStart,
       onTapTrackReset,
       onTapDown,
       onForcePressStart,
@@ -42,15 +42,15 @@ public class TextSelectionGestureDetector extends StatefulWidget implements Text
   }
   public boolean onUserTapAlwaysCalled() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("textSelectionGestureDetectorOnUserTapAlwaysCalled not supported on web");
-    return factories.TextSelectionGestureDetector_readBack_onUserTapAlwaysCalled(nativeStruct);
+    return factories().TextSelectionGestureDetector_readBack_onUserTapAlwaysCalled(nativeStruct);
   }
   public HitTestBehavior behavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("textSelectionGestureDetectorBehavior not supported on web");
-    return factories.TextSelectionGestureDetector_readBack_behavior(nativeStruct);
+    return factories().TextSelectionGestureDetector_readBack_behavior(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("textSelectionGestureDetectorChild not supported on web");
-    return factories.TextSelectionGestureDetector_readBack_child(nativeStruct);
+    return factories().TextSelectionGestureDetector_readBack_child(nativeStruct);
   }
   @Override
   public TextSelectionGestureDetector build() {

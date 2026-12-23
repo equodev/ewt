@@ -12,7 +12,7 @@ public class NavigatorState extends State<Navigator> implements NavigatorStateI 
   static { NativeObj.register("NavigatorState", NavigatorState::byId); }
   @Builder.Factory
   static NavigatorState navigatorStateNavigatorState() {
-    var id = factories.navigatorStateNavigatorState();
+    var id = factories().navigatorStateNavigatorState();
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigatorState");
     return new NavigatorState(id);
   }

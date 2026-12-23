@@ -8,11 +8,11 @@ public class FlexibleSpaceBarSettings extends InheritedWidget implements Flexibl
   FlexibleSpaceBarSettings(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget FlexibleSpaceBarSettings");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static FlexibleSpaceBarSettings flexibleSpaceBarSettingsFlexibleSpaceBarSettings(@Builder.Parameter double toolbarOpacity, @Builder.Parameter double minExtent, @Builder.Parameter double maxExtent, @Builder.Parameter double currentExtent, @Builder.Parameter WidgetI child, Optional<Boolean> isScrolledUnder, Optional<Boolean> hasLeading) {
-    int id = factories.flexibleSpaceBarSettingsFlexibleSpaceBarSettings(toolbarOpacity,
+    int id = factories().flexibleSpaceBarSettingsFlexibleSpaceBarSettings(toolbarOpacity,
       minExtent,
       maxExtent,
       currentExtent,
@@ -27,27 +27,27 @@ public class FlexibleSpaceBarSettings extends InheritedWidget implements Flexibl
   }
   public double toolbarOpacity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexibleSpaceBarSettingsToolbarOpacity not supported on web");
-    return factories.FlexibleSpaceBarSettings_readBack_toolbarOpacity(nativeStruct);
+    return factories().FlexibleSpaceBarSettings_readBack_toolbarOpacity(nativeStruct);
   }
   public double minExtent() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexibleSpaceBarSettingsMinExtent not supported on web");
-    return factories.FlexibleSpaceBarSettings_readBack_minExtent(nativeStruct);
+    return factories().FlexibleSpaceBarSettings_readBack_minExtent(nativeStruct);
   }
   public double maxExtent() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexibleSpaceBarSettingsMaxExtent not supported on web");
-    return factories.FlexibleSpaceBarSettings_readBack_maxExtent(nativeStruct);
+    return factories().FlexibleSpaceBarSettings_readBack_maxExtent(nativeStruct);
   }
   public double currentExtent() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexibleSpaceBarSettingsCurrentExtent not supported on web");
-    return factories.FlexibleSpaceBarSettings_readBack_currentExtent(nativeStruct);
+    return factories().FlexibleSpaceBarSettings_readBack_currentExtent(nativeStruct);
   }
   public boolean isScrolledUnder() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexibleSpaceBarSettingsIsScrolledUnder not supported on web");
-    return factories.FlexibleSpaceBarSettings_readBack_isScrolledUnder(nativeStruct);
+    return factories().FlexibleSpaceBarSettings_readBack_isScrolledUnder(nativeStruct);
   }
   public boolean hasLeading() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexibleSpaceBarSettingsHasLeading not supported on web");
-    return factories.FlexibleSpaceBarSettings_readBack_hasLeading(nativeStruct);
+    return factories().FlexibleSpaceBarSettings_readBack_hasLeading(nativeStruct);
   }
   @Override
   public FlexibleSpaceBarSettings build() {

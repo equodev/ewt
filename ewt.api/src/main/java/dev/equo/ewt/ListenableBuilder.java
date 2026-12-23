@@ -8,11 +8,11 @@ public class ListenableBuilder extends AnimatedWidget implements ListenableBuild
   ListenableBuilder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ListenableBuilder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ListenableBuilder listenableBuilderListenableBuilder(@Builder.Parameter ListenableI listenable, @Builder.Parameter BiFunction<BuildContext, Widget, Widget> builder, Optional<WidgetI> child) {
-    int id = factories.listenableBuilderListenableBuilder(listenable.build(),
+    int id = factories().listenableBuilderListenableBuilder(listenable.build(),
       builder,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget ListenableBuilder");
@@ -23,7 +23,7 @@ public class ListenableBuilder extends AnimatedWidget implements ListenableBuild
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("listenableBuilderChild not supported on web");
-    return factories.ListenableBuilder_readBack_child(nativeStruct);
+    return factories().ListenableBuilder_readBack_child(nativeStruct);
   }
   @Override
   public ListenableBuilder build() {

@@ -4,7 +4,7 @@ import java.util.function.*;
 import dev.equo.ewt.util.*;
 public class EWT {
   public static Future showDialog(BuildContextI context, Function<BuildContext, Widget> builder) {
-    int _ret = NativeObj.Base.factories.dialogShowDialog(context.build(),
+    int _ret = NativeObj.Base.factories().dialogShowDialog(context.build(),
       builder,
       Optional.empty(),
       Optional.empty(),
@@ -19,7 +19,7 @@ public class EWT {
     return new Future() { public int getId() { return _ret; } };
   }
   public static Future<DateTime> showDatePicker(BuildContextI context, DateTimeI firstDate, DateTimeI lastDate) {
-    int _ret = NativeObj.Base.factories.date_pickerShowDatePicker(context.build(),
+    int _ret = NativeObj.Base.factories().date_pickerShowDatePicker(context.build(),
       Optional.empty(),
       firstDate.build(),
       lastDate.build(),
@@ -48,7 +48,7 @@ public class EWT {
     return new Future() { public int getId() { return _ret; } };
   }
   public static Future<TimeOfDay> showTimePicker(BuildContextI context, TimeOfDayI initialTime) {
-    int _ret = NativeObj.Base.factories.time_pickerShowTimePicker(context.build(),
+    int _ret = NativeObj.Base.factories().time_pickerShowTimePicker(context.build(),
       initialTime.build(),
       Optional.empty(),
       Optional.empty(),
@@ -72,7 +72,7 @@ public class EWT {
     return new Future() { public int getId() { return _ret; } };
   }
   public static Future showDateRangePicker(BuildContextI context, DateTimeI firstDate, DateTimeI lastDate) {
-    int _ret = NativeObj.Base.factories.date_pickerShowDateRangePicker(context.build(),
+    int _ret = NativeObj.Base.factories().date_pickerShowDateRangePicker(context.build(),
       firstDate.build(),
       lastDate.build(),
       Optional.empty(),
@@ -102,7 +102,7 @@ public class EWT {
     return new Future() { public int getId() { return _ret; } };
   }
   public static String widgetTypeOf(int id) {
-    return NativeObj.Base.factories.type_registry_helpersWidgetTypeOf(id);
+    return NativeObj.Base.factories().type_registry_helpersWidgetTypeOf(id);
   }
   public static TextStyleTextStyleBuilder TextStyle() {
     return TextStyleTextStyleBuilder.textStyleTextStyle();

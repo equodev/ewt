@@ -8,11 +8,11 @@ public class CupertinoIconThemeData extends IconThemeData implements CupertinoIc
   CupertinoIconThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoIconThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoIconThemeData cupertinoIconThemeDataCupertinoIconThemeData(OptionalDouble size, OptionalDouble fill, OptionalDouble weight, OptionalDouble grade, OptionalDouble opticalSize, Optional<ColorI> color, OptionalDouble opacity, Optional<List<ShadowI>> shadows, Optional<Boolean> applyTextScaling) {
-    int id = factories.cupertinoIconThemeDataCupertinoIconThemeData(size,
+    int id = factories().cupertinoIconThemeDataCupertinoIconThemeData(size,
       fill,
       weight,
       grade,

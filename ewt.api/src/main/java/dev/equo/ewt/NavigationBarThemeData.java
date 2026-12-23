@@ -8,11 +8,11 @@ public class NavigationBarThemeData extends NativeObj.Base implements Navigation
   NavigationBarThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationBarThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static NavigationBarThemeData navigationBarThemeDataNavigationBarThemeData(OptionalDouble height, Optional<ColorI> backgroundColor, OptionalDouble elevation, Optional<ColorI> shadowColor, Optional<ColorI> surfaceTintColor, Optional<ColorI> indicatorColor, Optional<ShapeBorderI> indicatorShape, Optional<TextStyleI> labelTextStyle, Optional<IconThemeDataI> iconTheme, Optional<NavigationDestinationLabelBehavior> labelBehavior, Optional<ColorI> overlayColor, Optional<EdgeInsetsGeometryI> labelPadding) {
-    int id = factories.navigationBarThemeDataNavigationBarThemeData(height,
+    int id = factories().navigationBarThemeDataNavigationBarThemeData(height,
       backgroundColor.map(ColorI::build),
       elevation,
       shadowColor.map(ColorI::build),
@@ -31,7 +31,7 @@ public class NavigationBarThemeData extends NativeObj.Base implements Navigation
     return NavigationBarThemeDataNavigationBarThemeDataBuilder.navigationBarThemeDataNavigationBarThemeData();
   }
   public static NavigationBarThemeData lerp(NavigationBarThemeDataI a, NavigationBarThemeDataI b, double t) {
-    int id = factories.navigationBarThemeDataLerp(a.build(),
+    int id = factories().navigationBarThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;
@@ -40,55 +40,55 @@ public class NavigationBarThemeData extends NativeObj.Base implements Navigation
   }
   public double height() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarThemeDataHeight not supported on web");
-    return factories.NavigationBarThemeData_readBack_height(nativeStruct);
+    return factories().NavigationBarThemeData_readBack_height(nativeStruct);
   }
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
-    return factories.NavigationBarThemeData_readBack_backgroundColor(nativeStruct);
+    return factories().NavigationBarThemeData_readBack_backgroundColor(nativeStruct);
   }
   public double elevation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarThemeDataElevation not supported on web");
-    return factories.NavigationBarThemeData_readBack_elevation(nativeStruct);
+    return factories().NavigationBarThemeData_readBack_elevation(nativeStruct);
   }
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarThemeDataShadowColor", this);
       return new Color(__nid);
     }
-    return factories.NavigationBarThemeData_readBack_shadowColor(nativeStruct);
+    return factories().NavigationBarThemeData_readBack_shadowColor(nativeStruct);
   }
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
-    return factories.NavigationBarThemeData_readBack_surfaceTintColor(nativeStruct);
+    return factories().NavigationBarThemeData_readBack_surfaceTintColor(nativeStruct);
   }
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarThemeDataIndicatorColor", this);
       return new Color(__nid);
     }
-    return factories.NavigationBarThemeData_readBack_indicatorColor(nativeStruct);
+    return factories().NavigationBarThemeData_readBack_indicatorColor(nativeStruct);
   }
   public ShapeBorder indicatorShape() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarThemeDataIndicatorShape not supported on web");
-    return factories.NavigationBarThemeData_readBack_indicatorShape(nativeStruct);
+    return factories().NavigationBarThemeData_readBack_indicatorShape(nativeStruct);
   }
   public NavigationDestinationLabelBehavior labelBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarThemeDataLabelBehavior not supported on web");
-    return factories.NavigationBarThemeData_readBack_labelBehavior(nativeStruct);
+    return factories().NavigationBarThemeData_readBack_labelBehavior(nativeStruct);
   }
   public EdgeInsetsGeometry labelPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarThemeDataLabelPadding not supported on web");
-    return factories.NavigationBarThemeData_readBack_labelPadding(nativeStruct);
+    return factories().NavigationBarThemeData_readBack_labelPadding(nativeStruct);
   }
   @Override
   public NavigationBarThemeData build() {

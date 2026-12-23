@@ -8,38 +8,38 @@ public abstract class PointerEvent extends NativeObj.Base implements PointerEven
     this.id = id;
   }
   public Offset position() {
-    var id = factories.pointerEventPosition(this);
+    var id = factories().pointerEventPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call position");
     return new Offset(id);
   }
   public Offset delta() {
-    var id = factories.pointerEventDelta(this);
+    var id = factories().pointerEventDelta(this);
     if (id <= 0) throw new RuntimeException("Failed to call delta");
     return new Offset(id);
   }
   public int pointer() {
-    var id = factories.pointerEventPointer(this);
+    var id = factories().pointerEventPointer(this);
     return id;
   }
   public int buttons() {
-    var id = factories.pointerEventButtons(this);
+    var id = factories().pointerEventButtons(this);
     return id;
   }
   public boolean down() {
-    var id = factories.pointerEventDown(this);
+    var id = factories().pointerEventDown(this);
     if (id < 0) throw new RuntimeException("Failed to call down");
     return intToBool(id);
   }
   public double pressure() {
-    var id = factories.pointerEventPressure(this);
+    var id = factories().pointerEventPressure(this);
     return id;
   }
   public double distance() {
-    var id = factories.pointerEventDistance(this);
+    var id = factories().pointerEventDistance(this);
     return id;
   }
   public double size() {
-    var id = factories.pointerEventSize(this);
+    var id = factories().pointerEventSize(this);
     return id;
   }
   @Override

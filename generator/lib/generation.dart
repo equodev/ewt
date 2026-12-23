@@ -472,7 +472,11 @@ import java.util.function.*;
 public class SerializingWidgetConstructors implements WidgetConstructors {
   private int nextId = 1;
   private int nextCallbackId = 1;
-  private final Map<Integer, EwtNode> byId = new HashMap<>();
+  // Synchronized, as nodesWithCallbacks: one thread builds with this serializer, but any may read the
+  // node of an object it minted and shared, such as a static constant (see foreignNode).
+  private final Map<Integer, EwtNode> byId = Collections.synchronizedMap(new HashMap<>());
+  /** The application's subclasses this serializer numbered, see {@link SubclassedInJava}. */
+  final Map<Integer, SubclassedInJava> subclassed = new HashMap<>();
   public Map<Integer, EwtNode> nodes() { return byId; }
   private final Map<Integer, Object> callbacks = new HashMap<>();
   public Map<Integer, Object> callbacks() { return callbacks; }
@@ -486,7 +490,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   // The callback counter as of the last recorded node: callbacks a factory registers before it
   // records its node are that node's own, which marks it in nodesWithCallbacks.
   private int callbackIdAtLastRecord = 1;
-  private final Set<EwtNode> nodesWithCallbacks = Collections.newSetFromMap(new IdentityHashMap<>());
+  private final Set<EwtNode> nodesWithCallbacks =
+      Collections.synchronizedSet(Collections.newSetFromMap(new IdentityHashMap<>()));
   private void record(int id, String type, Map<String,Object> p) {
     EwtNode n = new EwtNode(id, type, p, java.util.List.of());
     byId.put(id, n);
@@ -612,7 +617,7 @@ $overrides
       }
       for (var e : sfSnap.entrySet()) {
         int pid = e.getKey();
-        SubStatefulWidget ownerWidget = SubclassedInJava.getSubNatObj(pid);
+        SubStatefulWidget ownerWidget = (SubStatefulWidget) subclassed.get(pid);
         if (ownerWidget == null) continue;
         Object stateObj = ownerWidget.createStateFn();
         EwtNode resolved;
@@ -934,13 +939,13 @@ final Set<String> unsupportedFactories = {};
     // Local named `_ret` (not `id`): some top funcs take an `id` param, e.g. widgetTypeOf(int id).
     if (node.returnType.isDartCoreString) {
       // java-11 split: String helpers (type registry) — the resolved impl returns the Java String directly.
-      javaStatics.writeln('    return NativeObj.Base.factories.$factoryName(${jParams.names});');
+      javaStatics.writeln('    return NativeObj.Base.factories().$factoryName(${jParams.names});');
       return;
     }
     javaStatics
-      // java-11 split: call the resolved impl (FFM on 22+, comm below) via NativeObj.Base.factories,
+      // java-11 split: call the resolved impl (FFM on 22+, comm below) via NativeObj.Base.factories(),
       // which returns a foreign-free int id. Keeps EWT statics free of any direct FFM reference.
-      ..writeln('    int _ret = NativeObj.Base.factories.$factoryName(${jParams.names});')
+      ..writeln('    int _ret = NativeObj.Base.factories().$factoryName(${jParams.names});')
       ..writeln('    if (_ret <= 0) throw new RuntimeException("Failed to created widget ${node.returnType}");')
       ..writeln('    return ${types.paramValueFFMtoJ(types, paramElement('_ret', node.returnType))};');
   }

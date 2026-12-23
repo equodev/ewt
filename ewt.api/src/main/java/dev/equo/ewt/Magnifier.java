@@ -8,11 +8,11 @@ public class Magnifier extends StatelessWidget implements MagnifierI {
   Magnifier(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Magnifier");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Magnifier magnifierMagnifier(Optional<OffsetI> additionalFocalPointOffset, Optional<BorderRadiusI> borderRadius, Optional<ColorI> filmColor, Optional<List<BoxShadowI>> shadows, Optional<Clip> clipBehavior, Optional<SizeI> size) {
-    int id = factories.magnifierMagnifier(additionalFocalPointOffset.map(OffsetI::build),
+    int id = factories().magnifierMagnifier(additionalFocalPointOffset.map(OffsetI::build),
       borderRadius.map(BorderRadiusI::build),
       filmColor.map(ColorI::build),
       shadows.map(i -> i.stream().map(BoxShadowI::build).collect(java.util.stream.Collectors.toList())),
@@ -26,39 +26,39 @@ public class Magnifier extends StatelessWidget implements MagnifierI {
   }
   public Offset additionalFocalPointOffset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("magnifierAdditionalFocalPointOffset", this);
       return new Offset(__nid);
     }
-    return factories.Magnifier_readBack_additionalFocalPointOffset(nativeStruct);
+    return factories().Magnifier_readBack_additionalFocalPointOffset(nativeStruct);
   }
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("magnifierBorderRadius", this);
       return new BorderRadius(__nid);
     }
-    return factories.Magnifier_readBack_borderRadius(nativeStruct);
+    return factories().Magnifier_readBack_borderRadius(nativeStruct);
   }
   public Color filmColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("magnifierFilmColor", this);
       return new Color(__nid);
     }
-    return factories.Magnifier_readBack_filmColor(nativeStruct);
+    return factories().Magnifier_readBack_filmColor(nativeStruct);
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("magnifierClipBehavior not supported on web");
-    return factories.Magnifier_readBack_clipBehavior(nativeStruct);
+    return factories().Magnifier_readBack_clipBehavior(nativeStruct);
   }
   public Size size() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("magnifierSize", this);
       return new Size(__nid);
     }
-    return factories.Magnifier_readBack_size(nativeStruct);
+    return factories().Magnifier_readBack_size(nativeStruct);
   }
   public static Size kDefaultMagnifierSize() {
     return Size.size(77.37, 37.9).build();

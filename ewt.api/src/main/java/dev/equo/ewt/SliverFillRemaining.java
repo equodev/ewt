@@ -8,11 +8,11 @@ public class SliverFillRemaining extends StatelessWidget implements SliverFillRe
   SliverFillRemaining(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverFillRemaining");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverFillRemaining sliverFillRemainingSliverFillRemaining(Optional<WidgetI> child, Optional<Boolean> hasScrollBody, Optional<Boolean> fillOverscroll) {
-    int id = factories.sliverFillRemainingSliverFillRemaining(child.map(WidgetI::build),
+    int id = factories().sliverFillRemainingSliverFillRemaining(child.map(WidgetI::build),
       hasScrollBody,
       fillOverscroll);
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverFillRemaining");
@@ -23,15 +23,15 @@ public class SliverFillRemaining extends StatelessWidget implements SliverFillRe
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverFillRemainingChild not supported on web");
-    return factories.SliverFillRemaining_readBack_child(nativeStruct);
+    return factories().SliverFillRemaining_readBack_child(nativeStruct);
   }
   public boolean hasScrollBody() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverFillRemainingHasScrollBody not supported on web");
-    return factories.SliverFillRemaining_readBack_hasScrollBody(nativeStruct);
+    return factories().SliverFillRemaining_readBack_hasScrollBody(nativeStruct);
   }
   public boolean fillOverscroll() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverFillRemainingFillOverscroll not supported on web");
-    return factories.SliverFillRemaining_readBack_fillOverscroll(nativeStruct);
+    return factories().SliverFillRemaining_readBack_fillOverscroll(nativeStruct);
   }
   @Override
   public SliverFillRemaining build() {

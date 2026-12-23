@@ -13,7 +13,7 @@ public class DateTime extends NativeObj.Base implements DateTimeI {
   static { NativeObj.register("DateTime", DateTime::byId); }
   @Builder.Factory
   static DateTime dateTimeDateTime(@Builder.Parameter int year, OptionalInt month, OptionalInt day, OptionalInt hour, OptionalInt minute, OptionalInt second, OptionalInt millisecond, OptionalInt microsecond) {
-    var id = factories.dateTimeDateTime(year,
+    var id = factories().dateTimeDateTime(year,
       month,
       day,
       hour,
@@ -29,7 +29,7 @@ public class DateTime extends NativeObj.Base implements DateTimeI {
   }
   @Builder.Factory
   static DateTime dateTimeUtc(@Builder.Parameter int year, OptionalInt month, OptionalInt day, OptionalInt hour, OptionalInt minute, OptionalInt second, OptionalInt millisecond, OptionalInt microsecond) {
-    var id = factories.dateTimeUtc(year,
+    var id = factories().dateTimeUtc(year,
       month,
       day,
       hour,
@@ -45,7 +45,7 @@ public class DateTime extends NativeObj.Base implements DateTimeI {
   }
   @Builder.Factory
   static DateTime dateTimeNow() {
-    var id = factories.dateTimeNow();
+    var id = factories().dateTimeNow();
     if (id <= 0) throw new RuntimeException("Failed to created widget DateTime");
     return new DateTime(id);
   }
@@ -54,7 +54,7 @@ public class DateTime extends NativeObj.Base implements DateTimeI {
   }
   @Builder.Factory
   static DateTime dateTimeTimestamp() {
-    var id = factories.dateTimeTimestamp();
+    var id = factories().dateTimeTimestamp();
     if (id <= 0) throw new RuntimeException("Failed to created widget DateTime");
     return new DateTime(id);
   }
@@ -63,7 +63,7 @@ public class DateTime extends NativeObj.Base implements DateTimeI {
   }
   @Builder.Factory
   static DateTime dateTimeFromMillisecondsSinceEpoch(@Builder.Parameter int millisecondsSinceEpoch, Optional<Boolean> isUtc) {
-    var id = factories.dateTimeFromMillisecondsSinceEpoch(millisecondsSinceEpoch,
+    var id = factories().dateTimeFromMillisecondsSinceEpoch(millisecondsSinceEpoch,
       isUtc);
     if (id <= 0) throw new RuntimeException("Failed to created widget DateTime");
     return new DateTime(id);
@@ -73,7 +73,7 @@ public class DateTime extends NativeObj.Base implements DateTimeI {
   }
   @Builder.Factory
   static DateTime dateTimeFromMicrosecondsSinceEpoch(@Builder.Parameter int microsecondsSinceEpoch, Optional<Boolean> isUtc) {
-    var id = factories.dateTimeFromMicrosecondsSinceEpoch(microsecondsSinceEpoch,
+    var id = factories().dateTimeFromMicrosecondsSinceEpoch(microsecondsSinceEpoch,
       isUtc);
     if (id <= 0) throw new RuntimeException("Failed to created widget DateTime");
     return new DateTime(id);
@@ -82,42 +82,42 @@ public class DateTime extends NativeObj.Base implements DateTimeI {
     return DateTimeFromMicrosecondsSinceEpochBuilder.dateTimeFromMicrosecondsSinceEpoch(microsecondsSinceEpoch);
   }
   public static DateTime parse(String formattedString) {
-    var id = factories.dateTimeParse(formattedString);
+    var id = factories().dateTimeParse(formattedString);
     if (id <= 0) throw new RuntimeException("Failed to created widget DateTime");
     return new DateTime(id);
   }
   public static DateTime tryParse(String formattedString) {
-    var id = factories.dateTimeTryParse(formattedString);
+    var id = factories().dateTimeTryParse(formattedString);
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget DateTime?");
     return new DateTime(id);
   }
   public int year() {
-    var id = factories.dateTimeYear(this);
+    var id = factories().dateTimeYear(this);
     return id;
   }
   public int month() {
-    var id = factories.dateTimeMonth(this);
+    var id = factories().dateTimeMonth(this);
     return id;
   }
   public int day() {
-    var id = factories.dateTimeDay(this);
+    var id = factories().dateTimeDay(this);
     return id;
   }
   public int hour() {
-    var id = factories.dateTimeHour(this);
+    var id = factories().dateTimeHour(this);
     return id;
   }
   public int minute() {
-    var id = factories.dateTimeMinute(this);
+    var id = factories().dateTimeMinute(this);
     return id;
   }
   public int second() {
-    var id = factories.dateTimeSecond(this);
+    var id = factories().dateTimeSecond(this);
     return id;
   }
   public int millisecondsSinceEpoch() {
-    var id = factories.dateTimeMillisecondsSinceEpoch(this);
+    var id = factories().dateTimeMillisecondsSinceEpoch(this);
     return id;
   }
   public static int monday() {

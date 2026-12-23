@@ -6,12 +6,12 @@ public abstract class Curves extends NativeObj.Base implements CurvesI {
     this.id = id;
   }
   public static Curve linear() {
-    int id = factories.curvesLinear();
+    int id = factories().curvesLinear();
     if (id <= 0) throw new RuntimeException("Failed to create const linear");
     return new Curve(id) {};
   }
   public static Curve decelerate() {
-    int id = factories.curvesDecelerate();
+    int id = factories().curvesDecelerate();
     if (id <= 0) throw new RuntimeException("Failed to create const decelerate");
     return new Curve(id) {};
   }
@@ -121,17 +121,17 @@ public abstract class Curves extends NativeObj.Base implements CurvesI {
     return Cubic.cubic(0.15, 0.85, 0.85, 0.15).build();
   }
   public static Curve bounceIn() {
-    int id = factories.curvesBounceIn();
+    int id = factories().curvesBounceIn();
     if (id <= 0) throw new RuntimeException("Failed to create const bounceIn");
     return new Curve(id) {};
   }
   public static Curve bounceOut() {
-    int id = factories.curvesBounceOut();
+    int id = factories().curvesBounceOut();
     if (id <= 0) throw new RuntimeException("Failed to create const bounceOut");
     return new Curve(id) {};
   }
   public static Curve bounceInOut() {
-    int id = factories.curvesBounceInOut();
+    int id = factories().curvesBounceInOut();
     if (id <= 0) throw new RuntimeException("Failed to create const bounceInOut");
     return new Curve(id) {};
   }

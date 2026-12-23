@@ -8,11 +8,11 @@ public class MenuBarThemeData extends MenuThemeData implements MenuBarThemeDataI
   MenuBarThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuBarThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static MenuBarThemeData menuBarThemeDataMenuBarThemeData() {
-    int id = factories.menuBarThemeDataMenuBarThemeData();
+    int id = factories().menuBarThemeDataMenuBarThemeData();
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuBarThemeData");
     return new MenuBarThemeData(id);
   }
@@ -20,7 +20,7 @@ public class MenuBarThemeData extends MenuThemeData implements MenuBarThemeDataI
     return MenuBarThemeDataMenuBarThemeDataBuilder.menuBarThemeDataMenuBarThemeData();
   }
   public static MenuBarThemeData lerp(MenuBarThemeDataI a, MenuBarThemeDataI b, double t) {
-    int id = factories.menuBarThemeDataLerp(a.build(),
+    int id = factories().menuBarThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;

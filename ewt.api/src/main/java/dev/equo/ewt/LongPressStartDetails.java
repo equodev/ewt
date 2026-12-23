@@ -13,7 +13,7 @@ public class LongPressStartDetails extends NativeObj.Base implements LongPressSt
   static { NativeObj.register("LongPressStartDetails", LongPressStartDetails::byId); }
   @Builder.Factory
   static LongPressStartDetails longPressStartDetailsLongPressStartDetails(Optional<OffsetI> globalPosition, Optional<OffsetI> localPosition) {
-    var id = factories.longPressStartDetailsLongPressStartDetails(globalPosition.map(OffsetI::build),
+    var id = factories().longPressStartDetailsLongPressStartDetails(globalPosition.map(OffsetI::build),
       localPosition.map(OffsetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget LongPressStartDetails");
     return new LongPressStartDetails(id);
@@ -22,12 +22,12 @@ public class LongPressStartDetails extends NativeObj.Base implements LongPressSt
     return LongPressStartDetailsLongPressStartDetailsBuilder.longPressStartDetailsLongPressStartDetails();
   }
   public Offset globalPosition() {
-    var id = factories.longPressStartDetailsGlobalPosition(this);
+    var id = factories().longPressStartDetailsGlobalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call globalPosition");
     return new Offset(id);
   }
   public Offset localPosition() {
-    var id = factories.longPressStartDetailsLocalPosition(this);
+    var id = factories().longPressStartDetailsLocalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call localPosition");
     return new Offset(id);
   }

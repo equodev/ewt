@@ -8,11 +8,11 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   CupertinoDynamicColor(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoDynamicColor");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoDynamicColor cupertinoDynamicColorCupertinoDynamicColor(Optional<String> debugLabel, ColorI color, ColorI darkColor, ColorI highContrastColor, ColorI darkHighContrastColor, ColorI elevatedColor, ColorI darkElevatedColor, ColorI highContrastElevatedColor, ColorI darkHighContrastElevatedColor) {
-    int id = factories.cupertinoDynamicColorCupertinoDynamicColor(debugLabel,
+    int id = factories().cupertinoDynamicColorCupertinoDynamicColor(debugLabel,
       color.build(),
       darkColor.build(),
       highContrastColor.build(),
@@ -29,7 +29,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   }
   @Builder.Factory
   static CupertinoDynamicColor cupertinoDynamicColorWithBrightnessAndContrast(Optional<String> debugLabel, ColorI color, ColorI darkColor, ColorI highContrastColor, ColorI darkHighContrastColor) {
-    int id = factories.cupertinoDynamicColorWithBrightnessAndContrast(debugLabel,
+    int id = factories().cupertinoDynamicColorWithBrightnessAndContrast(debugLabel,
       color.build(),
       darkColor.build(),
       highContrastColor.build(),
@@ -42,7 +42,7 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   }
   @Builder.Factory
   static CupertinoDynamicColor cupertinoDynamicColorWithBrightness(Optional<String> debugLabel, ColorI color, ColorI darkColor) {
-    int id = factories.cupertinoDynamicColorWithBrightness(debugLabel,
+    int id = factories().cupertinoDynamicColorWithBrightness(debugLabel,
       color.build(),
       darkColor.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoDynamicColor");
@@ -52,13 +52,13 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
     return CupertinoDynamicColorWithBrightnessBuilder.cupertinoDynamicColorWithBrightness();
   }
   public static Color resolve(ColorI resolvable, BuildContextI context) {
-    var id = factories.cupertinoDynamicColorResolve(resolvable.build(),
+    var id = factories().cupertinoDynamicColorResolve(resolvable.build(),
       context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget Color");
     return new Color(id);
   }
   public static Color maybeResolve(ColorI resolvable, BuildContextI context) {
-    var id = factories.cupertinoDynamicColorMaybeResolve(resolvable.build(),
+    var id = factories().cupertinoDynamicColorMaybeResolve(resolvable.build(),
       context.build());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget Color?");
@@ -66,67 +66,67 @@ public class CupertinoDynamicColor extends NativeObj.Base implements CupertinoDy
   }
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoDynamicColorColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoDynamicColor_readBack_color(nativeStruct);
+    return factories().CupertinoDynamicColor_readBack_color(nativeStruct);
   }
   public Color darkColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoDynamicColorDarkColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoDynamicColor_readBack_darkColor(nativeStruct);
+    return factories().CupertinoDynamicColor_readBack_darkColor(nativeStruct);
   }
   public Color highContrastColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoDynamicColorHighContrastColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoDynamicColor_readBack_highContrastColor(nativeStruct);
+    return factories().CupertinoDynamicColor_readBack_highContrastColor(nativeStruct);
   }
   public Color darkHighContrastColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoDynamicColorDarkHighContrastColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoDynamicColor_readBack_darkHighContrastColor(nativeStruct);
+    return factories().CupertinoDynamicColor_readBack_darkHighContrastColor(nativeStruct);
   }
   public Color elevatedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoDynamicColorElevatedColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoDynamicColor_readBack_elevatedColor(nativeStruct);
+    return factories().CupertinoDynamicColor_readBack_elevatedColor(nativeStruct);
   }
   public Color darkElevatedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoDynamicColorDarkElevatedColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoDynamicColor_readBack_darkElevatedColor(nativeStruct);
+    return factories().CupertinoDynamicColor_readBack_darkElevatedColor(nativeStruct);
   }
   public Color highContrastElevatedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoDynamicColorHighContrastElevatedColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoDynamicColor_readBack_highContrastElevatedColor(nativeStruct);
+    return factories().CupertinoDynamicColor_readBack_highContrastElevatedColor(nativeStruct);
   }
   public Color darkHighContrastElevatedColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoDynamicColorDarkHighContrastElevatedColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoDynamicColor_readBack_darkHighContrastElevatedColor(nativeStruct);
+    return factories().CupertinoDynamicColor_readBack_darkHighContrastElevatedColor(nativeStruct);
   }
   @Override
   public CupertinoDynamicColor build() {

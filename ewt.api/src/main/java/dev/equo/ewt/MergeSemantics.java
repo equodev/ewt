@@ -8,11 +8,11 @@ public class MergeSemantics extends SingleChildRenderObjectWidget implements Mer
   MergeSemantics(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MergeSemantics");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static MergeSemantics mergeSemanticsMergeSemantics(Optional<WidgetI> child) {
-    int id = factories.mergeSemanticsMergeSemantics(child.map(WidgetI::build));
+    int id = factories().mergeSemanticsMergeSemantics(child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget MergeSemantics");
     return new MergeSemantics(id);
   }

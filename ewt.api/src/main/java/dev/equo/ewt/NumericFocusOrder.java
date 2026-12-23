@@ -8,11 +8,11 @@ public class NumericFocusOrder extends NativeObj.Base implements FocusOrder, Num
   NumericFocusOrder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget NumericFocusOrder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static NumericFocusOrder numericFocusOrderNumericFocusOrder(@Builder.Parameter double order) {
-    int id = factories.numericFocusOrderNumericFocusOrder(order);
+    int id = factories().numericFocusOrderNumericFocusOrder(order);
     if (id <= 0) throw new RuntimeException("Failed to created widget NumericFocusOrder");
     return new NumericFocusOrder(id);
   }
@@ -21,7 +21,7 @@ public class NumericFocusOrder extends NativeObj.Base implements FocusOrder, Num
   }
   public double order() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("numericFocusOrderOrder not supported on web");
-    return factories.NumericFocusOrder_readBack_order(nativeStruct);
+    return factories().NumericFocusOrder_readBack_order(nativeStruct);
   }
   @Override
   public NumericFocusOrder build() {

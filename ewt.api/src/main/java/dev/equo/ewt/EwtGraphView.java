@@ -8,11 +8,11 @@ public class EwtGraphView extends StatefulWidget implements EwtGraphViewI {
   EwtGraphView(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget EwtGraphView");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static EwtGraphView ewtGraphViewEwtGraphView(@Builder.Parameter List<WidgetI> nodes, Optional<String> edges, Optional<String> positions, Optional<Consumer<String>> onNodeMoved, OptionalDouble nodeWidth, OptionalDouble nodeHeight) {
-    int id = factories.ewtGraphViewEwtGraphView(nodes.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
+    int id = factories().ewtGraphViewEwtGraphView(nodes.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       edges,
       positions,
       onNodeMoved,
@@ -26,19 +26,19 @@ public class EwtGraphView extends StatefulWidget implements EwtGraphViewI {
   }
   public String edges() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("ewtGraphViewEdges not supported on web");
-    return factories.EwtGraphView_readBack_edges(nativeStruct);
+    return factories().EwtGraphView_readBack_edges(nativeStruct);
   }
   public String positions() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("ewtGraphViewPositions not supported on web");
-    return factories.EwtGraphView_readBack_positions(nativeStruct);
+    return factories().EwtGraphView_readBack_positions(nativeStruct);
   }
   public double nodeWidth() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("ewtGraphViewNodeWidth not supported on web");
-    return factories.EwtGraphView_readBack_nodeWidth(nativeStruct);
+    return factories().EwtGraphView_readBack_nodeWidth(nativeStruct);
   }
   public double nodeHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("ewtGraphViewNodeHeight not supported on web");
-    return factories.EwtGraphView_readBack_nodeHeight(nativeStruct);
+    return factories().EwtGraphView_readBack_nodeHeight(nativeStruct);
   }
   @Override
   public EwtGraphView build() {

@@ -8,11 +8,11 @@ public class ActivateIntent extends Intent implements ActivateIntentI {
   ActivateIntent(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ActivateIntent");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ActivateIntent activateIntentActivateIntent() {
-    int id = factories.activateIntentActivateIntent();
+    int id = factories().activateIntentActivateIntent();
     if (id <= 0) throw new RuntimeException("Failed to created widget ActivateIntent");
     return new ActivateIntent(id);
   }

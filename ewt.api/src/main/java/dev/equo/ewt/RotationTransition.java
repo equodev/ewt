@@ -8,11 +8,11 @@ public class RotationTransition extends MatrixTransition implements RotationTran
   RotationTransition(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget RotationTransition");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static RotationTransition rotationTransitionRotationTransition(@Builder.Parameter AnimationI turns, Optional<AlignmentI> alignment, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
-    int id = factories.rotationTransitionRotationTransition(turns.build(),
+    int id = factories().rotationTransitionRotationTransition(turns.build(),
       alignment.map(AlignmentI::build),
       filterQuality,
       child.map(WidgetI::build));
@@ -24,7 +24,7 @@ public class RotationTransition extends MatrixTransition implements RotationTran
   }
   public Animation turns() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rotationTransitionTurns not supported on web");
-    return factories.RotationTransition_readBack_turns(nativeStruct);
+    return factories().RotationTransition_readBack_turns(nativeStruct);
   }
   @Override
   public RotationTransition build() {

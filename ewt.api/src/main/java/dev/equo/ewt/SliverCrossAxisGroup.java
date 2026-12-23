@@ -8,11 +8,11 @@ public class SliverCrossAxisGroup extends MultiChildRenderObjectWidget implement
   SliverCrossAxisGroup(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverCrossAxisGroup");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverCrossAxisGroup sliverCrossAxisGroupSliverCrossAxisGroup(@Builder.Parameter List<WidgetI> slivers) {
-    int id = factories.sliverCrossAxisGroupSliverCrossAxisGroup(slivers.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()));
+    int id = factories().sliverCrossAxisGroupSliverCrossAxisGroup(slivers.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()));
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverCrossAxisGroup");
     return new SliverCrossAxisGroup(id);
   }

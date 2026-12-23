@@ -8,11 +8,11 @@ public class RawGestureDetector extends StatefulWidget implements RawGestureDete
   RawGestureDetector(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget RawGestureDetector");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static RawGestureDetector rawGestureDetectorRawGestureDetector(Optional<WidgetI> child, Optional<HitTestBehavior> behavior, Optional<Boolean> excludeFromSemantics) {
-    int id = factories.rawGestureDetectorRawGestureDetector(child.map(WidgetI::build),
+    int id = factories().rawGestureDetectorRawGestureDetector(child.map(WidgetI::build),
       behavior,
       excludeFromSemantics);
     if (id <= 0) throw new RuntimeException("Failed to created widget RawGestureDetector");
@@ -23,15 +23,15 @@ public class RawGestureDetector extends StatefulWidget implements RawGestureDete
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rawGestureDetectorChild not supported on web");
-    return factories.RawGestureDetector_readBack_child(nativeStruct);
+    return factories().RawGestureDetector_readBack_child(nativeStruct);
   }
   public HitTestBehavior behavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rawGestureDetectorBehavior not supported on web");
-    return factories.RawGestureDetector_readBack_behavior(nativeStruct);
+    return factories().RawGestureDetector_readBack_behavior(nativeStruct);
   }
   public boolean excludeFromSemantics() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rawGestureDetectorExcludeFromSemantics not supported on web");
-    return factories.RawGestureDetector_readBack_excludeFromSemantics(nativeStruct);
+    return factories().RawGestureDetector_readBack_excludeFromSemantics(nativeStruct);
   }
   @Override
   public RawGestureDetector build() {

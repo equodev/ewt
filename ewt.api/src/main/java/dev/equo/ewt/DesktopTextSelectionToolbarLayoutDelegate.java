@@ -12,7 +12,7 @@ public class DesktopTextSelectionToolbarLayoutDelegate extends SingleChildLayout
   static { NativeObj.register("DesktopTextSelectionToolbarLayoutDelegate", DesktopTextSelectionToolbarLayoutDelegate::byId); }
   @Builder.Factory
   static DesktopTextSelectionToolbarLayoutDelegate desktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegate(@Builder.Parameter OffsetI anchor) {
-    var id = factories.desktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegate(anchor.build());
+    var id = factories().desktopTextSelectionToolbarLayoutDelegateDesktopTextSelectionToolbarLayoutDelegate(anchor.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DesktopTextSelectionToolbarLayoutDelegate");
     return new DesktopTextSelectionToolbarLayoutDelegate(id);
   }

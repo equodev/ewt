@@ -8,11 +8,11 @@ public class BackdropGroup extends InheritedWidget implements BackdropGroupI {
   BackdropGroup(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget BackdropGroup");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static BackdropGroup backdropGroupBackdropGroup(@Builder.Parameter WidgetI child) {
-    int id = factories.backdropGroupBackdropGroup(child.build());
+    int id = factories().backdropGroupBackdropGroup(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget BackdropGroup");
     return new BackdropGroup(id);
   }
@@ -20,7 +20,7 @@ public class BackdropGroup extends InheritedWidget implements BackdropGroupI {
     return BackdropGroupBackdropGroupBuilder.backdropGroupBackdropGroup(child);
   }
   public static BackdropGroup of(BuildContextI context) {
-    int id = factories.backdropGroupOf(context.build());
+    int id = factories().backdropGroupOf(context.build());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget BackdropGroup");
     return new BackdropGroup(id);

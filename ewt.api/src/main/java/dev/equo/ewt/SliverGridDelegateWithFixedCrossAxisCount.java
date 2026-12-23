@@ -12,7 +12,7 @@ public class SliverGridDelegateWithFixedCrossAxisCount extends NativeObj.Base im
   static { NativeObj.register("SliverGridDelegateWithFixedCrossAxisCount", SliverGridDelegateWithFixedCrossAxisCount::byId); }
   @Builder.Factory
   static SliverGridDelegateWithFixedCrossAxisCount sliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCount(@Builder.Parameter int crossAxisCount, OptionalDouble mainAxisSpacing, OptionalDouble crossAxisSpacing, OptionalDouble childAspectRatio, OptionalDouble mainAxisExtent) {
-    var id = factories.sliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCount(crossAxisCount,
+    var id = factories().sliverGridDelegateWithFixedCrossAxisCountSliverGridDelegateWithFixedCrossAxisCount(crossAxisCount,
       mainAxisSpacing,
       crossAxisSpacing,
       childAspectRatio,

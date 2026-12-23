@@ -8,11 +8,11 @@ public class DisableWidgetInspectorScope extends ProxyWidget implements DisableW
   DisableWidgetInspectorScope(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DisableWidgetInspectorScope");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DisableWidgetInspectorScope disableWidgetInspectorScopeDisableWidgetInspectorScope(@Builder.Parameter WidgetI child) {
-    int id = factories.disableWidgetInspectorScopeDisableWidgetInspectorScope(child.build());
+    int id = factories().disableWidgetInspectorScopeDisableWidgetInspectorScope(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DisableWidgetInspectorScope");
     return new DisableWidgetInspectorScope(id);
   }

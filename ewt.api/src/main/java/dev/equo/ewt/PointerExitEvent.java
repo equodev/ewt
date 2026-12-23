@@ -8,11 +8,11 @@ public class PointerExitEvent extends PointerEvent implements PointerExitEventI 
   PointerExitEvent(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget PointerExitEvent");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static PointerExitEvent pointerExitEventPointerExitEvent(OptionalInt viewId, Optional<DurationI> timeStamp, Optional<PointerDeviceKind> kind, OptionalInt pointer, OptionalInt device, Optional<OffsetI> position, Optional<OffsetI> delta, OptionalInt buttons, Optional<Boolean> obscured, OptionalDouble pressureMin, OptionalDouble pressureMax, OptionalDouble distance, OptionalDouble distanceMax, OptionalDouble size, OptionalDouble radiusMajor, OptionalDouble radiusMinor, OptionalDouble radiusMin, OptionalDouble radiusMax, OptionalDouble orientation, OptionalDouble tilt, Optional<Boolean> down, Optional<Boolean> synthesized, OptionalInt embedderId) {
-    int id = factories.pointerExitEventPointerExitEvent(viewId,
+    int id = factories().pointerExitEventPointerExitEvent(viewId,
       timeStamp.map(DurationI::build),
       kind,
       pointer,
@@ -43,7 +43,7 @@ public class PointerExitEvent extends PointerEvent implements PointerExitEventI 
   }
   @Builder.Factory
   static PointerExitEvent pointerExitEventFromMouseEvent(@Builder.Parameter PointerEventI event) {
-    int id = factories.pointerExitEventFromMouseEvent(event.build());
+    int id = factories().pointerExitEventFromMouseEvent(event.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget PointerExitEvent");
     return new PointerExitEvent(id);
   }

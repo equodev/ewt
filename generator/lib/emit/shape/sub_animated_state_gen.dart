@@ -32,7 +32,7 @@ class SubAnimatedStateGen extends SubclassGen {
       ..writeln('    }')
       // java-11 split: on FFM (java22) delegate to the impl, which reads the widget from the state's
       // struct via its id->struct map.
-      ..writeln('    return (T) (NativeObj) new NativeObj.Base() {{ this.id = factories.subAnimatedStateWidget(getId()); }};')
+      ..writeln('    return (T) (NativeObj) new NativeObj.Base() {{ this.id = factories().subAnimatedStateWidget(getId()); }};')
       ..writeln('  }');
   }
 

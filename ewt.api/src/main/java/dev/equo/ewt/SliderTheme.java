@@ -8,11 +8,11 @@ public class SliderTheme extends InheritedTheme implements SliderThemeI {
   SliderTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliderTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliderTheme sliderThemeSliderTheme(@Builder.Parameter SliderThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.sliderThemeSliderTheme(data.build(),
+    int id = factories().sliderThemeSliderTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SliderTheme");
     return new SliderTheme(id);
@@ -21,17 +21,17 @@ public class SliderTheme extends InheritedTheme implements SliderThemeI {
     return SliderThemeSliderThemeBuilder.sliderThemeSliderTheme(data, child);
   }
   public static SliderThemeData of(BuildContextI context) {
-    int id = factories.sliderThemeOf(context.build());
+    int id = factories().sliderThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SliderThemeData");
     return new SliderThemeData(id);
   }
   public SliderThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("sliderThemeData", this);
       return new SliderThemeData(__nid);
     }
-    return factories.SliderTheme_readBack_data(nativeStruct);
+    return factories().SliderTheme_readBack_data(nativeStruct);
   }
   @Override
   public SliderTheme build() {

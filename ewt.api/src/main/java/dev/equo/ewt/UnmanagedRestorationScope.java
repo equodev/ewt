@@ -8,11 +8,11 @@ public class UnmanagedRestorationScope extends InheritedWidget implements Unmana
   UnmanagedRestorationScope(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget UnmanagedRestorationScope");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static UnmanagedRestorationScope unmanagedRestorationScopeUnmanagedRestorationScope(@Builder.Parameter WidgetI child) {
-    int id = factories.unmanagedRestorationScopeUnmanagedRestorationScope(child.build());
+    int id = factories().unmanagedRestorationScopeUnmanagedRestorationScope(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget UnmanagedRestorationScope");
     return new UnmanagedRestorationScope(id);
   }

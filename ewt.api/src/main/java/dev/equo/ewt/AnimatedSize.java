@@ -8,11 +8,11 @@ public class AnimatedSize extends StatefulWidget implements AnimatedSizeI {
   AnimatedSize(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedSize");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedSize animatedSizeAnimatedSize(Optional<WidgetI> child, Optional<AlignmentGeometryI> alignment, Optional<CurveI> curve, DurationI duration, Optional<DurationI> reverseDuration, Optional<Clip> clipBehavior, Optional<Runnable> onEnd) {
-    int id = factories.animatedSizeAnimatedSize(child.map(WidgetI::build),
+    int id = factories().animatedSizeAnimatedSize(child.map(WidgetI::build),
       alignment.map(AlignmentGeometryI::build),
       curve.map(CurveI::build),
       duration.build(),
@@ -27,35 +27,35 @@ public class AnimatedSize extends StatefulWidget implements AnimatedSizeI {
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedSizeChild not supported on web");
-    return factories.AnimatedSize_readBack_child(nativeStruct);
+    return factories().AnimatedSize_readBack_child(nativeStruct);
   }
   public AlignmentGeometry alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedSizeAlignment not supported on web");
-    return factories.AnimatedSize_readBack_alignment(nativeStruct);
+    return factories().AnimatedSize_readBack_alignment(nativeStruct);
   }
   public Curve curve() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedSizeCurve not supported on web");
-    return factories.AnimatedSize_readBack_curve(nativeStruct);
+    return factories().AnimatedSize_readBack_curve(nativeStruct);
   }
   public Duration duration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("animatedSizeDuration", this);
       return new Duration(__nid);
     }
-    return factories.AnimatedSize_readBack_duration(nativeStruct);
+    return factories().AnimatedSize_readBack_duration(nativeStruct);
   }
   public Duration reverseDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("animatedSizeReverseDuration", this);
       return new Duration(__nid);
     }
-    return factories.AnimatedSize_readBack_reverseDuration(nativeStruct);
+    return factories().AnimatedSize_readBack_reverseDuration(nativeStruct);
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedSizeClipBehavior not supported on web");
-    return factories.AnimatedSize_readBack_clipBehavior(nativeStruct);
+    return factories().AnimatedSize_readBack_clipBehavior(nativeStruct);
   }
   @Override
   public AnimatedSize build() {

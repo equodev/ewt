@@ -8,7 +8,7 @@ public class DefaultTextHeightBehavior extends InheritedTheme implements Default
   DefaultTextHeightBehavior(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DefaultTextHeightBehavior");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Override
   public DefaultTextHeightBehavior build() {

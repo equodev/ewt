@@ -8,11 +8,11 @@ public class Transform extends SingleChildRenderObjectWidget implements Transfor
   Transform(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Transform");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Transform transformRotate(@Builder.Parameter double angle, Optional<OffsetI> origin, @dev.equo.ewt.util.DefaultWhenUnset Optional<AlignmentGeometryI> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
-    int id = factories.transformRotate(angle,
+    int id = factories().transformRotate(angle,
       origin.map(OffsetI::build),
       (alignment == null ? null : alignment.map(AlignmentGeometryI::build)),
       transformHitTests,
@@ -26,7 +26,7 @@ public class Transform extends SingleChildRenderObjectWidget implements Transfor
   }
   @Builder.Factory
   static Transform transformTranslate(@Builder.Parameter OffsetI offset, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
-    int id = factories.transformTranslate(offset.build(),
+    int id = factories().transformTranslate(offset.build(),
       transformHitTests,
       filterQuality,
       child.map(WidgetI::build));
@@ -38,7 +38,7 @@ public class Transform extends SingleChildRenderObjectWidget implements Transfor
   }
   @Builder.Factory
   static Transform transformScale(OptionalDouble scale, OptionalDouble scaleX, OptionalDouble scaleY, Optional<OffsetI> origin, @dev.equo.ewt.util.DefaultWhenUnset Optional<AlignmentGeometryI> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
-    int id = factories.transformScale(scale,
+    int id = factories().transformScale(scale,
       scaleX,
       scaleY,
       origin.map(OffsetI::build),
@@ -54,7 +54,7 @@ public class Transform extends SingleChildRenderObjectWidget implements Transfor
   }
   @Builder.Factory
   static Transform transformFlip(Optional<Boolean> flipX, Optional<Boolean> flipY, Optional<OffsetI> origin, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
-    int id = factories.transformFlip(flipX,
+    int id = factories().transformFlip(flipX,
       flipY,
       origin.map(OffsetI::build),
       transformHitTests,
@@ -68,23 +68,23 @@ public class Transform extends SingleChildRenderObjectWidget implements Transfor
   }
   public Offset origin() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("transformOrigin", this);
       return new Offset(__nid);
     }
-    return factories.Transform_readBack_origin(nativeStruct);
+    return factories().Transform_readBack_origin(nativeStruct);
   }
   public AlignmentGeometry alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("transformAlignment not supported on web");
-    return factories.Transform_readBack_alignment(nativeStruct);
+    return factories().Transform_readBack_alignment(nativeStruct);
   }
   public boolean transformHitTests() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("transformTransformHitTests not supported on web");
-    return factories.Transform_readBack_transformHitTests(nativeStruct);
+    return factories().Transform_readBack_transformHitTests(nativeStruct);
   }
   public FilterQuality filterQuality() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("transformFilterQuality not supported on web");
-    return factories.Transform_readBack_filterQuality(nativeStruct);
+    return factories().Transform_readBack_filterQuality(nativeStruct);
   }
   @Override
   public Transform build() {

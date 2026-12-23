@@ -8,11 +8,11 @@ public class Offstage extends SingleChildRenderObjectWidget implements OffstageI
   Offstage(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Offstage");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Offstage offstageOffstage(Optional<Boolean> offstage, Optional<WidgetI> child) {
-    int id = factories.offstageOffstage(offstage,
+    int id = factories().offstageOffstage(offstage,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget Offstage");
     return new Offstage(id);
@@ -22,7 +22,7 @@ public class Offstage extends SingleChildRenderObjectWidget implements OffstageI
   }
   public boolean offstage() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("offstageOffstage not supported on web");
-    return factories.Offstage_readBack_offstage(nativeStruct);
+    return factories().Offstage_readBack_offstage(nativeStruct);
   }
   @Override
   public Offstage build() {

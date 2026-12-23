@@ -13,7 +13,7 @@ public class DragEndDetails extends NativeObj.Base implements DragEndDetailsI {
   static { NativeObj.register("DragEndDetails", DragEndDetails::byId); }
   @Builder.Factory
   static DragEndDetails dragEndDetailsDragEndDetails(Optional<OffsetI> globalPosition, Optional<OffsetI> localPosition, Optional<VelocityI> velocity, OptionalDouble primaryVelocity) {
-    var id = factories.dragEndDetailsDragEndDetails(globalPosition.map(OffsetI::build),
+    var id = factories().dragEndDetailsDragEndDetails(globalPosition.map(OffsetI::build),
       localPosition.map(OffsetI::build),
       velocity.map(VelocityI::build),
       primaryVelocity);
@@ -24,17 +24,17 @@ public class DragEndDetails extends NativeObj.Base implements DragEndDetailsI {
     return DragEndDetailsDragEndDetailsBuilder.dragEndDetailsDragEndDetails();
   }
   public Offset globalPosition() {
-    var id = factories.dragEndDetailsGlobalPosition(this);
+    var id = factories().dragEndDetailsGlobalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call globalPosition");
     return new Offset(id);
   }
   public Offset localPosition() {
-    var id = factories.dragEndDetailsLocalPosition(this);
+    var id = factories().dragEndDetailsLocalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call localPosition");
     return new Offset(id);
   }
   public Velocity velocity() {
-    var id = factories.dragEndDetailsVelocity(this);
+    var id = factories().dragEndDetailsVelocity(this);
     if (id <= 0) throw new RuntimeException("Failed to call velocity");
     return new Velocity(id);
   }

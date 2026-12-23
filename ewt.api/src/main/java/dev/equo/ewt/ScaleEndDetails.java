@@ -13,7 +13,7 @@ public class ScaleEndDetails extends NativeObj.Base implements ScaleEndDetailsI 
   static { NativeObj.register("ScaleEndDetails", ScaleEndDetails::byId); }
   @Builder.Factory
   static ScaleEndDetails scaleEndDetailsScaleEndDetails(Optional<VelocityI> velocity, OptionalDouble scaleVelocity, OptionalInt pointerCount) {
-    var id = factories.scaleEndDetailsScaleEndDetails(velocity.map(VelocityI::build),
+    var id = factories().scaleEndDetailsScaleEndDetails(velocity.map(VelocityI::build),
       scaleVelocity,
       pointerCount);
     if (id <= 0) throw new RuntimeException("Failed to created widget ScaleEndDetails");
@@ -23,16 +23,16 @@ public class ScaleEndDetails extends NativeObj.Base implements ScaleEndDetailsI 
     return ScaleEndDetailsScaleEndDetailsBuilder.scaleEndDetailsScaleEndDetails();
   }
   public Velocity velocity() {
-    var id = factories.scaleEndDetailsVelocity(this);
+    var id = factories().scaleEndDetailsVelocity(this);
     if (id <= 0) throw new RuntimeException("Failed to call velocity");
     return new Velocity(id);
   }
   public double scaleVelocity() {
-    var id = factories.scaleEndDetailsScaleVelocity(this);
+    var id = factories().scaleEndDetailsScaleVelocity(this);
     return id;
   }
   public int pointerCount() {
-    var id = factories.scaleEndDetailsPointerCount(this);
+    var id = factories().scaleEndDetailsPointerCount(this);
     return id;
   }
   @Override

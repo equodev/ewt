@@ -8,11 +8,11 @@ public class AnimatedScale extends ImplicitlyAnimatedWidget implements AnimatedS
   AnimatedScale(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedScale");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedScale animatedScaleAnimatedScale(Optional<WidgetI> child, double scale, Optional<AlignmentI> alignment, Optional<FilterQuality> filterQuality, Optional<CurveI> curve, DurationI duration, Optional<Runnable> onEnd) {
-    int id = factories.animatedScaleAnimatedScale(child.map(WidgetI::build),
+    int id = factories().animatedScaleAnimatedScale(child.map(WidgetI::build),
       scale,
       alignment.map(AlignmentI::build),
       filterQuality,
@@ -27,23 +27,23 @@ public class AnimatedScale extends ImplicitlyAnimatedWidget implements AnimatedS
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedScaleChild not supported on web");
-    return factories.AnimatedScale_readBack_child(nativeStruct);
+    return factories().AnimatedScale_readBack_child(nativeStruct);
   }
   public double scale() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedScaleScale not supported on web");
-    return factories.AnimatedScale_readBack_scale(nativeStruct);
+    return factories().AnimatedScale_readBack_scale(nativeStruct);
   }
   public Alignment alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("animatedScaleAlignment", this);
       return new Alignment(__nid);
     }
-    return factories.AnimatedScale_readBack_alignment(nativeStruct);
+    return factories().AnimatedScale_readBack_alignment(nativeStruct);
   }
   public FilterQuality filterQuality() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedScaleFilterQuality not supported on web");
-    return factories.AnimatedScale_readBack_filterQuality(nativeStruct);
+    return factories().AnimatedScale_readBack_filterQuality(nativeStruct);
   }
   @Override
   public AnimatedScale build() {

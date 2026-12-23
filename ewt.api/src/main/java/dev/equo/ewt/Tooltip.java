@@ -8,11 +8,11 @@ public class Tooltip extends StatefulWidget implements TooltipI {
   Tooltip(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Tooltip");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Tooltip tooltipTooltip(Optional<String> message, Optional<InlineSpanI> richMessage, OptionalDouble height, Optional<BoxConstraintsI> constraints, Optional<EdgeInsetsGeometryI> padding, Optional<EdgeInsetsGeometryI> margin, OptionalDouble verticalOffset, Optional<Boolean> preferBelow, Optional<Boolean> excludeFromSemantics, Optional<DecorationI> decoration, Optional<TextStyleI> textStyle, Optional<TextAlign> textAlign, Optional<DurationI> waitDuration, Optional<DurationI> showDuration, Optional<DurationI> exitDuration, Optional<Boolean> enableTapToDismiss, Optional<TooltipTriggerMode> triggerMode, Optional<Boolean> enableFeedback, Optional<Runnable> onTriggered, Optional<Boolean> ignorePointer, Optional<WidgetI> child) {
-    int id = factories.tooltipTooltip(message,
+    int id = factories().tooltipTooltip(message,
       richMessage.map(InlineSpanI::build),
       height,
       constraints.map(BoxConstraintsI::build),
@@ -40,109 +40,109 @@ public class Tooltip extends StatefulWidget implements TooltipI {
     return TooltipTooltipBuilder.tooltipTooltip();
   }
   public static boolean dismissAllToolTips() {
-    var id = factories.tooltipDismissAllToolTips();
+    var id = factories().tooltipDismissAllToolTips();
     if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public String message() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipMessage not supported on web");
-    return factories.Tooltip_readBack_message(nativeStruct);
+    return factories().Tooltip_readBack_message(nativeStruct);
   }
   public InlineSpan richMessage() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipRichMessage not supported on web");
-    return factories.Tooltip_readBack_richMessage(nativeStruct);
+    return factories().Tooltip_readBack_richMessage(nativeStruct);
   }
   public double height() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipHeight not supported on web");
-    return factories.Tooltip_readBack_height(nativeStruct);
+    return factories().Tooltip_readBack_height(nativeStruct);
   }
   public BoxConstraints constraints() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("tooltipConstraints", this);
       return new BoxConstraints(__nid);
     }
-    return factories.Tooltip_readBack_constraints(nativeStruct);
+    return factories().Tooltip_readBack_constraints(nativeStruct);
   }
   public EdgeInsetsGeometry padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipPadding not supported on web");
-    return factories.Tooltip_readBack_padding(nativeStruct);
+    return factories().Tooltip_readBack_padding(nativeStruct);
   }
   public EdgeInsetsGeometry margin() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipMargin not supported on web");
-    return factories.Tooltip_readBack_margin(nativeStruct);
+    return factories().Tooltip_readBack_margin(nativeStruct);
   }
   public double verticalOffset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipVerticalOffset not supported on web");
-    return factories.Tooltip_readBack_verticalOffset(nativeStruct);
+    return factories().Tooltip_readBack_verticalOffset(nativeStruct);
   }
   public boolean preferBelow() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipPreferBelow not supported on web");
-    return factories.Tooltip_readBack_preferBelow(nativeStruct);
+    return factories().Tooltip_readBack_preferBelow(nativeStruct);
   }
   public boolean excludeFromSemantics() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipExcludeFromSemantics not supported on web");
-    return factories.Tooltip_readBack_excludeFromSemantics(nativeStruct);
+    return factories().Tooltip_readBack_excludeFromSemantics(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipChild not supported on web");
-    return factories.Tooltip_readBack_child(nativeStruct);
+    return factories().Tooltip_readBack_child(nativeStruct);
   }
   public Decoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipDecoration not supported on web");
-    return factories.Tooltip_readBack_decoration(nativeStruct);
+    return factories().Tooltip_readBack_decoration(nativeStruct);
   }
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("tooltipTextStyle", this);
       return new TextStyle(__nid);
     }
-    return factories.Tooltip_readBack_textStyle(nativeStruct);
+    return factories().Tooltip_readBack_textStyle(nativeStruct);
   }
   public TextAlign textAlign() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipTextAlign not supported on web");
-    return factories.Tooltip_readBack_textAlign(nativeStruct);
+    return factories().Tooltip_readBack_textAlign(nativeStruct);
   }
   public Duration waitDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("tooltipWaitDuration", this);
       return new Duration(__nid);
     }
-    return factories.Tooltip_readBack_waitDuration(nativeStruct);
+    return factories().Tooltip_readBack_waitDuration(nativeStruct);
   }
   public Duration showDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("tooltipShowDuration", this);
       return new Duration(__nid);
     }
-    return factories.Tooltip_readBack_showDuration(nativeStruct);
+    return factories().Tooltip_readBack_showDuration(nativeStruct);
   }
   public Duration exitDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("tooltipExitDuration", this);
       return new Duration(__nid);
     }
-    return factories.Tooltip_readBack_exitDuration(nativeStruct);
+    return factories().Tooltip_readBack_exitDuration(nativeStruct);
   }
   public boolean enableTapToDismiss() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipEnableTapToDismiss not supported on web");
-    return factories.Tooltip_readBack_enableTapToDismiss(nativeStruct);
+    return factories().Tooltip_readBack_enableTapToDismiss(nativeStruct);
   }
   public TooltipTriggerMode triggerMode() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipTriggerMode not supported on web");
-    return factories.Tooltip_readBack_triggerMode(nativeStruct);
+    return factories().Tooltip_readBack_triggerMode(nativeStruct);
   }
   public boolean enableFeedback() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipEnableFeedback not supported on web");
-    return factories.Tooltip_readBack_enableFeedback(nativeStruct);
+    return factories().Tooltip_readBack_enableFeedback(nativeStruct);
   }
   public boolean ignorePointer() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipIgnorePointer not supported on web");
-    return factories.Tooltip_readBack_ignorePointer(nativeStruct);
+    return factories().Tooltip_readBack_ignorePointer(nativeStruct);
   }
   @Override
   public Tooltip build() {

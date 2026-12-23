@@ -8,11 +8,11 @@ public class SliverToBoxAdapter extends SingleChildRenderObjectWidget implements
   SliverToBoxAdapter(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverToBoxAdapter");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverToBoxAdapter sliverToBoxAdapterSliverToBoxAdapter(Optional<WidgetI> child) {
-    int id = factories.sliverToBoxAdapterSliverToBoxAdapter(child.map(WidgetI::build));
+    int id = factories().sliverToBoxAdapterSliverToBoxAdapter(child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverToBoxAdapter");
     return new SliverToBoxAdapter(id);
   }

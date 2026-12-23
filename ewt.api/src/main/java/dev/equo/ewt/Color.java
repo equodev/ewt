@@ -12,7 +12,7 @@ public class Color extends NativeObj.Base implements ColorI {
   static { NativeObj.register("Color", Color::byId); }
   @Builder.Factory
   static Color colorColor(@Builder.Parameter int value) {
-    var id = factories.colorColor(value);
+    var id = factories().colorColor(value);
     if (id <= 0) throw new RuntimeException("Failed to created widget Color");
     return new Color(id);
   }
@@ -21,7 +21,7 @@ public class Color extends NativeObj.Base implements ColorI {
   }
   @Builder.Factory
   static Color colorFrom(@Builder.Parameter double alpha, @Builder.Parameter double red, @Builder.Parameter double green, @Builder.Parameter double blue, Optional<ColorSpace> colorSpace) {
-    var id = factories.colorFrom(alpha,
+    var id = factories().colorFrom(alpha,
       red,
       green,
       blue,
@@ -34,7 +34,7 @@ public class Color extends NativeObj.Base implements ColorI {
   }
   @Builder.Factory
   static Color colorFromARGB(@Builder.Parameter int a, @Builder.Parameter int r, @Builder.Parameter int g, @Builder.Parameter int b) {
-    var id = factories.colorFromARGB(a,
+    var id = factories().colorFromARGB(a,
       r,
       g,
       b);
@@ -46,7 +46,7 @@ public class Color extends NativeObj.Base implements ColorI {
   }
   @Builder.Factory
   static Color colorFromRGBO(@Builder.Parameter int r, @Builder.Parameter int g, @Builder.Parameter int b, @Builder.Parameter double opacity) {
-    var id = factories.colorFromRGBO(r,
+    var id = factories().colorFromRGBO(r,
       g,
       b,
       opacity);
@@ -57,7 +57,7 @@ public class Color extends NativeObj.Base implements ColorI {
     return ColorFromRGBOBuilder.colorFromRGBO(r, g, b, opacity);
   }
   public static Color lerp(ColorI x, ColorI y, double t) {
-    var id = factories.colorLerp(x.build(),
+    var id = factories().colorLerp(x.build(),
       y.build(),
       t);
     if (id == 0) return null;
@@ -65,13 +65,13 @@ public class Color extends NativeObj.Base implements ColorI {
     return new Color(id);
   }
   public static Color alphaBlend(ColorI foreground, ColorI background) {
-    var id = factories.colorAlphaBlend(foreground.build(),
+    var id = factories().colorAlphaBlend(foreground.build(),
       background.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget Color");
     return new Color(id);
   }
   public static int getAlphaFromOpacity(double opacity) {
-    var id = factories.colorGetAlphaFromOpacity(opacity);
+    var id = factories().colorGetAlphaFromOpacity(opacity);
     return id;
   }
   @Override

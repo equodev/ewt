@@ -8,11 +8,11 @@ public class SliverAnimatedList extends StatefulWidget implements SliverAnimated
   SliverAnimatedList(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverAnimatedList");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverAnimatedList sliverAnimatedListSliverAnimatedList(@Builder.Parameter TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, OptionalInt initialItemCount) {
-    int id = factories.sliverAnimatedListSliverAnimatedList(itemBuilder,
+    int id = factories().sliverAnimatedListSliverAnimatedList(itemBuilder,
       initialItemCount);
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverAnimatedList");
     return new SliverAnimatedList(id);

@@ -8,11 +8,11 @@ public class TooltipTheme extends InheritedTheme implements TooltipThemeI {
   TooltipTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TooltipTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TooltipTheme tooltipThemeTooltipTheme(@Builder.Parameter TooltipThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.tooltipThemeTooltipTheme(data.build(),
+    int id = factories().tooltipThemeTooltipTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget TooltipTheme");
     return new TooltipTheme(id);
@@ -21,17 +21,17 @@ public class TooltipTheme extends InheritedTheme implements TooltipThemeI {
     return TooltipThemeTooltipThemeBuilder.tooltipThemeTooltipTheme(data, child);
   }
   public static TooltipThemeData of(BuildContextI context) {
-    int id = factories.tooltipThemeOf(context.build());
+    int id = factories().tooltipThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget TooltipThemeData");
     return new TooltipThemeData(id);
   }
   public TooltipThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("tooltipThemeData", this);
       return new TooltipThemeData(__nid);
     }
-    return factories.TooltipTheme_readBack_data(nativeStruct);
+    return factories().TooltipTheme_readBack_data(nativeStruct);
   }
   @Override
   public TooltipTheme build() {

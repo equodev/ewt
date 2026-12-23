@@ -8,11 +8,11 @@ public class RangeValues extends NativeObj.Base implements RangeValuesI {
   RangeValues(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget RangeValues");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static RangeValues rangeValuesRangeValues(@Builder.Parameter double start, @Builder.Parameter double end) {
-    int id = factories.rangeValuesRangeValues(start,
+    int id = factories().rangeValuesRangeValues(start,
       end);
     if (id <= 0) throw new RuntimeException("Failed to created widget RangeValues");
     return new RangeValues(id);
@@ -22,11 +22,11 @@ public class RangeValues extends NativeObj.Base implements RangeValuesI {
   }
   public double start() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rangeValuesStart not supported on web");
-    return factories.RangeValues_readBack_start(nativeStruct);
+    return factories().RangeValues_readBack_start(nativeStruct);
   }
   public double end() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("rangeValuesEnd not supported on web");
-    return factories.RangeValues_readBack_end(nativeStruct);
+    return factories().RangeValues_readBack_end(nativeStruct);
   }
   @Override
   public RangeValues build() {

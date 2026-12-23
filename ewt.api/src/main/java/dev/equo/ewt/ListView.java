@@ -8,11 +8,11 @@ public class ListView extends BoxScrollView implements ListViewI {
   ListView(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ListView");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ListView listViewListView(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometryI> padding, OptionalDouble itemExtent, Optional<WidgetI> prototypeItem, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalDouble cacheExtent, Optional<List<WidgetI>> children, OptionalInt semanticChildCount, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior) {
-    int id = factories.listViewListView(scrollDirection,
+    int id = factories().listViewListView(scrollDirection,
       reverse,
       primary,
       shrinkWrap,
@@ -38,7 +38,7 @@ public class ListView extends BoxScrollView implements ListViewI {
   }
   @Builder.Factory
   static ListView listViewBuilder(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometryI> padding, OptionalDouble itemExtent, Optional<WidgetI> prototypeItem, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalDouble cacheExtent, OptionalInt semanticChildCount, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior) {
-    int id = factories.listViewBuilder(scrollDirection,
+    int id = factories().listViewBuilder(scrollDirection,
       reverse,
       primary,
       shrinkWrap,
@@ -65,7 +65,7 @@ public class ListView extends BoxScrollView implements ListViewI {
   }
   @Builder.Factory
   static ListView listViewSeparated(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometryI> padding, BiFunction<BuildContext, Integer, Widget> itemBuilder, BiFunction<BuildContext, Integer, Widget> separatorBuilder, int itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalDouble cacheExtent, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior) {
-    int id = factories.listViewSeparated(scrollDirection,
+    int id = factories().listViewSeparated(scrollDirection,
       reverse,
       primary,
       shrinkWrap,
@@ -90,11 +90,11 @@ public class ListView extends BoxScrollView implements ListViewI {
   }
   public double itemExtent() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("listViewItemExtent not supported on web");
-    return factories.ListView_readBack_itemExtent(nativeStruct);
+    return factories().ListView_readBack_itemExtent(nativeStruct);
   }
   public Widget prototypeItem() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("listViewPrototypeItem not supported on web");
-    return factories.ListView_readBack_prototypeItem(nativeStruct);
+    return factories().ListView_readBack_prototypeItem(nativeStruct);
   }
   @Override
   public ListView build() {

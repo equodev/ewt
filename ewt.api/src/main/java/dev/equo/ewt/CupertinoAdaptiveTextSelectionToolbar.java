@@ -8,11 +8,11 @@ public class CupertinoAdaptiveTextSelectionToolbar extends StatelessWidget imple
   CupertinoAdaptiveTextSelectionToolbar(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoAdaptiveTextSelectionToolbar");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoAdaptiveTextSelectionToolbar cupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbar(Optional<List<WidgetI>> children, TextSelectionToolbarAnchorsI anchors) {
-    int id = factories.cupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbar(children.map(i -> i.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList())),
+    int id = factories().cupertinoAdaptiveTextSelectionToolbarCupertinoAdaptiveTextSelectionToolbar(children.map(i -> i.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList())),
       anchors.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoAdaptiveTextSelectionToolbar");
     return new CupertinoAdaptiveTextSelectionToolbar(id);
@@ -22,7 +22,7 @@ public class CupertinoAdaptiveTextSelectionToolbar extends StatelessWidget imple
   }
   @Builder.Factory
   static CupertinoAdaptiveTextSelectionToolbar cupertinoAdaptiveTextSelectionToolbarButtonItems(Optional<List<ContextMenuButtonItemI>> buttonItems, TextSelectionToolbarAnchorsI anchors) {
-    int id = factories.cupertinoAdaptiveTextSelectionToolbarButtonItems(buttonItems.map(i -> i.stream().map(ContextMenuButtonItemI::build).collect(java.util.stream.Collectors.toList())),
+    int id = factories().cupertinoAdaptiveTextSelectionToolbarButtonItems(buttonItems.map(i -> i.stream().map(ContextMenuButtonItemI::build).collect(java.util.stream.Collectors.toList())),
       anchors.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoAdaptiveTextSelectionToolbar");
     return new CupertinoAdaptiveTextSelectionToolbar(id);
@@ -32,7 +32,7 @@ public class CupertinoAdaptiveTextSelectionToolbar extends StatelessWidget imple
   }
   @Builder.Factory
   static CupertinoAdaptiveTextSelectionToolbar cupertinoAdaptiveTextSelectionToolbarEditable(@Builder.Parameter ClipboardStatus clipboardStatus, Optional<Runnable> onCopy, Optional<Runnable> onCut, Optional<Runnable> onPaste, Optional<Runnable> onSelectAll, Optional<Runnable> onLookUp, Optional<Runnable> onSearchWeb, Optional<Runnable> onShare, Optional<Runnable> onLiveTextInput, TextSelectionToolbarAnchorsI anchors) {
-    int id = factories.cupertinoAdaptiveTextSelectionToolbarEditable(clipboardStatus,
+    int id = factories().cupertinoAdaptiveTextSelectionToolbarEditable(clipboardStatus,
       onCopy,
       onCut,
       onPaste,
@@ -50,11 +50,11 @@ public class CupertinoAdaptiveTextSelectionToolbar extends StatelessWidget imple
   }
   public TextSelectionToolbarAnchors anchors() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoAdaptiveTextSelectionToolbarAnchors", this);
       return new TextSelectionToolbarAnchors(__nid);
     }
-    return factories.CupertinoAdaptiveTextSelectionToolbar_readBack_anchors(nativeStruct);
+    return factories().CupertinoAdaptiveTextSelectionToolbar_readBack_anchors(nativeStruct);
   }
   @Override
   public CupertinoAdaptiveTextSelectionToolbar build() {

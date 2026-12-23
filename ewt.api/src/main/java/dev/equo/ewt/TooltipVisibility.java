@@ -8,11 +8,11 @@ public class TooltipVisibility extends StatelessWidget implements TooltipVisibil
   TooltipVisibility(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TooltipVisibility");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TooltipVisibility tooltipVisibilityTooltipVisibility(@Builder.Parameter boolean visible, @Builder.Parameter WidgetI child) {
-    int id = factories.tooltipVisibilityTooltipVisibility(visible,
+    int id = factories().tooltipVisibilityTooltipVisibility(visible,
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget TooltipVisibility");
     return new TooltipVisibility(id);
@@ -21,17 +21,17 @@ public class TooltipVisibility extends StatelessWidget implements TooltipVisibil
     return TooltipVisibilityTooltipVisibilityBuilder.tooltipVisibilityTooltipVisibility(visible, child);
   }
   public static boolean of(BuildContextI context) {
-    var id = factories.tooltipVisibilityOf(context.build());
+    var id = factories().tooltipVisibilityOf(context.build());
     if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipVisibilityChild not supported on web");
-    return factories.TooltipVisibility_readBack_child(nativeStruct);
+    return factories().TooltipVisibility_readBack_child(nativeStruct);
   }
   public boolean visible() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tooltipVisibilityVisible not supported on web");
-    return factories.TooltipVisibility_readBack_visible(nativeStruct);
+    return factories().TooltipVisibility_readBack_visible(nativeStruct);
   }
   @Override
   public TooltipVisibility build() {

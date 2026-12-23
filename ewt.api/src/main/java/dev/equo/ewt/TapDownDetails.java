@@ -13,7 +13,7 @@ public class TapDownDetails extends NativeObj.Base implements TapDownDetailsI {
   static { NativeObj.register("TapDownDetails", TapDownDetails::byId); }
   @Builder.Factory
   static TapDownDetails tapDownDetailsTapDownDetails(Optional<OffsetI> globalPosition, Optional<OffsetI> localPosition, Optional<PointerDeviceKind> kind) {
-    var id = factories.tapDownDetailsTapDownDetails(globalPosition.map(OffsetI::build),
+    var id = factories().tapDownDetailsTapDownDetails(globalPosition.map(OffsetI::build),
       localPosition.map(OffsetI::build),
       kind);
     if (id <= 0) throw new RuntimeException("Failed to created widget TapDownDetails");
@@ -23,12 +23,12 @@ public class TapDownDetails extends NativeObj.Base implements TapDownDetailsI {
     return TapDownDetailsTapDownDetailsBuilder.tapDownDetailsTapDownDetails();
   }
   public Offset globalPosition() {
-    var id = factories.tapDownDetailsGlobalPosition(this);
+    var id = factories().tapDownDetailsGlobalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call globalPosition");
     return new Offset(id);
   }
   public Offset localPosition() {
-    var id = factories.tapDownDetailsLocalPosition(this);
+    var id = factories().tapDownDetailsLocalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call localPosition");
     return new Offset(id);
   }

@@ -8,11 +8,11 @@ public class ExcludeFocus extends StatelessWidget implements ExcludeFocusI {
   ExcludeFocus(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ExcludeFocus");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ExcludeFocus excludeFocusExcludeFocus(Optional<Boolean> excluding, WidgetI child) {
-    int id = factories.excludeFocusExcludeFocus(excluding,
+    int id = factories().excludeFocusExcludeFocus(excluding,
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ExcludeFocus");
     return new ExcludeFocus(id);
@@ -22,11 +22,11 @@ public class ExcludeFocus extends StatelessWidget implements ExcludeFocusI {
   }
   public boolean excluding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("excludeFocusExcluding not supported on web");
-    return factories.ExcludeFocus_readBack_excluding(nativeStruct);
+    return factories().ExcludeFocus_readBack_excluding(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("excludeFocusChild not supported on web");
-    return factories.ExcludeFocus_readBack_child(nativeStruct);
+    return factories().ExcludeFocus_readBack_child(nativeStruct);
   }
   @Override
   public ExcludeFocus build() {

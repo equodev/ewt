@@ -8,11 +8,11 @@ public class MenuBar extends StatelessWidget implements MenuBarI {
   MenuBar(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuBar");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static MenuBar menuBarMenuBar(Optional<Clip> clipBehavior, List<WidgetI> children) {
-    int id = factories.menuBarMenuBar(clipBehavior,
+    int id = factories().menuBarMenuBar(clipBehavior,
       children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()));
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuBar");
     return new MenuBar(id);
@@ -22,7 +22,7 @@ public class MenuBar extends StatelessWidget implements MenuBarI {
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("menuBarClipBehavior not supported on web");
-    return factories.MenuBar_readBack_clipBehavior(nativeStruct);
+    return factories().MenuBar_readBack_clipBehavior(nativeStruct);
   }
   @Override
   public MenuBar build() {

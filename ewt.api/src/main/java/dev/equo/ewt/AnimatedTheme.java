@@ -8,11 +8,11 @@ public class AnimatedTheme extends ImplicitlyAnimatedWidget implements AnimatedT
   AnimatedTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedTheme animatedThemeAnimatedTheme(@Builder.Parameter ThemeDataI data, Optional<CurveI> curve, Optional<DurationI> duration, Optional<Runnable> onEnd, WidgetI child) {
-    int id = factories.animatedThemeAnimatedTheme(data.build(),
+    int id = factories().animatedThemeAnimatedTheme(data.build(),
       curve.map(CurveI::build),
       duration.map(DurationI::build),
       onEnd,
@@ -25,15 +25,15 @@ public class AnimatedTheme extends ImplicitlyAnimatedWidget implements AnimatedT
   }
   public ThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("animatedThemeData", this);
       return new ThemeData(__nid);
     }
-    return factories.AnimatedTheme_readBack_data(nativeStruct);
+    return factories().AnimatedTheme_readBack_data(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedThemeChild not supported on web");
-    return factories.AnimatedTheme_readBack_child(nativeStruct);
+    return factories().AnimatedTheme_readBack_child(nativeStruct);
   }
   @Override
   public AnimatedTheme build() {

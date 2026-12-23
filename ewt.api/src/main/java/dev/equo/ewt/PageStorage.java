@@ -8,11 +8,11 @@ public class PageStorage extends StatelessWidget implements PageStorageI {
   PageStorage(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget PageStorage");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static PageStorage pageStoragePageStorage(@Builder.Parameter PageStorageBucketI bucket, @Builder.Parameter WidgetI child) {
-    int id = factories.pageStoragePageStorage(bucket.build(),
+    int id = factories().pageStoragePageStorage(bucket.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget PageStorage");
     return new PageStorage(id);
@@ -21,27 +21,27 @@ public class PageStorage extends StatelessWidget implements PageStorageI {
     return PageStoragePageStorageBuilder.pageStoragePageStorage(bucket, child);
   }
   public static PageStorageBucket maybeOf(BuildContextI context) {
-    var id = factories.pageStorageMaybeOf(context.build());
+    var id = factories().pageStorageMaybeOf(context.build());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget PageStorageBucket?");
     return new PageStorageBucket(id);
   }
   public static PageStorageBucket of(BuildContextI context) {
-    var id = factories.pageStorageOf(context.build());
+    var id = factories().pageStorageOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget PageStorageBucket");
     return new PageStorageBucket(id);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pageStorageChild not supported on web");
-    return factories.PageStorage_readBack_child(nativeStruct);
+    return factories().PageStorage_readBack_child(nativeStruct);
   }
   public PageStorageBucket bucket() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("pageStorageBucket", this);
       return new PageStorageBucket(__nid);
     }
-    return factories.PageStorage_readBack_bucket(nativeStruct);
+    return factories().PageStorage_readBack_bucket(nativeStruct);
   }
   @Override
   public PageStorage build() {

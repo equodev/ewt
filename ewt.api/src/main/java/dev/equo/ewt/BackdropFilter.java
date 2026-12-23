@@ -8,11 +8,11 @@ public class BackdropFilter extends SingleChildRenderObjectWidget implements Bac
   BackdropFilter(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget BackdropFilter");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static BackdropFilter backdropFilterBackdropFilter(Optional<ImageFilterI> filter, Optional<WidgetI> child, Optional<BlendMode> blendMode, Optional<Boolean> enabled) {
-    int id = factories.backdropFilterBackdropFilter(filter.map(ImageFilterI::build),
+    int id = factories().backdropFilterBackdropFilter(filter.map(ImageFilterI::build),
       child.map(WidgetI::build),
       blendMode,
       enabled);
@@ -24,7 +24,7 @@ public class BackdropFilter extends SingleChildRenderObjectWidget implements Bac
   }
   @Builder.Factory
   static BackdropFilter backdropFilterGrouped(Optional<ImageFilterI> filter, Optional<WidgetI> child, Optional<BlendMode> blendMode, Optional<Boolean> enabled) {
-    int id = factories.backdropFilterGrouped(filter.map(ImageFilterI::build),
+    int id = factories().backdropFilterGrouped(filter.map(ImageFilterI::build),
       child.map(WidgetI::build),
       blendMode,
       enabled);
@@ -36,15 +36,15 @@ public class BackdropFilter extends SingleChildRenderObjectWidget implements Bac
   }
   public ImageFilter filter() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("backdropFilterFilter not supported on web");
-    return factories.BackdropFilter_readBack_filter(nativeStruct);
+    return factories().BackdropFilter_readBack_filter(nativeStruct);
   }
   public BlendMode blendMode() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("backdropFilterBlendMode not supported on web");
-    return factories.BackdropFilter_readBack_blendMode(nativeStruct);
+    return factories().BackdropFilter_readBack_blendMode(nativeStruct);
   }
   public boolean enabled() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("backdropFilterEnabled not supported on web");
-    return factories.BackdropFilter_readBack_enabled(nativeStruct);
+    return factories().BackdropFilter_readBack_enabled(nativeStruct);
   }
   @Override
   public BackdropFilter build() {

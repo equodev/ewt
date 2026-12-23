@@ -13,7 +13,7 @@ public class Offset extends OffsetBase implements OffsetI {
   static { NativeObj.register("Offset", Offset::byId); }
   @Builder.Factory
   static Offset offsetOffset(@Builder.Parameter double dx, @Builder.Parameter double dy) {
-    var id = factories.offsetOffset(dx,
+    var id = factories().offsetOffset(dx,
       dy);
     if (id <= 0) throw new RuntimeException("Failed to created widget Offset");
     return new Offset(id);
@@ -23,7 +23,7 @@ public class Offset extends OffsetBase implements OffsetI {
   }
   @Builder.Factory
   static Offset offsetFromDirection(@Builder.Parameter double direction, OptionalDouble distance) {
-    var id = factories.offsetFromDirection(direction,
+    var id = factories().offsetFromDirection(direction,
       distance);
     if (id <= 0) throw new RuntimeException("Failed to created widget Offset");
     return new Offset(id);
@@ -32,7 +32,7 @@ public class Offset extends OffsetBase implements OffsetI {
     return OffsetFromDirectionBuilder.offsetFromDirection(direction);
   }
   public static Offset lerp(OffsetI a, OffsetI b, double t) {
-    var id = factories.offsetLerp(a.build(),
+    var id = factories().offsetLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;
@@ -40,11 +40,11 @@ public class Offset extends OffsetBase implements OffsetI {
     return new Offset(id);
   }
   public double dx() {
-    var id = factories.offsetDx(this);
+    var id = factories().offsetDx(this);
     return id;
   }
   public double dy() {
-    var id = factories.offsetDy(this);
+    var id = factories().offsetDy(this);
     return id;
   }
   public static Offset zero() {

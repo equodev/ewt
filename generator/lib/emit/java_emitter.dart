@@ -24,11 +24,11 @@ extension _JavaEmit on WidgetGen {
     // are always instance-level, so pick `default` when the target is an
     // interface. Non-interface targets stay `public`.
     final modifier = _isInterface ? 'public default' : 'public';
-    // `factories` (the FFM shim) is a static field on `NativeObj.Base`, so
+    // `factories()` (the calling thread's impl) is a static method of `NativeObj.Base`, so
     // concrete classes that `extend NativeObj.Base` see it as an inherited
     // simple name. Interfaces can't inherit static state, so from an
     // interface body we have to reach it via the fully-qualified path.
-    final factoriesRef = _isInterface ? 'NativeObj.Base.factories' : 'factories';
+    final factoriesRef = _isInterface ? 'NativeObj.Base.factories()' : 'factories()';
     ctx.javaFile
         .writeln('  $modifier ${types.type4J(node.returnType)} $factory(${jParamsDecl.decl}) {');
     final restCallNames = jParamsValuesOpt.names;
@@ -75,10 +75,10 @@ extension _JavaEmit on WidgetGen {
     ctx.javaFile
         .writeln('  public static ${types.type4J(node.returnType)} $factory(${jParamsDecl.decl}) {');
     if (node.returnType is VoidType) {
-      ctx.javaFile.writeln('    factories.$factoryName(${jParamsCall.names});');
+      ctx.javaFile.writeln('    factories().$factoryName(${jParamsCall.names});');
     } else {
       final retType = types.type4FFMRet(node.returnType);
-      ctx.javaFile.writeln('    var id = factories.$factoryName(${jParamsCall.names});'); // java-11 split: int handle (or String for niche String-returns)
+      ctx.javaFile.writeln('    var id = factories().$factoryName(${jParamsCall.names});'); // java-11 split: int handle (or String for niche String-returns)
       if (retType == 'int') {
         writeJavaReturnCheck(node.returnType, 'Failed to call $factory');
       }

@@ -8,11 +8,11 @@ public class CustomScrollView extends ScrollView implements CustomScrollViewI {
   CustomScrollView(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CustomScrollView");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CustomScrollView customScrollViewCustomScrollView(Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, OptionalDouble anchor, OptionalDouble cacheExtent, Optional<SliverPaintOrder> paintOrder, Optional<List<WidgetI>> slivers, OptionalInt semanticChildCount, Optional<DragStartBehavior> dragStartBehavior, Optional<ScrollViewKeyboardDismissBehavior> keyboardDismissBehavior, Optional<String> restorationId, Optional<Clip> clipBehavior, Optional<HitTestBehavior> hitTestBehavior) {
-    int id = factories.customScrollViewCustomScrollView(scrollDirection,
+    int id = factories().customScrollViewCustomScrollView(scrollDirection,
       reverse,
       primary,
       shrinkWrap,

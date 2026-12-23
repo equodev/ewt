@@ -8,11 +8,11 @@ public class LayoutBuilder extends ConstrainedLayoutBuilder<BoxConstraints> impl
   LayoutBuilder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget LayoutBuilder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static LayoutBuilder layoutBuilderLayoutBuilder(@Builder.Parameter BiFunction<BuildContext, BoxConstraints, Widget> builder) {
-    int id = factories.layoutBuilderLayoutBuilder(builder);
+    int id = factories().layoutBuilderLayoutBuilder(builder);
     if (id <= 0) throw new RuntimeException("Failed to created widget LayoutBuilder");
     return new LayoutBuilder(id);
   }

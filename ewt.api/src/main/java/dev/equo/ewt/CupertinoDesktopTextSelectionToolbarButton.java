@@ -8,11 +8,11 @@ public class CupertinoDesktopTextSelectionToolbarButton extends StatefulWidget i
   CupertinoDesktopTextSelectionToolbarButton(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoDesktopTextSelectionToolbarButton");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoDesktopTextSelectionToolbarButton cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(Optional<Runnable> onPressed, WidgetI child) {
-    int id = factories.cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(onPressed,
+    int id = factories().cupertinoDesktopTextSelectionToolbarButtonCupertinoDesktopTextSelectionToolbarButton(onPressed,
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoDesktopTextSelectionToolbarButton");
     return new CupertinoDesktopTextSelectionToolbarButton(id);
@@ -22,7 +22,7 @@ public class CupertinoDesktopTextSelectionToolbarButton extends StatefulWidget i
   }
   @Builder.Factory
   static CupertinoDesktopTextSelectionToolbarButton cupertinoDesktopTextSelectionToolbarButtonText(Optional<Runnable> onPressed, Optional<String> text) {
-    int id = factories.cupertinoDesktopTextSelectionToolbarButtonText(onPressed,
+    int id = factories().cupertinoDesktopTextSelectionToolbarButtonText(onPressed,
       text);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoDesktopTextSelectionToolbarButton");
     return new CupertinoDesktopTextSelectionToolbarButton(id);
@@ -32,7 +32,7 @@ public class CupertinoDesktopTextSelectionToolbarButton extends StatefulWidget i
   }
   @Builder.Factory
   static CupertinoDesktopTextSelectionToolbarButton cupertinoDesktopTextSelectionToolbarButtonButtonItem(@Builder.Parameter ContextMenuButtonItemI buttonItem) {
-    int id = factories.cupertinoDesktopTextSelectionToolbarButtonButtonItem(buttonItem.build());
+    int id = factories().cupertinoDesktopTextSelectionToolbarButtonButtonItem(buttonItem.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoDesktopTextSelectionToolbarButton");
     return new CupertinoDesktopTextSelectionToolbarButton(id);
   }
@@ -41,19 +41,19 @@ public class CupertinoDesktopTextSelectionToolbarButton extends StatefulWidget i
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoDesktopTextSelectionToolbarButtonChild not supported on web");
-    return factories.CupertinoDesktopTextSelectionToolbarButton_readBack_child(nativeStruct);
+    return factories().CupertinoDesktopTextSelectionToolbarButton_readBack_child(nativeStruct);
   }
   public ContextMenuButtonItem buttonItem() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoDesktopTextSelectionToolbarButtonButtonItem", this);
       return new ContextMenuButtonItem(__nid);
     }
-    return factories.CupertinoDesktopTextSelectionToolbarButton_readBack_buttonItem(nativeStruct);
+    return factories().CupertinoDesktopTextSelectionToolbarButton_readBack_buttonItem(nativeStruct);
   }
   public String text() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoDesktopTextSelectionToolbarButtonText not supported on web");
-    return factories.CupertinoDesktopTextSelectionToolbarButton_readBack_text(nativeStruct);
+    return factories().CupertinoDesktopTextSelectionToolbarButton_readBack_text(nativeStruct);
   }
   @Override
   public CupertinoDesktopTextSelectionToolbarButton build() {

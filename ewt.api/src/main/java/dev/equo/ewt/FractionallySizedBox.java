@@ -8,11 +8,11 @@ public class FractionallySizedBox extends SingleChildRenderObjectWidget implemen
   FractionallySizedBox(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget FractionallySizedBox");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static FractionallySizedBox fractionallySizedBoxFractionallySizedBox(Optional<AlignmentGeometryI> alignment, OptionalDouble widthFactor, OptionalDouble heightFactor, Optional<WidgetI> child) {
-    int id = factories.fractionallySizedBoxFractionallySizedBox(alignment.map(AlignmentGeometryI::build),
+    int id = factories().fractionallySizedBoxFractionallySizedBox(alignment.map(AlignmentGeometryI::build),
       widthFactor,
       heightFactor,
       child.map(WidgetI::build));
@@ -24,15 +24,15 @@ public class FractionallySizedBox extends SingleChildRenderObjectWidget implemen
   }
   public double widthFactor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("fractionallySizedBoxWidthFactor not supported on web");
-    return factories.FractionallySizedBox_readBack_widthFactor(nativeStruct);
+    return factories().FractionallySizedBox_readBack_widthFactor(nativeStruct);
   }
   public double heightFactor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("fractionallySizedBoxHeightFactor not supported on web");
-    return factories.FractionallySizedBox_readBack_heightFactor(nativeStruct);
+    return factories().FractionallySizedBox_readBack_heightFactor(nativeStruct);
   }
   public AlignmentGeometry alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("fractionallySizedBoxAlignment not supported on web");
-    return factories.FractionallySizedBox_readBack_alignment(nativeStruct);
+    return factories().FractionallySizedBox_readBack_alignment(nativeStruct);
   }
   @Override
   public FractionallySizedBox build() {

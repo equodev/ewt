@@ -8,11 +8,11 @@ public class FocusTraversalGroup extends StatefulWidget implements FocusTraversa
   FocusTraversalGroup(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget FocusTraversalGroup");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static FocusTraversalGroup focusTraversalGroupFocusTraversalGroup(Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, WidgetI child) {
-    int id = factories.focusTraversalGroupFocusTraversalGroup(descendantsAreFocusable,
+    int id = factories().focusTraversalGroupFocusTraversalGroup(descendantsAreFocusable,
       descendantsAreTraversable,
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget FocusTraversalGroup");
@@ -23,15 +23,15 @@ public class FocusTraversalGroup extends StatefulWidget implements FocusTraversa
   }
   public boolean descendantsAreFocusable() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusTraversalGroupDescendantsAreFocusable not supported on web");
-    return factories.FocusTraversalGroup_readBack_descendantsAreFocusable(nativeStruct);
+    return factories().FocusTraversalGroup_readBack_descendantsAreFocusable(nativeStruct);
   }
   public boolean descendantsAreTraversable() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusTraversalGroupDescendantsAreTraversable not supported on web");
-    return factories.FocusTraversalGroup_readBack_descendantsAreTraversable(nativeStruct);
+    return factories().FocusTraversalGroup_readBack_descendantsAreTraversable(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusTraversalGroupChild not supported on web");
-    return factories.FocusTraversalGroup_readBack_child(nativeStruct);
+    return factories().FocusTraversalGroup_readBack_child(nativeStruct);
   }
   @Override
   public FocusTraversalGroup build() {

@@ -8,11 +8,11 @@ public class SliverPrototypeExtentList extends SliverMultiBoxAdaptorWidget imple
   SliverPrototypeExtentList(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverPrototypeExtentList");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverPrototypeExtentList sliverPrototypeExtentListBuilder(@Builder.Parameter BiFunction<BuildContext, Integer, Widget> itemBuilder, @Builder.Parameter WidgetI prototypeItem, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes) {
-    int id = factories.sliverPrototypeExtentListBuilder(itemBuilder,
+    int id = factories().sliverPrototypeExtentListBuilder(itemBuilder,
       prototypeItem.build(),
       itemCount,
       addAutomaticKeepAlives,
@@ -26,7 +26,7 @@ public class SliverPrototypeExtentList extends SliverMultiBoxAdaptorWidget imple
   }
   @Builder.Factory
   static SliverPrototypeExtentList sliverPrototypeExtentListList(@Builder.Parameter List<WidgetI> children, @Builder.Parameter WidgetI prototypeItem, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes) {
-    int id = factories.sliverPrototypeExtentListList(children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
+    int id = factories().sliverPrototypeExtentListList(children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       prototypeItem.build(),
       addAutomaticKeepAlives,
       addRepaintBoundaries,
@@ -39,7 +39,7 @@ public class SliverPrototypeExtentList extends SliverMultiBoxAdaptorWidget imple
   }
   public Widget prototypeItem() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverPrototypeExtentListPrototypeItem not supported on web");
-    return factories.SliverPrototypeExtentList_readBack_prototypeItem(nativeStruct);
+    return factories().SliverPrototypeExtentList_readBack_prototypeItem(nativeStruct);
   }
   @Override
   public SliverPrototypeExtentList build() {
