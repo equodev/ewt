@@ -232,6 +232,41 @@ class ConcurrentCaptureTest {
         banner -> Center().child(banner).build()));
   }
 
+  static class UserBadge extends SubStatelessWidget {
+    static final ThreadLocal<String> USER = new ThreadLocal<>();
+    @Override protected Widget build(BuildContext context) { return Text("user " + USER.get()).build(); }
+  }
+
+  /** A widget that shows another one, so what it builds is a placeholder too. */
+  static class Wrapper extends SubStatelessWidget {
+    @Override protected Widget build(BuildContext context) { return new UserBadge(); }
+  }
+
+  @Test
+  void anApplicationWidgetInsideASharedObjectIsBuiltByEachReaderOnceItsMinterIsDone() throws Exception {
+    Widget[] banner = new Widget[1];
+    String ana = asUser("ana", () -> banner[0] =
+        Column().children(List.of(Center().child(new UserBadge()), Center().child(new Wrapper()))).build());
+    String bob = asUser("bob", () -> Center().child(banner[0]).build());
+    String anaAgain = asUser("ana", () -> Center().child(banner[0]).build());
+
+    assertEquals(2, ana.split("user ana", -1).length - 1, ana);
+    assertEquals(2, bob.split("user bob", -1).length - 1, bob);
+    assertFalse(bob.contains("user ana"), bob);
+    assertEquals(2, anaAgain.split("user ana", -1).length - 1, anaAgain);
+  }
+
+  private String asUser(String user, Callable<Widget> page) throws Exception {
+    return threads.submit(() -> {
+      UserBadge.USER.set(user);
+      try {
+        return json(EwtWebCapture.captureSubtree(page));
+      } finally {
+        UserBadge.USER.remove();
+      }
+    }).get(10, TimeUnit.SECONDS);
+  }
+
   @Test
   void aSharedApplicationWidgetCanBeAllAPageShows() throws Exception {
     assertShows("header", readWhileMinting(Header::new, header -> new SubStatelessWidget() {

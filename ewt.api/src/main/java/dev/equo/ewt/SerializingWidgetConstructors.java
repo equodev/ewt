@@ -20,6 +20,7 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     if (n == null) throw new IllegalStateException("No recorded node for id " + rootWidgetId); return n; }
   /** The root node of a built widget, wherever its id was minted (see {@link #node}). */
   public EwtNode rootNode(NativeObj rootWidget) { EwtNode n = node(rootWidget);
+    if (n != null) n = (EwtNode) withBuiltWidgets(n, new IdentityHashMap<>());
     if (n == null) throw new IllegalStateException("No recorded node for id " + rootWidget.getId()); return n; }
   // The callback counter as of the last recorded node: callbacks a factory registers before it
   // records its node are that node's own, which marks it in nodesWithCallbacks.
@@ -91,39 +92,46 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
   private static final String STATELESS = "subStatelessWidgetSubStatelessWidget";
   private static final String STATEFUL = "subStatefulWidgetSubStatefulWidget";
   /**
-   * {@code value}, a node of {@code other} or a param of one, with each application widget that
-   * {@code other} has not built yet deferred here. Copies only the nodes on the way to one.
+   * {@code value}, a node of {@code other} or a param of one, with each application widget in it
+   * deferred here. Copies only the nodes on the way to one.
    */
   private Object withWidgetsBuiltHere(SerializingWidgetConstructors other, Object value) {
-    if (value instanceof List<?>) {
-      List<Object> copy = new ArrayList<>();
-      boolean changed = false;
-      for (Object x : (List<?>) value) {
-        Object y = withWidgetsBuiltHere(other, x);
-        copy.add(y);
-        changed |= y != x;
-      }
-      return changed ? copy : value;
-    }
+    if (value instanceof List<?>) return rewriteList((List<?>) value, x -> withWidgetsBuiltHere(other, x));
     if (!(value instanceof EwtNode)) return value;
     EwtNode n = (EwtNode) value;
     if (n.type().equals(STATELESS) || n.type().equals(STATEFUL)) {
       SubclassedInJava w = other.subclassed.get(n.id());
       return w == null ? n : buildHere(w);
     }
-    java.util.Map<String,Object> p = new java.util.LinkedHashMap<>();
-    boolean changed = false;
-    for (var e : n.params().entrySet()) {
-      Object x = e.getValue();
-      Object y = withWidgetsBuiltHere(other, x);
-      p.put(e.getKey(), y);
-      changed |= y != x;
-    }
-    if (!changed) return n;
+    java.util.Map<String,Object> p = rewriteParams(n, x -> withWidgetsBuiltHere(other, x));
+    if (p == n.params()) return n;
     int id = nextId++;
     EwtNode copy = new EwtNode(id, n.type(), p, n.children());
     byId.put(id, copy);
     return copy;
+  }
+  /** {@code list} with {@code f} applied to its elements, or itself if that changes none. */
+  private static List<?> rewriteList(List<?> list, UnaryOperator<Object> f) {
+    List<Object> copy = new ArrayList<>();
+    boolean changed = false;
+    for (Object x : list) {
+      Object y = f.apply(x);
+      copy.add(y);
+      changed |= y != x;
+    }
+    return changed ? copy : list;
+  }
+  /** The params of {@code n} with {@code f} applied to their values, or the same map if that changes none. */
+  private static java.util.Map<String,Object> rewriteParams(EwtNode n, UnaryOperator<Object> f) {
+    java.util.Map<String,Object> copy = new java.util.LinkedHashMap<>();
+    boolean changed = false;
+    for (var e : n.params().entrySet()) {
+      Object x = e.getValue();
+      Object y = f.apply(x);
+      copy.put(e.getKey(), y);
+      changed |= y != x;
+    }
+    return changed ? copy : n.params();
   }
   /** Whether {@code n} or any node under it registered callbacks in this serializer. */
   boolean carriesCallbacks(EwtNode n) {
@@ -14827,9 +14835,8 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
       deferredStateful.clear();
       for (var e : ssSnap.entrySet()) {
         int pid = e.getKey();
-        Widget built = ((Function<BuildContext, Widget>) e.getValue()).apply(ctx);
-        EwtNode resolved = node(built);
-        replaceInAll(byId.get(pid), resolved);
+        EwtNode resolved = node(((Function<BuildContext, Widget>) e.getValue()).apply(ctx));
+        built.put(byId.get(pid), resolved);
       }
       for (var e : sfSnap.entrySet()) {
         int pid = e.getKey();
@@ -14841,43 +14848,41 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
           SubState<?> ss = (SubState<?>) stateObj;
           ss.setWebWidget(ownerWidget);
           ss.initStateFn();
-          Widget built = ss.buildFn(ctx);
-          resolved = node(built);
+          resolved = node(ss.buildFn(ctx));
           nestedStatesOut.add(ss);
         } else if (stateObj instanceof SubAnimatedState<?>) {
           SubAnimatedState<?> as = (SubAnimatedState<?>) stateObj;
           as.setWebWidget(ownerWidget);
           if (animSink != null) as.setWebAnimCommandSink(animSink);
           as.initStateFn();
-          Widget built = as.buildFn(ctx);
-          resolved = node(built);
+          resolved = node(as.buildFn(ctx));
           nestedStatesOut.add(as);
         } else { continue; }
-        replaceInAll(byId.get(pid), resolved);
+        built.put(byId.get(pid), resolved);
       }
     }
   }
-  // By identity, not id: a node taken from another capture may carry the placeholder's id.
-  private void replaceInAll(EwtNode placeholder, EwtNode replacement) {
-    byId.replaceAll((id, n) -> n == placeholder ? replacement : n);
-    for (EwtNode node : byId.values())
-      if (node != null) replaceInParams(node.params(), placeholder, replacement);
-  }
-  @SuppressWarnings("unchecked")
-  private void replaceInParams(java.util.Map<String, Object> params, EwtNode placeholder, EwtNode replacement) {
-    for (var e : params.entrySet()) {
-      Object v = e.getValue();
-      if (v == placeholder) e.setValue(replacement);
-      else if (v instanceof java.util.List<?>) replaceInList((java.util.List<Object>) v, placeholder, replacement);
+  /**
+   * What each application widget's node stands for, once built. Kept apart from the recorded nodes,
+   * which another capture may read: it has to find the widget there, not what this one built of it.
+   */
+  private final Map<EwtNode, EwtNode> built = new IdentityHashMap<>();
+  /** {@code value}, a node or a param of one, with what was built in place of each application widget. */
+  private Object withBuiltWidgets(Object value, Map<EwtNode, Object> done) {
+    if (value instanceof List<?>) return rewriteList((List<?>) value, x -> withBuiltWidgets(x, done));
+    if (!(value instanceof EwtNode)) return value;
+    EwtNode n = (EwtNode) value;
+    if (done.containsKey(n)) return done.get(n);
+    done.put(n, n); // ends the recursion of a widget that shows itself
+    Object result;
+    if (built.containsKey(n)) {
+      result = withBuiltWidgets(built.get(n), done);
+    } else {
+      java.util.Map<String,Object> p = rewriteParams(n, x -> withBuiltWidgets(x, done));
+      result = p == n.params() ? n : new EwtNode(n.id(), n.type(), p, n.children());
     }
-  }
-  @SuppressWarnings("unchecked")
-  private void replaceInList(java.util.List<Object> list, EwtNode placeholder, EwtNode replacement) {
-    for (int i = 0; i < list.size(); i++) {
-      Object v = list.get(i);
-      if (v == placeholder) list.set(i, replacement);
-      else if (v instanceof java.util.List<?>) replaceInList((java.util.List<Object>) v, placeholder, replacement);
-    }
+    done.put(n, result);
+    return result;
   }
   // Animation<Offset> — serializes begin/end offsets + parent for Tween<Offset>.animate() on the Dart side.
   @Override
