@@ -23,6 +23,7 @@ class EwtWebCaptureNestedAnimTest {
       AnimationController ctrl;
       @Override protected void initState() {
         ctrl = animationController(Duration().milliseconds(300));
+        ctrl.setValue(0.25);
         ctrl.forward();
       }
       @Override protected Widget build(BuildContext context) {
@@ -102,13 +103,14 @@ class EwtWebCaptureNestedAnimTest {
 
       List<String> sent = new ArrayList<>();
       nested.setWebAnimCommandSink(sent::add);
-      assertEquals(1, sent.size(), "got " + sent);
-      assertTrue(sent.get(0).contains("\"action\":\"forward\""), sent.get(0));
+      assertEquals(2, sent.size(), "got " + sent);
+      assertTrue(sent.get(0).contains("\"action\":\"setValue:0.25\""), sent.get(0));
+      assertTrue(sent.get(1).contains("\"action\":\"forward\""), sent.get(1));
 
       nested.setWebAnimCommandSink(null);
       nested.ctrl.reverse();
       nested.setWebAnimCommandSink(sent::add);
-      assertEquals(1, sent.size(), "a detached state keeps nothing for later; got " + sent);
+      assertEquals(2, sent.size(), "a detached state keeps nothing for later; got " + sent);
     } finally {
       restore(prev);
     }

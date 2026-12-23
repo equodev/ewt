@@ -86,25 +86,42 @@ public abstract class SubAnimatedState<T extends StatefulWidget> extends State<T
   private SubStatefulWidget webWidget;
   void setWebWidget(SubStatefulWidget w) { this.webWidget = w; }
   private java.util.function.Consumer<String> webAnimCommandSink;
-  /** Async commands sent before the first sink: a rebuild runs a nested state's initState before the
+  /** Commands issued before the first sink: a rebuild runs a nested state's initState before the
    *  region gives that state its sink. Null once a sink was set. */
-  private java.util.List<String> webAsyncCommandsBeforeSink = new java.util.ArrayList<>();
+  private java.util.List<String> webCommandsBeforeSink = new java.util.ArrayList<>();
   public void setWebAnimCommandSink(java.util.function.Consumer<String> sink) {
     this.webAnimCommandSink = sink;
-    if (sink == null || webAsyncCommandsBeforeSink == null) return;
-    java.util.List<String> held = webAsyncCommandsBeforeSink;
-    webAsyncCommandsBeforeSink = null;
+    if (sink == null || webCommandsBeforeSink == null) return;
+    java.util.List<String> held = webCommandsBeforeSink;
+    webCommandsBeforeSink = null;
     held.forEach(sink);
   }
+  /** The region that shows this state, whose client alone completes its futures. A reference of its
+   *  own, so that a pending future does not keep the state. */
+  private final java.util.concurrent.atomic.AtomicReference<Object> webRegion = new java.util.concurrent.atomic.AtomicReference<>();
+  /** Makes {@code region} the one that shows this state, and {@code sink} where its commands go. */
+  public void attachToWebRegion(Object region, java.util.function.Consumer<String> sink) {
+    webRegion.set(region);
+    setWebAnimCommandSink(sink);
+  }
+  java.util.concurrent.CompletableFuture<Object> registerAsyncCallback(int callbackId) {
+    return EwtWebState.registerAsyncCallback(callbackId, webRegion::get);
+  }
   void sendAsyncAnimCommand(int ctrlId, String action, int callbackId, java.util.List<Object> args) {
-    String command = EwtWebState.asyncAnimCommand(ctrlId, action, callbackId, args);
-    if (webAnimCommandSink != null) webAnimCommandSink.accept(command);
-    else if (webAsyncCommandsBeforeSink != null) webAsyncCommandsBeforeSink.add(command);
-    else System.out.println("EWT web: no anim sink on state for ctrl=" + ctrlId + " async action=" + action);
+    if (!sendWebCommand(EwtWebState.asyncAnimCommand(ctrlId, action, callbackId, args)))
+      EwtWebState.failAsyncCallback(callbackId, new IllegalStateException("no region shows this state"));
   }
   void sendAnimCommand(int ctrlId, String action) {
-    if (webAnimCommandSink != null) webAnimCommandSink.accept("{\"ctrlId\":" + ctrlId + ",\"action\":\"" + action + "\"}");
-    else System.out.println("EWT web: no anim sink on state for ctrl=" + ctrlId + " action=" + action);
+    sendWebCommand("{\"ctrlId\":" + ctrlId + ",\"action\":\"" + action + "\"}");
+  }
+  private boolean sendWebCommand(String command) {
+    if (webAnimCommandSink != null) webAnimCommandSink.accept(command);
+    else if (webCommandsBeforeSink != null) webCommandsBeforeSink.add(command);
+    else {
+      System.out.println("EWT web: no anim sink on state for " + command);
+      return false;
+    }
+    return true;
   }
   /** Status-listener ids registered by this state (web mode), reclaimed by the region on
    *  teardown so a full setWidget re-publish does not leak a sink. */

@@ -19,8 +19,8 @@ class EwtWebStateAsyncTest {
     @Test
     void completeAsyncCallbackResolvesTheFuture() throws Exception {
         int cbId = EwtWebState.nextAsyncCallbackId();
-        CompletableFuture<Object> future = EwtWebState.registerAsyncCallback(cbId, 60);
-        EwtWebState.completeAsyncCallback(cbId, "done");
+        CompletableFuture<Object> future = EwtWebState.registerAsyncCallback(cbId, () -> this);
+        EwtWebState.completeAsyncCallback(this, cbId, "done");
         assertEquals("done", future.get(1, TimeUnit.SECONDS));
     }
 

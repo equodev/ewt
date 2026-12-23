@@ -11,6 +11,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class WebAsyncCallbackBrokerTest {
 
+    private static final Object REGION = new Object();
+
     @Test
     void nextCallbackIdReturnsUniqueIncrementingIds() {
         WebAsyncCallbackBroker broker = new WebAsyncCallbackBroker();
@@ -24,7 +26,7 @@ class WebAsyncCallbackBrokerTest {
     void registerReturnsUncompletedFuture() {
         WebAsyncCallbackBroker broker = new WebAsyncCallbackBroker();
         int cbId = broker.nextCallbackId();
-        CompletableFuture<Object> f = broker.register(cbId, 100);
+        CompletableFuture<Object> f = broker.register(cbId, () -> REGION);
         assertFalse(f.isDone(), "future must not resolve until complete() is called");
     }
 
@@ -32,8 +34,8 @@ class WebAsyncCallbackBrokerTest {
     void completeResolvesTheMatchingFuture() throws Exception {
         WebAsyncCallbackBroker broker = new WebAsyncCallbackBroker();
         int cbId = broker.nextCallbackId();
-        CompletableFuture<Object> f = broker.register(cbId, 100);
-        broker.complete(cbId, "ok");
+        CompletableFuture<Object> f = broker.register(cbId, () -> REGION);
+        broker.complete(REGION, cbId, "ok");
         assertEquals("ok", f.get(1, TimeUnit.SECONDS));
     }
 
@@ -41,14 +43,14 @@ class WebAsyncCallbackBrokerTest {
     void completeWithUnknownIdIsANoOp() {
         WebAsyncCallbackBroker broker = new WebAsyncCallbackBroker();
         // No register — this must not throw.
-        assertDoesNotThrow(() -> broker.complete(9999, "irrelevant"));
+        assertDoesNotThrow(() -> broker.complete(REGION, 9999, "irrelevant"));
     }
 
     @Test
     void completeExceptionallyPropagatesTheThrowable() {
         WebAsyncCallbackBroker broker = new WebAsyncCallbackBroker();
         int cbId = broker.nextCallbackId();
-        CompletableFuture<Object> f = broker.register(cbId, 100);
+        CompletableFuture<Object> f = broker.register(cbId, () -> REGION);
         RuntimeException boom = new RuntimeException("boom");
         broker.completeExceptionally(cbId, boom);
         ExecutionException thrown = assertThrows(ExecutionException.class, () -> f.get(1, TimeUnit.SECONDS));
@@ -56,30 +58,30 @@ class WebAsyncCallbackBrokerTest {
     }
 
     @Test
-    void cancelAllForControllerFailsPendingFuturesForThatController() {
+    void anotherRegionDoesNotCompleteTheFuture() {
         WebAsyncCallbackBroker broker = new WebAsyncCallbackBroker();
-        int cb1 = broker.nextCallbackId();
-        int cb2 = broker.nextCallbackId();
-        int cb3 = broker.nextCallbackId();
-        CompletableFuture<Object> f1 = broker.register(cb1, /* ctrlId */ 100);
-        CompletableFuture<Object> f2 = broker.register(cb2, /* ctrlId */ 100);
-        CompletableFuture<Object> f3 = broker.register(cb3, /* ctrlId */ 200);
-
-        broker.cancelAllForController(100);
-
-        assertTrue(f1.isCompletedExceptionally(), "f1 (ctrl 100) must be failed");
-        assertTrue(f2.isCompletedExceptionally(), "f2 (ctrl 100) must be failed");
-        assertFalse(f3.isDone(), "f3 (ctrl 200) must remain untouched");
+        int cbId = broker.nextCallbackId();
+        CompletableFuture<Object> f = broker.register(cbId, () -> REGION);
+        broker.complete(new Object(), cbId, "someone else's");
+        assertFalse(f.isDone());
+        broker.complete(REGION, cbId, "ok");
+        assertEquals("ok", f.join());
     }
 
     @Test
-    void completeAfterCancelAllIsANoOp() {
+    void cancelAllFailsPendingFuturesOfThatRegion() {
         WebAsyncCallbackBroker broker = new WebAsyncCallbackBroker();
-        int cbId = broker.nextCallbackId();
-        broker.register(cbId, 100);
-        broker.cancelAllForController(100);
-        // The pending entry is gone; a late complete() from the transport must not throw.
-        assertDoesNotThrow(() -> broker.complete(cbId, "late"));
+        int id = broker.nextCallbackId();
+        CompletableFuture<Object> mine = broker.register(id, () -> REGION);
+        CompletableFuture<Object> another = broker.register(broker.nextCallbackId(), Object::new);
+        CompletableFuture<Object> notShownYet = broker.register(broker.nextCallbackId(), () -> null);
+
+        broker.cancelAll(REGION);
+
+        assertTrue(mine.isCompletedExceptionally());
+        assertFalse(another.isDone());
+        assertFalse(notShownYet.isDone());
+        assertDoesNotThrow(() -> broker.complete(REGION, id, "late"));
     }
 
     @Test

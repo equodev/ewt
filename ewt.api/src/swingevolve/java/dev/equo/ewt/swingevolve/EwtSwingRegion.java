@@ -152,7 +152,7 @@ public final class EwtSwingRegion {
             EwtWebState.register(ss, this::rebuild);
         } else if (s instanceof SubAnimatedState<?> as) {
             EwtWebState.register(as, this::rebuild);
-            as.setWebAnimCommandSink(this::sendAnimCommand);
+            as.attachToWebRegion(this, this::sendAnimCommand);
         }
     }
 
@@ -171,6 +171,7 @@ public final class EwtSwingRegion {
         state = null;
         for (Object ns : nestedStates) unregisterState(ns);
         nestedStates = List.of();
+        EwtWebState.cancelAsyncCallbacks(this);
     }
 
     /**
@@ -226,7 +227,7 @@ public final class EwtSwingRegion {
             // After the tree: this sends what a nested state's initState commanded, and the client
             // drops a command for a controller it has not created yet.
             for (Object ns : nestedStates) {
-                if (ns instanceof SubAnimatedState<?> as) as.setWebAnimCommandSink(this::sendAnimCommand);
+                if (ns instanceof SubAnimatedState<?> as) as.attachToWebRegion(this, this::sendAnimCommand);
             }
         } catch (Exception e) {
             System.err.println("EWT swing-evolve rebuild failed: " + e);
@@ -356,12 +357,12 @@ public final class EwtSwingRegion {
         tryCompleteAsyncCallback(payload);
     }
 
-    private static void tryCompleteAsyncCallback(Object payload) {
+    private void tryCompleteAsyncCallback(Object payload) {
         if (!(payload instanceof List<?> list) || list.isEmpty()) return;
         if (!(list.get(0) instanceof Number n)) return;
         int cbId = n.intValue();
         if (cbId < WebAsyncCallbackBroker.ASYNC_CALLBACK_ID_BASE) return;
-        EwtWebState.completeAsyncCallback(cbId, list.size() > 1 ? list.get(1) : null);
+        EwtWebState.completeAsyncCallback(this, cbId, list.size() > 1 ? list.get(1) : null);
     }
 
     /** Detach: unregister the client→Java handlers and this region's captured state. */

@@ -413,7 +413,7 @@ raw `MemorySegment`, which javac rejects.
 
 **What works today.** Any `Future<T>`-returning companion method (e.g.
 `AnimationController.animateTo`, `animateBack`) round-trips through the
-web transport via `WebAsyncCallbackBroker` + `EwtWebState.sendAsyncAnimCommand`
+web transport via `WebAsyncCallbackBroker` + `SubAnimatedState.sendAsyncAnimCommand`
 + the evolve-app dispatcher — issue #60 closed this.
 
 **What is still deferred.** Curve values (`Curves.linear`, `Curves.easeInOut`,

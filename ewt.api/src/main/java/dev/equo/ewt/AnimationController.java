@@ -151,7 +151,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
       cf.completeExceptionally(new IllegalStateException("AnimationController " + id + " has no web owner for async action=" + action));
     } else {
       int cbId = dev.equo.ewt.EwtWebState.nextAsyncCallbackId();
-      cf = dev.equo.ewt.EwtWebState.registerAsyncCallback(cbId, this.id);
+      cf = webOwner.registerAsyncCallback(cbId);
       webOwner.sendAsyncAnimCommand(this.id, action, cbId, args);
     }
     return new Future<NativeObj>() {
