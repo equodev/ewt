@@ -10,16 +10,12 @@ import java.util.function.Consumer;
 /**
  * Web-mode state manager: links a SubState or SubAnimatedState to its owning region's rebuild
  * hook, so a web-mode setState can trigger a re-flatten + republish without the native engine.
- * Also routes animation commands (forward/reverse/etc.) from AnimationController to the region's
- * anim comm channel.
+ * Animation commands do not pass through here: controller ids repeat between sessions, so each goes
+ * out through the {@link SubAnimatedState} that owns the controller.
  */
 public final class EwtWebState {
   private static final Map<Object, Runnable> REBUILD_HOOKS =
       java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<>());
-
-  /** Maps controller id → the anim command sink for the region that owns that controller. */
-  private static final Map<Integer, Consumer<String>> ANIM_SINKS =
-      java.util.Collections.synchronizedMap(new java.util.HashMap<>());
 
   /**
    * Maps a status-listener id → the sink that receives AnimationStatus ordinals from the browser.
@@ -58,22 +54,6 @@ public final class EwtWebState {
     else System.out.println("EWT web: no rebuild hook for state " + state);
   }
 
-  /** Registers a command sink for an AnimationController so forward/reverse/etc. reach Dart. */
-  public static void registerAnimSink(int ctrlId, Consumer<String> sink) {
-    ANIM_SINKS.put(ctrlId, sink);
-  }
-
-  /**
-   * Removes anim sinks for the given controllers AND fails any in-flight async callbacks for
-   * those controllers so downstream Java callers never wait forever after the region is torn down.
-   */
-  public static void unregisterAnimSinks(java.util.Set<Integer> ctrlIds) {
-    ctrlIds.forEach(id -> {
-      ANIM_SINKS.remove(id);
-      ASYNC_BROKER.cancelAllForController(id);
-    });
-  }
-
   /** Registers a status-listener sink and returns its (negative) id to encode in the outbound
    *  {@code addStatusListener} command. The browser echoes the id with each AnimationStatus change. */
   public static int registerStatusListener(java.util.function.IntConsumer onStatus) {
@@ -97,16 +77,6 @@ public final class EwtWebState {
   /** Drops a status-listener sink (region torn down / controller disposed). */
   public static void unregisterStatusListener(int id) {
     STATUS_LISTENERS.remove(id);
-  }
-
-  /** Sends an animation command for the given controller id to its registered Dart sink. */
-  public static void sendAnimCommand(int ctrlId, String action) {
-    Consumer<String> sink = ANIM_SINKS.get(ctrlId);
-    if (sink != null) {
-      sink.accept("{\"ctrlId\":" + ctrlId + ",\"action\":\"" + action + "\"}");
-    } else {
-      System.out.println("EWT web: no anim sink for controller " + ctrlId + " (action=" + action + ")");
-    }
   }
 
   // --- Async callback bridge (Future-returning methods on AnimationController etc.) --------
@@ -136,7 +106,7 @@ public final class EwtWebState {
   }
 
   /**
-   * Sends a Future-returning animation command with its callback id and args. The Dart side is
+   * Encodes a Future-returning animation command with its callback id and args. The Dart side is
    * expected to invoke the operation, subscribe to the resulting Future, and echo the callback id
    * back through the region's callback channel so {@link #completeAsyncCallback(int, Object)}
    * resolves the matching future.
@@ -146,12 +116,7 @@ public final class EwtWebState {
    * primitive payloads that the imperative controller methods take (target values, durations,
    * curve names). Complex objects are outside the scope of this channel.
    */
-  public static void sendAsyncAnimCommand(int ctrlId, String action, int callbackId, List<Object> args) {
-    Consumer<String> sink = ANIM_SINKS.get(ctrlId);
-    if (sink == null) {
-      System.out.println("EWT web: no anim sink for controller " + ctrlId + " (async action=" + action + ")");
-      return;
-    }
+  static String asyncAnimCommand(int ctrlId, String action, int callbackId, List<Object> args) {
     StringBuilder sb = new StringBuilder(64);
     sb.append("{\"ctrlId\":").append(ctrlId)
       .append(",\"action\":\"").append(action)
@@ -159,7 +124,7 @@ public final class EwtWebState {
       .append(",\"args\":");
     encodeJsonArray(sb, args);
     sb.append('}');
-    sink.accept(sb.toString());
+    return sb.toString();
   }
 
   private static void encodeJsonArray(StringBuilder sb, List<Object> args) {

@@ -22,10 +22,7 @@ public abstract class SubAnimatedState<T extends StatefulWidget> extends State<T
       duration.build());
     if (id <= 0) throw new RuntimeException("Failed to call animationController");
     AnimationController ctrl = new AnimationController(id);
-    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      ctrl.setWebOwner(this);
-      if (webAnimCommandSink != null) EwtWebState.registerAnimSink(id, webAnimCommandSink);
-    }
+    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) ctrl.setWebOwner(this);
     controllers.add(ctrl);
     return ctrl;
   }
@@ -89,9 +86,21 @@ public abstract class SubAnimatedState<T extends StatefulWidget> extends State<T
   private SubStatefulWidget webWidget;
   void setWebWidget(SubStatefulWidget w) { this.webWidget = w; }
   private java.util.function.Consumer<String> webAnimCommandSink;
+  /** Async commands sent before the first sink: a rebuild runs a nested state's initState before the
+   *  region gives that state its sink. Null once a sink was set. */
+  private java.util.List<String> webAsyncCommandsBeforeSink = new java.util.ArrayList<>();
   public void setWebAnimCommandSink(java.util.function.Consumer<String> sink) {
     this.webAnimCommandSink = sink;
-    if (sink != null) for (AnimationController c : controllers) EwtWebState.registerAnimSink(c.getId(), sink);
+    if (sink == null || webAsyncCommandsBeforeSink == null) return;
+    java.util.List<String> held = webAsyncCommandsBeforeSink;
+    webAsyncCommandsBeforeSink = null;
+    held.forEach(sink);
+  }
+  void sendAsyncAnimCommand(int ctrlId, String action, int callbackId, java.util.List<Object> args) {
+    String command = EwtWebState.asyncAnimCommand(ctrlId, action, callbackId, args);
+    if (webAnimCommandSink != null) webAnimCommandSink.accept(command);
+    else if (webAsyncCommandsBeforeSink != null) webAsyncCommandsBeforeSink.add(command);
+    else System.out.println("EWT web: no anim sink on state for ctrl=" + ctrlId + " async action=" + action);
   }
   void sendAnimCommand(int ctrlId, String action) {
     if (webAnimCommandSink != null) webAnimCommandSink.accept("{\"ctrlId\":" + ctrlId + ",\"action\":\"" + action + "\"}");

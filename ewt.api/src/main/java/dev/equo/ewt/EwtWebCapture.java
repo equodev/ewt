@@ -35,8 +35,8 @@ public final class EwtWebCapture {
           state.setWebWidget(sw);
           state.initStateFn();
           Widget built = state.buildFn(stubContext());
-          serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-          return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), state, nestedStates);
+          EwtNode root = resolve(serializing, built, nestedStates, animSink);
+          return new EwtCapture(root, serializing.callbacks(), state, nestedStates);
         }
         if (stateObj instanceof SubAnimatedState<?>) {
           SubAnimatedState<?> animState = (SubAnimatedState<?>) stateObj;
@@ -44,8 +44,8 @@ public final class EwtWebCapture {
           if (animSink != null) animState.setWebAnimCommandSink(animSink);
           animState.initStateFn();
           Widget built = animState.buildFn(stubContext());
-          serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-          return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), animState, nestedStates);
+          EwtNode root = resolve(serializing, built, nestedStates, animSink);
+          return new EwtCapture(root, serializing.callbacks(), animState, nestedStates);
         }
       }
       if (rootWidget instanceof SubStatelessWidget) {
@@ -53,11 +53,11 @@ public final class EwtWebCapture {
         // Same: the root stateless sub-widget is handled here directly.
         serializing.deferredStateless.remove(slw.getId());
         Widget built = slw.buildFn(stubContext());
-        serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-        return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), null, nestedStates);
+        EwtNode root = resolve(serializing, built, nestedStates, animSink);
+        return new EwtCapture(root, serializing.callbacks(), null, nestedStates);
       }
-      serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-      return new EwtCapture(serializing.rootNode(rootWidget), serializing.callbacks(), null, nestedStates);
+      EwtNode root = resolve(serializing, rootWidget, nestedStates, animSink);
+      return new EwtCapture(root, serializing.callbacks(), null, nestedStates);
     }
   }
 
@@ -70,8 +70,8 @@ public final class EwtWebCapture {
       Widget built = state.buildFn(stubContext());
       // No buffering sink on rebuild: the region re-registers the real sink on the fresh nested
       // states afterward (EwtWidget.rebuildNow), so their later imperative commands still route.
-      serializing.resolveDeferred(stubContext(), nestedStates);
-      return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), state, nestedStates);
+      EwtNode root = resolve(serializing, built, nestedStates, null);
+      return new EwtCapture(root, serializing.callbacks(), state, nestedStates);
     }
   }
 
@@ -85,8 +85,8 @@ public final class EwtWebCapture {
       java.util.List<Object> nestedStates = new java.util.ArrayList<>();
       state.preregisterControllers(serializing);
       Widget built = state.buildFn(stubContext());
-      serializing.resolveDeferred(stubContext(), nestedStates);
-      return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), state, nestedStates);
+      EwtNode root = resolve(serializing, built, nestedStates, null);
+      return new EwtCapture(root, serializing.callbacks(), state, nestedStates);
     }
   }
 
@@ -111,6 +111,15 @@ public final class EwtWebCapture {
       if (p.containsKey("microseconds")) ms += ((Number) p.get("microseconds")).longValue() / 1000L;
       return ms;
     }
+  }
+
+  /** The tree of {@code built}, once the application's widgets under it are built too. */
+  private static EwtNode resolve(SerializingWidgetConstructors serializing, Widget built,
+      java.util.List<Object> nestedStates, Consumer<String> animSink) {
+    // Looked up first, so a widget another capture minted is deferred along with the rest.
+    serializing.node(built);
+    serializing.resolveDeferred(stubContext(), nestedStates, animSink);
+    return serializing.rootNode(built);
   }
 
   /** A no-op BuildContext for web-mode builds (inherited-widget lookups are out of scope). */

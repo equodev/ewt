@@ -5,7 +5,6 @@ import static dev.equo.ewt.EWT.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -58,9 +57,6 @@ class EwtWebCaptureNestedAnimTest {
           sent.stream().anyMatch(s -> s.contains("\"action\":\"forward\"")),
           "nested initState forward() reached the anim sink; got " + sent);
     } finally {
-      if (nested != null && nested.ctrl != null) {
-        EwtWebState.unregisterAnimSinks(Set.of(nested.ctrl.getId()));
-      }
       restore(prev);
     }
   }
@@ -79,9 +75,41 @@ class EwtWebCaptureNestedAnimTest {
           sent.stream().anyMatch(s -> s.contains("\"action\":\"setValue:0.5\"")),
           "setValue(0.5) shipped its value as setValue:0.5; got " + sent);
     } finally {
-      if (state != null && state.ctrl != null) {
-        EwtWebState.unregisterAnimSinks(Set.of(state.ctrl.getId()));
+      restore(prev);
+    }
+  }
+
+  /** A page that shows the bar only from its second build on. */
+  static class LateBar extends SubStatefulWidget {
+    @Override protected State<LateBar> createState() { return new S(); }
+    static class S extends SubState<LateBar> {
+      boolean shown;
+      @Override public Widget build(BuildContext context) {
+        return shown ? Center().child(new AnimatedBar()).build() : Center().build();
       }
+    }
+  }
+
+  /** A rebuild has no sink to give a nested state; the region sets it once the tree is captured. */
+  @Test
+  void anInitStateCommandOfARebuildWaitsForTheRegionsSink() throws Exception {
+    String prev = forceWeb();
+    try {
+      LateBar.S page = (LateBar.S) EwtWebCapture.captureSubtree(LateBar::new).state;
+      page.shown = true;
+      EwtCapture again = EwtWebCapture.rebuild(page);
+      AnimatedBar.S nested = (AnimatedBar.S) again.nestedStates.get(0);
+
+      List<String> sent = new ArrayList<>();
+      nested.setWebAnimCommandSink(sent::add);
+      assertEquals(1, sent.size(), "got " + sent);
+      assertTrue(sent.get(0).contains("\"action\":\"forward\""), sent.get(0));
+
+      nested.setWebAnimCommandSink(null);
+      nested.ctrl.reverse();
+      nested.setWebAnimCommandSink(sent::add);
+      assertEquals(1, sent.size(), "a detached state keeps nothing for later; got " + sent);
+    } finally {
       restore(prev);
     }
   }

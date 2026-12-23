@@ -186,7 +186,7 @@ class WidgetGen implements AGen {
   /// instance method. Return false for methods that don't participate in the
   /// decoder table because they route via a dedicated side-channel in web
   /// mode — [ImperativeControllerGen.futureAsyncMethods] is the canonical
-  /// case (async futures ship through [EwtWebState.sendAsyncAnimCommand] and
+  /// case (async futures ship through [SubAnimatedState.sendAsyncAnimCommand] and
   /// never look up the decoder). Emitting a dead entry would still have to
   /// compile against Flutter's real signature, which uses named args for
   /// most non-primitive params (velocity, duration, curve) and would fail.

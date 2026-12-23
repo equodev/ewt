@@ -152,7 +152,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
     } else {
       int cbId = dev.equo.ewt.EwtWebState.nextAsyncCallbackId();
       cf = dev.equo.ewt.EwtWebState.registerAsyncCallback(cbId, this.id);
-      dev.equo.ewt.EwtWebState.sendAsyncAnimCommand(this.id, action, cbId, args);
+      webOwner.sendAsyncAnimCommand(this.id, action, cbId, args);
     }
     return new Future<NativeObj>() {
       @Override public int getId() { return -1; }

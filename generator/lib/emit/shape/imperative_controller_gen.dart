@@ -89,7 +89,7 @@ class ImperativeControllerGen extends WidgetGen {
         '    } else {',
         '      int cbId = dev.equo.ewt.EwtWebState.nextAsyncCallbackId();',
         '      cf = dev.equo.ewt.EwtWebState.registerAsyncCallback(cbId, this.id);',
-        '      dev.equo.ewt.EwtWebState.sendAsyncAnimCommand(this.id, action, cbId, args);',
+        '      webOwner.sendAsyncAnimCommand(this.id, action, cbId, args);',
         '    }',
         '    return new Future<NativeObj>() {',
         '      @Override public int getId() { return -1; }',
@@ -140,7 +140,7 @@ class ImperativeControllerGen extends WidgetGen {
     }
   }
 
-  /// Async futures route via `EwtWebState.sendAsyncAnimCommand` on the Java
+  /// Async futures route via `SubAnimatedState.sendAsyncAnimCommand` on the Java
   /// side (see [writeNonVoidMethodWebPrelude]) — the browser dispatches them
   /// out of a dedicated async broker, not the `factories_web_gen.dart`
   /// decoder table. Suppressing the decoder entry avoids emitting dead Dart

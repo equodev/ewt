@@ -42,12 +42,21 @@ class SubAnimatedStateGen extends SubclassGen {
       ..writeln('  private SubStatefulWidget webWidget;')
       ..writeln('  void setWebWidget(SubStatefulWidget w) { this.webWidget = w; }')
       ..writeln('  private java.util.function.Consumer<String> webAnimCommandSink;')
+      ..writeln('  /** Async commands sent before the first sink: a rebuild runs a nested state\'s initState before the')
+      ..writeln('   *  region gives that state its sink. Null once a sink was set. */')
+      ..writeln('  private java.util.List<String> webAsyncCommandsBeforeSink = new java.util.ArrayList<>();')
       ..writeln('  public void setWebAnimCommandSink(java.util.function.Consumer<String> sink) {')
       ..writeln('    this.webAnimCommandSink = sink;')
-      // Controllers created before the sink was installed also need the async
-      // path wired — EwtWebState.sendAsyncAnimCommand routes via ANIM_SINKS
-      // by ctrlId, so late binding of the sink must fan out to each of them.
-      ..writeln('    if (sink != null) for (AnimationController c : controllers) EwtWebState.registerAnimSink(c.getId(), sink);')
+      ..writeln('    if (sink == null || webAsyncCommandsBeforeSink == null) return;')
+      ..writeln('    java.util.List<String> held = webAsyncCommandsBeforeSink;')
+      ..writeln('    webAsyncCommandsBeforeSink = null;')
+      ..writeln('    held.forEach(sink);')
+      ..writeln('  }')
+      ..writeln('  void sendAsyncAnimCommand(int ctrlId, String action, int callbackId, java.util.List<Object> args) {')
+      ..writeln('    String command = EwtWebState.asyncAnimCommand(ctrlId, action, callbackId, args);')
+      ..writeln('    if (webAnimCommandSink != null) webAnimCommandSink.accept(command);')
+      ..writeln('    else if (webAsyncCommandsBeforeSink != null) webAsyncCommandsBeforeSink.add(command);')
+      ..writeln('    else System.out.println("EWT web: no anim sink on state for ctrl=" + ctrlId + " async action=" + action);')
       ..writeln('  }')
       ..writeln('  void sendAnimCommand(int ctrlId, String action) {')
       ..writeln('    if (webAnimCommandSink != null) webAnimCommandSink.accept("{\\"ctrlId\\":" + ctrlId + ",\\"action\\":\\"" + action + "\\"}");')
@@ -85,14 +94,7 @@ class SubAnimatedStateGen extends SubclassGen {
     if (factory != 'animationController') return false;
     ctx.javaFile
       ..writeln('    AnimationController ctrl = new AnimationController(id);')
-      ..writeln('    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {')
-      ..writeln('      ctrl.setWebOwner(this);')
-      // Register the ctrlId → sink mapping now that we know the id, so the
-      // async command path (webAsyncCommand → sendAsyncAnimCommand) can route.
-      // The retroactive loop in setWebAnimCommandSink covers the reverse
-      // ordering (controller-first, sink-second) — e.g. from initState.
-      ..writeln('      if (webAnimCommandSink != null) EwtWebState.registerAnimSink(id, webAnimCommandSink);')
-      ..writeln('    }')
+      ..writeln('    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) ctrl.setWebOwner(this);')
       ..writeln('    controllers.add(ctrl);')
       ..writeln('    return ctrl;');
     return true;
