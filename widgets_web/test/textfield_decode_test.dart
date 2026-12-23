@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgets_web/widgets_web.dart';
@@ -22,6 +23,22 @@ void main() {
     expect(calls, [
       [7, ['hello']]
     ]);
+  });
+
+  testWidgets('TextField without onTapOutside loses focus on a click outside it', (tester) async {
+    ewtActiveCallbackSink = (_, __) {};
+    final field = decodeEwtNode({'t': 'textFieldTextField', 'id': 3, 'p': <String, dynamic>{}}) as TextField;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: Column(children: [field, const SizedBox(height: 200)])),
+    ));
+    await tester.tap(find.byType(TextField), kind: PointerDeviceKind.mouse);
+    await tester.pump();
+    final editable = tester.state<EditableTextState>(find.byType(EditableText));
+    expect(editable.widget.focusNode.hasFocus, isTrue);
+    await tester.tapAt(tester.getBottomLeft(find.byType(Scaffold)) + const Offset(10, -10),
+        kind: PointerDeviceKind.mouse);
+    await tester.pump();
+    expect(editable.widget.focusNode.hasFocus, isFalse);
   });
 
   test('TextField onSubmitted (Enter) is also a String value callback', () {
