@@ -257,11 +257,7 @@ public class EwtWidget extends Composite {
             webNestedStates = capture.nestedStates;
             for (Object ns : webNestedStates) {
                 if (ns instanceof SubState<?>) EwtWebState.register((SubState<?>) ns, this::rebuild);
-                else if (ns instanceof SubAnimatedState<?>) {
-                    SubAnimatedState<?> nas = (SubAnimatedState<?>) ns;
-                    EwtWebState.register(nas, this::rebuild);
-                    nas.setWebAnimCommandSink(this::sendAnimCommand);
-                }
+                else if (ns instanceof SubAnimatedState<?>) EwtWebState.register((SubAnimatedState<?>) ns, this::rebuild);
             }
             EwtNode prev = lastTree;
             lastTree = capture.root;
@@ -269,6 +265,11 @@ public class EwtWidget extends Composite {
             String json = encodeUpdate(prev, capture.root);
             long encodeNanos = System.nanoTime() - encodeStart;
             if (json != null) publish(json);
+            // After the tree: this sends what a nested state's initState commanded, and the browser
+            // drops a command for a controller it has not created yet.
+            for (Object ns : webNestedStates) {
+                if (ns instanceof SubAnimatedState<?>) ((SubAnimatedState<?>) ns).setWebAnimCommandSink(this::sendAnimCommand);
+            }
             if (EwtTrace.ENABLED) EwtTrace.log(EwtTrace.publishLine(hashCode(), "setState", prev, capture.root, json, captureNanos, encodeNanos));
         } catch (Exception e) {
             System.out.println("EWT web rebuild failed: " + e);

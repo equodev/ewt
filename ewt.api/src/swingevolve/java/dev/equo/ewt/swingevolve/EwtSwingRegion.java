@@ -218,11 +218,16 @@ public final class EwtSwingRegion {
                 else if (ns instanceof SubAnimatedState<?> nas) EwtWebState.unregister(nas);
             }
             nestedStates = capture.nestedStates;
-            for (Object ns : nestedStates) registerState(ns);
+            for (Object ns : nestedStates) EwtWebState.register(ns, this::rebuild);
             EwtNode prev = lastTree;
             lastTree = capture.root;
             String json = encodeUpdate(prev, capture.root);
             if (json != null) publish(json);
+            // After the tree: this sends what a nested state's initState commanded, and the client
+            // drops a command for a controller it has not created yet.
+            for (Object ns : nestedStates) {
+                if (ns instanceof SubAnimatedState<?> as) as.setWebAnimCommandSink(this::sendAnimCommand);
+            }
         } catch (Exception e) {
             System.err.println("EWT swing-evolve rebuild failed: " + e);
             e.printStackTrace();
