@@ -631,8 +631,6 @@ public class SerializingWidgetConstructors implements WidgetConstructors {
     record(id, type, p);
     return id;
   }
-  // java-11 split: no arena to release (foreign-free serializer); no-op close for AutoCloseable callers.
-  public void close() {}
 $overrides
   /** Called by rebuildAnimated to claim an AnimationController id in this serializer so SubStateless
    *  placeholder ids cannot collide with it. The stub carries only ctrlId; the Dart side matches
