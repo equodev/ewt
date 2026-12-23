@@ -91,6 +91,64 @@ class EwtWebCaptureNestedAnimTest {
     }
   }
 
+  /** A page whose bar starts at the page's progress. */
+  static class Progress extends SubStatefulWidget {
+    @Override protected State<Progress> createState() { return new S(); }
+    static class S extends SubState<Progress> {
+      double progress = 0.25;
+      @Override public Widget build(BuildContext context) { return Center().child(new ProgressBar(progress)).build(); }
+    }
+  }
+
+  static class ProgressBar extends SubStatefulWidget {
+    final double from;
+    ProgressBar(double from) { this.from = from; }
+    @Override protected State<ProgressBar> createState() { return new S(from); }
+    static class S extends SubAnimatedState<ProgressBar> {
+      final double from;
+      AnimationController ctrl;
+      S(double from) { this.from = from; }
+      @Override protected void initState() {
+        ctrl = animationController(Duration().milliseconds(300));
+        ctrl.setValue(from);
+        ctrl.addStatusListener(status -> {});
+        ctrl.forward();
+      }
+      @Override protected Widget build(BuildContext context) {
+        return SizeTransition().sizeFactor(ctrl).child(Text("bar")).build();
+      }
+    }
+  }
+
+  private static List<String> actionsOfRebuild(Progress.S page, Object region, List<Object> replaced) {
+    EwtCapture again = EwtWebCapture.rebuild(page);
+    List<String> sent = new ArrayList<>();
+    ((SubAnimatedState<?>) again.nestedStates.get(0)).attachToWebRegion(region, sent::add, replaced);
+    replaced.clear();
+    replaced.addAll(again.nestedStates);
+    return sent.stream().map(s -> s.replaceAll(".*\"action\":\"([^:\"]*(:[\\d.]+)?).*", "$1")).toList();
+  }
+
+  /** The client keeps the controller, so repeating setValue would take the bar back on every rebuild. */
+  @Test
+  void aRebuildSendsOnlyTheSetupThatChanged() throws Exception {
+    String prev = forceWeb();
+    try {
+      Progress.S page = (Progress.S) EwtWebCapture.captureSubtree(Progress::new).state;
+      Object region = new Object();
+      List<Object> shown = new ArrayList<>();
+      assertEquals(List.of("setValue:0.25", "addStatusListener", "forward"), actionsOfRebuild(page, region, shown));
+      assertEquals(List.of("forward"), actionsOfRebuild(page, region, shown));
+      assertEquals(List.of("forward"), actionsOfRebuild(page, region, shown));
+      page.progress = 0.75;
+      assertEquals(List.of("setValue:0.75", "forward"), actionsOfRebuild(page, region, shown));
+      assertEquals(List.of("setValue:0.75", "addStatusListener", "forward"),
+          actionsOfRebuild(page, new Object(), shown), "another region's client has not got them");
+    } finally {
+      restore(prev);
+    }
+  }
+
   /** A rebuild has no sink to give a nested state; the region sets it once the tree is captured. */
   @Test
   void anInitStateCommandOfARebuildWaitsForTheRegionsSink() throws Exception {

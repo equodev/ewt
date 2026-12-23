@@ -104,6 +104,29 @@ public abstract class SubAnimatedState<T extends StatefulWidget> extends State<T
     webRegion.set(region);
     setWebAnimCommandSink(sink);
   }
+  /** As above, for a state that a rebuild created in place of one of {@code replaced}. The client keeps
+   *  controllers by id, so what the replaced state already set on them is not sent again: it would
+   *  take a running animation back to its start. A status listener stays the replaced state's. */
+  public void attachToWebRegion(Object region, java.util.function.Consumer<String> sink, java.util.List<?> replaced) {
+    for (Object r : replaced) {
+      if (r.getClass() != getClass() || ((SubAnimatedState<?>) r).webRegion.get() != region) continue;
+      SubAnimatedState<?> before = (SubAnimatedState<?>) r;
+      if (webCommandsBeforeSink != null) webCommandsBeforeSink.removeIf(before::alreadySetUp);
+    }
+    attachToWebRegion(region, sink);
+  }
+  /** The commands with no future that this state issued before a region showed it. */
+  private final java.util.List<String> webSetupCommands = new java.util.ArrayList<>();
+  private boolean alreadySetUp(String command) {
+    if (webSetupCommands.contains(command)) return true;
+    // Each listener has an id of its own, so the same one never repeats a command.
+    for (AnimationController c : controllers)
+      if (command.startsWith(webCommand(c.getId(), "addStatusListener:"))) return true;
+    return false;
+  }
+  private static String webCommand(int ctrlId, String action) {
+    return "{\"ctrlId\":" + ctrlId + ",\"action\":\"" + action;
+  }
   java.util.concurrent.CompletableFuture<Object> registerAsyncCallback(int callbackId) {
     return EwtWebState.registerAsyncCallback(callbackId, webRegion::get);
   }
@@ -112,7 +135,9 @@ public abstract class SubAnimatedState<T extends StatefulWidget> extends State<T
       EwtWebState.failAsyncCallback(callbackId, new IllegalStateException("no region shows this state"));
   }
   void sendAnimCommand(int ctrlId, String action) {
-    sendWebCommand("{\"ctrlId\":" + ctrlId + ",\"action\":\"" + action + "\"}");
+    String command = webCommand(ctrlId, action) + "\"}";
+    if (webRegion.get() == null) webSetupCommands.add(command);
+    sendWebCommand(command);
   }
   private boolean sendWebCommand(String command) {
     if (webAnimCommandSink != null) webAnimCommandSink.accept(command);
