@@ -699,16 +699,17 @@ class WidgetGen implements AGen {
   /// A param that can only be left out ([Params.hasNoDefaultToPass]) cannot
   /// be part of a single argument list, so the call is emitted once with it
   /// and once without, selected on whether the caller set it.
-  String _dartCtorCall(String ctorName, FunctionTypedElement node) {
-    final omittable = node.formalParameters
-        .where((p) => types.supportedType(p.type) && !hasPrivateDefault(p))
-        .where((p) => Params.hasNoDefaultToPass(types, p))
-        .toList();
-    // Each one doubles the emitted calls; no Flutter constructor comes close.
-    if (omittable.length > 3) {
-      warn('$ctorName: ${omittable.length} non-nullable params with no default; '
-          'the factory throws unless the caller sets them all');
-      omittable.clear();
+  ///
+  /// [paramValue] writes each argument and [unset] the test for "the caller
+  /// did not set this param": the FFI pointers by default, the JSON map for
+  /// the web decoder.
+  String _dartCtorCall(String ctorName, FunctionTypedElement node,
+      {String Function(Types, FormalParameterElement) paramValue = Params.paramValue4D,
+      String Function(FormalParameterElement) unset = _unsetPointer}) {
+    final omittable = omittableParams(types, node, paramValue: paramValue);
+    if (Params.omittableCount(types, node, paramValue) > maxOmittable) {
+      warn('$ctorName: more than $maxOmittable params that can only be left out; '
+          'the factory passes null for them unless the caller sets them all');
     }
 
     String call(Set<FormalParameterElement> omitted) {
@@ -716,20 +717,22 @@ class WidgetGen implements AGen {
           types,
           node.formalParameters.where((p) => !omitted.contains(p)).toList(),
           Params.paramDef4D,
-          paramValue: Params.paramValue4D);
+          paramValue: paramValue);
       return '$ctorName(${params.names})';
     }
 
     String select(int i, Set<FormalParameterElement> omitted) {
       if (i == omittable.length) return call(omitted);
       final p = omittable[i];
-      return '${p.callName} == ffi.nullptr\n'
+      return '${unset(p)}\n'
           '      ? ${select(i + 1, {...omitted, p})}\n'
           '      : ${select(i + 1, omitted)}';
     }
 
     return select(0, const {});
   }
+
+  static String _unsetPointer(FormalParameterElement p) => '${p.callName} == ffi.nullptr';
 
   void writeJavaFactory(FunctionTypedElement node, String factoryName, String builderClass, String factory) {
     String builderFactory = factoryName;

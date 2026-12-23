@@ -78,7 +78,16 @@ class Params {
     return t;
   }
 
-  static String paramDef4JBuilder(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) {
+  static String paramDef4JBuilder(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) =>
+      '${_builderMarks(param, wrap)}${_paramDef4JBuilder(generation, param, annotated: annotated, wrap: wrap)}';
+
+  /// `@DefaultWhenUnset` on the builder-factory param of a [defaultWhenUnset]
+  /// param: the annotation processor starts its builder field at null, so
+  /// "never set" and "set to null" stay two requests.
+  static String _builderMarks(FormalParameterElement param, bool wrap) =>
+      wrap && defaultWhenUnset(param) ? '@dev.equo.ewt.util.DefaultWhenUnset ' : '';
+
+  static String _paramDef4JBuilder(Types generation, FormalParameterElement param, {bool annotated = false, bool wrap = false}) {
     // Value handlers that mirror an inner type on the Java surface (e.g.,
     // WidgetStatePropertyHandler exposing `WSP<Color?>?` as `Optional<Color>`)
     // must have the builder-interface derived from the inner type too. Without
@@ -87,7 +96,7 @@ class Params {
     final h = generation.getHandler(param.type);
     if (h != null) {
       final unwrapped = h.unwrapParam(param);
-      if (unwrapped != null) return paramDef4JBuilder(generation, unwrapped, annotated: annotated, wrap: wrap);
+      if (unwrapped != null) return _paramDef4JBuilder(generation, unwrapped, annotated: annotated, wrap: wrap);
     }
     // var t ='${annotated ? '@Builder.Parameter ' : ''}${generation.type4J(param.type)}';
     var type = param.type;
@@ -176,7 +185,36 @@ class Params {
     // params) — propagate as-is so Params.names can filter it out; avoid
     // emitting "name: " for skipped params.
     if (value.isEmpty) return '';
-    return param.isNamed ? '${param.callName}: $value' : value;
+    var decoded = value;
+    if (defaultWhenUnset(param) && !_hostOwnedOnWeb(param)) {
+      // A missing key is "unset": Flutter's default. A key holding null is an
+      // explicit null, which the plain decode already yields. With a default
+      // we cannot name, the decoder leaves the argument out when the key is
+      // missing (hasNoDefaultToPass), so the plain decode is all that is left.
+      // The null test comes first for every kind: a plain decode may turn a
+      // null into something else (a list decodes `null` to `[]`).
+      final key = "p['${param.callName}']";
+      final nullFirst = value.startsWith('$key == null ? null : ') ? value : '$key == null ? null : $value';
+      final def = unsetDefaultCode(param);
+      decoded = def != null ? "(p.containsKey('${param.callName}') ? ($nullFirst) : $def)" : '($nullFirst)';
+    }
+    return param.isNamed ? '${param.callName}: $decoded' : decoded;
+  }
+
+  /// Params whose Flutter default would reach outside the widget on web, so
+  /// the web decoder keeps passing null when they are unset.
+  ///
+  /// `MaterialApp.title` defaults to `''`. On the desktop that is harmless.
+  /// On web, WidgetsApp skips its `Title` for a null title because "the title
+  /// is managed by the host app" (an EWT view is embedded in one), while for
+  /// `''` it builds `Title('')` and the engine writes `document.title = ''`
+  /// and the theme colour: an unset title would blank the host page's tab.
+  /// Setting a title, or an explicit null, behaves as on the desktop.
+  static const _hostOwnedParamsOnWeb = {'MaterialApp.title'};
+
+  static bool _hostOwnedOnWeb(FormalParameterElement param) {
+    final owner = param.enclosingElement?.enclosingElement?.name;
+    return _hostOwnedParamsOnWeb.contains('$owner.${param.name}');
   }
 
   /// Dart source expression that marshals a Dart param INTO C.
@@ -211,6 +249,15 @@ class Params {
   }
 
   static String paramValueSerialize(Types types, FormalParameterElement param) {
+    final stmt = _paramValueSerialize(types, param);
+    if (stmt.isEmpty || !defaultWhenUnset(param)) return stmt;
+    // Unset (null) writes no key; an explicit null writes the key with null,
+    // which the decoder tells apart from a missing one.
+    final name = Params.escape4J(types, param);
+    return 'if ($name != null) { if ($name.isEmpty()) p.put("${param.callName}", dev.equo.ewt.web.EwtNodeJson.EXPLICIT_NULL); else { $stmt } }';
+  }
+
+  static String _paramValueSerialize(Types types, FormalParameterElement param) {
     final name = Params.escape4J(types, param);
     final key = param.callName;
     final t = param.type;
@@ -434,6 +481,21 @@ class Params {
     return current;
   }
 
+  /// How many of [node]'s emitted params can only be left out
+  /// ([hasNoDefaultToPass]), for the transport [paramValue] writes.
+  static int omittableCount(Types types, FunctionTypedElement node,
+          String Function(Types, FormalParameterElement) paramValue) =>
+      _omittable(types, node, paramValue).length;
+
+  static List<FormalParameterElement> _omittable(Types types, FunctionTypedElement node,
+          String Function(Types, FormalParameterElement) paramValue) =>
+      node.formalParameters
+          .where((p) => types.supportedType(p.type) && !hasPrivateDefault(p))
+          .where((p) => hasNoDefaultToPass(types, p))
+          // A param this transport does not write at all is already left out.
+          .where((p) => paramValue(types, p).isNotEmpty)
+          .toList();
+
   /// True for an optional object param the factory can only leave out, never
   /// fill in: its type is non-nullable and no constructor in its forwarding
   /// chain states a default for it.
@@ -443,6 +505,7 @@ class Params {
   /// against the theme. There is no expression to pass that means "unset".
   static bool hasNoDefaultToPass(Types types, FormalParameterElement param) {
     final t = param.type;
+    if (defaultWhenUnset(param)) return param.isNamed && unsetDefaultCode(param) == null;
     if (t is FunctionType) {
       return param.isNamed &&
           param.isOptional &&
@@ -458,6 +521,37 @@ class Params {
         t.element is! EnumElement &&
         types.getHandler(t) == null &&
         defaultObjCode(param) == null;
+  }
+
+  /// A constructor param that Flutter types as nullable and still gives a
+  /// non-null default (`this.alignment = Alignment.center` on an
+  /// `AlignmentGeometry?` field, `this.maxLines = 1` on an `int?`).
+  ///
+  /// Dart applies that default only when the argument is left out, so for
+  /// these "unset" and "null" are different requests: unset means the
+  /// default, an explicit null means null (`TextField(maxLines: null)` is a
+  /// field with no line limit). They cross the bridge as three states; see
+  /// `DefaultWhenUnset` in ewt.api.
+  ///
+  /// Constructors only: their Java builders know whether a setter ran. A
+  /// static or top-level function takes its `Optional`s directly, where an
+  /// empty one has always meant "unset".
+  static bool defaultWhenUnset(FormalParameterElement param) {
+    if (!param.isOptional || param.type.nullabilitySuffix != NullabilitySuffix.question) return false;
+    if (param.enclosingElement is! ConstructorElement) return false;
+    final declared = declaredDefault(param);
+    return declared != null && declared != 'null';
+  }
+
+  /// The Dart code of that default as a generated factory can write it, or
+  /// null when it names something private to Flutter (`const
+  /// _DefaultHeroTag()`): then the argument can only be left out.
+  static String? unsetDefaultCode(FormalParameterElement param) {
+    final code = defaultObjCode(param)?.replaceFirst('ui.', '');
+    // The inliner replaces one level of private names; what it puts in can
+    // name further ones (`_kDefaultNavBarBorder` holds
+    // `_kDefaultNavBarBorderColor`). Still private means still unwritable.
+    return code == null || _privateSymbol.hasMatch(code) ? null : code;
   }
 
   /// The default [param] has in Flutter, as declared: the source text on the
@@ -509,6 +603,8 @@ class Params {
   }
 
   static String paramValue4JOptional(Types types, FormalParameterElement param) {
+    // Forwarding "nothing set": null is the unset state of these params.
+    if (defaultWhenUnset(param)) return 'null';
     if (param.isOptional) {
       var t = '';
       if (param.type.isDartCoreDouble) {
@@ -526,6 +622,13 @@ class Params {
   }
 
   static String paramValue4JBuilder(Types types, FormalParameterElement param) {
+    final value = _paramValue4JBuilder(types, param);
+    final name = escape4J(types, param);
+    // The Optional itself is null while unset: do not call into it.
+    return defaultWhenUnset(param) && value != name ? '($name == null ? null : $value)' : value;
+  }
+
+  static String _paramValue4JBuilder(Types types, FormalParameterElement param) {
     // Mirror the unwrap done in [paramDef4JBuilder] so the `.map(NameI::build)`
     // callsite references the inner type's builder interface (`ColorI::build`)
     // rather than the wrapper's (`WidgetStatePropertyI::build`).

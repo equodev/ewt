@@ -11,9 +11,9 @@ public class UserAccountsDrawerHeader extends StatefulWidget implements UserAcco
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static UserAccountsDrawerHeader userAccountsDrawerHeaderUserAccountsDrawerHeader(Optional<DecorationI> decoration, Optional<EdgeInsetsGeometryI> margin, Optional<WidgetI> currentAccountPicture, Optional<List<WidgetI>> otherAccountsPictures, Optional<SizeI> currentAccountPictureSize, Optional<SizeI> otherAccountsPicturesSize, Optional<WidgetI> accountName, Optional<WidgetI> accountEmail, Optional<Runnable> onDetailsPressed, Optional<ColorI> arrowColor) {
+  static UserAccountsDrawerHeader userAccountsDrawerHeaderUserAccountsDrawerHeader(Optional<DecorationI> decoration, @dev.equo.ewt.util.DefaultWhenUnset Optional<EdgeInsetsGeometryI> margin, Optional<WidgetI> currentAccountPicture, Optional<List<WidgetI>> otherAccountsPictures, Optional<SizeI> currentAccountPictureSize, Optional<SizeI> otherAccountsPicturesSize, Optional<WidgetI> accountName, Optional<WidgetI> accountEmail, Optional<Runnable> onDetailsPressed, Optional<ColorI> arrowColor) {
     int id = factories.userAccountsDrawerHeaderUserAccountsDrawerHeader(decoration.map(DecorationI::build),
-      margin.map(EdgeInsetsGeometryI::build),
+      (margin == null ? null : margin.map(EdgeInsetsGeometryI::build)),
       currentAccountPicture.map(WidgetI::build),
       otherAccountsPictures.map(i -> i.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList())),
       currentAccountPictureSize.map(SizeI::build),

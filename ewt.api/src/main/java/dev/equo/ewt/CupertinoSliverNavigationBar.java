@@ -11,7 +11,7 @@ public class CupertinoSliverNavigationBar extends StatefulWidget implements Cupe
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static CupertinoSliverNavigationBar cupertinoSliverNavigationBarCupertinoSliverNavigationBar(Optional<WidgetI> largeTitle, Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyTitle, Optional<Boolean> alwaysShowMiddle, Optional<String> previousPageTitle, Optional<WidgetI> middle, Optional<WidgetI> trailing, Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<Boolean> stretch, Optional<PreferredSizeWidgetI> bottom, Optional<NavigationBarBottomMode> bottomMode) {
+  static CupertinoSliverNavigationBar cupertinoSliverNavigationBarCupertinoSliverNavigationBar(Optional<WidgetI> largeTitle, Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyTitle, Optional<Boolean> alwaysShowMiddle, Optional<String> previousPageTitle, Optional<WidgetI> middle, Optional<WidgetI> trailing, @dev.equo.ewt.util.DefaultWhenUnset Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<Boolean> stretch, Optional<PreferredSizeWidgetI> bottom, Optional<NavigationBarBottomMode> bottomMode) {
     int id = factories.cupertinoSliverNavigationBarCupertinoSliverNavigationBar(largeTitle.map(WidgetI::build),
       leading.map(WidgetI::build),
       automaticallyImplyLeading,
@@ -20,7 +20,7 @@ public class CupertinoSliverNavigationBar extends StatefulWidget implements Cupe
       previousPageTitle,
       middle.map(WidgetI::build),
       trailing.map(WidgetI::build),
-      border.map(BorderI::build),
+      (border == null ? null : border.map(BorderI::build)),
       backgroundColor.map(ColorI::build),
       automaticBackgroundVisibility,
       enableBackgroundFilterBlur,
@@ -36,7 +36,7 @@ public class CupertinoSliverNavigationBar extends StatefulWidget implements Cupe
     return CupertinoSliverNavigationBarCupertinoSliverNavigationBarBuilder.cupertinoSliverNavigationBarCupertinoSliverNavigationBar();
   }
   @Builder.Factory
-  static CupertinoSliverNavigationBar cupertinoSliverNavigationBarSearch(@Builder.Parameter WidgetI searchField, Optional<WidgetI> largeTitle, Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyTitle, Optional<Boolean> alwaysShowMiddle, Optional<String> previousPageTitle, Optional<WidgetI> middle, Optional<WidgetI> trailing, Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<Boolean> stretch, Optional<NavigationBarBottomMode> bottomMode, Optional<Consumer<Boolean>> onSearchableBottomTap) {
+  static CupertinoSliverNavigationBar cupertinoSliverNavigationBarSearch(@Builder.Parameter WidgetI searchField, Optional<WidgetI> largeTitle, Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyTitle, Optional<Boolean> alwaysShowMiddle, Optional<String> previousPageTitle, Optional<WidgetI> middle, Optional<WidgetI> trailing, @dev.equo.ewt.util.DefaultWhenUnset Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<Boolean> stretch, @dev.equo.ewt.util.DefaultWhenUnset Optional<NavigationBarBottomMode> bottomMode, Optional<Consumer<Boolean>> onSearchableBottomTap) {
     int id = factories.cupertinoSliverNavigationBarSearch(searchField.build(),
       largeTitle.map(WidgetI::build),
       leading.map(WidgetI::build),
@@ -46,7 +46,7 @@ public class CupertinoSliverNavigationBar extends StatefulWidget implements Cupe
       previousPageTitle,
       middle.map(WidgetI::build),
       trailing.map(WidgetI::build),
-      border.map(BorderI::build),
+      (border == null ? null : border.map(BorderI::build)),
       backgroundColor.map(ColorI::build),
       automaticBackgroundVisibility,
       enableBackgroundFilterBlur,

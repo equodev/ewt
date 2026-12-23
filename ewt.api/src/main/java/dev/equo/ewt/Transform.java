@@ -11,10 +11,10 @@ public class Transform extends SingleChildRenderObjectWidget implements Transfor
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static Transform transformRotate(@Builder.Parameter double angle, Optional<OffsetI> origin, Optional<AlignmentGeometryI> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
+  static Transform transformRotate(@Builder.Parameter double angle, Optional<OffsetI> origin, @dev.equo.ewt.util.DefaultWhenUnset Optional<AlignmentGeometryI> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
     int id = factories.transformRotate(angle,
       origin.map(OffsetI::build),
-      alignment.map(AlignmentGeometryI::build),
+      (alignment == null ? null : alignment.map(AlignmentGeometryI::build)),
       transformHitTests,
       filterQuality,
       child.map(WidgetI::build));
@@ -37,12 +37,12 @@ public class Transform extends SingleChildRenderObjectWidget implements Transfor
     return TransformTranslateBuilder.transformTranslate(offset);
   }
   @Builder.Factory
-  static Transform transformScale(OptionalDouble scale, OptionalDouble scaleX, OptionalDouble scaleY, Optional<OffsetI> origin, Optional<AlignmentGeometryI> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
+  static Transform transformScale(OptionalDouble scale, OptionalDouble scaleX, OptionalDouble scaleY, Optional<OffsetI> origin, @dev.equo.ewt.util.DefaultWhenUnset Optional<AlignmentGeometryI> alignment, Optional<Boolean> transformHitTests, Optional<FilterQuality> filterQuality, Optional<WidgetI> child) {
     int id = factories.transformScale(scale,
       scaleX,
       scaleY,
       origin.map(OffsetI::build),
-      alignment.map(AlignmentGeometryI::build),
+      (alignment == null ? null : alignment.map(AlignmentGeometryI::build)),
       transformHitTests,
       filterQuality,
       child.map(WidgetI::build));

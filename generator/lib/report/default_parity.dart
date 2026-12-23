@@ -29,8 +29,9 @@ class DefaultParity {
   static List<String> losses(Types types, GenTrace trace) {
     final lines = <String>{};
     for (final factory in trace.factories.where((f) => f.emitted)) {
+      final omitted = omittableParams(types, factory.node);
       for (final p in factory.node.formalParameters) {
-        final loss = _lossOf(types, p);
+        final loss = _lossOf(types, p, omitted);
         if (loss == null) continue;
         lines.add('${_label(factory)}(${p.name}): default ${Params.declaredDefault(p)}, $loss');
       }
@@ -40,17 +41,25 @@ class DefaultParity {
 
   /// What an unset [p] becomes instead of its default, or null when the
   /// default is kept (or there is none to keep).
-  static String? _lossOf(Types types, FormalParameterElement p) {
+  static String? _lossOf(Types types, FormalParameterElement p, List<FormalParameterElement> omitted) {
     if (!p.isOptional) return null;
     final declared = Params.declaredDefault(p);
     if (declared == null || declared == 'null') return null;
     // Not emitted at all: Flutter's default applies.
     if (!types.supportedType(p.type) || hasPrivateDefault(p)) return null;
     // Left out of the call when unset: Flutter's default applies.
-    if (Params.hasNoDefaultToPass(types, p)) return null;
+    if (omitted.contains(p)) return null;
 
     var passed = Params.paramValue4D(types, p);
     if (p.isNamed) passed = passed.substring(passed.indexOf(': ') + 2);
+    if (Params.defaultWhenUnset(p)) {
+      // A three-state param: the default is kept only if the expression has
+      // the unset arm with it. Without a default to write it was meant to be
+      // left out, and was not (too many such params, or a positional one).
+      final def = Params.unsetDefaultCode(p);
+      final kept = def != null && passed.contains('${p.callName}.isUnset ? $def :');
+      return kept ? null : 'unset passes null';
+    }
     if (_yieldsNull.hasMatch(passed)) return 'unset passes null';
     if (passed.endsWith('.listOrEmpty()') && Params.defaultListCode(p) != null) {
       return 'unset passes []';

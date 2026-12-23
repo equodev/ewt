@@ -11,7 +11,7 @@ public class NavigationDrawer extends StatelessWidget implements NavigationDrawe
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static NavigationDrawer navigationDrawerNavigationDrawer(@Builder.Parameter List<WidgetI> children, Optional<WidgetI> header, Optional<WidgetI> footer, Optional<ColorI> backgroundColor, Optional<ColorI> shadowColor, Optional<ColorI> surfaceTintColor, OptionalDouble elevation, Optional<ColorI> indicatorColor, Optional<ShapeBorderI> indicatorShape, Optional<Consumer<Integer>> onDestinationSelected, OptionalInt selectedIndex, Optional<EdgeInsetsGeometryI> tilePadding) {
+  static NavigationDrawer navigationDrawerNavigationDrawer(@Builder.Parameter List<WidgetI> children, Optional<WidgetI> header, Optional<WidgetI> footer, Optional<ColorI> backgroundColor, Optional<ColorI> shadowColor, Optional<ColorI> surfaceTintColor, OptionalDouble elevation, Optional<ColorI> indicatorColor, Optional<ShapeBorderI> indicatorShape, Optional<Consumer<Integer>> onDestinationSelected, @dev.equo.ewt.util.DefaultWhenUnset OptionalInt selectedIndex, Optional<EdgeInsetsGeometryI> tilePadding) {
     int id = factories.navigationDrawerNavigationDrawer(children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       header.map(WidgetI::build),
       footer.map(WidgetI::build),

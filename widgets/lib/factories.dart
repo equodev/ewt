@@ -154,6 +154,15 @@ extension on int {
 extension on bool {
   int toInt() => this == true ? 1 : 0;
 }
+/// The states of an optional pointer param whose Flutter default is not null
+/// (`Params.defaultWhenUnset` in the generator). Java sends address 0 when the
+/// builder's setter was never called, and address 1, which is never
+/// dereferenced, when it was called with an empty Optional: an explicit null.
+extension UnsetOrNull on ffi.Pointer {
+  bool get isUnset => address == 0;
+  bool get isExplicitNull => address == 1;
+}
+
 extension on ffi.Pointer<ffi.Int> {
   int? intOrNul() => this == ffi.nullptr ? null : value;
   int intOr(int def) => this == ffi.nullptr ? def : value;

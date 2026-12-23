@@ -11,14 +11,14 @@ public class CupertinoNavigationBar extends StatefulWidget implements Obstructin
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static CupertinoNavigationBar cupertinoNavigationBarCupertinoNavigationBar(Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyMiddle, Optional<String> previousPageTitle, Optional<WidgetI> middle, Optional<WidgetI> trailing, Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<PreferredSizeWidgetI> bottom) {
+  static CupertinoNavigationBar cupertinoNavigationBarCupertinoNavigationBar(Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyMiddle, Optional<String> previousPageTitle, Optional<WidgetI> middle, Optional<WidgetI> trailing, @dev.equo.ewt.util.DefaultWhenUnset Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<PreferredSizeWidgetI> bottom) {
     int id = factories.cupertinoNavigationBarCupertinoNavigationBar(leading.map(WidgetI::build),
       automaticallyImplyLeading,
       automaticallyImplyMiddle,
       previousPageTitle,
       middle.map(WidgetI::build),
       trailing.map(WidgetI::build),
-      border.map(BorderI::build),
+      (border == null ? null : border.map(BorderI::build)),
       backgroundColor.map(ColorI::build),
       automaticBackgroundVisibility,
       enableBackgroundFilterBlur,
@@ -32,14 +32,14 @@ public class CupertinoNavigationBar extends StatefulWidget implements Obstructin
     return CupertinoNavigationBarCupertinoNavigationBarBuilder.cupertinoNavigationBarCupertinoNavigationBar();
   }
   @Builder.Factory
-  static CupertinoNavigationBar cupertinoNavigationBarLarge(Optional<WidgetI> largeTitle, Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyTitle, Optional<String> previousPageTitle, Optional<WidgetI> trailing, Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<PreferredSizeWidgetI> bottom) {
+  static CupertinoNavigationBar cupertinoNavigationBarLarge(Optional<WidgetI> largeTitle, Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyTitle, Optional<String> previousPageTitle, Optional<WidgetI> trailing, @dev.equo.ewt.util.DefaultWhenUnset Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<PreferredSizeWidgetI> bottom) {
     int id = factories.cupertinoNavigationBarLarge(largeTitle.map(WidgetI::build),
       leading.map(WidgetI::build),
       automaticallyImplyLeading,
       automaticallyImplyTitle,
       previousPageTitle,
       trailing.map(WidgetI::build),
-      border.map(BorderI::build),
+      (border == null ? null : border.map(BorderI::build)),
       backgroundColor.map(ColorI::build),
       automaticBackgroundVisibility,
       enableBackgroundFilterBlur,

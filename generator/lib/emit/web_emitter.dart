@@ -15,9 +15,12 @@ extension _WebEmit on WidgetGen {
     // because they're eager-expanded at serialize time) opt in here.
     if (tryEmitCustomWebDecoder(factory, factoryName, node)) return;
     if (!_webDecodable(node)) return;
-    final jsonParams = Params(types, node.formalParameters, Params.paramDef4D, paramValue: Params.paramValueJson);
     final ctor = '$widgetClass${valueTypeArguments(node)}${factoryElementName(node).isEmpty ? '' : '.$factory'}';
-    ctx.dartWebDecoders.writeln("  '$factoryName': (p) => $ctor(${jsonParams.names}),");
+    // Same rule as the FFI factory: an argument with no default to pass is
+    // left out when the node does not carry its key.
+    final call = _dartCtorCall(ctor, node,
+        paramValue: Params.paramValueJson, unset: (p) => "!p.containsKey('${p.callName}')");
+    ctx.dartWebDecoders.writeln("  '$factoryName': (p) => $call,");
   }
 
   /// Web decoder for a companion instance method: `receiver.method(args)`. The

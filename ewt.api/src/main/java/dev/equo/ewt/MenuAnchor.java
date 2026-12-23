@@ -11,8 +11,8 @@ public class MenuAnchor extends StatefulWidget implements MenuAnchorI {
     this.nativeStruct = factories.takeLastStruct();
   }
   @Builder.Factory
-  static MenuAnchor menuAnchorMenuAnchor(Optional<OffsetI> alignmentOffset, Optional<EdgeInsetsGeometryI> reservedPadding, Optional<Clip> clipBehavior, Optional<Boolean> anchorTapClosesMenu, Optional<Boolean> consumeOutsideTap, Optional<Runnable> onOpen, Optional<Runnable> onClose, Optional<Boolean> crossAxisUnconstrained, Optional<Boolean> useRootOverlay, Optional<Boolean> animated, Optional<Consumer<AnimationStatus>> onAnimationStatusChanged, List<WidgetI> menuChildren, Optional<WidgetI> child) {
-    int id = factories.menuAnchorMenuAnchor(alignmentOffset.map(OffsetI::build),
+  static MenuAnchor menuAnchorMenuAnchor(@dev.equo.ewt.util.DefaultWhenUnset Optional<OffsetI> alignmentOffset, Optional<EdgeInsetsGeometryI> reservedPadding, Optional<Clip> clipBehavior, Optional<Boolean> anchorTapClosesMenu, Optional<Boolean> consumeOutsideTap, Optional<Runnable> onOpen, Optional<Runnable> onClose, Optional<Boolean> crossAxisUnconstrained, Optional<Boolean> useRootOverlay, Optional<Boolean> animated, Optional<Consumer<AnimationStatus>> onAnimationStatusChanged, List<WidgetI> menuChildren, Optional<WidgetI> child) {
+    int id = factories.menuAnchorMenuAnchor((alignmentOffset == null ? null : alignmentOffset.map(OffsetI::build)),
       reservedPadding.map(EdgeInsetsGeometryI::build),
       clipBehavior,
       anchorTapClosesMenu,

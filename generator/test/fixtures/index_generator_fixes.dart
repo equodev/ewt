@@ -35,3 +35,7 @@ w.NumericFocusOrder? numericFocusOrder;
 w.Intent? intent;
 w.CallbackAction? callbackAction;
 w.WidgetsApp? widgetsApp;
+w.Alignment? alignment;
+w.Transform? transform;
+m.FloatingActionButton? floatingActionButton;
+m.MaterialApp? materialApp;
