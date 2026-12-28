@@ -98,6 +98,17 @@ val compileCore11 = tasks.register<JavaCompile>("compileCore11") {
     options.compilerArgs.add("-proc:none")
 }
 
+// -Dewt.coreOnly: ewt.api without its FFM layer, for a consumer that never loads the native engine
+// (the browser host builds this project from source). The FFM layer imports the jextract'd
+// dev.equo.ewt.ffm bindings, which only the generator pipeline produces; without them the rest still
+// compiles. The provider's services entry goes too, or ServiceLoader fails on its missing class.
+if (System.getProperty("ewt.coreOnly") != null) {
+    sourceSets.main {
+        java.exclude(ffmLayerPatterns)
+        resources.exclude("META-INF/services/dev.equo.ewt.NativeFactoryProvider")
+    }
+}
+
 // The FFM layer as .class globs (top-level + nested $ classes), for filtering the release-22 output.
 val ffmLayerClassPatterns = ffmLayerPatterns.flatMap { p ->
     if (p.endsWith("/**")) listOf(p.removeSuffix(".java"))
