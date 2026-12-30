@@ -112,6 +112,7 @@ variables:
   # credentials) names a source whose ee-flutter/tool/plug_into_host.sh plugs Evolve's enterprise
   # features into evolve-app; the bundle is then built from the entry point that script writes. Its
   # ref, EVOLVE_EE_REF, is resolved by resolve_evolve_ref (and can be pinned like EVOLVE_REF).
+  # The ewt_evolve_*_oss jobs set EVOLVE_DISTRIBUTION=oss and leave it out whatever the variable says.
 
 # Shared Gradle cache for every job that runs `./gradlew`. Keyed on the
 # wrapper properties file so a Gradle version bump auto-invalidates.
@@ -809,7 +810,7 @@ resolve_evolve_ref:
     - EVOLVE_APP_TARGET=lib/main.dart
     - EVOLVE_LOCK=
     - |
-      if [ -n "${EVOLVE_EE_SOURCE_URL:-}" ]; then
+      if [ "${EVOLVE_DISTRIBUTION:-ee}" != oss ] && [ -n "${EVOLVE_EE_SOURCE_URL:-}" ]; then
         test -n "${EVOLVE_EE_REF:-}" || { echo "EVOLVE_EE_REF empty — resolve_evolve_ref must run first"; exit 1; }
         git clone --filter=blob:none --no-checkout "$EVOLVE_EE_SOURCE_URL" ../evolve-ee
         git -C ../evolve-ee sparse-checkout set ee-flutter
@@ -1057,6 +1058,118 @@ ewt_evolve_build:windows:
       - ewt.api/build/libs/ewt-evolve-*-windows.jar
       - ewt.api/build/libs/swt_evolve-windows-*.jar
     expire_in: 1 week
+
+# --- The same integration for the open-source Evolve ---
+# A client and the Evolve it runs on must number the wire's channels alike, and the enterprise
+# features add their own. So the open-source Evolve takes a build without them, published beside the
+# enterprise one as <version>-oss/p2 and latest-oss/p2.
+
+# EVOLVE_OSS_VERSION, the open-source Evolve to pin: the one this pipeline builds, if it was
+# published. Not every Evolve release has an open-source one; without it, the jobs below do nothing.
+resolve_evolve_oss:
+  stage: check
+  image: $FLUTTER_IMAGE_TAG
+  needs:
+    - resolve_evolve_ref
+    - job: build_docker_image
+      optional: true
+  variables:
+    GIT_STRATEGY: none
+    OSS_P2_BASE: "https://storage.googleapis.com/equo-evolve"
+  rules:
+    - if: '$PUBLISH_CHANNEL'
+      when: never
+    - when: on_success
+  script:
+    - |
+      VERSION="${EVOLVE_PIN_VERSION:-${EVOLVE_RELEASE_VERSION:-${EVOLVE_REF#v}}}"
+      EVOLVE_LINES=$(echo "${EVOLVE_RELEASE_LINES:-}" | tr ',' ' ')
+      if [ -z "$EVOLVE_LINES" ]; then
+        curl -fsSL "$OSS_P2_BASE/versions.json" -o versions.json
+        EVOLVE_LINES=$(grep -oE '"eclipseRelease": *"[0-9]{4}-[0-9]{2}"' versions.json | grep -oE '[0-9]{4}-[0-9]{2}')
+      fi
+      FOUND=
+      for line in $EVOLVE_LINES; do
+        # The query keeps a copy cached before this release out of the answer.
+        STATUS=$(curl -sSL -o content.jar -w '%{http_code}' "$OSS_P2_BASE/$line/desktop/p2/content.jar?pipeline=$CI_PIPELINE_ID")
+        case "$STATUS" in
+          200) ;;
+          403|404) echo "$line has no open-source Evolve"; continue ;;
+          *) echo "Could not read the open-source p2 of $line: HTTP $STATUS"; exit 1 ;;
+        esac
+        rm -rf meta && unzip -o -q content.jar -d meta
+        if grep -qF "dev.equo.swt.evolve.feat.desktop.feature.group' version='$VERSION.oss-" meta/content.xml; then
+          echo "The open-source Evolve $VERSION is published on $line"; FOUND="$VERSION"
+        fi
+      done
+      [ -n "$FOUND" ] || echo "No open-source Evolve $VERSION: the open-source EWT is not built"
+      echo "EVOLVE_OSS_VERSION=$FOUND" > evolve-oss.env
+  artifacts:
+    reports:
+      dotenv: evolve-oss.env
+
+.skip_without_evolve_oss: &skip_without_evolve_oss
+  - if [ -z "${EVOLVE_OSS_VERSION:-}" ]; then echo "No open-source Evolve for this build"; exit 0; fi
+
+.evolve_oss_rules:
+  rules:
+    - if: '$PUBLISH_CHANNEL'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+      allow_failure: true
+    - when: on_success
+
+ewt_evolve_build_oss:
+  extends: ewt_evolve_build
+  variables:
+    EVOLVE_DISTRIBUTION: oss
+  needs:
+    - resolve_evolve_ref
+    - resolve_evolve_oss
+    - generate
+    - generator_tests
+    - ewt_api_tests:linux
+    - job: build_docker_image
+      optional: true
+    - job: release_gate
+      optional: true
+  rules: !reference [.evolve_oss_rules, rules]
+  script:
+    - *skip_without_evolve_oss
+    - !reference [ewt_evolve_build, script]
+
+ewt_evolve_build_oss:macos:
+  extends: ewt_evolve_build:macos
+  variables:
+    EVOLVE_DISTRIBUTION: oss
+  needs:
+    - resolve_evolve_ref
+    - resolve_evolve_oss
+    - job: generate
+      optional: true
+    - job: release_gate
+      optional: true
+  rules: !reference [.evolve_oss_rules, rules]
+  before_script:
+    - *skip_without_evolve_oss
+    - !reference ["ewt_evolve_build:macos", before_script]
+
+ewt_evolve_build_oss:windows:
+  extends: ewt_evolve_build:windows
+  variables:
+    EVOLVE_DISTRIBUTION: oss
+  needs:
+    - resolve_evolve_ref
+    - resolve_evolve_oss
+    - job: generate
+      optional: true
+    - job: release_gate
+      optional: true
+  rules: !reference [.evolve_oss_rules, rules]
+  before_script:
+    - *skip_without_evolve_oss
+    - !reference ["ewt_evolve_build:windows", before_script]
 
 # Headless smoke of the PRODUCTION 2-jar path: only ewt-evolve + swt-evolve on the classpath,
 # no dev.equo.ewt.bundleDir, no Flutter, no clone — the SPI extracts the bundle from the jar.
@@ -1548,6 +1661,35 @@ ewt_evolve_p2:
       dotenv: evolve-pin.env
     expire_in: 1 week
 
+# The open-source counterpart: the same feature, pinned to the open-source Evolve's desktop feature.
+# resolve_evolve_oss has already seen that version published.
+ewt_evolve_p2_oss:
+  stage: deploy
+  image: $FLUTTER_IMAGE_TAG
+  needs:
+    - resolve_evolve_oss
+    - ewt_evolve_build_oss
+    - ewt_evolve_build_oss:macos
+    - ewt_evolve_build_oss:windows
+  rules: !reference [.evolve_oss_rules, rules]
+  variables:
+    ECLIPSE_HOME: ""
+    ECLIPSE_PLATFORM_URL: "https://download.eclipse.org/eclipse/downloads/drops4/R-4.33-202409030240/eclipse-platform-4.33-linux-gtk-x86_64.tar.gz"
+  script:
+    - *skip_without_evolve_oss
+    - >-
+      if [ -z "$ECLIPSE_HOME" ]; then
+        curl -fsSL "$ECLIPSE_PLATFORM_URL" -o eclipse.tar.gz && tar xzf eclipse.tar.gz && export ECLIPSE_HOME="$PWD/eclipse";
+      fi
+    - ./gradlew -p ewt-evolve-p2 assembleP2
+        -PewtEvolveJarsDir="$PWD/ewt.api/build/libs"
+        -PevolveIu=dev.equo.swt.evolve.feat.desktop.feature.group
+        -PevolveVersion="$EVOLVE_OSS_VERSION" -PeclipseHome="$ECLIPSE_HOME" --no-daemon
+  artifacts:
+    paths:
+      - ewt-evolve-p2/build/p2-repo/
+    expire_in: 1 week
+
 # Assemble the ewt-swing-evolve p2 repository (ewt-swing-evolve-p2/, ADR-0012): the four platform
 # bundles + swing-evolve wrapped as dev.equo.swing.evolve at the exact version (there is no
 # swing-evolve p2 to require). Same Eclipse p2 publisher apps as ewt_evolve_p2, OS-agnostic, so one
@@ -1687,6 +1829,30 @@ publish_ewt_evolve_p2:
       allow_failure: true
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
 
+publish_ewt_evolve_p2_oss:
+  extends: .gcs_upload
+  stage: release
+  needs:
+    - resolve_evolve_oss
+    - ewt_evolve_p2_oss
+  variables:
+    P2_BUCKET: "gs://equo-ewt/ewt-evolve"
+  script:
+    - *skip_without_evolve_oss
+    - REPO="ewt-evolve-p2/build/p2-repo"
+    - test -d "$REPO" || { echo "no p2 repo to publish"; exit 1; }
+    - echo "== publishing → $P2_BUCKET/{$EVOLVE_OSS_VERSION-oss,latest-oss}/p2 =="
+    - gsutil -m -h "Cache-Control:no-cache" rsync -r -d "$REPO" "$P2_BUCKET/$EVOLVE_OSS_VERSION-oss/p2"
+    - gsutil -m -h "Cache-Control:no-cache" rsync -r -d "$REPO" "$P2_BUCKET/latest-oss/p2"
+  rules:
+    - if: '$PUBLISH_CHANNEL'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: true
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $NEED_RELEASE == "true"'
+
 # The POC refresh of an Evolve release. swt-flutter triggers this rebuild, not evolve-pocs, so the
 # POCs are patched once the EWT build for the new Evolve is published: patched any earlier, every POC
 # with EWT is left EWT_REBUILD_PENDING on the previous Evolve.
@@ -1713,6 +1879,7 @@ trigger_poc_refresh:
   stage: release
   needs:
     - publish_ewt_evolve_p2
+    - publish_ewt_evolve_p2_oss
   rules:
     - if: '$CI_PIPELINE_SOURCE == "pipeline" && $EVOLVE_RELEASE_VERSION && $PUBLISH_CHANNEL == null'
 
