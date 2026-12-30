@@ -8,11 +8,11 @@ public class AboutDialog extends StatelessWidget implements AboutDialogI {
   AboutDialog(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AboutDialog");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AboutDialog aboutDialogAboutDialog(Optional<String> applicationName, Optional<String> applicationVersion, Optional<WidgetI> applicationIcon, Optional<String> applicationLegalese, Optional<List<WidgetI>> children) {
-    int id = factories.aboutDialogAboutDialog(applicationName,
+    int id = factories().aboutDialogAboutDialog(applicationName,
       applicationVersion,
       applicationIcon.map(WidgetI::build),
       applicationLegalese,
@@ -25,7 +25,7 @@ public class AboutDialog extends StatelessWidget implements AboutDialogI {
   }
   @Builder.Factory
   static AboutDialog aboutDialogAdaptive(Optional<String> applicationName, Optional<String> applicationVersion, Optional<WidgetI> applicationIcon, Optional<String> applicationLegalese, Optional<List<WidgetI>> children) {
-    int id = factories.aboutDialogAdaptive(applicationName,
+    int id = factories().aboutDialogAdaptive(applicationName,
       applicationVersion,
       applicationIcon.map(WidgetI::build),
       applicationLegalese,
@@ -38,19 +38,19 @@ public class AboutDialog extends StatelessWidget implements AboutDialogI {
   }
   public String applicationName() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("aboutDialogApplicationName not supported on web");
-    return factories.AboutDialog_readBack_applicationName(nativeStruct);
+    return factories().AboutDialog_readBack_applicationName(nativeStruct);
   }
   public String applicationVersion() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("aboutDialogApplicationVersion not supported on web");
-    return factories.AboutDialog_readBack_applicationVersion(nativeStruct);
+    return factories().AboutDialog_readBack_applicationVersion(nativeStruct);
   }
   public Widget applicationIcon() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("aboutDialogApplicationIcon not supported on web");
-    return factories.AboutDialog_readBack_applicationIcon(nativeStruct);
+    return factories().AboutDialog_readBack_applicationIcon(nativeStruct);
   }
   public String applicationLegalese() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("aboutDialogApplicationLegalese not supported on web");
-    return factories.AboutDialog_readBack_applicationLegalese(nativeStruct);
+    return factories().AboutDialog_readBack_applicationLegalese(nativeStruct);
   }
   @Override
   public AboutDialog build() {

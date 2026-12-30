@@ -8,11 +8,11 @@ public class FocusableActionDetector extends StatefulWidget implements Focusable
   FocusableActionDetector(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget FocusableActionDetector");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static FocusableActionDetector focusableActionDetectorFocusableActionDetector(Optional<Boolean> enabled, Optional<Boolean> autofocus, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable, Optional<Boolean> skipTraversal, Optional<Consumer<Boolean>> onShowFocusHighlight, Optional<Consumer<Boolean>> onShowHoverHighlight, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> includeFocusSemantics, WidgetI child) {
-    int id = factories.focusableActionDetectorFocusableActionDetector(enabled,
+    int id = factories().focusableActionDetectorFocusableActionDetector(enabled,
       autofocus,
       descendantsAreFocusable,
       descendantsAreTraversable,
@@ -30,31 +30,31 @@ public class FocusableActionDetector extends StatefulWidget implements Focusable
   }
   public boolean enabled() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorEnabled not supported on web");
-    return factories.FocusableActionDetector_readBack_enabled(nativeStruct);
+    return factories().FocusableActionDetector_readBack_enabled(nativeStruct);
   }
   public boolean autofocus() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorAutofocus not supported on web");
-    return factories.FocusableActionDetector_readBack_autofocus(nativeStruct);
+    return factories().FocusableActionDetector_readBack_autofocus(nativeStruct);
   }
   public boolean descendantsAreFocusable() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorDescendantsAreFocusable not supported on web");
-    return factories.FocusableActionDetector_readBack_descendantsAreFocusable(nativeStruct);
+    return factories().FocusableActionDetector_readBack_descendantsAreFocusable(nativeStruct);
   }
   public boolean descendantsAreTraversable() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorDescendantsAreTraversable not supported on web");
-    return factories.FocusableActionDetector_readBack_descendantsAreTraversable(nativeStruct);
+    return factories().FocusableActionDetector_readBack_descendantsAreTraversable(nativeStruct);
   }
   public boolean skipTraversal() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorSkipTraversal not supported on web");
-    return factories.FocusableActionDetector_readBack_skipTraversal(nativeStruct);
+    return factories().FocusableActionDetector_readBack_skipTraversal(nativeStruct);
   }
   public boolean includeFocusSemantics() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorIncludeFocusSemantics not supported on web");
-    return factories.FocusableActionDetector_readBack_includeFocusSemantics(nativeStruct);
+    return factories().FocusableActionDetector_readBack_includeFocusSemantics(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("focusableActionDetectorChild not supported on web");
-    return factories.FocusableActionDetector_readBack_child(nativeStruct);
+    return factories().FocusableActionDetector_readBack_child(nativeStruct);
   }
   @Override
   public FocusableActionDetector build() {

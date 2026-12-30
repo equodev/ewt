@@ -8,11 +8,11 @@ public class DataRow extends NativeObj.Base implements DataRowI {
   DataRow(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DataRow");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DataRow dataRowDataRow(Optional<Boolean> selected, Optional<Consumer<Boolean>> onSelectChanged, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<ColorI> color, List<DataCellI> cells) {
-    int id = factories.dataRowDataRow(selected,
+    int id = factories().dataRowDataRow(selected,
       onSelectChanged,
       onLongPress,
       onHover,
@@ -26,7 +26,7 @@ public class DataRow extends NativeObj.Base implements DataRowI {
   }
   @Builder.Factory
   static DataRow dataRowByIndex(OptionalInt index, Optional<Boolean> selected, Optional<Consumer<Boolean>> onSelectChanged, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<ColorI> color, List<DataCellI> cells) {
-    int id = factories.dataRowByIndex(index,
+    int id = factories().dataRowByIndex(index,
       selected,
       onSelectChanged,
       onLongPress,
@@ -41,7 +41,7 @@ public class DataRow extends NativeObj.Base implements DataRowI {
   }
   public boolean selected() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dataRowSelected not supported on web");
-    return factories.DataRow_readBack_selected(nativeStruct);
+    return factories().DataRow_readBack_selected(nativeStruct);
   }
   @Override
   public DataRow build() {

@@ -8,11 +8,11 @@ public class CarouselViewThemeData extends NativeObj.Base implements CarouselVie
   CarouselViewThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CarouselViewThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CarouselViewThemeData carouselViewThemeDataCarouselViewThemeData(OptionalDouble elevation, Optional<ColorI> backgroundColor, Optional<ColorI> overlayColor, Optional<OutlinedBorderI> shape, Optional<EdgeInsetsI> padding, Optional<Clip> itemClipBehavior) {
-    int id = factories.carouselViewThemeDataCarouselViewThemeData(elevation,
+    int id = factories().carouselViewThemeDataCarouselViewThemeData(elevation,
       backgroundColor.map(ColorI::build),
       overlayColor.map(ColorI::build),
       shape.map(OutlinedBorderI::build),
@@ -25,7 +25,7 @@ public class CarouselViewThemeData extends NativeObj.Base implements CarouselVie
     return CarouselViewThemeDataCarouselViewThemeDataBuilder.carouselViewThemeDataCarouselViewThemeData();
   }
   public static CarouselViewThemeData lerp(CarouselViewThemeDataI a, CarouselViewThemeDataI b, double t) {
-    int id = factories.carouselViewThemeDataLerp(a.build(),
+    int id = factories().carouselViewThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id <= 0) throw new RuntimeException("Failed to created widget CarouselViewThemeData");
@@ -33,31 +33,31 @@ public class CarouselViewThemeData extends NativeObj.Base implements CarouselVie
   }
   public EdgeInsets padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("carouselViewThemeDataPadding", this);
       return new EdgeInsets(__nid);
     }
-    return factories.CarouselViewThemeData_readBack_padding(nativeStruct);
+    return factories().CarouselViewThemeData_readBack_padding(nativeStruct);
   }
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("carouselViewThemeDataBackgroundColor", this);
       return new Color(__nid);
     }
-    return factories.CarouselViewThemeData_readBack_backgroundColor(nativeStruct);
+    return factories().CarouselViewThemeData_readBack_backgroundColor(nativeStruct);
   }
   public double elevation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("carouselViewThemeDataElevation not supported on web");
-    return factories.CarouselViewThemeData_readBack_elevation(nativeStruct);
+    return factories().CarouselViewThemeData_readBack_elevation(nativeStruct);
   }
   public OutlinedBorder shape() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("carouselViewThemeDataShape not supported on web");
-    return factories.CarouselViewThemeData_readBack_shape(nativeStruct);
+    return factories().CarouselViewThemeData_readBack_shape(nativeStruct);
   }
   public Clip itemClipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("carouselViewThemeDataItemClipBehavior not supported on web");
-    return factories.CarouselViewThemeData_readBack_itemClipBehavior(nativeStruct);
+    return factories().CarouselViewThemeData_readBack_itemClipBehavior(nativeStruct);
   }
   @Override
   public CarouselViewThemeData build() {

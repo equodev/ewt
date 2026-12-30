@@ -8,11 +8,11 @@ public class CupertinoFocusHalo extends StatefulWidget implements CupertinoFocus
   CupertinoFocusHalo(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoFocusHalo");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoFocusHalo cupertinoFocusHaloWithRect(@Builder.Parameter WidgetI child) {
-    int id = factories.cupertinoFocusHaloWithRect(child.build());
+    int id = factories().cupertinoFocusHaloWithRect(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoFocusHalo");
     return new CupertinoFocusHalo(id);
   }
@@ -21,7 +21,7 @@ public class CupertinoFocusHalo extends StatefulWidget implements CupertinoFocus
   }
   @Builder.Factory
   static CupertinoFocusHalo cupertinoFocusHaloWithRRect(@Builder.Parameter WidgetI child, @Builder.Parameter BorderRadiusGeometryI borderRadius) {
-    int id = factories.cupertinoFocusHaloWithRRect(child.build(),
+    int id = factories().cupertinoFocusHaloWithRRect(child.build(),
       borderRadius.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoFocusHalo");
     return new CupertinoFocusHalo(id);
@@ -31,7 +31,7 @@ public class CupertinoFocusHalo extends StatefulWidget implements CupertinoFocus
   }
   @Builder.Factory
   static CupertinoFocusHalo cupertinoFocusHaloWithRoundedSuperellipse(@Builder.Parameter WidgetI child, @Builder.Parameter BorderRadiusGeometryI borderRadius) {
-    int id = factories.cupertinoFocusHaloWithRoundedSuperellipse(child.build(),
+    int id = factories().cupertinoFocusHaloWithRoundedSuperellipse(child.build(),
       borderRadius.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoFocusHalo");
     return new CupertinoFocusHalo(id);
@@ -41,7 +41,7 @@ public class CupertinoFocusHalo extends StatefulWidget implements CupertinoFocus
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoFocusHaloChild not supported on web");
-    return factories.CupertinoFocusHalo_readBack_child(nativeStruct);
+    return factories().CupertinoFocusHalo_readBack_child(nativeStruct);
   }
   @Override
   public CupertinoFocusHalo build() {

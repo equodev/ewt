@@ -8,11 +8,11 @@ public class SemanticsDebugger extends StatefulWidget implements SemanticsDebugg
   SemanticsDebugger(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SemanticsDebugger");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SemanticsDebugger semanticsDebuggerSemanticsDebugger(@Builder.Parameter WidgetI child, Optional<TextStyleI> labelStyle) {
-    int id = factories.semanticsDebuggerSemanticsDebugger(child.build(),
+    int id = factories().semanticsDebuggerSemanticsDebugger(child.build(),
       labelStyle.map(TextStyleI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget SemanticsDebugger");
     return new SemanticsDebugger(id);
@@ -22,15 +22,15 @@ public class SemanticsDebugger extends StatefulWidget implements SemanticsDebugg
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("semanticsDebuggerChild not supported on web");
-    return factories.SemanticsDebugger_readBack_child(nativeStruct);
+    return factories().SemanticsDebugger_readBack_child(nativeStruct);
   }
   public TextStyle labelStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("semanticsDebuggerLabelStyle", this);
       return new TextStyle(__nid);
     }
-    return factories.SemanticsDebugger_readBack_labelStyle(nativeStruct);
+    return factories().SemanticsDebugger_readBack_labelStyle(nativeStruct);
   }
   @Override
   public SemanticsDebugger build() {

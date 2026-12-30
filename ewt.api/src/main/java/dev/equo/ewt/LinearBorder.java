@@ -8,11 +8,11 @@ public class LinearBorder extends OutlinedBorder implements LinearBorderI {
   LinearBorder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget LinearBorder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static LinearBorder linearBorderLinearBorder(Optional<BorderSideI> side) {
-    int id = factories.linearBorderLinearBorder(side.map(BorderSideI::build));
+    int id = factories().linearBorderLinearBorder(side.map(BorderSideI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget LinearBorder");
     return new LinearBorder(id);
   }
@@ -21,7 +21,7 @@ public class LinearBorder extends OutlinedBorder implements LinearBorderI {
   }
   @Builder.Factory
   static LinearBorder linearBorderStart(Optional<BorderSideI> side, OptionalDouble alignment, OptionalDouble size) {
-    int id = factories.linearBorderStart(side.map(BorderSideI::build),
+    int id = factories().linearBorderStart(side.map(BorderSideI::build),
       alignment,
       size);
     if (id <= 0) throw new RuntimeException("Failed to created widget LinearBorder");
@@ -32,7 +32,7 @@ public class LinearBorder extends OutlinedBorder implements LinearBorderI {
   }
   @Builder.Factory
   static LinearBorder linearBorderEnd(Optional<BorderSideI> side, OptionalDouble alignment, OptionalDouble size) {
-    int id = factories.linearBorderEnd(side.map(BorderSideI::build),
+    int id = factories().linearBorderEnd(side.map(BorderSideI::build),
       alignment,
       size);
     if (id <= 0) throw new RuntimeException("Failed to created widget LinearBorder");
@@ -43,7 +43,7 @@ public class LinearBorder extends OutlinedBorder implements LinearBorderI {
   }
   @Builder.Factory
   static LinearBorder linearBorderTop(Optional<BorderSideI> side, OptionalDouble alignment, OptionalDouble size) {
-    int id = factories.linearBorderTop(side.map(BorderSideI::build),
+    int id = factories().linearBorderTop(side.map(BorderSideI::build),
       alignment,
       size);
     if (id <= 0) throw new RuntimeException("Failed to created widget LinearBorder");
@@ -54,7 +54,7 @@ public class LinearBorder extends OutlinedBorder implements LinearBorderI {
   }
   @Builder.Factory
   static LinearBorder linearBorderBottom(Optional<BorderSideI> side, OptionalDouble alignment, OptionalDouble size) {
-    int id = factories.linearBorderBottom(side.map(BorderSideI::build),
+    int id = factories().linearBorderBottom(side.map(BorderSideI::build),
       alignment,
       size);
     if (id <= 0) throw new RuntimeException("Failed to created widget LinearBorder");

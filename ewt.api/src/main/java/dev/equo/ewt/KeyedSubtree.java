@@ -8,11 +8,11 @@ public class KeyedSubtree extends StatelessWidget implements KeyedSubtreeI {
   KeyedSubtree(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget KeyedSubtree");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static KeyedSubtree keyedSubtreeKeyedSubtree(@Builder.Parameter WidgetI child) {
-    int id = factories.keyedSubtreeKeyedSubtree(child.build());
+    int id = factories().keyedSubtreeKeyedSubtree(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget KeyedSubtree");
     return new KeyedSubtree(id);
   }
@@ -21,7 +21,7 @@ public class KeyedSubtree extends StatelessWidget implements KeyedSubtreeI {
   }
   @Builder.Factory
   static KeyedSubtree keyedSubtreeWrap(@Builder.Parameter WidgetI child, @Builder.Parameter int childIndex) {
-    int id = factories.keyedSubtreeWrap(child.build(),
+    int id = factories().keyedSubtreeWrap(child.build(),
       childIndex);
     if (id <= 0) throw new RuntimeException("Failed to created widget KeyedSubtree");
     return new KeyedSubtree(id);
@@ -31,7 +31,7 @@ public class KeyedSubtree extends StatelessWidget implements KeyedSubtreeI {
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("keyedSubtreeChild not supported on web");
-    return factories.KeyedSubtree_readBack_child(nativeStruct);
+    return factories().KeyedSubtree_readBack_child(nativeStruct);
   }
   @Override
   public KeyedSubtree build() {

@@ -8,11 +8,11 @@ public class OutlineInputBorder extends InputBorder implements OutlineInputBorde
   OutlineInputBorder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget OutlineInputBorder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static OutlineInputBorder outlineInputBorderOutlineInputBorder(Optional<BorderSideI> borderSide, Optional<BorderRadiusI> borderRadius, OptionalDouble gapPadding) {
-    int id = factories.outlineInputBorderOutlineInputBorder(borderSide.map(BorderSideI::build),
+    int id = factories().outlineInputBorderOutlineInputBorder(borderSide.map(BorderSideI::build),
       borderRadius.map(BorderRadiusI::build),
       gapPadding);
     if (id <= 0) throw new RuntimeException("Failed to created widget OutlineInputBorder");
@@ -23,15 +23,15 @@ public class OutlineInputBorder extends InputBorder implements OutlineInputBorde
   }
   public double gapPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("outlineInputBorderGapPadding not supported on web");
-    return factories.OutlineInputBorder_readBack_gapPadding(nativeStruct);
+    return factories().OutlineInputBorder_readBack_gapPadding(nativeStruct);
   }
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("outlineInputBorderBorderRadius", this);
       return new BorderRadius(__nid);
     }
-    return factories.OutlineInputBorder_readBack_borderRadius(nativeStruct);
+    return factories().OutlineInputBorder_readBack_borderRadius(nativeStruct);
   }
   @Override
   public OutlineInputBorder build() {

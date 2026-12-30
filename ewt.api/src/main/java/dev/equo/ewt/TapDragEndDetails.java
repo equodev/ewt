@@ -12,7 +12,7 @@ public class TapDragEndDetails extends NativeObj.Base implements TapDragEndDetai
   static { NativeObj.register("TapDragEndDetails", TapDragEndDetails::byId); }
   @Builder.Factory
   static TapDragEndDetails tapDragEndDetailsTapDragEndDetails(Optional<OffsetI> globalPosition, Optional<OffsetI> localPosition, Optional<VelocityI> velocity, OptionalDouble primaryVelocity, int consecutiveTapCount) {
-    var id = factories.tapDragEndDetailsTapDragEndDetails(globalPosition.map(OffsetI::build),
+    var id = factories().tapDragEndDetailsTapDragEndDetails(globalPosition.map(OffsetI::build),
       localPosition.map(OffsetI::build),
       velocity.map(VelocityI::build),
       primaryVelocity,

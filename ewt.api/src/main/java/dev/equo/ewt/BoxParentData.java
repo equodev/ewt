@@ -12,7 +12,7 @@ public class BoxParentData extends ParentData implements BoxParentDataI {
   static { NativeObj.register("BoxParentData", BoxParentData::byId); }
   @Builder.Factory
   static BoxParentData boxParentDataBoxParentData() {
-    var id = factories.boxParentDataBoxParentData();
+    var id = factories().boxParentDataBoxParentData();
     if (id <= 0) throw new RuntimeException("Failed to created widget BoxParentData");
     return new BoxParentData(id);
   }

@@ -9,20 +9,19 @@ import static org.junit.jupiter.api.Assertions.*;
 class SerializingWidgetConstructorsTest {
 
   private SerializingWidgetConstructors serializing;
-  private WidgetConstructors original;
+  private Factories.Scope scope;
 
   @BeforeEach
   void installSerializing() {
     // java-11 split: WidgetConstructors is now an interface with an FFM and a comm (serializing) impl,
     // selected at runtime. Swap the active impl to the comm one for these serialization assertions.
-    original = NativeObj.Base.factories;
     serializing = new SerializingWidgetConstructors();
-    NativeObj.Base.factories = serializing;
+    scope = Factories.use(serializing);
   }
 
   @AfterEach
   void restore() {
-    NativeObj.Base.factories = original;
+    scope.close();
   }
 
   @Test
@@ -93,21 +92,12 @@ class SerializingWidgetConstructorsTest {
   }
 
   @Test
-  void aPointerEventLeavesAnotherSessionsCaptureAlone() throws Exception {
-    // Another session mid-capture: it owns the shared factories and the capture lock.
-    synchronized (EwtWebCapture.class) {
-      var pool = java.util.concurrent.Executors.newSingleThreadExecutor();
-      try {
-        Offset pos = pool.submit(() -> EwtWebPointerEvents.pointerHoverEvent(
-            java.util.Map.of("position", java.util.List.of(4.0, 5.0))).position())
-            .get(5, java.util.concurrent.TimeUnit.SECONDS);
-        assertSame(serializing, NativeObj.Base.factories);
-        assertNotSame(serializing, ((NativeObj.Base) pos).mintedBy);
-        assertEquals(4.0, serializing.node(pos).params().get("dx"));
-      } finally {
-        pool.shutdownNow();
-      }
-    }
+  void aPointerEventLeavesTheThreadsFactoryAlone() {
+    Offset pos = EwtWebPointerEvents.pointerHoverEvent(
+        java.util.Map.of("position", java.util.List.of(4.0, 5.0))).position();
+    assertSame(serializing, NativeObj.Base.factories());
+    assertNotSame(serializing, ((NativeObj.Base) pos).mintedBy);
+    assertEquals(4.0, serializing.node(pos).params().get("dx"));
   }
 
   @Test

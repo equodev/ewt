@@ -8,11 +8,11 @@ public class AnimatedBuilder extends ListenableBuilder implements AnimatedBuilde
   AnimatedBuilder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedBuilder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedBuilder animatedBuilderAnimatedBuilder(@Builder.Parameter ListenableI animation, @Builder.Parameter BiFunction<BuildContext, Widget, Widget> builder, Optional<WidgetI> child) {
-    int id = factories.animatedBuilderAnimatedBuilder(animation.build(),
+    int id = factories().animatedBuilderAnimatedBuilder(animation.build(),
       builder,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedBuilder");
@@ -23,7 +23,7 @@ public class AnimatedBuilder extends ListenableBuilder implements AnimatedBuilde
   }
   public Listenable animation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedBuilderAnimation not supported on web");
-    return factories.AnimatedBuilder_readBack_animation(nativeStruct);
+    return factories().AnimatedBuilder_readBack_animation(nativeStruct);
   }
   @Override
   public AnimatedBuilder build() {

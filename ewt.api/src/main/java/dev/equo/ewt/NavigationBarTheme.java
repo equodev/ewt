@@ -8,11 +8,11 @@ public class NavigationBarTheme extends InheritedTheme implements NavigationBarT
   NavigationBarTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationBarTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static NavigationBarTheme navigationBarThemeNavigationBarTheme(@Builder.Parameter NavigationBarThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.navigationBarThemeNavigationBarTheme(data.build(),
+    int id = factories().navigationBarThemeNavigationBarTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationBarTheme");
     return new NavigationBarTheme(id);
@@ -21,17 +21,17 @@ public class NavigationBarTheme extends InheritedTheme implements NavigationBarT
     return NavigationBarThemeNavigationBarThemeBuilder.navigationBarThemeNavigationBarTheme(data, child);
   }
   public static NavigationBarThemeData of(BuildContextI context) {
-    int id = factories.navigationBarThemeOf(context.build());
+    int id = factories().navigationBarThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationBarThemeData");
     return new NavigationBarThemeData(id);
   }
   public NavigationBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarThemeData", this);
       return new NavigationBarThemeData(__nid);
     }
-    return factories.NavigationBarTheme_readBack_data(nativeStruct);
+    return factories().NavigationBarTheme_readBack_data(nativeStruct);
   }
   @Override
   public NavigationBarTheme build() {

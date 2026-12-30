@@ -8,11 +8,11 @@ public class CupertinoActivityIndicator extends StatefulWidget implements Cupert
   CupertinoActivityIndicator(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoActivityIndicator");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoActivityIndicator cupertinoActivityIndicatorCupertinoActivityIndicator(Optional<ColorI> color, Optional<Boolean> animating, OptionalDouble radius) {
-    int id = factories.cupertinoActivityIndicatorCupertinoActivityIndicator(color.map(ColorI::build),
+    int id = factories().cupertinoActivityIndicatorCupertinoActivityIndicator(color.map(ColorI::build),
       animating,
       radius);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoActivityIndicator");
@@ -23,7 +23,7 @@ public class CupertinoActivityIndicator extends StatefulWidget implements Cupert
   }
   @Builder.Factory
   static CupertinoActivityIndicator cupertinoActivityIndicatorPartiallyRevealed(Optional<ColorI> color, OptionalDouble radius, OptionalDouble progress) {
-    int id = factories.cupertinoActivityIndicatorPartiallyRevealed(color.map(ColorI::build),
+    int id = factories().cupertinoActivityIndicatorPartiallyRevealed(color.map(ColorI::build),
       radius,
       progress);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoActivityIndicator");
@@ -34,23 +34,23 @@ public class CupertinoActivityIndicator extends StatefulWidget implements Cupert
   }
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoActivityIndicatorColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoActivityIndicator_readBack_color(nativeStruct);
+    return factories().CupertinoActivityIndicator_readBack_color(nativeStruct);
   }
   public boolean animating() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoActivityIndicatorAnimating not supported on web");
-    return factories.CupertinoActivityIndicator_readBack_animating(nativeStruct);
+    return factories().CupertinoActivityIndicator_readBack_animating(nativeStruct);
   }
   public double radius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoActivityIndicatorRadius not supported on web");
-    return factories.CupertinoActivityIndicator_readBack_radius(nativeStruct);
+    return factories().CupertinoActivityIndicator_readBack_radius(nativeStruct);
   }
   public double progress() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoActivityIndicatorProgress not supported on web");
-    return factories.CupertinoActivityIndicator_readBack_progress(nativeStruct);
+    return factories().CupertinoActivityIndicator_readBack_progress(nativeStruct);
   }
   @Override
   public CupertinoActivityIndicator build() {

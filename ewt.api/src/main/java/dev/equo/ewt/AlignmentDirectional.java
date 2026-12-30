@@ -8,11 +8,11 @@ public class AlignmentDirectional extends AlignmentGeometry implements Alignment
   AlignmentDirectional(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AlignmentDirectional");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AlignmentDirectional alignmentDirectionalAlignmentDirectional(@Builder.Parameter double start, @Builder.Parameter double y) {
-    int id = factories.alignmentDirectionalAlignmentDirectional(start,
+    int id = factories().alignmentDirectionalAlignmentDirectional(start,
       y);
     if (id <= 0) throw new RuntimeException("Failed to created widget AlignmentDirectional");
     return new AlignmentDirectional(id);
@@ -21,7 +21,7 @@ public class AlignmentDirectional extends AlignmentGeometry implements Alignment
     return AlignmentDirectionalAlignmentDirectionalBuilder.alignmentDirectionalAlignmentDirectional(start, y);
   }
   public static AlignmentDirectional lerp(AlignmentDirectionalI a, AlignmentDirectionalI b, double t) {
-    int id = factories.alignmentDirectionalLerp(a.build(),
+    int id = factories().alignmentDirectionalLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;
@@ -30,11 +30,11 @@ public class AlignmentDirectional extends AlignmentGeometry implements Alignment
   }
   public double start() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("alignmentDirectionalStart not supported on web");
-    return factories.AlignmentDirectional_readBack_start(nativeStruct);
+    return factories().AlignmentDirectional_readBack_start(nativeStruct);
   }
   public double y() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("alignmentDirectionalY not supported on web");
-    return factories.AlignmentDirectional_readBack_y(nativeStruct);
+    return factories().AlignmentDirectional_readBack_y(nativeStruct);
   }
   public static AlignmentDirectional topStart() {
     return AlignmentDirectional.alignmentDirectional(-1.0, -1.0).build();

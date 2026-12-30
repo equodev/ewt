@@ -8,11 +8,11 @@ public class LookupBoundary extends InheritedWidget implements LookupBoundaryI {
   LookupBoundary(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget LookupBoundary");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static LookupBoundary lookupBoundaryLookupBoundary(@Builder.Parameter WidgetI child) {
-    int id = factories.lookupBoundaryLookupBoundary(child.build());
+    int id = factories().lookupBoundaryLookupBoundary(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget LookupBoundary");
     return new LookupBoundary(id);
   }
@@ -20,55 +20,55 @@ public class LookupBoundary extends InheritedWidget implements LookupBoundaryI {
     return LookupBoundaryLookupBoundaryBuilder.lookupBoundaryLookupBoundary(child);
   }
   public static NativeObj dependOnInheritedWidgetOfExactType(BuildContextI context) {
-    var id = factories.lookupBoundaryDependOnInheritedWidgetOfExactType(context.build(),
+    var id = factories().lookupBoundaryDependOnInheritedWidgetOfExactType(context.build(),
       Optional.empty());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget T?");
     return NativeObj.byIdAndType(id, dev.equo.ewt.EWT.widgetTypeOf(id));
   }
   public static NativeObj getInheritedWidgetOfExactType(BuildContextI context) {
-    var id = factories.lookupBoundaryGetInheritedWidgetOfExactType(context.build(),
+    var id = factories().lookupBoundaryGetInheritedWidgetOfExactType(context.build(),
       Optional.empty());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget T?");
     return NativeObj.byIdAndType(id, dev.equo.ewt.EWT.widgetTypeOf(id));
   }
   public static NativeObj findAncestorWidgetOfExactType(BuildContextI context) {
-    var id = factories.lookupBoundaryFindAncestorWidgetOfExactType(context.build());
+    var id = factories().lookupBoundaryFindAncestorWidgetOfExactType(context.build());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget T?");
     return NativeObj.byIdAndType(id, dev.equo.ewt.EWT.widgetTypeOf(id));
   }
   public static NativeObj findAncestorStateOfType(BuildContextI context) {
-    var id = factories.lookupBoundaryFindAncestorStateOfType(context.build());
+    var id = factories().lookupBoundaryFindAncestorStateOfType(context.build());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget T?");
     return NativeObj.byIdAndType(id, dev.equo.ewt.EWT.widgetTypeOf(id));
   }
   public static NativeObj findRootAncestorStateOfType(BuildContextI context) {
-    var id = factories.lookupBoundaryFindRootAncestorStateOfType(context.build());
+    var id = factories().lookupBoundaryFindRootAncestorStateOfType(context.build());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget T?");
     return NativeObj.byIdAndType(id, dev.equo.ewt.EWT.widgetTypeOf(id));
   }
   public static NativeObj findAncestorRenderObjectOfType(BuildContextI context) {
-    var id = factories.lookupBoundaryFindAncestorRenderObjectOfType(context.build());
+    var id = factories().lookupBoundaryFindAncestorRenderObjectOfType(context.build());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget T?");
     return NativeObj.byIdAndType(id, dev.equo.ewt.EWT.widgetTypeOf(id));
   }
   public static boolean debugIsHidingAncestorWidgetOfExactType(BuildContextI context) {
-    var id = factories.lookupBoundaryDebugIsHidingAncestorWidgetOfExactType(context.build());
+    var id = factories().lookupBoundaryDebugIsHidingAncestorWidgetOfExactType(context.build());
     if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public static boolean debugIsHidingAncestorStateOfType(BuildContextI context) {
-    var id = factories.lookupBoundaryDebugIsHidingAncestorStateOfType(context.build());
+    var id = factories().lookupBoundaryDebugIsHidingAncestorStateOfType(context.build());
     if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public static boolean debugIsHidingAncestorRenderObjectOfType(BuildContextI context) {
-    var id = factories.lookupBoundaryDebugIsHidingAncestorRenderObjectOfType(context.build());
+    var id = factories().lookupBoundaryDebugIsHidingAncestorRenderObjectOfType(context.build());
     if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }

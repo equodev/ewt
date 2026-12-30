@@ -8,11 +8,11 @@ public class Row extends Flex implements RowI {
   Row(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Row");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Row rowRow(Optional<MainAxisAlignment> mainAxisAlignment, Optional<MainAxisSize> mainAxisSize, Optional<CrossAxisAlignment> crossAxisAlignment, Optional<TextDirection> textDirection, Optional<VerticalDirection> verticalDirection, Optional<TextBaseline> textBaseline, OptionalDouble spacing, Optional<List<WidgetI>> children) {
-    int id = factories.rowRow(mainAxisAlignment,
+    int id = factories().rowRow(mainAxisAlignment,
       mainAxisSize,
       crossAxisAlignment,
       textDirection,

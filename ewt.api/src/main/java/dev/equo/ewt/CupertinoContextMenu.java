@@ -8,11 +8,11 @@ public class CupertinoContextMenu extends StatefulWidget implements CupertinoCon
   CupertinoContextMenu(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoContextMenu");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoContextMenu cupertinoContextMenuCupertinoContextMenu(@Builder.Parameter List<WidgetI> actions, @Builder.Parameter WidgetI child, Optional<Boolean> enableHapticFeedback) {
-    int id = factories.cupertinoContextMenuCupertinoContextMenu(actions.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
+    int id = factories().cupertinoContextMenuCupertinoContextMenu(actions.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       child.build(),
       enableHapticFeedback);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoContextMenu");
@@ -23,7 +23,7 @@ public class CupertinoContextMenu extends StatefulWidget implements CupertinoCon
   }
   @Builder.Factory
   static CupertinoContextMenu cupertinoContextMenuBuilder(@Builder.Parameter List<WidgetI> actions, @Builder.Parameter BiFunction<BuildContext, Animation, Widget> builder, Optional<Boolean> enableHapticFeedback) {
-    int id = factories.cupertinoContextMenuBuilder(actions.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
+    int id = factories().cupertinoContextMenuBuilder(actions.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       builder,
       enableHapticFeedback);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoContextMenu");
@@ -34,11 +34,11 @@ public class CupertinoContextMenu extends StatefulWidget implements CupertinoCon
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoContextMenuChild not supported on web");
-    return factories.CupertinoContextMenu_readBack_child(nativeStruct);
+    return factories().CupertinoContextMenu_readBack_child(nativeStruct);
   }
   public boolean enableHapticFeedback() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoContextMenuEnableHapticFeedback not supported on web");
-    return factories.CupertinoContextMenu_readBack_enableHapticFeedback(nativeStruct);
+    return factories().CupertinoContextMenu_readBack_enableHapticFeedback(nativeStruct);
   }
   public static double kOpenBorderRadius() {
     return 12.0;

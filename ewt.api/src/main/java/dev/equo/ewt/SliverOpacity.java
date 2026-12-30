@@ -8,11 +8,11 @@ public class SliverOpacity extends SingleChildRenderObjectWidget implements Sliv
   SliverOpacity(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverOpacity");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverOpacity sliverOpacitySliverOpacity(@Builder.Parameter double opacity, Optional<Boolean> alwaysIncludeSemantics, Optional<WidgetI> sliver) {
-    int id = factories.sliverOpacitySliverOpacity(opacity,
+    int id = factories().sliverOpacitySliverOpacity(opacity,
       alwaysIncludeSemantics,
       sliver.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverOpacity");
@@ -23,11 +23,11 @@ public class SliverOpacity extends SingleChildRenderObjectWidget implements Sliv
   }
   public double opacity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverOpacityOpacity not supported on web");
-    return factories.SliverOpacity_readBack_opacity(nativeStruct);
+    return factories().SliverOpacity_readBack_opacity(nativeStruct);
   }
   public boolean alwaysIncludeSemantics() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverOpacityAlwaysIncludeSemantics not supported on web");
-    return factories.SliverOpacity_readBack_alwaysIncludeSemantics(nativeStruct);
+    return factories().SliverOpacity_readBack_alwaysIncludeSemantics(nativeStruct);
   }
   @Override
   public SliverOpacity build() {

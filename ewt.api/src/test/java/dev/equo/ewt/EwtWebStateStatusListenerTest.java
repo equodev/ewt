@@ -5,7 +5,6 @@ import static dev.equo.ewt.EWT.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 
@@ -90,7 +89,6 @@ class EwtWebStateStatusListenerTest {
     } finally {
       restore(prev);
       if (listenerId < 0) EwtWebState.unregisterStatusListener(listenerId);
-      if (state != null && state.ctrl != null) EwtWebState.unregisterAnimSinks(Set.of(state.ctrl.getId()));
     }
   }
 
@@ -116,10 +114,7 @@ class EwtWebStateStatusListenerTest {
       assertEquals(1, fired[0], "no delivery after the owning state reclaims its listeners");
     } finally {
       restore(prev);
-      if (state != null) {
-        state.clearWebStatusListeners();
-        if (state.ctrl != null) EwtWebState.unregisterAnimSinks(Set.of(state.ctrl.getId()));
-      }
+      if (state != null) state.clearWebStatusListeners();
     }
   }
 

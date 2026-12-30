@@ -8,11 +8,11 @@ public class CupertinoPicker extends StatefulWidget implements CupertinoPickerI 
   CupertinoPicker(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoPicker");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoPicker cupertinoPickerCupertinoPicker(OptionalDouble diameterRatio, Optional<ColorI> backgroundColor, OptionalDouble offAxisFraction, Optional<Boolean> useMagnifier, OptionalDouble magnification, OptionalDouble squeeze, Optional<ChangeReportingBehavior> changeReportingBehavior, double itemExtent, Optional<Consumer<Integer>> onSelectedItemChanged, List<WidgetI> children, @dev.equo.ewt.util.DefaultWhenUnset Optional<WidgetI> selectionOverlay, Optional<Boolean> looping) {
-    int id = factories.cupertinoPickerCupertinoPicker(diameterRatio,
+    int id = factories().cupertinoPickerCupertinoPicker(diameterRatio,
       backgroundColor.map(ColorI::build),
       offAxisFraction,
       useMagnifier,
@@ -32,7 +32,7 @@ public class CupertinoPicker extends StatefulWidget implements CupertinoPickerI 
   }
   @Builder.Factory
   static CupertinoPicker cupertinoPickerBuilder(OptionalDouble diameterRatio, Optional<ColorI> backgroundColor, OptionalDouble offAxisFraction, Optional<Boolean> useMagnifier, OptionalDouble magnification, OptionalDouble squeeze, Optional<ChangeReportingBehavior> changeReportingBehavior, double itemExtent, Optional<Consumer<Integer>> onSelectedItemChanged, BiFunction<BuildContext, Integer, Widget> itemBuilder, OptionalInt childCount, @dev.equo.ewt.util.DefaultWhenUnset Optional<WidgetI> selectionOverlay) {
-    int id = factories.cupertinoPickerBuilder(diameterRatio,
+    int id = factories().cupertinoPickerBuilder(diameterRatio,
       backgroundColor.map(ColorI::build),
       offAxisFraction,
       useMagnifier,
@@ -52,43 +52,43 @@ public class CupertinoPicker extends StatefulWidget implements CupertinoPickerI 
   }
   public double diameterRatio() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerDiameterRatio not supported on web");
-    return factories.CupertinoPicker_readBack_diameterRatio(nativeStruct);
+    return factories().CupertinoPicker_readBack_diameterRatio(nativeStruct);
   }
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoPickerBackgroundColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoPicker_readBack_backgroundColor(nativeStruct);
+    return factories().CupertinoPicker_readBack_backgroundColor(nativeStruct);
   }
   public double offAxisFraction() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerOffAxisFraction not supported on web");
-    return factories.CupertinoPicker_readBack_offAxisFraction(nativeStruct);
+    return factories().CupertinoPicker_readBack_offAxisFraction(nativeStruct);
   }
   public boolean useMagnifier() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerUseMagnifier not supported on web");
-    return factories.CupertinoPicker_readBack_useMagnifier(nativeStruct);
+    return factories().CupertinoPicker_readBack_useMagnifier(nativeStruct);
   }
   public double magnification() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerMagnification not supported on web");
-    return factories.CupertinoPicker_readBack_magnification(nativeStruct);
+    return factories().CupertinoPicker_readBack_magnification(nativeStruct);
   }
   public double itemExtent() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerItemExtent not supported on web");
-    return factories.CupertinoPicker_readBack_itemExtent(nativeStruct);
+    return factories().CupertinoPicker_readBack_itemExtent(nativeStruct);
   }
   public double squeeze() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerSqueeze not supported on web");
-    return factories.CupertinoPicker_readBack_squeeze(nativeStruct);
+    return factories().CupertinoPicker_readBack_squeeze(nativeStruct);
   }
   public ChangeReportingBehavior changeReportingBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerChangeReportingBehavior not supported on web");
-    return factories.CupertinoPicker_readBack_changeReportingBehavior(nativeStruct);
+    return factories().CupertinoPicker_readBack_changeReportingBehavior(nativeStruct);
   }
   public Widget selectionOverlay() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoPickerSelectionOverlay not supported on web");
-    return factories.CupertinoPicker_readBack_selectionOverlay(nativeStruct);
+    return factories().CupertinoPicker_readBack_selectionOverlay(nativeStruct);
   }
   @Override
   public CupertinoPicker build() {

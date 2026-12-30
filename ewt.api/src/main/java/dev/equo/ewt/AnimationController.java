@@ -13,7 +13,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
   static { NativeObj.register("AnimationController", AnimationController::byId); }
   @Builder.Factory
   static AnimationController animationControllerAnimationController(OptionalDouble value, Optional<DurationI> duration, Optional<DurationI> reverseDuration, Optional<String> debugLabel, OptionalDouble lowerBound, OptionalDouble upperBound, Optional<AnimationBehavior> animationBehavior, TickerProviderI vsync) {
-    var id = factories.animationControllerAnimationController(value,
+    var id = factories().animationControllerAnimationController(value,
       duration.map(DurationI::build),
       reverseDuration.map(DurationI::build),
       debugLabel,
@@ -29,7 +29,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
   }
   @Builder.Factory
   static AnimationController animationControllerUnbounded(OptionalDouble value, Optional<DurationI> duration, Optional<DurationI> reverseDuration, Optional<String> debugLabel, TickerProviderI vsync, Optional<AnimationBehavior> animationBehavior) {
-    var id = factories.animationControllerUnbounded(value,
+    var id = factories().animationControllerUnbounded(value,
       duration.map(DurationI::build),
       reverseDuration.map(DurationI::build),
       debugLabel,
@@ -45,7 +45,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       return webAsyncCommand("forward", java.util.Collections.emptyList());
     }
-    var id = factories.animationControllerForward(this);
+    var id = factories().animationControllerForward(this);
     if (id <= 0) throw new RuntimeException("Failed to call forward");
     return new Future() { public int getId() { return id; } };
   }
@@ -53,7 +53,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       return webAsyncCommand("reverse", java.util.Collections.emptyList());
     }
-    var id = factories.animationControllerReverse(this);
+    var id = factories().animationControllerReverse(this);
     if (id <= 0) throw new RuntimeException("Failed to call reverse");
     return new Future() { public int getId() { return id; } };
   }
@@ -61,7 +61,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       return webAsyncCommand("repeat", java.util.Collections.emptyList());
     }
-    var id = factories.animationControllerRepeat(this);
+    var id = factories().animationControllerRepeat(this);
     if (id <= 0) throw new RuntimeException("Failed to call repeat");
     return new Future() { public int getId() { return id; } };
   }
@@ -69,7 +69,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       return webAsyncCommand("toggle", java.util.Collections.emptyList());
     }
-    var id = factories.animationControllerToggle(this);
+    var id = factories().animationControllerToggle(this);
     if (id <= 0) throw new RuntimeException("Failed to call toggle");
     return new Future() { public int getId() { return id; } };
   }
@@ -77,7 +77,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       return webAsyncCommand("fling", java.util.Arrays.<Object>asList(velocity));
     }
-    var id = factories.animationControllerFling(this,
+    var id = factories().animationControllerFling(this,
       velocity);
     if (id <= 0) throw new RuntimeException("Failed to call fling");
     return new Future() { public int getId() { return id; } };
@@ -86,7 +86,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       return webAsyncCommand("animateTo", java.util.Arrays.<Object>asList(target, EwtWebCapture.buildDurationMillis(duration.build())));
     }
-    var id = factories.animationControllerAnimateTo(this,
+    var id = factories().animationControllerAnimateTo(this,
       target,
       duration.build());
     if (id <= 0) throw new RuntimeException("Failed to call animateTo");
@@ -96,7 +96,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
       return webAsyncCommand("animateBack", java.util.Arrays.<Object>asList(target, EwtWebCapture.buildDurationMillis(duration.build())));
     }
-    var id = factories.animationControllerAnimateBack(this,
+    var id = factories().animationControllerAnimateBack(this,
       target,
       duration.build());
     if (id <= 0) throw new RuntimeException("Failed to call animateBack");
@@ -104,15 +104,15 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
   }
   public void stop() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) { webCommand("stop"); return; }
-    factories.animationControllerStop(this);
+    factories().animationControllerStop(this);
   }
   public void reset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) { webCommand("reset"); return; }
-    factories.animationControllerReset(this);
+    factories().animationControllerReset(this);
   }
   public void setValue(double v) {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) { webCommand("setValue:" + v); return; }
-    factories.animationControllerSetValue(this,
+    factories().animationControllerSetValue(this,
       v);
   }
   public void setDuration(DurationI d) {
@@ -121,7 +121,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
       if (ms >= 0) webCommand("setDuration:" + ms);
       return;
     }
-    factories.animationControllerSetDuration(this,
+    factories().animationControllerSetDuration(this,
       d.build());
   }
   public void setReverseDuration(DurationI d) {
@@ -130,7 +130,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
       if (ms >= 0) webCommand("setReverseDuration:" + ms);
       return;
     }
-    factories.animationControllerSetReverseDuration(this,
+    factories().animationControllerSetReverseDuration(this,
       d.build());
   }
   /** Set in web mode by SubAnimatedState.animationController() so commands can route back. */
@@ -151,8 +151,8 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
       cf.completeExceptionally(new IllegalStateException("AnimationController " + id + " has no web owner for async action=" + action));
     } else {
       int cbId = dev.equo.ewt.EwtWebState.nextAsyncCallbackId();
-      cf = dev.equo.ewt.EwtWebState.registerAsyncCallback(cbId, this.id);
-      dev.equo.ewt.EwtWebState.sendAsyncAnimCommand(this.id, action, cbId, args);
+      cf = webOwner.registerAsyncCallback(cbId);
+      webOwner.sendAsyncAnimCommand(this.id, action, cbId, args);
     }
     return new Future<NativeObj>() {
       @Override public int getId() { return -1; }
@@ -169,7 +169,7 @@ public class AnimationController extends NativeObj.Base implements Animation<Dou
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) { webCommand(reverse ? "repeat:reverse" : "repeat"); return; }
     if (reverse) throw new UnsupportedOperationException(
         "repeat(reverse=true) is not yet supported on the native path; call repeat() instead");
-    factories.animationControllerRepeat(this);
+    factories().animationControllerRepeat(this);
   }
   public void addStatusListener(java.util.function.Consumer<AnimationStatus> listener) {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {

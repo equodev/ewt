@@ -10,7 +10,7 @@ import org.junit.jupiter.params.provider.MethodSource;
  * Fast serialization checks for every builder in {@code WidgetBuilderCatalog}.
  *
  * <p>Each entry is exercised through {@code SerializingWidgetConstructors} (installed as
- * {@code NativeObj.Base.factories}) so no FFM downcalls fire. What this validates:
+ * the thread's {@code Factories}) so no FFM downcalls fire. What this validates:
  *
  * <ul>
  *   <li>The Java builder constructs without throwing.</li>
@@ -36,14 +36,8 @@ class WidgetBuilderSerializationTest {
   @ParameterizedTest(name = "{0}")
   @MethodSource("dev.equo.ewt.support.WidgetBuilderCatalog#nativeObjValues")
   void valueSerializes(String name, Callable<? extends NativeObj> builder) throws Exception {
-    WidgetConstructors prev = NativeObj.Base.factories;
-    SerializingWidgetConstructors ser = new SerializingWidgetConstructors();
-    NativeObj.Base.factories = ser;
-    try {
+    try (Factories.Scope scope = Factories.use(new SerializingWidgetConstructors())) {
       assertNotNull(builder.call());
-    } finally {
-      NativeObj.Base.factories = prev;
-      ser.close();
     }
   }
 }

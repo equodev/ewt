@@ -5,7 +5,7 @@ import dev.equo.ewt.util.*;
 import org.immutables.builder.Builder;
 public abstract class SubStatelessWidget extends StatelessWidget implements SubStatelessWidgetI, SubclassedInJava {
   protected SubStatelessWidget() {
-    id = factories.subStatelessWidgetSubStatelessWidget(this::buildFn);
+    id = factories().subStatelessWidgetSubStatelessWidget(this::buildFn);
     if (id <= 0) throw new RuntimeException("Failed to created widget SubStatelessWidget");
     SubclassedInJava.addSubNatObj(this);
   }

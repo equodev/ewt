@@ -16,7 +16,7 @@ import 'package:flutter/widgets.dart';
 ///   `animateTo`, `animateBack`). The Java surface returns `Future<Object?>`
 ///   so callers can `.then(consumer)` on animation completion. The shape's
 ///   `writeNonVoidMethodWebPrelude` inserts a web-mode branch that ships the
-///   call as an async command (see `EwtWebState.sendAsyncAnimCommand`) and
+///   call as an async command (see `SubAnimatedState.sendAsyncAnimCommand`) and
 ///   the returned future resolves when the web side reports completion.
 ///
 /// The `.then((_) => null)` idiom converts Flutter's `TickerFuture` (which

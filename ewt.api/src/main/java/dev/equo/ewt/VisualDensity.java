@@ -8,11 +8,11 @@ public class VisualDensity extends NativeObj.Base implements VisualDensityI {
   VisualDensity(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget VisualDensity");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static VisualDensity visualDensityVisualDensity(OptionalDouble horizontal, OptionalDouble vertical) {
-    int id = factories.visualDensityVisualDensity(horizontal,
+    int id = factories().visualDensityVisualDensity(horizontal,
       vertical);
     if (id <= 0) throw new RuntimeException("Failed to created widget VisualDensity");
     return new VisualDensity(id);
@@ -21,12 +21,12 @@ public class VisualDensity extends NativeObj.Base implements VisualDensityI {
     return VisualDensityVisualDensityBuilder.visualDensityVisualDensity();
   }
   public static VisualDensity defaultDensityForPlatform(TargetPlatform platform) {
-    int id = factories.visualDensityDefaultDensityForPlatform(platform);
+    int id = factories().visualDensityDefaultDensityForPlatform(platform);
     if (id <= 0) throw new RuntimeException("Failed to created widget VisualDensity");
     return new VisualDensity(id);
   }
   public static VisualDensity lerp(VisualDensityI a, VisualDensityI b, double t) {
-    int id = factories.visualDensityLerp(a.build(),
+    int id = factories().visualDensityLerp(a.build(),
       b.build(),
       t);
     if (id <= 0) throw new RuntimeException("Failed to created widget VisualDensity");
@@ -34,19 +34,19 @@ public class VisualDensity extends NativeObj.Base implements VisualDensityI {
   }
   public double horizontal() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("visualDensityHorizontal not supported on web");
-    return factories.VisualDensity_readBack_horizontal(nativeStruct);
+    return factories().VisualDensity_readBack_horizontal(nativeStruct);
   }
   public double vertical() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("visualDensityVertical not supported on web");
-    return factories.VisualDensity_readBack_vertical(nativeStruct);
+    return factories().VisualDensity_readBack_vertical(nativeStruct);
   }
   public Offset baseSizeAdjustment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("visualDensityBaseSizeAdjustment", this);
       return new Offset(__nid);
     }
-    return factories.VisualDensity_readBack_baseSizeAdjustment(nativeStruct);
+    return factories().VisualDensity_readBack_baseSizeAdjustment(nativeStruct);
   }
   public static double minimumDensity() {
     return -4.0;

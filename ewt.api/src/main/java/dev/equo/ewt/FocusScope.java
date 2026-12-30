@@ -8,11 +8,11 @@ public class FocusScope extends Focus implements FocusScopeI {
   FocusScope(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget FocusScope");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static FocusScope focusScopeFocusScope(@Builder.Parameter WidgetI child, Optional<Boolean> autofocus, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> canRequestFocus, Optional<Boolean> skipTraversal, Optional<String> debugLabel, Optional<Boolean> includeSemantics, Optional<Boolean> descendantsAreFocusable, Optional<Boolean> descendantsAreTraversable) {
-    int id = factories.focusScopeFocusScope(child.build(),
+    int id = factories().focusScopeFocusScope(child.build(),
       autofocus,
       onFocusChange,
       canRequestFocus,

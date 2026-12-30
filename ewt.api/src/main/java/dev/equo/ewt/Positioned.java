@@ -8,11 +8,11 @@ public class Positioned extends ParentDataWidget<StackParentData> implements Pos
   Positioned(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Positioned");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Positioned positionedPositioned(OptionalDouble left, OptionalDouble top, OptionalDouble right, OptionalDouble bottom, OptionalDouble width, OptionalDouble height, WidgetI child) {
-    int id = factories.positionedPositioned(left,
+    int id = factories().positionedPositioned(left,
       top,
       right,
       bottom,
@@ -27,7 +27,7 @@ public class Positioned extends ParentDataWidget<StackParentData> implements Pos
   }
   @Builder.Factory
   static Positioned positionedFill(@dev.equo.ewt.util.DefaultWhenUnset OptionalDouble left, @dev.equo.ewt.util.DefaultWhenUnset OptionalDouble top, @dev.equo.ewt.util.DefaultWhenUnset OptionalDouble right, @dev.equo.ewt.util.DefaultWhenUnset OptionalDouble bottom, WidgetI child) {
-    int id = factories.positionedFill(left,
+    int id = factories().positionedFill(left,
       top,
       right,
       bottom,
@@ -40,7 +40,7 @@ public class Positioned extends ParentDataWidget<StackParentData> implements Pos
   }
   @Builder.Factory
   static Positioned positionedDirectional(@Builder.Parameter TextDirection textDirection, OptionalDouble start, OptionalDouble top, OptionalDouble end, OptionalDouble bottom, OptionalDouble width, OptionalDouble height, WidgetI child) {
-    int id = factories.positionedDirectional(textDirection,
+    int id = factories().positionedDirectional(textDirection,
       start,
       top,
       end,
@@ -56,27 +56,27 @@ public class Positioned extends ParentDataWidget<StackParentData> implements Pos
   }
   public double left() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("positionedLeft not supported on web");
-    return factories.Positioned_readBack_left(nativeStruct);
+    return factories().Positioned_readBack_left(nativeStruct);
   }
   public double top() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("positionedTop not supported on web");
-    return factories.Positioned_readBack_top(nativeStruct);
+    return factories().Positioned_readBack_top(nativeStruct);
   }
   public double right() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("positionedRight not supported on web");
-    return factories.Positioned_readBack_right(nativeStruct);
+    return factories().Positioned_readBack_right(nativeStruct);
   }
   public double bottom() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("positionedBottom not supported on web");
-    return factories.Positioned_readBack_bottom(nativeStruct);
+    return factories().Positioned_readBack_bottom(nativeStruct);
   }
   public double width() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("positionedWidth not supported on web");
-    return factories.Positioned_readBack_width(nativeStruct);
+    return factories().Positioned_readBack_width(nativeStruct);
   }
   public double height() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("positionedHeight not supported on web");
-    return factories.Positioned_readBack_height(nativeStruct);
+    return factories().Positioned_readBack_height(nativeStruct);
   }
   @Override
   public Positioned build() {

@@ -8,11 +8,11 @@ public class ScrollNotificationObserver extends StatefulWidget implements Scroll
   ScrollNotificationObserver(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ScrollNotificationObserver");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ScrollNotificationObserver scrollNotificationObserverScrollNotificationObserver(@Builder.Parameter WidgetI child) {
-    int id = factories.scrollNotificationObserverScrollNotificationObserver(child.build());
+    int id = factories().scrollNotificationObserverScrollNotificationObserver(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ScrollNotificationObserver");
     return new ScrollNotificationObserver(id);
   }
@@ -21,7 +21,7 @@ public class ScrollNotificationObserver extends StatefulWidget implements Scroll
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("scrollNotificationObserverChild not supported on web");
-    return factories.ScrollNotificationObserver_readBack_child(nativeStruct);
+    return factories().ScrollNotificationObserver_readBack_child(nativeStruct);
   }
   @Override
   public ScrollNotificationObserver build() {

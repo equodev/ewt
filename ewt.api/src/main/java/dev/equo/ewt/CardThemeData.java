@@ -8,11 +8,11 @@ public class CardThemeData extends NativeObj.Base implements CardThemeDataI {
   CardThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CardThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CardThemeData cardThemeDataCardThemeData(Optional<Clip> clipBehavior, Optional<ColorI> color, Optional<ColorI> shadowColor, Optional<ColorI> surfaceTintColor, OptionalDouble elevation, Optional<EdgeInsetsGeometryI> margin, Optional<ShapeBorderI> shape) {
-    int id = factories.cardThemeDataCardThemeData(clipBehavior,
+    int id = factories().cardThemeDataCardThemeData(clipBehavior,
       color.map(ColorI::build),
       shadowColor.map(ColorI::build),
       surfaceTintColor.map(ColorI::build),
@@ -26,7 +26,7 @@ public class CardThemeData extends NativeObj.Base implements CardThemeDataI {
     return CardThemeDataCardThemeDataBuilder.cardThemeDataCardThemeData();
   }
   public static CardThemeData lerp(CardThemeDataI a, CardThemeDataI b, double t) {
-    int id = factories.cardThemeDataLerp(a.build(),
+    int id = factories().cardThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id <= 0) throw new RuntimeException("Failed to created widget CardThemeData");
@@ -34,43 +34,43 @@ public class CardThemeData extends NativeObj.Base implements CardThemeDataI {
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cardThemeDataClipBehavior not supported on web");
-    return factories.CardThemeData_readBack_clipBehavior(nativeStruct);
+    return factories().CardThemeData_readBack_clipBehavior(nativeStruct);
   }
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cardThemeDataColor", this);
       return new Color(__nid);
     }
-    return factories.CardThemeData_readBack_color(nativeStruct);
+    return factories().CardThemeData_readBack_color(nativeStruct);
   }
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cardThemeDataShadowColor", this);
       return new Color(__nid);
     }
-    return factories.CardThemeData_readBack_shadowColor(nativeStruct);
+    return factories().CardThemeData_readBack_shadowColor(nativeStruct);
   }
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cardThemeDataSurfaceTintColor", this);
       return new Color(__nid);
     }
-    return factories.CardThemeData_readBack_surfaceTintColor(nativeStruct);
+    return factories().CardThemeData_readBack_surfaceTintColor(nativeStruct);
   }
   public double elevation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cardThemeDataElevation not supported on web");
-    return factories.CardThemeData_readBack_elevation(nativeStruct);
+    return factories().CardThemeData_readBack_elevation(nativeStruct);
   }
   public EdgeInsetsGeometry margin() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cardThemeDataMargin not supported on web");
-    return factories.CardThemeData_readBack_margin(nativeStruct);
+    return factories().CardThemeData_readBack_margin(nativeStruct);
   }
   public ShapeBorder shape() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cardThemeDataShape not supported on web");
-    return factories.CardThemeData_readBack_shape(nativeStruct);
+    return factories().CardThemeData_readBack_shape(nativeStruct);
   }
   @Override
   public CardThemeData build() {

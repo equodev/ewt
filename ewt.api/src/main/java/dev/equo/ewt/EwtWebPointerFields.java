@@ -42,18 +42,12 @@ final class EwtWebPointerFields {
 
   /**
    * An Offset minted by its own serializer, so one kept and passed to a later build serializes as
-   * {@code Offset(dx, dy)} (see {@link SerializingWidgetConstructors#node}). Thread-local: the
-   * JVM-wide {@code NativeObj.Base.factories} that other sessions read is never written.
+   * {@code Offset(dx, dy)} (see {@link SerializingWidgetConstructors#node}).
    */
   private static Offset valueOffset(double dx, double dy) {
     SerializingWidgetConstructors ser = new SerializingWidgetConstructors();
-    WidgetConstructors prev = NativeObj.Base.mintingOverride.get();
-    NativeObj.Base.mintingOverride.set(ser);
-    try {
+    try (Factories.Scope scope = Factories.use(ser)) {
       return new ValueOffset(ser, dx, dy);
-    } finally {
-      if (prev == null) NativeObj.Base.mintingOverride.remove();
-      else NativeObj.Base.mintingOverride.set(prev);
     }
   }
 

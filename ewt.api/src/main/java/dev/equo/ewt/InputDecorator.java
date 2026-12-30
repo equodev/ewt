@@ -8,11 +8,11 @@ public class InputDecorator extends StatefulWidget implements InputDecoratorI {
   InputDecorator(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget InputDecorator");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static InputDecorator inputDecoratorInputDecorator(@Builder.Parameter InputDecorationI decoration, Optional<TextStyleI> baseStyle, Optional<TextAlign> textAlign, Optional<Boolean> isFocused, Optional<Boolean> isHovering, Optional<Boolean> expands, Optional<Boolean> isEmpty, Optional<WidgetI> child) {
-    int id = factories.inputDecoratorInputDecorator(decoration.build(),
+    int id = factories().inputDecoratorInputDecorator(decoration.build(),
       baseStyle.map(TextStyleI::build),
       textAlign,
       isFocused,
@@ -27,50 +27,50 @@ public class InputDecorator extends StatefulWidget implements InputDecoratorI {
     return InputDecoratorInputDecoratorBuilder.inputDecoratorInputDecorator(decoration);
   }
   public static RenderBox containerOf(BuildContextI context) {
-    var id = factories.inputDecoratorContainerOf(context.build());
+    var id = factories().inputDecoratorContainerOf(context.build());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget RenderBox?");
     return new RenderBox(id) {};
   }
   public InputDecoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("inputDecoratorDecoration", this);
       return new InputDecoration(__nid);
     }
-    return factories.InputDecorator_readBack_decoration(nativeStruct);
+    return factories().InputDecorator_readBack_decoration(nativeStruct);
   }
   public TextStyle baseStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("inputDecoratorBaseStyle", this);
       return new TextStyle(__nid);
     }
-    return factories.InputDecorator_readBack_baseStyle(nativeStruct);
+    return factories().InputDecorator_readBack_baseStyle(nativeStruct);
   }
   public TextAlign textAlign() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("inputDecoratorTextAlign not supported on web");
-    return factories.InputDecorator_readBack_textAlign(nativeStruct);
+    return factories().InputDecorator_readBack_textAlign(nativeStruct);
   }
   public boolean isFocused() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("inputDecoratorIsFocused not supported on web");
-    return factories.InputDecorator_readBack_isFocused(nativeStruct);
+    return factories().InputDecorator_readBack_isFocused(nativeStruct);
   }
   public boolean isHovering() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("inputDecoratorIsHovering not supported on web");
-    return factories.InputDecorator_readBack_isHovering(nativeStruct);
+    return factories().InputDecorator_readBack_isHovering(nativeStruct);
   }
   public boolean expands() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("inputDecoratorExpands not supported on web");
-    return factories.InputDecorator_readBack_expands(nativeStruct);
+    return factories().InputDecorator_readBack_expands(nativeStruct);
   }
   public boolean isEmpty() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("inputDecoratorIsEmpty not supported on web");
-    return factories.InputDecorator_readBack_isEmpty(nativeStruct);
+    return factories().InputDecorator_readBack_isEmpty(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("inputDecoratorChild not supported on web");
-    return factories.InputDecorator_readBack_child(nativeStruct);
+    return factories().InputDecorator_readBack_child(nativeStruct);
   }
   @Override
   public InputDecorator build() {

@@ -8,11 +8,11 @@ public class ElasticInCurve extends Curve implements ElasticInCurveI {
   ElasticInCurve(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ElasticInCurve");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ElasticInCurve elasticInCurveElasticInCurve(OptionalDouble period) {
-    int id = factories.elasticInCurveElasticInCurve(period);
+    int id = factories().elasticInCurveElasticInCurve(period);
     if (id <= 0) throw new RuntimeException("Failed to created widget ElasticInCurve");
     return new ElasticInCurve(id);
   }
@@ -21,7 +21,7 @@ public class ElasticInCurve extends Curve implements ElasticInCurveI {
   }
   public double period() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("elasticInCurvePeriod not supported on web");
-    return factories.ElasticInCurve_readBack_period(nativeStruct);
+    return factories().ElasticInCurve_readBack_period(nativeStruct);
   }
   @Override
   public ElasticInCurve build() {

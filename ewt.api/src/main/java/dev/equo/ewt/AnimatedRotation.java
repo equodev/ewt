@@ -8,11 +8,11 @@ public class AnimatedRotation extends ImplicitlyAnimatedWidget implements Animat
   AnimatedRotation(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedRotation");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedRotation animatedRotationAnimatedRotation(Optional<WidgetI> child, double turns, Optional<AlignmentI> alignment, Optional<FilterQuality> filterQuality, Optional<CurveI> curve, DurationI duration, Optional<Runnable> onEnd) {
-    int id = factories.animatedRotationAnimatedRotation(child.map(WidgetI::build),
+    int id = factories().animatedRotationAnimatedRotation(child.map(WidgetI::build),
       turns,
       alignment.map(AlignmentI::build),
       filterQuality,
@@ -27,23 +27,23 @@ public class AnimatedRotation extends ImplicitlyAnimatedWidget implements Animat
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedRotationChild not supported on web");
-    return factories.AnimatedRotation_readBack_child(nativeStruct);
+    return factories().AnimatedRotation_readBack_child(nativeStruct);
   }
   public double turns() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedRotationTurns not supported on web");
-    return factories.AnimatedRotation_readBack_turns(nativeStruct);
+    return factories().AnimatedRotation_readBack_turns(nativeStruct);
   }
   public Alignment alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("animatedRotationAlignment", this);
       return new Alignment(__nid);
     }
-    return factories.AnimatedRotation_readBack_alignment(nativeStruct);
+    return factories().AnimatedRotation_readBack_alignment(nativeStruct);
   }
   public FilterQuality filterQuality() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedRotationFilterQuality not supported on web");
-    return factories.AnimatedRotation_readBack_filterQuality(nativeStruct);
+    return factories().AnimatedRotation_readBack_filterQuality(nativeStruct);
   }
   @Override
   public AnimatedRotation build() {

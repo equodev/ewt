@@ -8,11 +8,11 @@ public class CloseButton extends IconButton implements CloseButtonI {
   CloseButton(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CloseButton");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CloseButton closeButtonCloseButton(Optional<ColorI> color, Optional<Runnable> onPressed) {
-    int id = factories.closeButtonCloseButton(color.map(ColorI::build),
+    int id = factories().closeButtonCloseButton(color.map(ColorI::build),
       onPressed);
     if (id <= 0) throw new RuntimeException("Failed to created widget CloseButton");
     return new CloseButton(id);

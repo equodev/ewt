@@ -8,11 +8,11 @@ public class HeroMode extends StatelessWidget implements HeroModeI {
   HeroMode(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget HeroMode");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static HeroMode heroModeHeroMode(@Builder.Parameter WidgetI child, Optional<Boolean> enabled) {
-    int id = factories.heroModeHeroMode(child.build(),
+    int id = factories().heroModeHeroMode(child.build(),
       enabled);
     if (id <= 0) throw new RuntimeException("Failed to created widget HeroMode");
     return new HeroMode(id);
@@ -22,11 +22,11 @@ public class HeroMode extends StatelessWidget implements HeroModeI {
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("heroModeChild not supported on web");
-    return factories.HeroMode_readBack_child(nativeStruct);
+    return factories().HeroMode_readBack_child(nativeStruct);
   }
   public boolean enabled() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("heroModeEnabled not supported on web");
-    return factories.HeroMode_readBack_enabled(nativeStruct);
+    return factories().HeroMode_readBack_enabled(nativeStruct);
   }
   @Override
   public HeroMode build() {

@@ -8,11 +8,11 @@ public class SliverAnimatedGrid extends StatefulWidget implements SliverAnimated
   SliverAnimatedGrid(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverAnimatedGrid");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverAnimatedGrid sliverAnimatedGridSliverAnimatedGrid(@Builder.Parameter TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, @Builder.Parameter SliverGridDelegateI gridDelegate, OptionalInt initialItemCount) {
-    int id = factories.sliverAnimatedGridSliverAnimatedGrid(itemBuilder,
+    int id = factories().sliverAnimatedGridSliverAnimatedGrid(itemBuilder,
       gridDelegate.build(),
       initialItemCount);
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverAnimatedGrid");
@@ -23,7 +23,7 @@ public class SliverAnimatedGrid extends StatefulWidget implements SliverAnimated
   }
   public SliverGridDelegate gridDelegate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverAnimatedGridGridDelegate not supported on web");
-    return factories.SliverAnimatedGrid_readBack_gridDelegate(nativeStruct);
+    return factories().SliverAnimatedGrid_readBack_gridDelegate(nativeStruct);
   }
   @Override
   public SliverAnimatedGrid build() {

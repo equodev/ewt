@@ -8,11 +8,11 @@ public class TextButtonThemeData extends NativeObj.Base implements TextButtonThe
   TextButtonThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TextButtonThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TextButtonThemeData textButtonThemeDataTextButtonThemeData() {
-    int id = factories.textButtonThemeDataTextButtonThemeData();
+    int id = factories().textButtonThemeDataTextButtonThemeData();
     if (id <= 0) throw new RuntimeException("Failed to created widget TextButtonThemeData");
     return new TextButtonThemeData(id);
   }
@@ -20,7 +20,7 @@ public class TextButtonThemeData extends NativeObj.Base implements TextButtonThe
     return TextButtonThemeDataTextButtonThemeDataBuilder.textButtonThemeDataTextButtonThemeData();
   }
   public static TextButtonThemeData lerp(TextButtonThemeDataI a, TextButtonThemeDataI b, double t) {
-    int id = factories.textButtonThemeDataLerp(a.build(),
+    int id = factories().textButtonThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;

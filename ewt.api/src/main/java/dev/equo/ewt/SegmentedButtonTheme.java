@@ -8,11 +8,11 @@ public class SegmentedButtonTheme extends InheritedTheme implements SegmentedBut
   SegmentedButtonTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SegmentedButtonTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SegmentedButtonTheme segmentedButtonThemeSegmentedButtonTheme(@Builder.Parameter SegmentedButtonThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.segmentedButtonThemeSegmentedButtonTheme(data.build(),
+    int id = factories().segmentedButtonThemeSegmentedButtonTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SegmentedButtonTheme");
     return new SegmentedButtonTheme(id);
@@ -21,23 +21,23 @@ public class SegmentedButtonTheme extends InheritedTheme implements SegmentedBut
     return SegmentedButtonThemeSegmentedButtonThemeBuilder.segmentedButtonThemeSegmentedButtonTheme(data, child);
   }
   public static SegmentedButtonThemeData of(BuildContextI context) {
-    int id = factories.segmentedButtonThemeOf(context.build());
+    int id = factories().segmentedButtonThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SegmentedButtonThemeData");
     return new SegmentedButtonThemeData(id);
   }
   public static SegmentedButtonThemeData maybeOf(BuildContextI context) {
-    int id = factories.segmentedButtonThemeMaybeOf(context.build());
+    int id = factories().segmentedButtonThemeMaybeOf(context.build());
     if (id == 0) return null;
     if (id < 0) throw new RuntimeException("Failed to created widget SegmentedButtonThemeData");
     return new SegmentedButtonThemeData(id);
   }
   public SegmentedButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("segmentedButtonThemeData", this);
       return new SegmentedButtonThemeData(__nid);
     }
-    return factories.SegmentedButtonTheme_readBack_data(nativeStruct);
+    return factories().SegmentedButtonTheme_readBack_data(nativeStruct);
   }
   @Override
   public SegmentedButtonTheme build() {

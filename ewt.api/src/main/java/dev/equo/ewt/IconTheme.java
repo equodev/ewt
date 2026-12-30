@@ -8,11 +8,11 @@ public class IconTheme extends InheritedTheme implements IconThemeI {
   IconTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget IconTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static IconTheme iconThemeIconTheme(@Builder.Parameter IconThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.iconThemeIconTheme(data.build(),
+    int id = factories().iconThemeIconTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget IconTheme");
     return new IconTheme(id);
@@ -21,23 +21,23 @@ public class IconTheme extends InheritedTheme implements IconThemeI {
     return IconThemeIconThemeBuilder.iconThemeIconTheme(data, child);
   }
   public static Widget merge(IconThemeDataI data, WidgetI child) {
-    var id = factories.iconThemeMerge(data.build(),
+    var id = factories().iconThemeMerge(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget Widget");
     return new Widget(id) {};
   }
   public static IconThemeData of(BuildContextI context) {
-    int id = factories.iconThemeOf(context.build());
+    int id = factories().iconThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget IconThemeData");
     return new IconThemeData(id);
   }
   public IconThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("iconThemeData", this);
       return new IconThemeData(__nid);
     }
-    return factories.IconTheme_readBack_data(nativeStruct);
+    return factories().IconTheme_readBack_data(nativeStruct);
   }
   @Override
   public IconTheme build() {

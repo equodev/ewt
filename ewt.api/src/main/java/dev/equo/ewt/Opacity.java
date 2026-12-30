@@ -8,11 +8,11 @@ public class Opacity extends SingleChildRenderObjectWidget implements OpacityI {
   Opacity(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Opacity");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Opacity opacityOpacity(@Builder.Parameter double opacity, Optional<Boolean> alwaysIncludeSemantics, Optional<WidgetI> child) {
-    int id = factories.opacityOpacity(opacity,
+    int id = factories().opacityOpacity(opacity,
       alwaysIncludeSemantics,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget Opacity");
@@ -23,11 +23,11 @@ public class Opacity extends SingleChildRenderObjectWidget implements OpacityI {
   }
   public double opacity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("opacityOpacity not supported on web");
-    return factories.Opacity_readBack_opacity(nativeStruct);
+    return factories().Opacity_readBack_opacity(nativeStruct);
   }
   public boolean alwaysIncludeSemantics() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("opacityAlwaysIncludeSemantics not supported on web");
-    return factories.Opacity_readBack_alwaysIncludeSemantics(nativeStruct);
+    return factories().Opacity_readBack_alwaysIncludeSemantics(nativeStruct);
   }
   @Override
   public Opacity build() {

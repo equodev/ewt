@@ -8,11 +8,11 @@ public class AnimatedPositionedDirectional extends ImplicitlyAnimatedWidget impl
   AnimatedPositionedDirectional(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedPositionedDirectional");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedPositionedDirectional animatedPositionedDirectionalAnimatedPositionedDirectional(@Builder.Parameter WidgetI child, OptionalDouble start, OptionalDouble top, OptionalDouble end, OptionalDouble bottom, OptionalDouble width, OptionalDouble height, Optional<CurveI> curve, DurationI duration, Optional<Runnable> onEnd) {
-    int id = factories.animatedPositionedDirectionalAnimatedPositionedDirectional(child.build(),
+    int id = factories().animatedPositionedDirectionalAnimatedPositionedDirectional(child.build(),
       start,
       top,
       end,
@@ -30,31 +30,31 @@ public class AnimatedPositionedDirectional extends ImplicitlyAnimatedWidget impl
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedDirectionalChild not supported on web");
-    return factories.AnimatedPositionedDirectional_readBack_child(nativeStruct);
+    return factories().AnimatedPositionedDirectional_readBack_child(nativeStruct);
   }
   public double start() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedDirectionalStart not supported on web");
-    return factories.AnimatedPositionedDirectional_readBack_start(nativeStruct);
+    return factories().AnimatedPositionedDirectional_readBack_start(nativeStruct);
   }
   public double top() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedDirectionalTop not supported on web");
-    return factories.AnimatedPositionedDirectional_readBack_top(nativeStruct);
+    return factories().AnimatedPositionedDirectional_readBack_top(nativeStruct);
   }
   public double end() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedDirectionalEnd not supported on web");
-    return factories.AnimatedPositionedDirectional_readBack_end(nativeStruct);
+    return factories().AnimatedPositionedDirectional_readBack_end(nativeStruct);
   }
   public double bottom() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedDirectionalBottom not supported on web");
-    return factories.AnimatedPositionedDirectional_readBack_bottom(nativeStruct);
+    return factories().AnimatedPositionedDirectional_readBack_bottom(nativeStruct);
   }
   public double width() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedDirectionalWidth not supported on web");
-    return factories.AnimatedPositionedDirectional_readBack_width(nativeStruct);
+    return factories().AnimatedPositionedDirectional_readBack_width(nativeStruct);
   }
   public double height() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedDirectionalHeight not supported on web");
-    return factories.AnimatedPositionedDirectional_readBack_height(nativeStruct);
+    return factories().AnimatedPositionedDirectional_readBack_height(nativeStruct);
   }
   @Override
   public AnimatedPositionedDirectional build() {

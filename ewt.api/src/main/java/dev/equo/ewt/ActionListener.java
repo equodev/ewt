@@ -8,11 +8,11 @@ public class ActionListener extends StatefulWidget implements ActionListenerI {
   ActionListener(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ActionListener");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ActionListener actionListenerActionListener(@Builder.Parameter Consumer<Action> listener, @Builder.Parameter ActionI action, @Builder.Parameter WidgetI child) {
-    int id = factories.actionListenerActionListener(listener,
+    int id = factories().actionListenerActionListener(listener,
       action.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ActionListener");
@@ -23,11 +23,11 @@ public class ActionListener extends StatefulWidget implements ActionListenerI {
   }
   public Action action() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("actionListenerAction not supported on web");
-    return factories.ActionListener_readBack_action(nativeStruct);
+    return factories().ActionListener_readBack_action(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("actionListenerChild not supported on web");
-    return factories.ActionListener_readBack_child(nativeStruct);
+    return factories().ActionListener_readBack_child(nativeStruct);
   }
   @Override
   public ActionListener build() {

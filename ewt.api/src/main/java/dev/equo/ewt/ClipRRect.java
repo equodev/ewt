@@ -8,11 +8,11 @@ public class ClipRRect extends SingleChildRenderObjectWidget implements ClipRRec
   ClipRRect(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ClipRRect");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ClipRRect clipRRectClipRRect(Optional<BorderRadiusGeometryI> borderRadius, Optional<Clip> clipBehavior, Optional<WidgetI> child) {
-    int id = factories.clipRRectClipRRect(borderRadius.map(BorderRadiusGeometryI::build),
+    int id = factories().clipRRectClipRRect(borderRadius.map(BorderRadiusGeometryI::build),
       clipBehavior,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget ClipRRect");
@@ -23,11 +23,11 @@ public class ClipRRect extends SingleChildRenderObjectWidget implements ClipRRec
   }
   public BorderRadiusGeometry borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("clipRRectBorderRadius not supported on web");
-    return factories.ClipRRect_readBack_borderRadius(nativeStruct);
+    return factories().ClipRRect_readBack_borderRadius(nativeStruct);
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("clipRRectClipBehavior not supported on web");
-    return factories.ClipRRect_readBack_clipBehavior(nativeStruct);
+    return factories().ClipRRect_readBack_clipBehavior(nativeStruct);
   }
   @Override
   public ClipRRect build() {

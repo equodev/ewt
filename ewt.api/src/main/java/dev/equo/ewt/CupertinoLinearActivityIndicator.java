@@ -8,11 +8,11 @@ public class CupertinoLinearActivityIndicator extends StatelessWidget implements
   CupertinoLinearActivityIndicator(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoLinearActivityIndicator");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoLinearActivityIndicator cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator(@Builder.Parameter double progress, OptionalDouble height, Optional<ColorI> color) {
-    int id = factories.cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator(progress,
+    int id = factories().cupertinoLinearActivityIndicatorCupertinoLinearActivityIndicator(progress,
       height,
       color.map(ColorI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoLinearActivityIndicator");
@@ -23,19 +23,19 @@ public class CupertinoLinearActivityIndicator extends StatelessWidget implements
   }
   public double progress() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoLinearActivityIndicatorProgress not supported on web");
-    return factories.CupertinoLinearActivityIndicator_readBack_progress(nativeStruct);
+    return factories().CupertinoLinearActivityIndicator_readBack_progress(nativeStruct);
   }
   public double height() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoLinearActivityIndicatorHeight not supported on web");
-    return factories.CupertinoLinearActivityIndicator_readBack_height(nativeStruct);
+    return factories().CupertinoLinearActivityIndicator_readBack_height(nativeStruct);
   }
   public Color color() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoLinearActivityIndicatorColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoLinearActivityIndicator_readBack_color(nativeStruct);
+    return factories().CupertinoLinearActivityIndicator_readBack_color(nativeStruct);
   }
   @Override
   public CupertinoLinearActivityIndicator build() {

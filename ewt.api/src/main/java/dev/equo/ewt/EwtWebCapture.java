@@ -7,9 +7,9 @@ import java.util.function.Consumer;
 
 /**
  * Web path: build a subtree through a fresh SerializingWidgetConstructors installed as the active
- * constructors, and return an EwtCapture with its root node and callback registry. Lives outside
- * SerializingWidgetConstructors (which is generated and overwritten by the generator). No native
- * call is made.
+ * constructors of the calling thread, and return an EwtCapture with its root node and callback
+ * registry. Threads capture independently of each other. Lives outside SerializingWidgetConstructors
+ * (which is generated and overwritten by the generator). No native call is made.
  */
 public final class EwtWebCapture {
 
@@ -20,10 +20,8 @@ public final class EwtWebCapture {
   }
 
   public static EwtCapture captureSubtree(Callable<Widget> builder, Consumer<String> animSink) throws Exception {
-    WidgetConstructors previous = NativeObj.Base.factories;
     SerializingWidgetConstructors serializing = new SerializingWidgetConstructors();
-    NativeObj.Base.factories = serializing;
-    try {
+    try (Factories.Scope scope = Factories.use(serializing)) {
       Widget rootWidget = builder.call().build();
       java.util.List<Object> nestedStates = new java.util.ArrayList<>();
       if (rootWidget instanceof SubStatefulWidget) {
@@ -37,8 +35,8 @@ public final class EwtWebCapture {
           state.setWebWidget(sw);
           state.initStateFn();
           Widget built = state.buildFn(stubContext());
-          serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-          return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), state, nestedStates);
+          EwtNode root = resolve(serializing, built, nestedStates, animSink);
+          return new EwtCapture(root, serializing.callbacks(), state, nestedStates);
         }
         if (stateObj instanceof SubAnimatedState<?>) {
           SubAnimatedState<?> animState = (SubAnimatedState<?>) stateObj;
@@ -46,8 +44,8 @@ public final class EwtWebCapture {
           if (animSink != null) animState.setWebAnimCommandSink(animSink);
           animState.initStateFn();
           Widget built = animState.buildFn(stubContext());
-          serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-          return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), animState, nestedStates);
+          EwtNode root = resolve(serializing, built, nestedStates, animSink);
+          return new EwtCapture(root, serializing.callbacks(), animState, nestedStates);
         }
       }
       if (rootWidget instanceof SubStatelessWidget) {
@@ -55,33 +53,25 @@ public final class EwtWebCapture {
         // Same: the root stateless sub-widget is handled here directly.
         serializing.deferredStateless.remove(slw.getId());
         Widget built = slw.buildFn(stubContext());
-        serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-        return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), null, nestedStates);
+        EwtNode root = resolve(serializing, built, nestedStates, animSink);
+        return new EwtCapture(root, serializing.callbacks(), null, nestedStates);
       }
-      serializing.resolveDeferred(stubContext(), nestedStates, animSink);
-      return new EwtCapture(serializing.rootNode(rootWidget), serializing.callbacks(), null, nestedStates);
-    } finally {
-      NativeObj.Base.factories = previous;
-      serializing.close();
+      EwtNode root = resolve(serializing, rootWidget, nestedStates, animSink);
+      return new EwtCapture(root, serializing.callbacks(), null, nestedStates);
     }
   }
 
   /** Re-flatten a retained SubState under a fresh serializer (new node ids + new callback ids), reusing
    *  the SAME state instance so its fields persist. Used by a region on web-mode setState. */
   public static EwtCapture rebuild(SubState<?> state) {
-    WidgetConstructors previous = NativeObj.Base.factories;
     SerializingWidgetConstructors serializing = new SerializingWidgetConstructors();
-    NativeObj.Base.factories = serializing;
-    try {
+    try (Factories.Scope scope = Factories.use(serializing)) {
       java.util.List<Object> nestedStates = new java.util.ArrayList<>();
       Widget built = state.buildFn(stubContext());
       // No buffering sink on rebuild: the region re-registers the real sink on the fresh nested
       // states afterward (EwtWidget.rebuildNow), so their later imperative commands still route.
-      serializing.resolveDeferred(stubContext(), nestedStates);
-      return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), state, nestedStates);
-    } finally {
-      NativeObj.Base.factories = previous;
-      serializing.close();
+      EwtNode root = resolve(serializing, built, nestedStates, null);
+      return new EwtCapture(root, serializing.callbacks(), state, nestedStates);
     }
   }
 
@@ -90,49 +80,46 @@ public final class EwtWebCapture {
    *  assigned — preventing collisions that would create EwtNode cycles. The Dart side matches by
    *  ctrlId and reuses existing AnimationControllers without restarting animations. */
   public static EwtCapture rebuildAnimated(SubAnimatedState<?> state) {
-    WidgetConstructors previous = NativeObj.Base.factories;
     SerializingWidgetConstructors serializing = new SerializingWidgetConstructors();
-    NativeObj.Base.factories = serializing;
-    try {
+    try (Factories.Scope scope = Factories.use(serializing)) {
       java.util.List<Object> nestedStates = new java.util.ArrayList<>();
       state.preregisterControllers(serializing);
       Widget built = state.buildFn(stubContext());
-      serializing.resolveDeferred(stubContext(), nestedStates);
-      return new EwtCapture(serializing.rootNode(built), serializing.callbacks(), state, nestedStates);
-    } finally {
-      NativeObj.Base.factories = previous;
-      serializing.close();
+      EwtNode root = resolve(serializing, built, nestedStates, null);
+      return new EwtCapture(root, serializing.callbacks(), state, nestedStates);
     }
   }
 
   /**
    * Builds a Duration using a temporary SerializingWidgetConstructors so the native FFM factory
-   * is never called. Safe to use in web-mode callbacks where {@code factories} is uninitialized.
+   * is never called. Safe to use in web-mode callbacks, where the native factory is uninitialized.
    * Returns the total milliseconds (≥0) or -1 if not computable.
    */
   public static long buildDurationMillis(DurationI d) {
-    synchronized (EwtWebCapture.class) {
-      WidgetConstructors prev = NativeObj.Base.factories;
-      SerializingWidgetConstructors ser = new SerializingWidgetConstructors();
-      NativeObj.Base.factories = ser;
-      try {
-        Duration built = d.build();
-        EwtNode node = ser.node(built);
-        if (node == null) return -1;
-        Map<String, Object> p = node.params();
-        long ms = 0;
-        if (p.containsKey("days"))         ms += ((Number) p.get("days")).longValue() * 86400000L;
-        if (p.containsKey("hours"))        ms += ((Number) p.get("hours")).longValue() * 3600000L;
-        if (p.containsKey("minutes"))      ms += ((Number) p.get("minutes")).longValue() * 60000L;
-        if (p.containsKey("seconds"))      ms += ((Number) p.get("seconds")).longValue() * 1000L;
-        if (p.containsKey("milliseconds")) ms += ((Number) p.get("milliseconds")).longValue();
-        if (p.containsKey("microseconds")) ms += ((Number) p.get("microseconds")).longValue() / 1000L;
-        return ms;
-      } finally {
-        NativeObj.Base.factories = prev;
-        ser.close();
-      }
+    SerializingWidgetConstructors ser = new SerializingWidgetConstructors();
+    try (Factories.Scope scope = Factories.use(ser)) {
+      Duration built = d.build();
+      EwtNode node = ser.node(built);
+      if (node == null) return -1;
+      Map<String, Object> p = node.params();
+      long ms = 0;
+      if (p.containsKey("days"))         ms += ((Number) p.get("days")).longValue() * 86400000L;
+      if (p.containsKey("hours"))        ms += ((Number) p.get("hours")).longValue() * 3600000L;
+      if (p.containsKey("minutes"))      ms += ((Number) p.get("minutes")).longValue() * 60000L;
+      if (p.containsKey("seconds"))      ms += ((Number) p.get("seconds")).longValue() * 1000L;
+      if (p.containsKey("milliseconds")) ms += ((Number) p.get("milliseconds")).longValue();
+      if (p.containsKey("microseconds")) ms += ((Number) p.get("microseconds")).longValue() / 1000L;
+      return ms;
     }
+  }
+
+  /** The tree of {@code built}, once the application's widgets under it are built too. */
+  private static EwtNode resolve(SerializingWidgetConstructors serializing, Widget built,
+      java.util.List<Object> nestedStates, Consumer<String> animSink) {
+    // Looked up first, so a widget another capture minted is deferred along with the rest.
+    serializing.node(built);
+    serializing.resolveDeferred(stubContext(), nestedStates, animSink);
+    return serializing.rootNode(built);
   }
 
   /** A no-op BuildContext for web-mode builds (inherited-widget lookups are out of scope). */

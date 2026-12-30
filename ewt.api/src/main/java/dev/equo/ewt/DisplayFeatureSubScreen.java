@@ -8,11 +8,11 @@ public class DisplayFeatureSubScreen extends StatelessWidget implements DisplayF
   DisplayFeatureSubScreen(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DisplayFeatureSubScreen");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DisplayFeatureSubScreen displayFeatureSubScreenDisplayFeatureSubScreen(Optional<OffsetI> anchorPoint, WidgetI child) {
-    int id = factories.displayFeatureSubScreenDisplayFeatureSubScreen(anchorPoint.map(OffsetI::build),
+    int id = factories().displayFeatureSubScreenDisplayFeatureSubScreen(anchorPoint.map(OffsetI::build),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DisplayFeatureSubScreen");
     return new DisplayFeatureSubScreen(id);
@@ -22,15 +22,15 @@ public class DisplayFeatureSubScreen extends StatelessWidget implements DisplayF
   }
   public Offset anchorPoint() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("displayFeatureSubScreenAnchorPoint", this);
       return new Offset(__nid);
     }
-    return factories.DisplayFeatureSubScreen_readBack_anchorPoint(nativeStruct);
+    return factories().DisplayFeatureSubScreen_readBack_anchorPoint(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("displayFeatureSubScreenChild not supported on web");
-    return factories.DisplayFeatureSubScreen_readBack_child(nativeStruct);
+    return factories().DisplayFeatureSubScreen_readBack_child(nativeStruct);
   }
   @Override
   public DisplayFeatureSubScreen build() {

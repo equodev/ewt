@@ -8,11 +8,11 @@ public class BoxShadow extends Shadow implements BoxShadowI {
   BoxShadow(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget BoxShadow");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static BoxShadow boxShadowBoxShadow(Optional<ColorI> color, Optional<OffsetI> offset, OptionalDouble blurRadius, OptionalDouble spreadRadius, Optional<BlurStyle> blurStyle) {
-    int id = factories.boxShadowBoxShadow(color.map(ColorI::build),
+    int id = factories().boxShadowBoxShadow(color.map(ColorI::build),
       offset.map(OffsetI::build),
       blurRadius,
       spreadRadius,
@@ -24,7 +24,7 @@ public class BoxShadow extends Shadow implements BoxShadowI {
     return BoxShadowBoxShadowBuilder.boxShadowBoxShadow();
   }
   public static BoxShadow lerp(BoxShadowI a, BoxShadowI b, double t) {
-    int id = factories.boxShadowLerp(a.build(),
+    int id = factories().boxShadowLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;
@@ -33,11 +33,11 @@ public class BoxShadow extends Shadow implements BoxShadowI {
   }
   public double spreadRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxShadowSpreadRadius not supported on web");
-    return factories.BoxShadow_readBack_spreadRadius(nativeStruct);
+    return factories().BoxShadow_readBack_spreadRadius(nativeStruct);
   }
   public BlurStyle blurStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxShadowBlurStyle not supported on web");
-    return factories.BoxShadow_readBack_blurStyle(nativeStruct);
+    return factories().BoxShadow_readBack_blurStyle(nativeStruct);
   }
   @Override
   public BoxShadow build() {

@@ -8,11 +8,11 @@ public class EndDrawerButtonIcon extends StatelessWidget implements EndDrawerBut
   EndDrawerButtonIcon(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget EndDrawerButtonIcon");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static EndDrawerButtonIcon endDrawerButtonIconEndDrawerButtonIcon() {
-    int id = factories.endDrawerButtonIconEndDrawerButtonIcon();
+    int id = factories().endDrawerButtonIconEndDrawerButtonIcon();
     if (id <= 0) throw new RuntimeException("Failed to created widget EndDrawerButtonIcon");
     return new EndDrawerButtonIcon(id);
   }

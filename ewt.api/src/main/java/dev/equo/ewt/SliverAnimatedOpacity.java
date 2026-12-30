@@ -8,11 +8,11 @@ public class SliverAnimatedOpacity extends ImplicitlyAnimatedWidget implements S
   SliverAnimatedOpacity(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverAnimatedOpacity");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverAnimatedOpacity sliverAnimatedOpacitySliverAnimatedOpacity(Optional<WidgetI> sliver, double opacity, Optional<CurveI> curve, DurationI duration, Optional<Runnable> onEnd, Optional<Boolean> alwaysIncludeSemantics) {
-    int id = factories.sliverAnimatedOpacitySliverAnimatedOpacity(sliver.map(WidgetI::build),
+    int id = factories().sliverAnimatedOpacitySliverAnimatedOpacity(sliver.map(WidgetI::build),
       opacity,
       curve.map(CurveI::build),
       duration.build(),
@@ -26,15 +26,15 @@ public class SliverAnimatedOpacity extends ImplicitlyAnimatedWidget implements S
   }
   public Widget sliver() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverAnimatedOpacitySliver not supported on web");
-    return factories.SliverAnimatedOpacity_readBack_sliver(nativeStruct);
+    return factories().SliverAnimatedOpacity_readBack_sliver(nativeStruct);
   }
   public double opacity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverAnimatedOpacityOpacity not supported on web");
-    return factories.SliverAnimatedOpacity_readBack_opacity(nativeStruct);
+    return factories().SliverAnimatedOpacity_readBack_opacity(nativeStruct);
   }
   public boolean alwaysIncludeSemantics() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverAnimatedOpacityAlwaysIncludeSemantics not supported on web");
-    return factories.SliverAnimatedOpacity_readBack_alwaysIncludeSemantics(nativeStruct);
+    return factories().SliverAnimatedOpacity_readBack_alwaysIncludeSemantics(nativeStruct);
   }
   @Override
   public SliverAnimatedOpacity build() {

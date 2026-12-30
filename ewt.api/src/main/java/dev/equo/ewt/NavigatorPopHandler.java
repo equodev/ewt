@@ -8,11 +8,11 @@ public class NavigatorPopHandler<T> extends StatefulWidget implements NavigatorP
   NavigatorPopHandler(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigatorPopHandler");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static <T extends NativeObj> NavigatorPopHandler<T> navigatorPopHandlerNavigatorPopHandler(Optional<Runnable> onPop, Optional<Consumer<NativeObj>> onPopWithResult, Optional<Boolean> enabled, WidgetI child) {
-    int id = factories.navigatorPopHandlerNavigatorPopHandler(onPop,
+    int id = factories().navigatorPopHandlerNavigatorPopHandler(onPop,
       onPopWithResult,
       enabled,
       child.build());
@@ -24,11 +24,11 @@ public class NavigatorPopHandler<T> extends StatefulWidget implements NavigatorP
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigatorPopHandlerChild not supported on web");
-    return factories.NavigatorPopHandler_readBack_child(nativeStruct);
+    return factories().NavigatorPopHandler_readBack_child(nativeStruct);
   }
   public boolean enabled() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigatorPopHandlerEnabled not supported on web");
-    return factories.NavigatorPopHandler_readBack_enabled(nativeStruct);
+    return factories().NavigatorPopHandler_readBack_enabled(nativeStruct);
   }
   @Override
   public NavigatorPopHandler build() {

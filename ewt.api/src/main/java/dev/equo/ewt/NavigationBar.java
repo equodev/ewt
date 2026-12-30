@@ -8,11 +8,11 @@ public class NavigationBar extends StatelessWidget implements NavigationBarI {
   NavigationBar(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget NavigationBar");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static NavigationBar navigationBarNavigationBar(Optional<DurationI> animationDuration, OptionalInt selectedIndex, List<WidgetI> destinations, Optional<Consumer<Integer>> onDestinationSelected, Optional<ColorI> backgroundColor, OptionalDouble elevation, Optional<ColorI> shadowColor, Optional<ColorI> surfaceTintColor, Optional<ColorI> indicatorColor, Optional<ShapeBorderI> indicatorShape, OptionalDouble height, Optional<NavigationDestinationLabelBehavior> labelBehavior, Optional<ColorI> overlayColor, Optional<TextStyleI> labelTextStyle, Optional<EdgeInsetsGeometryI> labelPadding, Optional<Boolean> maintainBottomViewPadding) {
-    int id = factories.navigationBarNavigationBar(animationDuration.map(DurationI::build),
+    int id = factories().navigationBarNavigationBar(animationDuration.map(DurationI::build),
       selectedIndex,
       destinations.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       onDestinationSelected,
@@ -36,71 +36,71 @@ public class NavigationBar extends StatelessWidget implements NavigationBarI {
   }
   public Duration animationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarAnimationDuration", this);
       return new Duration(__nid);
     }
-    return factories.NavigationBar_readBack_animationDuration(nativeStruct);
+    return factories().NavigationBar_readBack_animationDuration(nativeStruct);
   }
   public int selectedIndex() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarSelectedIndex not supported on web");
-    return factories.NavigationBar_readBack_selectedIndex(nativeStruct);
+    return factories().NavigationBar_readBack_selectedIndex(nativeStruct);
   }
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarBackgroundColor", this);
       return new Color(__nid);
     }
-    return factories.NavigationBar_readBack_backgroundColor(nativeStruct);
+    return factories().NavigationBar_readBack_backgroundColor(nativeStruct);
   }
   public double elevation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarElevation not supported on web");
-    return factories.NavigationBar_readBack_elevation(nativeStruct);
+    return factories().NavigationBar_readBack_elevation(nativeStruct);
   }
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarShadowColor", this);
       return new Color(__nid);
     }
-    return factories.NavigationBar_readBack_shadowColor(nativeStruct);
+    return factories().NavigationBar_readBack_shadowColor(nativeStruct);
   }
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarSurfaceTintColor", this);
       return new Color(__nid);
     }
-    return factories.NavigationBar_readBack_surfaceTintColor(nativeStruct);
+    return factories().NavigationBar_readBack_surfaceTintColor(nativeStruct);
   }
   public Color indicatorColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("navigationBarIndicatorColor", this);
       return new Color(__nid);
     }
-    return factories.NavigationBar_readBack_indicatorColor(nativeStruct);
+    return factories().NavigationBar_readBack_indicatorColor(nativeStruct);
   }
   public ShapeBorder indicatorShape() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarIndicatorShape not supported on web");
-    return factories.NavigationBar_readBack_indicatorShape(nativeStruct);
+    return factories().NavigationBar_readBack_indicatorShape(nativeStruct);
   }
   public double height() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarHeight not supported on web");
-    return factories.NavigationBar_readBack_height(nativeStruct);
+    return factories().NavigationBar_readBack_height(nativeStruct);
   }
   public NavigationDestinationLabelBehavior labelBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarLabelBehavior not supported on web");
-    return factories.NavigationBar_readBack_labelBehavior(nativeStruct);
+    return factories().NavigationBar_readBack_labelBehavior(nativeStruct);
   }
   public EdgeInsetsGeometry labelPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarLabelPadding not supported on web");
-    return factories.NavigationBar_readBack_labelPadding(nativeStruct);
+    return factories().NavigationBar_readBack_labelPadding(nativeStruct);
   }
   public boolean maintainBottomViewPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("navigationBarMaintainBottomViewPadding not supported on web");
-    return factories.NavigationBar_readBack_maintainBottomViewPadding(nativeStruct);
+    return factories().NavigationBar_readBack_maintainBottomViewPadding(nativeStruct);
   }
   @Override
   public NavigationBar build() {

@@ -152,7 +152,7 @@ public final class EwtSwingRegion {
             EwtWebState.register(ss, this::rebuild);
         } else if (s instanceof SubAnimatedState<?> as) {
             EwtWebState.register(as, this::rebuild);
-            as.setWebAnimCommandSink(this::sendAnimCommand);
+            as.attachToWebRegion(this, this::sendAnimCommand);
         }
     }
 
@@ -171,6 +171,7 @@ public final class EwtSwingRegion {
         state = null;
         for (Object ns : nestedStates) unregisterState(ns);
         nestedStates = List.of();
+        EwtWebState.cancelAsyncCallbacks(this);
     }
 
     /**
@@ -217,12 +218,18 @@ public final class EwtSwingRegion {
                 if (ns instanceof SubState<?> nss) EwtWebState.unregister(nss);
                 else if (ns instanceof SubAnimatedState<?> nas) EwtWebState.unregister(nas);
             }
+            List<Object> replaced = nestedStates;
             nestedStates = capture.nestedStates;
-            for (Object ns : nestedStates) registerState(ns);
+            for (Object ns : nestedStates) EwtWebState.register(ns, this::rebuild);
             EwtNode prev = lastTree;
             lastTree = capture.root;
             String json = encodeUpdate(prev, capture.root);
             if (json != null) publish(json);
+            // After the tree: this sends what a nested state's initState commanded, and the client
+            // drops a command for a controller it has not created yet.
+            for (Object ns : nestedStates) {
+                if (ns instanceof SubAnimatedState<?> as) as.attachToWebRegion(this, this::sendAnimCommand, replaced);
+            }
         } catch (Exception e) {
             System.err.println("EWT swing-evolve rebuild failed: " + e);
             e.printStackTrace();
@@ -351,12 +358,12 @@ public final class EwtSwingRegion {
         tryCompleteAsyncCallback(payload);
     }
 
-    private static void tryCompleteAsyncCallback(Object payload) {
+    private void tryCompleteAsyncCallback(Object payload) {
         if (!(payload instanceof List<?> list) || list.isEmpty()) return;
         if (!(list.get(0) instanceof Number n)) return;
         int cbId = n.intValue();
         if (cbId < WebAsyncCallbackBroker.ASYNC_CALLBACK_ID_BASE) return;
-        EwtWebState.completeAsyncCallback(cbId, list.size() > 1 ? list.get(1) : null);
+        EwtWebState.completeAsyncCallback(this, cbId, list.size() > 1 ? list.get(1) : null);
     }
 
     /** Detach: unregister the client→Java handlers and this region's captured state. */

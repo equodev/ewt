@@ -8,11 +8,11 @@ public class PointerEnterEvent extends PointerEvent implements PointerEnterEvent
   PointerEnterEvent(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget PointerEnterEvent");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static PointerEnterEvent pointerEnterEventPointerEnterEvent(OptionalInt viewId, Optional<DurationI> timeStamp, OptionalInt pointer, Optional<PointerDeviceKind> kind, OptionalInt device, Optional<OffsetI> position, Optional<OffsetI> delta, OptionalInt buttons, Optional<Boolean> obscured, OptionalDouble pressureMin, OptionalDouble pressureMax, OptionalDouble distance, OptionalDouble distanceMax, OptionalDouble size, OptionalDouble radiusMajor, OptionalDouble radiusMinor, OptionalDouble radiusMin, OptionalDouble radiusMax, OptionalDouble orientation, OptionalDouble tilt, Optional<Boolean> down, Optional<Boolean> synthesized, OptionalInt embedderId) {
-    int id = factories.pointerEnterEventPointerEnterEvent(viewId,
+    int id = factories().pointerEnterEventPointerEnterEvent(viewId,
       timeStamp.map(DurationI::build),
       pointer,
       kind,
@@ -43,7 +43,7 @@ public class PointerEnterEvent extends PointerEvent implements PointerEnterEvent
   }
   @Builder.Factory
   static PointerEnterEvent pointerEnterEventFromMouseEvent(@Builder.Parameter PointerEventI event) {
-    int id = factories.pointerEnterEventFromMouseEvent(event.build());
+    int id = factories().pointerEnterEventFromMouseEvent(event.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget PointerEnterEvent");
     return new PointerEnterEvent(id);
   }

@@ -8,11 +8,11 @@ public class RelativePositionedTransition extends AnimatedWidget implements Rela
   RelativePositionedTransition(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget RelativePositionedTransition");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static RelativePositionedTransition relativePositionedTransitionRelativePositionedTransition(@Builder.Parameter AnimationI rect, @Builder.Parameter SizeI size, @Builder.Parameter WidgetI child) {
-    int id = factories.relativePositionedTransitionRelativePositionedTransition(rect.build(),
+    int id = factories().relativePositionedTransitionRelativePositionedTransition(rect.build(),
       size.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget RelativePositionedTransition");
@@ -23,19 +23,19 @@ public class RelativePositionedTransition extends AnimatedWidget implements Rela
   }
   public Size size() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("relativePositionedTransitionSize", this);
       return new Size(__nid);
     }
-    return factories.RelativePositionedTransition_readBack_size(nativeStruct);
+    return factories().RelativePositionedTransition_readBack_size(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("relativePositionedTransitionChild not supported on web");
-    return factories.RelativePositionedTransition_readBack_child(nativeStruct);
+    return factories().RelativePositionedTransition_readBack_child(nativeStruct);
   }
   public Animation rect() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("relativePositionedTransitionRect not supported on web");
-    return factories.RelativePositionedTransition_readBack_rect(nativeStruct);
+    return factories().RelativePositionedTransition_readBack_rect(nativeStruct);
   }
   @Override
   public RelativePositionedTransition build() {

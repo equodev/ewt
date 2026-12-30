@@ -8,11 +8,11 @@ public class AnimatedPositioned extends ImplicitlyAnimatedWidget implements Anim
   AnimatedPositioned(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedPositioned");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedPositioned animatedPositionedAnimatedPositioned(@Builder.Parameter WidgetI child, OptionalDouble left, OptionalDouble top, OptionalDouble right, OptionalDouble bottom, OptionalDouble width, OptionalDouble height, Optional<CurveI> curve, DurationI duration, Optional<Runnable> onEnd) {
-    int id = factories.animatedPositionedAnimatedPositioned(child.build(),
+    int id = factories().animatedPositionedAnimatedPositioned(child.build(),
       left,
       top,
       right,
@@ -30,31 +30,31 @@ public class AnimatedPositioned extends ImplicitlyAnimatedWidget implements Anim
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedChild not supported on web");
-    return factories.AnimatedPositioned_readBack_child(nativeStruct);
+    return factories().AnimatedPositioned_readBack_child(nativeStruct);
   }
   public double left() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedLeft not supported on web");
-    return factories.AnimatedPositioned_readBack_left(nativeStruct);
+    return factories().AnimatedPositioned_readBack_left(nativeStruct);
   }
   public double top() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedTop not supported on web");
-    return factories.AnimatedPositioned_readBack_top(nativeStruct);
+    return factories().AnimatedPositioned_readBack_top(nativeStruct);
   }
   public double right() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedRight not supported on web");
-    return factories.AnimatedPositioned_readBack_right(nativeStruct);
+    return factories().AnimatedPositioned_readBack_right(nativeStruct);
   }
   public double bottom() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedBottom not supported on web");
-    return factories.AnimatedPositioned_readBack_bottom(nativeStruct);
+    return factories().AnimatedPositioned_readBack_bottom(nativeStruct);
   }
   public double width() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedWidth not supported on web");
-    return factories.AnimatedPositioned_readBack_width(nativeStruct);
+    return factories().AnimatedPositioned_readBack_width(nativeStruct);
   }
   public double height() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("animatedPositionedHeight not supported on web");
-    return factories.AnimatedPositioned_readBack_height(nativeStruct);
+    return factories().AnimatedPositioned_readBack_height(nativeStruct);
   }
   @Override
   public AnimatedPositioned build() {

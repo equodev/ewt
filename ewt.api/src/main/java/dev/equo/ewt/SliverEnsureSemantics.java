@@ -8,11 +8,11 @@ public class SliverEnsureSemantics extends SingleChildRenderObjectWidget impleme
   SliverEnsureSemantics(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverEnsureSemantics");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverEnsureSemantics sliverEnsureSemanticsSliverEnsureSemantics(@Builder.Parameter WidgetI sliver) {
-    int id = factories.sliverEnsureSemanticsSliverEnsureSemantics(sliver.build());
+    int id = factories().sliverEnsureSemanticsSliverEnsureSemantics(sliver.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverEnsureSemantics");
     return new SliverEnsureSemantics(id);
   }

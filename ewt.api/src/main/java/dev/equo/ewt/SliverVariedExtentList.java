@@ -8,7 +8,7 @@ public class SliverVariedExtentList extends SliverMultiBoxAdaptorWidget implemen
   SliverVariedExtentList(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverVariedExtentList");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Override
   public SliverVariedExtentList build() {

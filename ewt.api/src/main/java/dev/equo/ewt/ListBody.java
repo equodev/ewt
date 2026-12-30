@@ -8,11 +8,11 @@ public class ListBody extends MultiChildRenderObjectWidget implements ListBodyI 
   ListBody(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ListBody");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ListBody listBodyListBody(Optional<Axis> mainAxis, Optional<Boolean> reverse, Optional<List<WidgetI>> children) {
-    int id = factories.listBodyListBody(mainAxis,
+    int id = factories().listBodyListBody(mainAxis,
       reverse,
       children.map(i -> i.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList())));
     if (id <= 0) throw new RuntimeException("Failed to created widget ListBody");
@@ -23,11 +23,11 @@ public class ListBody extends MultiChildRenderObjectWidget implements ListBodyI 
   }
   public Axis mainAxis() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("listBodyMainAxis not supported on web");
-    return factories.ListBody_readBack_mainAxis(nativeStruct);
+    return factories().ListBody_readBack_mainAxis(nativeStruct);
   }
   public boolean reverse() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("listBodyReverse not supported on web");
-    return factories.ListBody_readBack_reverse(nativeStruct);
+    return factories().ListBody_readBack_reverse(nativeStruct);
   }
   @Override
   public ListBody build() {

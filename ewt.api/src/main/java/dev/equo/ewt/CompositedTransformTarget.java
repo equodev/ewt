@@ -8,7 +8,7 @@ public class CompositedTransformTarget extends SingleChildRenderObjectWidget imp
   CompositedTransformTarget(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CompositedTransformTarget");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Override
   public CompositedTransformTarget build() {

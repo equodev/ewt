@@ -8,11 +8,11 @@ public class StadiumBorder extends OutlinedBorder implements StadiumBorderI {
   StadiumBorder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget StadiumBorder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static StadiumBorder stadiumBorderStadiumBorder(Optional<BorderSideI> side) {
-    int id = factories.stadiumBorderStadiumBorder(side.map(BorderSideI::build));
+    int id = factories().stadiumBorderStadiumBorder(side.map(BorderSideI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget StadiumBorder");
     return new StadiumBorder(id);
   }

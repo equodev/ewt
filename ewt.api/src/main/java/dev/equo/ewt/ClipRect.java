@@ -8,11 +8,11 @@ public class ClipRect extends SingleChildRenderObjectWidget implements ClipRectI
   ClipRect(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ClipRect");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ClipRect clipRectClipRect(Optional<Clip> clipBehavior, Optional<WidgetI> child) {
-    int id = factories.clipRectClipRect(clipBehavior,
+    int id = factories().clipRectClipRect(clipBehavior,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget ClipRect");
     return new ClipRect(id);
@@ -22,7 +22,7 @@ public class ClipRect extends SingleChildRenderObjectWidget implements ClipRectI
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("clipRectClipBehavior not supported on web");
-    return factories.ClipRect_readBack_clipBehavior(nativeStruct);
+    return factories().ClipRect_readBack_clipBehavior(nativeStruct);
   }
   @Override
   public ClipRect build() {

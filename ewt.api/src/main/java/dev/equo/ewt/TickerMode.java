@@ -8,11 +8,11 @@ public class TickerMode extends StatefulWidget implements TickerModeI {
   TickerMode(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TickerMode");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TickerMode tickerModeTickerMode(@Builder.Parameter boolean enabled, @Builder.Parameter WidgetI child, Optional<Boolean> forceFrames) {
-    int id = factories.tickerModeTickerMode(enabled,
+    int id = factories().tickerModeTickerMode(enabled,
       child.build(),
       forceFrames);
     if (id <= 0) throw new RuntimeException("Failed to created widget TickerMode");
@@ -22,22 +22,22 @@ public class TickerMode extends StatefulWidget implements TickerModeI {
     return TickerModeTickerModeBuilder.tickerModeTickerMode(enabled, child);
   }
   public static boolean of(BuildContextI context) {
-    var id = factories.tickerModeOf(context.build());
+    var id = factories().tickerModeOf(context.build());
     if (id < 0) throw new RuntimeException("Failed to created widget bool");
     return intToBool(id);
   }
   public static ValueListenable getNotifier(BuildContextI context) {
-    var id = factories.tickerModeGetNotifier(context.build());
+    var id = factories().tickerModeGetNotifier(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ValueListenable<bool>");
     return new ValueListenable() { public int getId() { return id; } };
   }
   public static ValueListenable getValuesNotifier(BuildContextI context) {
-    var id = factories.tickerModeGetValuesNotifier(context.build());
+    var id = factories().tickerModeGetValuesNotifier(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ValueListenable<TickerModeData>");
     return new ValueListenable() { public int getId() { return id; } };
   }
   public static Widget merge(WidgetI child) {
-    var id = factories.tickerModeMerge(Optional.empty(),
+    var id = factories().tickerModeMerge(Optional.empty(),
       Optional.empty(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget Widget");
@@ -45,15 +45,15 @@ public class TickerMode extends StatefulWidget implements TickerModeI {
   }
   public boolean enabled() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tickerModeEnabled not supported on web");
-    return factories.TickerMode_readBack_enabled(nativeStruct);
+    return factories().TickerMode_readBack_enabled(nativeStruct);
   }
   public boolean forceFrames() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tickerModeForceFrames not supported on web");
-    return factories.TickerMode_readBack_forceFrames(nativeStruct);
+    return factories().TickerMode_readBack_forceFrames(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("tickerModeChild not supported on web");
-    return factories.TickerMode_readBack_child(nativeStruct);
+    return factories().TickerMode_readBack_child(nativeStruct);
   }
   @Override
   public TickerMode build() {

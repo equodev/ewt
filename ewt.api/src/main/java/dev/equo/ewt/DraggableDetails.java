@@ -13,7 +13,7 @@ public class DraggableDetails extends NativeObj.Base implements DraggableDetails
   static { NativeObj.register("DraggableDetails", DraggableDetails::byId); }
   @Builder.Factory
   static DraggableDetails draggableDetailsDraggableDetails(Optional<Boolean> wasAccepted, VelocityI velocity, OffsetI offset) {
-    var id = factories.draggableDetailsDraggableDetails(wasAccepted,
+    var id = factories().draggableDetailsDraggableDetails(wasAccepted,
       velocity.build(),
       offset.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DraggableDetails");
@@ -23,17 +23,17 @@ public class DraggableDetails extends NativeObj.Base implements DraggableDetails
     return DraggableDetailsDraggableDetailsBuilder.draggableDetailsDraggableDetails();
   }
   public boolean wasAccepted() {
-    var id = factories.draggableDetailsWasAccepted(this);
+    var id = factories().draggableDetailsWasAccepted(this);
     if (id < 0) throw new RuntimeException("Failed to call wasAccepted");
     return intToBool(id);
   }
   public Velocity velocity() {
-    var id = factories.draggableDetailsVelocity(this);
+    var id = factories().draggableDetailsVelocity(this);
     if (id <= 0) throw new RuntimeException("Failed to call velocity");
     return new Velocity(id);
   }
   public Offset offset() {
-    var id = factories.draggableDetailsOffset(this);
+    var id = factories().draggableDetailsOffset(this);
     if (id <= 0) throw new RuntimeException("Failed to call offset");
     return new Offset(id);
   }

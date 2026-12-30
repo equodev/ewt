@@ -8,11 +8,11 @@ public class Flex extends MultiChildRenderObjectWidget implements FlexI {
   Flex(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Flex");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Flex flexFlex(@Builder.Parameter Axis direction, Optional<MainAxisAlignment> mainAxisAlignment, Optional<MainAxisSize> mainAxisSize, Optional<CrossAxisAlignment> crossAxisAlignment, Optional<TextDirection> textDirection, Optional<VerticalDirection> verticalDirection, Optional<TextBaseline> textBaseline, Optional<Clip> clipBehavior, OptionalDouble spacing, Optional<List<WidgetI>> children) {
-    int id = factories.flexFlex(direction,
+    int id = factories().flexFlex(direction,
       mainAxisAlignment,
       mainAxisSize,
       crossAxisAlignment,
@@ -30,39 +30,39 @@ public class Flex extends MultiChildRenderObjectWidget implements FlexI {
   }
   public Axis direction() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexDirection not supported on web");
-    return factories.Flex_readBack_direction(nativeStruct);
+    return factories().Flex_readBack_direction(nativeStruct);
   }
   public MainAxisAlignment mainAxisAlignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexMainAxisAlignment not supported on web");
-    return factories.Flex_readBack_mainAxisAlignment(nativeStruct);
+    return factories().Flex_readBack_mainAxisAlignment(nativeStruct);
   }
   public MainAxisSize mainAxisSize() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexMainAxisSize not supported on web");
-    return factories.Flex_readBack_mainAxisSize(nativeStruct);
+    return factories().Flex_readBack_mainAxisSize(nativeStruct);
   }
   public CrossAxisAlignment crossAxisAlignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexCrossAxisAlignment not supported on web");
-    return factories.Flex_readBack_crossAxisAlignment(nativeStruct);
+    return factories().Flex_readBack_crossAxisAlignment(nativeStruct);
   }
   public TextDirection textDirection() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexTextDirection not supported on web");
-    return factories.Flex_readBack_textDirection(nativeStruct);
+    return factories().Flex_readBack_textDirection(nativeStruct);
   }
   public VerticalDirection verticalDirection() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexVerticalDirection not supported on web");
-    return factories.Flex_readBack_verticalDirection(nativeStruct);
+    return factories().Flex_readBack_verticalDirection(nativeStruct);
   }
   public TextBaseline textBaseline() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexTextBaseline not supported on web");
-    return factories.Flex_readBack_textBaseline(nativeStruct);
+    return factories().Flex_readBack_textBaseline(nativeStruct);
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexClipBehavior not supported on web");
-    return factories.Flex_readBack_clipBehavior(nativeStruct);
+    return factories().Flex_readBack_clipBehavior(nativeStruct);
   }
   public double spacing() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("flexSpacing not supported on web");
-    return factories.Flex_readBack_spacing(nativeStruct);
+    return factories().Flex_readBack_spacing(nativeStruct);
   }
   @Override
   public Flex build() {

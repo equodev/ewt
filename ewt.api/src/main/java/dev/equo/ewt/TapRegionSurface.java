@@ -8,11 +8,11 @@ public class TapRegionSurface extends SingleChildRenderObjectWidget implements T
   TapRegionSurface(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TapRegionSurface");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TapRegionSurface tapRegionSurfaceTapRegionSurface(@Builder.Parameter WidgetI child) {
-    int id = factories.tapRegionSurfaceTapRegionSurface(child.build());
+    int id = factories().tapRegionSurfaceTapRegionSurface(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget TapRegionSurface");
     return new TapRegionSurface(id);
   }

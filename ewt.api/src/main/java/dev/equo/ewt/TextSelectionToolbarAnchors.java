@@ -8,11 +8,11 @@ public class TextSelectionToolbarAnchors extends NativeObj.Base implements TextS
   TextSelectionToolbarAnchors(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TextSelectionToolbarAnchors");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TextSelectionToolbarAnchors textSelectionToolbarAnchorsTextSelectionToolbarAnchors(@Builder.Parameter OffsetI primaryAnchor, Optional<OffsetI> secondaryAnchor) {
-    int id = factories.textSelectionToolbarAnchorsTextSelectionToolbarAnchors(primaryAnchor.build(),
+    int id = factories().textSelectionToolbarAnchorsTextSelectionToolbarAnchors(primaryAnchor.build(),
       secondaryAnchor.map(OffsetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget TextSelectionToolbarAnchors");
     return new TextSelectionToolbarAnchors(id);
@@ -22,19 +22,19 @@ public class TextSelectionToolbarAnchors extends NativeObj.Base implements TextS
   }
   public Offset primaryAnchor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("textSelectionToolbarAnchorsPrimaryAnchor", this);
       return new Offset(__nid);
     }
-    return factories.TextSelectionToolbarAnchors_readBack_primaryAnchor(nativeStruct);
+    return factories().TextSelectionToolbarAnchors_readBack_primaryAnchor(nativeStruct);
   }
   public Offset secondaryAnchor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("textSelectionToolbarAnchorsSecondaryAnchor", this);
       return new Offset(__nid);
     }
-    return factories.TextSelectionToolbarAnchors_readBack_secondaryAnchor(nativeStruct);
+    return factories().TextSelectionToolbarAnchors_readBack_secondaryAnchor(nativeStruct);
   }
   @Override
   public TextSelectionToolbarAnchors build() {

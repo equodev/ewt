@@ -8,11 +8,11 @@ public class StatefulBuilder extends StatefulWidget implements StatefulBuilderI 
   StatefulBuilder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget StatefulBuilder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static StatefulBuilder statefulBuilderStatefulBuilder(@Builder.Parameter BiFunction<BuildContext, Consumer<Runnable>, Widget> builder) {
-    int id = factories.statefulBuilderStatefulBuilder(builder);
+    int id = factories().statefulBuilderStatefulBuilder(builder);
     if (id <= 0) throw new RuntimeException("Failed to created widget StatefulBuilder");
     return new StatefulBuilder(id);
   }

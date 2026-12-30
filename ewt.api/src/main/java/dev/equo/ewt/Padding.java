@@ -8,11 +8,11 @@ public class Padding extends SingleChildRenderObjectWidget implements PaddingI {
   Padding(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Padding");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Padding paddingPadding(@Builder.Parameter EdgeInsetsGeometryI padding, Optional<WidgetI> child) {
-    int id = factories.paddingPadding(padding.build(),
+    int id = factories().paddingPadding(padding.build(),
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget Padding");
     return new Padding(id);
@@ -22,7 +22,7 @@ public class Padding extends SingleChildRenderObjectWidget implements PaddingI {
   }
   public EdgeInsetsGeometry padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("paddingPadding not supported on web");
-    return factories.Padding_readBack_padding(nativeStruct);
+    return factories().Padding_readBack_padding(nativeStruct);
   }
   @Override
   public Padding build() {

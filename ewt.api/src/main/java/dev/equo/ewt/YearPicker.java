@@ -8,11 +8,11 @@ public class YearPicker extends StatefulWidget implements YearPickerI {
   YearPicker(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget YearPicker");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static YearPicker yearPickerYearPicker(Optional<DateTimeI> currentDate, DateTimeI firstDate, DateTimeI lastDate, Optional<DateTimeI> initialDate, Optional<DateTimeI> selectedDate, Consumer<DateTime> onChanged, Optional<DragStartBehavior> dragStartBehavior) {
-    int id = factories.yearPickerYearPicker(currentDate.map(DateTimeI::build),
+    int id = factories().yearPickerYearPicker(currentDate.map(DateTimeI::build),
       firstDate.build(),
       lastDate.build(),
       initialDate.map(DateTimeI::build),
@@ -27,39 +27,39 @@ public class YearPicker extends StatefulWidget implements YearPickerI {
   }
   public DateTime currentDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("yearPickerCurrentDate", this);
       return new DateTime(__nid);
     }
-    return factories.YearPicker_readBack_currentDate(nativeStruct);
+    return factories().YearPicker_readBack_currentDate(nativeStruct);
   }
   public DateTime firstDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("yearPickerFirstDate", this);
       return new DateTime(__nid);
     }
-    return factories.YearPicker_readBack_firstDate(nativeStruct);
+    return factories().YearPicker_readBack_firstDate(nativeStruct);
   }
   public DateTime lastDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("yearPickerLastDate", this);
       return new DateTime(__nid);
     }
-    return factories.YearPicker_readBack_lastDate(nativeStruct);
+    return factories().YearPicker_readBack_lastDate(nativeStruct);
   }
   public DateTime selectedDate() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("yearPickerSelectedDate", this);
       return new DateTime(__nid);
     }
-    return factories.YearPicker_readBack_selectedDate(nativeStruct);
+    return factories().YearPicker_readBack_selectedDate(nativeStruct);
   }
   public DragStartBehavior dragStartBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("yearPickerDragStartBehavior not supported on web");
-    return factories.YearPicker_readBack_dragStartBehavior(nativeStruct);
+    return factories().YearPicker_readBack_dragStartBehavior(nativeStruct);
   }
   @Override
   public YearPicker build() {

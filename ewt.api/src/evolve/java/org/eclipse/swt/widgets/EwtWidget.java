@@ -140,7 +140,7 @@ public class EwtWidget extends Composite {
             } else if (capture.state instanceof SubAnimatedState<?>) {
                 SubAnimatedState<?> as = (SubAnimatedState<?>) capture.state;
                 EwtWebState.register(as, this::rebuild);
-                as.setWebAnimCommandSink(this::sendAnimCommand);
+                as.attachToWebRegion(this, this::sendAnimCommand);
             }
             for (Object ns : capture.nestedStates) {
                 if (ns instanceof SubState<?>) EwtWebState.register((SubState<?>) ns, this::rebuild);
@@ -150,7 +150,7 @@ public class EwtWidget extends Composite {
                     // Replace the buffering sink used during capture with the real one, so commands
                     // issued after this first publish reach the browser. initState commands were
                     // buffered into bufferedAnims and are replayed below through this same sink.
-                    nas.setWebAnimCommandSink(this::sendAnimCommand);
+                    nas.attachToWebRegion(this, this::sendAnimCommand);
                 }
             }
             if (!webHandlersRegistered) {
@@ -196,10 +196,12 @@ public class EwtWidget extends Composite {
             else if (ns instanceof SubAnimatedState<?>) {
                 SubAnimatedState<?> nas = (SubAnimatedState<?>) ns;
                 EwtWebState.unregister(nas);
+                nas.setWebAnimCommandSink(null);
                 nas.clearWebStatusListeners();
             }
         }
         webNestedStates = java.util.List.of();
+        EwtWebState.cancelAsyncCallbacks(this);
     }
 
     /** Set while a rebuild is queued on the display thread and not yet run. */
@@ -254,14 +256,11 @@ public class EwtWidget extends Composite {
                 if (ns instanceof SubState<?>) EwtWebState.unregister((SubState<?>) ns);
                 else if (ns instanceof SubAnimatedState<?>) EwtWebState.unregister((SubAnimatedState<?>) ns);
             }
+            List<Object> replaced = webNestedStates;
             webNestedStates = capture.nestedStates;
             for (Object ns : webNestedStates) {
                 if (ns instanceof SubState<?>) EwtWebState.register((SubState<?>) ns, this::rebuild);
-                else if (ns instanceof SubAnimatedState<?>) {
-                    SubAnimatedState<?> nas = (SubAnimatedState<?>) ns;
-                    EwtWebState.register(nas, this::rebuild);
-                    nas.setWebAnimCommandSink(this::sendAnimCommand);
-                }
+                else if (ns instanceof SubAnimatedState<?>) EwtWebState.register((SubAnimatedState<?>) ns, this::rebuild);
             }
             EwtNode prev = lastTree;
             lastTree = capture.root;
@@ -269,6 +268,11 @@ public class EwtWidget extends Composite {
             String json = encodeUpdate(prev, capture.root);
             long encodeNanos = System.nanoTime() - encodeStart;
             if (json != null) publish(json);
+            // After the tree: this sends what a nested state's initState commanded, and the browser
+            // drops a command for a controller it has not created yet.
+            for (Object ns : webNestedStates) {
+                if (ns instanceof SubAnimatedState<?>) ((SubAnimatedState<?>) ns).attachToWebRegion(this, this::sendAnimCommand, replaced);
+            }
             if (EwtTrace.ENABLED) EwtTrace.log(EwtTrace.publishLine(hashCode(), "setState", prev, capture.root, json, captureNanos, encodeNanos));
         } catch (Exception e) {
             System.out.println("EWT web rebuild failed: " + e);
@@ -381,7 +385,7 @@ public class EwtWidget extends Composite {
         tryCompleteAsyncCallback(payload);
     }
 
-    private static void tryCompleteAsyncCallback(Object payload) {
+    private void tryCompleteAsyncCallback(Object payload) {
         if (!(payload instanceof java.util.List<?>)) return;
         java.util.List<?> list = (java.util.List<?>) payload;
         if (list.isEmpty()) return;
@@ -390,7 +394,7 @@ public class EwtWidget extends Composite {
         int cbId = ((Number) firstArg).intValue();
         if (cbId < dev.equo.ewt.web.WebAsyncCallbackBroker.ASYNC_CALLBACK_ID_BASE) return;
         Object value = list.size() > 1 ? list.get(1) : null;
-        dev.equo.ewt.EwtWebState.completeAsyncCallback(cbId, value);
+        dev.equo.ewt.EwtWebState.completeAsyncCallback(this, cbId, value);
     }
 
     /**

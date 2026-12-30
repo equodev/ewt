@@ -8,11 +8,11 @@ public class BoxConstraints extends Constraints implements BoxConstraintsI {
   BoxConstraints(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget BoxConstraints");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static BoxConstraints boxConstraintsBoxConstraints(OptionalDouble minWidth, OptionalDouble maxWidth, OptionalDouble minHeight, OptionalDouble maxHeight) {
-    int id = factories.boxConstraintsBoxConstraints(minWidth,
+    int id = factories().boxConstraintsBoxConstraints(minWidth,
       maxWidth,
       minHeight,
       maxHeight);
@@ -24,7 +24,7 @@ public class BoxConstraints extends Constraints implements BoxConstraintsI {
   }
   @Builder.Factory
   static BoxConstraints boxConstraintsTight(@Builder.Parameter SizeI size) {
-    int id = factories.boxConstraintsTight(size.build());
+    int id = factories().boxConstraintsTight(size.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget BoxConstraints");
     return new BoxConstraints(id);
   }
@@ -33,7 +33,7 @@ public class BoxConstraints extends Constraints implements BoxConstraintsI {
   }
   @Builder.Factory
   static BoxConstraints boxConstraintsTightFor(OptionalDouble width, OptionalDouble height) {
-    int id = factories.boxConstraintsTightFor(width,
+    int id = factories().boxConstraintsTightFor(width,
       height);
     if (id <= 0) throw new RuntimeException("Failed to created widget BoxConstraints");
     return new BoxConstraints(id);
@@ -43,7 +43,7 @@ public class BoxConstraints extends Constraints implements BoxConstraintsI {
   }
   @Builder.Factory
   static BoxConstraints boxConstraintsTightForFinite(OptionalDouble width, OptionalDouble height) {
-    int id = factories.boxConstraintsTightForFinite(width,
+    int id = factories().boxConstraintsTightForFinite(width,
       height);
     if (id <= 0) throw new RuntimeException("Failed to created widget BoxConstraints");
     return new BoxConstraints(id);
@@ -53,7 +53,7 @@ public class BoxConstraints extends Constraints implements BoxConstraintsI {
   }
   @Builder.Factory
   static BoxConstraints boxConstraintsLoose(@Builder.Parameter SizeI size) {
-    int id = factories.boxConstraintsLoose(size.build());
+    int id = factories().boxConstraintsLoose(size.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget BoxConstraints");
     return new BoxConstraints(id);
   }
@@ -62,7 +62,7 @@ public class BoxConstraints extends Constraints implements BoxConstraintsI {
   }
   @Builder.Factory
   static BoxConstraints boxConstraintsExpand(OptionalDouble width, OptionalDouble height) {
-    int id = factories.boxConstraintsExpand(width,
+    int id = factories().boxConstraintsExpand(width,
       height);
     if (id <= 0) throw new RuntimeException("Failed to created widget BoxConstraints");
     return new BoxConstraints(id);
@@ -71,7 +71,7 @@ public class BoxConstraints extends Constraints implements BoxConstraintsI {
     return BoxConstraintsExpandBuilder.boxConstraintsExpand();
   }
   public static BoxConstraints lerp(BoxConstraintsI a, BoxConstraintsI b, double t) {
-    int id = factories.boxConstraintsLerp(a.build(),
+    int id = factories().boxConstraintsLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;
@@ -80,59 +80,59 @@ public class BoxConstraints extends Constraints implements BoxConstraintsI {
   }
   public double minWidth() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsMinWidth not supported on web");
-    return factories.BoxConstraints_readBack_minWidth(nativeStruct);
+    return factories().BoxConstraints_readBack_minWidth(nativeStruct);
   }
   public double maxWidth() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsMaxWidth not supported on web");
-    return factories.BoxConstraints_readBack_maxWidth(nativeStruct);
+    return factories().BoxConstraints_readBack_maxWidth(nativeStruct);
   }
   public double minHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsMinHeight not supported on web");
-    return factories.BoxConstraints_readBack_minHeight(nativeStruct);
+    return factories().BoxConstraints_readBack_minHeight(nativeStruct);
   }
   public double maxHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsMaxHeight not supported on web");
-    return factories.BoxConstraints_readBack_maxHeight(nativeStruct);
+    return factories().BoxConstraints_readBack_maxHeight(nativeStruct);
   }
   public Size biggest() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("boxConstraintsBiggest", this);
       return new Size(__nid);
     }
-    return factories.BoxConstraints_readBack_biggest(nativeStruct);
+    return factories().BoxConstraints_readBack_biggest(nativeStruct);
   }
   public Size smallest() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("boxConstraintsSmallest", this);
       return new Size(__nid);
     }
-    return factories.BoxConstraints_readBack_smallest(nativeStruct);
+    return factories().BoxConstraints_readBack_smallest(nativeStruct);
   }
   public boolean hasTightWidth() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsHasTightWidth not supported on web");
-    return factories.BoxConstraints_readBack_hasTightWidth(nativeStruct);
+    return factories().BoxConstraints_readBack_hasTightWidth(nativeStruct);
   }
   public boolean hasTightHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsHasTightHeight not supported on web");
-    return factories.BoxConstraints_readBack_hasTightHeight(nativeStruct);
+    return factories().BoxConstraints_readBack_hasTightHeight(nativeStruct);
   }
   public boolean hasBoundedWidth() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsHasBoundedWidth not supported on web");
-    return factories.BoxConstraints_readBack_hasBoundedWidth(nativeStruct);
+    return factories().BoxConstraints_readBack_hasBoundedWidth(nativeStruct);
   }
   public boolean hasBoundedHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsHasBoundedHeight not supported on web");
-    return factories.BoxConstraints_readBack_hasBoundedHeight(nativeStruct);
+    return factories().BoxConstraints_readBack_hasBoundedHeight(nativeStruct);
   }
   public boolean hasInfiniteWidth() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsHasInfiniteWidth not supported on web");
-    return factories.BoxConstraints_readBack_hasInfiniteWidth(nativeStruct);
+    return factories().BoxConstraints_readBack_hasInfiniteWidth(nativeStruct);
   }
   public boolean hasInfiniteHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("boxConstraintsHasInfiniteHeight not supported on web");
-    return factories.BoxConstraints_readBack_hasInfiniteHeight(nativeStruct);
+    return factories().BoxConstraints_readBack_hasInfiniteHeight(nativeStruct);
   }
   @Override
   public BoxConstraints build() {

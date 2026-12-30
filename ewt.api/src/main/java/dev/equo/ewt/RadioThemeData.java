@@ -8,11 +8,11 @@ public class RadioThemeData extends NativeObj.Base implements RadioThemeDataI {
   RadioThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget RadioThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static RadioThemeData radioThemeDataRadioThemeData(Optional<ColorI> fillColor, Optional<ColorI> overlayColor, OptionalDouble splashRadius, Optional<MaterialTapTargetSize> materialTapTargetSize, Optional<VisualDensityI> visualDensity, Optional<ColorI> backgroundColor, Optional<BorderSideI> side, OptionalDouble innerRadius) {
-    int id = factories.radioThemeDataRadioThemeData(fillColor.map(ColorI::build),
+    int id = factories().radioThemeDataRadioThemeData(fillColor.map(ColorI::build),
       overlayColor.map(ColorI::build),
       splashRadius,
       materialTapTargetSize,
@@ -27,7 +27,7 @@ public class RadioThemeData extends NativeObj.Base implements RadioThemeDataI {
     return RadioThemeDataRadioThemeDataBuilder.radioThemeDataRadioThemeData();
   }
   public static RadioThemeData lerp(RadioThemeDataI a, RadioThemeDataI b, double t) {
-    int id = factories.radioThemeDataLerp(a.build(),
+    int id = factories().radioThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id <= 0) throw new RuntimeException("Failed to created widget RadioThemeData");
@@ -35,27 +35,27 @@ public class RadioThemeData extends NativeObj.Base implements RadioThemeDataI {
   }
   public double splashRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("radioThemeDataSplashRadius not supported on web");
-    return factories.RadioThemeData_readBack_splashRadius(nativeStruct);
+    return factories().RadioThemeData_readBack_splashRadius(nativeStruct);
   }
   public MaterialTapTargetSize materialTapTargetSize() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("radioThemeDataMaterialTapTargetSize not supported on web");
-    return factories.RadioThemeData_readBack_materialTapTargetSize(nativeStruct);
+    return factories().RadioThemeData_readBack_materialTapTargetSize(nativeStruct);
   }
   public VisualDensity visualDensity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("radioThemeDataVisualDensity", this);
       return new VisualDensity(__nid);
     }
-    return factories.RadioThemeData_readBack_visualDensity(nativeStruct);
+    return factories().RadioThemeData_readBack_visualDensity(nativeStruct);
   }
   public BorderSide side() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("radioThemeDataSide", this);
       return new BorderSide(__nid);
     }
-    return factories.RadioThemeData_readBack_side(nativeStruct);
+    return factories().RadioThemeData_readBack_side(nativeStruct);
   }
   @Override
   public RadioThemeData build() {

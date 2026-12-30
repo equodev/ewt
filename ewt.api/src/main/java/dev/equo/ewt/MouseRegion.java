@@ -8,11 +8,11 @@ public class MouseRegion extends SingleChildRenderObjectWidget implements MouseR
   MouseRegion(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MouseRegion");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static MouseRegion mouseRegionMouseRegion(Optional<Consumer<PointerEnterEvent>> onEnter, Optional<Consumer<PointerExitEvent>> onExit, Optional<Consumer<PointerHoverEvent>> onHover, Optional<Boolean> opaque, Optional<HitTestBehavior> hitTestBehavior, Optional<WidgetI> child) {
-    int id = factories.mouseRegionMouseRegion(onEnter,
+    int id = factories().mouseRegionMouseRegion(onEnter,
       onExit,
       onHover,
       opaque,
@@ -26,11 +26,11 @@ public class MouseRegion extends SingleChildRenderObjectWidget implements MouseR
   }
   public boolean opaque() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("mouseRegionOpaque not supported on web");
-    return factories.MouseRegion_readBack_opaque(nativeStruct);
+    return factories().MouseRegion_readBack_opaque(nativeStruct);
   }
   public HitTestBehavior hitTestBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("mouseRegionHitTestBehavior not supported on web");
-    return factories.MouseRegion_readBack_hitTestBehavior(nativeStruct);
+    return factories().MouseRegion_readBack_hitTestBehavior(nativeStruct);
   }
   @Override
   public MouseRegion build() {

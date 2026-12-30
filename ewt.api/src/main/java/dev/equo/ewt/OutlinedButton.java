@@ -8,11 +8,11 @@ public class OutlinedButton extends ButtonStyleButton implements OutlinedButtonI
   OutlinedButton(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget OutlinedButton");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static OutlinedButton outlinedButtonOutlinedButton(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, Optional<WidgetI> child) {
-    int id = factories.outlinedButtonOutlinedButton(onPressed,
+    int id = factories().outlinedButtonOutlinedButton(onPressed,
       onLongPress,
       onHover,
       onFocusChange,
@@ -27,7 +27,7 @@ public class OutlinedButton extends ButtonStyleButton implements OutlinedButtonI
   }
   @Builder.Factory
   static OutlinedButton outlinedButtonIcon(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, Optional<WidgetI> icon, WidgetI label, Optional<IconAlignment> iconAlignment) {
-    int id = factories.outlinedButtonIcon(onPressed,
+    int id = factories().outlinedButtonIcon(onPressed,
       onLongPress,
       onHover,
       onFocusChange,

@@ -8,11 +8,11 @@ public class CloseButtonIcon extends StatelessWidget implements CloseButtonIconI
   CloseButtonIcon(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CloseButtonIcon");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CloseButtonIcon closeButtonIconCloseButtonIcon() {
-    int id = factories.closeButtonIconCloseButtonIcon();
+    int id = factories().closeButtonIconCloseButtonIcon();
     if (id <= 0) throw new RuntimeException("Failed to created widget CloseButtonIcon");
     return new CloseButtonIcon(id);
   }

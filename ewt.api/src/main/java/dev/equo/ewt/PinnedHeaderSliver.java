@@ -8,11 +8,11 @@ public class PinnedHeaderSliver extends StatelessWidget implements PinnedHeaderS
   PinnedHeaderSliver(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget PinnedHeaderSliver");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static PinnedHeaderSliver pinnedHeaderSliverPinnedHeaderSliver(Optional<WidgetI> child) {
-    int id = factories.pinnedHeaderSliverPinnedHeaderSliver(child.map(WidgetI::build));
+    int id = factories().pinnedHeaderSliverPinnedHeaderSliver(child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget PinnedHeaderSliver");
     return new PinnedHeaderSliver(id);
   }
@@ -21,7 +21,7 @@ public class PinnedHeaderSliver extends StatelessWidget implements PinnedHeaderS
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("pinnedHeaderSliverChild not supported on web");
-    return factories.PinnedHeaderSliver_readBack_child(nativeStruct);
+    return factories().PinnedHeaderSliver_readBack_child(nativeStruct);
   }
   @Override
   public PinnedHeaderSliver build() {

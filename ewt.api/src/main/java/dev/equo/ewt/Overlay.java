@@ -8,11 +8,11 @@ public class Overlay extends StatefulWidget implements OverlayI {
   Overlay(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Overlay");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Overlay overlayOverlay(Optional<Clip> clipBehavior, Optional<Boolean> alwaysSizeToContent) {
-    int id = factories.overlayOverlay(clipBehavior,
+    int id = factories().overlayOverlay(clipBehavior,
       alwaysSizeToContent);
     if (id <= 0) throw new RuntimeException("Failed to created widget Overlay");
     return new Overlay(id);
@@ -21,7 +21,7 @@ public class Overlay extends StatefulWidget implements OverlayI {
     return OverlayOverlayBuilder.overlayOverlay();
   }
   public static Widget wrap(WidgetI child) {
-    var id = factories.overlayWrap(Optional.empty(),
+    var id = factories().overlayWrap(Optional.empty(),
       Optional.empty(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget Widget");
@@ -29,11 +29,11 @@ public class Overlay extends StatefulWidget implements OverlayI {
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("overlayClipBehavior not supported on web");
-    return factories.Overlay_readBack_clipBehavior(nativeStruct);
+    return factories().Overlay_readBack_clipBehavior(nativeStruct);
   }
   public boolean alwaysSizeToContent() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("overlayAlwaysSizeToContent not supported on web");
-    return factories.Overlay_readBack_alwaysSizeToContent(nativeStruct);
+    return factories().Overlay_readBack_alwaysSizeToContent(nativeStruct);
   }
   @Override
   public Overlay build() {

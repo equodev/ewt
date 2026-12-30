@@ -8,11 +8,11 @@ public class AutomaticKeepAlive extends StatefulWidget implements AutomaticKeepA
   AutomaticKeepAlive(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AutomaticKeepAlive");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AutomaticKeepAlive automaticKeepAliveAutomaticKeepAlive(@Builder.Parameter WidgetI child) {
-    int id = factories.automaticKeepAliveAutomaticKeepAlive(child.build());
+    int id = factories().automaticKeepAliveAutomaticKeepAlive(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget AutomaticKeepAlive");
     return new AutomaticKeepAlive(id);
   }
@@ -21,7 +21,7 @@ public class AutomaticKeepAlive extends StatefulWidget implements AutomaticKeepA
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("automaticKeepAliveChild not supported on web");
-    return factories.AutomaticKeepAlive_readBack_child(nativeStruct);
+    return factories().AutomaticKeepAlive_readBack_child(nativeStruct);
   }
   @Override
   public AutomaticKeepAlive build() {

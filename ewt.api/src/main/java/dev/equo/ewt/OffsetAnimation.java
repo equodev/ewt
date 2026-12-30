@@ -28,7 +28,7 @@ public class OffsetAnimation extends NativeObj.Base implements Animation<Offset>
       throw new UnsupportedOperationException(
           "OffsetAnimation is web-only; on the native path create Animation<Offset> in Dart via Tween<Offset>");
     }
-    return new OffsetAnimation(factories.offsetTween(begin, end, parent));
+    return new OffsetAnimation(factories().offsetTween(begin, end, parent));
   }
 
   @Override

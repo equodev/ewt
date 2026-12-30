@@ -13,7 +13,7 @@ public class TapMoveDetails extends NativeObj.Base implements TapMoveDetailsI {
   static { NativeObj.register("TapMoveDetails", TapMoveDetails::byId); }
   @Builder.Factory
   static TapMoveDetails tapMoveDetailsTapMoveDetails(@Builder.Parameter PointerDeviceKind kind, Optional<OffsetI> globalPosition, Optional<OffsetI> delta, Optional<OffsetI> localPosition) {
-    var id = factories.tapMoveDetailsTapMoveDetails(kind,
+    var id = factories().tapMoveDetailsTapMoveDetails(kind,
       globalPosition.map(OffsetI::build),
       delta.map(OffsetI::build),
       localPosition.map(OffsetI::build));
@@ -24,17 +24,17 @@ public class TapMoveDetails extends NativeObj.Base implements TapMoveDetailsI {
     return TapMoveDetailsTapMoveDetailsBuilder.tapMoveDetailsTapMoveDetails(kind);
   }
   public Offset globalPosition() {
-    var id = factories.tapMoveDetailsGlobalPosition(this);
+    var id = factories().tapMoveDetailsGlobalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call globalPosition");
     return new Offset(id);
   }
   public Offset localPosition() {
-    var id = factories.tapMoveDetailsLocalPosition(this);
+    var id = factories().tapMoveDetailsLocalPosition(this);
     if (id <= 0) throw new RuntimeException("Failed to call localPosition");
     return new Offset(id);
   }
   public Offset delta() {
-    var id = factories.tapMoveDetailsDelta(this);
+    var id = factories().tapMoveDetailsDelta(this);
     if (id <= 0) throw new RuntimeException("Failed to call delta");
     return new Offset(id);
   }

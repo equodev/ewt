@@ -8,11 +8,11 @@ public class ReorderableDelayedDragStartListener extends ReorderableDragStartLis
   ReorderableDelayedDragStartListener(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ReorderableDelayedDragStartListener");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ReorderableDelayedDragStartListener reorderableDelayedDragStartListenerReorderableDelayedDragStartListener(@Builder.Parameter WidgetI child, @Builder.Parameter int index, Optional<Boolean> enabled) {
-    int id = factories.reorderableDelayedDragStartListenerReorderableDelayedDragStartListener(child.build(),
+    int id = factories().reorderableDelayedDragStartListenerReorderableDelayedDragStartListener(child.build(),
       index,
       enabled);
     if (id <= 0) throw new RuntimeException("Failed to created widget ReorderableDelayedDragStartListener");

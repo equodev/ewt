@@ -12,7 +12,7 @@ public class PageStorageBucket extends NativeObj.Base implements PageStorageBuck
   static { NativeObj.register("PageStorageBucket", PageStorageBucket::byId); }
   @Builder.Factory
   static PageStorageBucket pageStorageBucketPageStorageBucket() {
-    var id = factories.pageStorageBucketPageStorageBucket();
+    var id = factories().pageStorageBucketPageStorageBucket();
     if (id <= 0) throw new RuntimeException("Failed to created widget PageStorageBucket");
     return new PageStorageBucket(id);
   }

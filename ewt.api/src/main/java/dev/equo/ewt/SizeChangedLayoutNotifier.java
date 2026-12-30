@@ -8,11 +8,11 @@ public class SizeChangedLayoutNotifier extends SingleChildRenderObjectWidget imp
   SizeChangedLayoutNotifier(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SizeChangedLayoutNotifier");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SizeChangedLayoutNotifier sizeChangedLayoutNotifierSizeChangedLayoutNotifier(Optional<WidgetI> child) {
-    int id = factories.sizeChangedLayoutNotifierSizeChangedLayoutNotifier(child.map(WidgetI::build));
+    int id = factories().sizeChangedLayoutNotifierSizeChangedLayoutNotifier(child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget SizeChangedLayoutNotifier");
     return new SizeChangedLayoutNotifier(id);
   }

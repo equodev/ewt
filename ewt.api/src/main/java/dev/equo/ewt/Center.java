@@ -8,11 +8,11 @@ public class Center extends Align implements CenterI {
   Center(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Center");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Center centerCenter(OptionalDouble widthFactor, OptionalDouble heightFactor, Optional<WidgetI> child) {
-    int id = factories.centerCenter(widthFactor,
+    int id = factories().centerCenter(widthFactor,
       heightFactor,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget Center");

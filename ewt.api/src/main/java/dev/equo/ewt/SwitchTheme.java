@@ -8,11 +8,11 @@ public class SwitchTheme extends InheritedWidget implements SwitchThemeI {
   SwitchTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SwitchTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SwitchTheme switchThemeSwitchTheme(@Builder.Parameter SwitchThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.switchThemeSwitchTheme(data.build(),
+    int id = factories().switchThemeSwitchTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SwitchTheme");
     return new SwitchTheme(id);
@@ -21,17 +21,17 @@ public class SwitchTheme extends InheritedWidget implements SwitchThemeI {
     return SwitchThemeSwitchThemeBuilder.switchThemeSwitchTheme(data, child);
   }
   public static SwitchThemeData of(BuildContextI context) {
-    int id = factories.switchThemeOf(context.build());
+    int id = factories().switchThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SwitchThemeData");
     return new SwitchThemeData(id);
   }
   public SwitchThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("switchThemeData", this);
       return new SwitchThemeData(__nid);
     }
-    return factories.SwitchTheme_readBack_data(nativeStruct);
+    return factories().SwitchTheme_readBack_data(nativeStruct);
   }
   @Override
   public SwitchTheme build() {

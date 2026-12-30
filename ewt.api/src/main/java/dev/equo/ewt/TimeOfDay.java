@@ -8,11 +8,11 @@ public class TimeOfDay extends NativeObj.Base implements TimeOfDayI {
   TimeOfDay(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TimeOfDay");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TimeOfDay timeOfDayTimeOfDay(@Builder.Parameter int hour, @Builder.Parameter int minute) {
-    int id = factories.timeOfDayTimeOfDay(hour,
+    int id = factories().timeOfDayTimeOfDay(hour,
       minute);
     if (id <= 0) throw new RuntimeException("Failed to created widget TimeOfDay");
     return new TimeOfDay(id);
@@ -22,7 +22,7 @@ public class TimeOfDay extends NativeObj.Base implements TimeOfDayI {
   }
   @Builder.Factory
   static TimeOfDay timeOfDayFromDateTime(@Builder.Parameter DateTimeI time) {
-    int id = factories.timeOfDayFromDateTime(time.build());
+    int id = factories().timeOfDayFromDateTime(time.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget TimeOfDay");
     return new TimeOfDay(id);
   }
@@ -31,7 +31,7 @@ public class TimeOfDay extends NativeObj.Base implements TimeOfDayI {
   }
   @Builder.Factory
   static TimeOfDay timeOfDayNow() {
-    int id = factories.timeOfDayNow();
+    int id = factories().timeOfDayNow();
     if (id <= 0) throw new RuntimeException("Failed to created widget TimeOfDay");
     return new TimeOfDay(id);
   }
@@ -40,23 +40,23 @@ public class TimeOfDay extends NativeObj.Base implements TimeOfDayI {
   }
   public int hour() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("timeOfDayHour not supported on web");
-    return factories.TimeOfDay_readBack_hour(nativeStruct);
+    return factories().TimeOfDay_readBack_hour(nativeStruct);
   }
   public int minute() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("timeOfDayMinute not supported on web");
-    return factories.TimeOfDay_readBack_minute(nativeStruct);
+    return factories().TimeOfDay_readBack_minute(nativeStruct);
   }
   public DayPeriod period() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("timeOfDayPeriod not supported on web");
-    return factories.TimeOfDay_readBack_period(nativeStruct);
+    return factories().TimeOfDay_readBack_period(nativeStruct);
   }
   public int hourOfPeriod() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("timeOfDayHourOfPeriod not supported on web");
-    return factories.TimeOfDay_readBack_hourOfPeriod(nativeStruct);
+    return factories().TimeOfDay_readBack_hourOfPeriod(nativeStruct);
   }
   public int periodOffset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("timeOfDayPeriodOffset not supported on web");
-    return factories.TimeOfDay_readBack_periodOffset(nativeStruct);
+    return factories().TimeOfDay_readBack_periodOffset(nativeStruct);
   }
   public static int hoursPerDay() {
     return 24;

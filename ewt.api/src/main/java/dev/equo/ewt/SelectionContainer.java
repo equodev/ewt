@@ -8,11 +8,11 @@ public class SelectionContainer extends StatefulWidget implements SelectionConta
   SelectionContainer(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SelectionContainer");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SelectionContainer selectionContainerDisabled(@Builder.Parameter WidgetI child) {
-    int id = factories.selectionContainerDisabled(child.build());
+    int id = factories().selectionContainerDisabled(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SelectionContainer");
     return new SelectionContainer(id);
   }
@@ -21,7 +21,7 @@ public class SelectionContainer extends StatefulWidget implements SelectionConta
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("selectionContainerChild not supported on web");
-    return factories.SelectionContainer_readBack_child(nativeStruct);
+    return factories().SelectionContainer_readBack_child(nativeStruct);
   }
   @Override
   public SelectionContainer build() {

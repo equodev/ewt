@@ -8,11 +8,11 @@ public class CheckedModeBanner extends StatelessWidget implements CheckedModeBan
   CheckedModeBanner(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CheckedModeBanner");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CheckedModeBanner checkedModeBannerCheckedModeBanner(@Builder.Parameter WidgetI child) {
-    int id = factories.checkedModeBannerCheckedModeBanner(child.build());
+    int id = factories().checkedModeBannerCheckedModeBanner(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget CheckedModeBanner");
     return new CheckedModeBanner(id);
   }
@@ -21,7 +21,7 @@ public class CheckedModeBanner extends StatelessWidget implements CheckedModeBan
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("checkedModeBannerChild not supported on web");
-    return factories.CheckedModeBanner_readBack_child(nativeStruct);
+    return factories().CheckedModeBanner_readBack_child(nativeStruct);
   }
   @Override
   public CheckedModeBanner build() {

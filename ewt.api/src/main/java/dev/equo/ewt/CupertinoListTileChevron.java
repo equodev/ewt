@@ -8,11 +8,11 @@ public class CupertinoListTileChevron extends StatelessWidget implements Cuperti
   CupertinoListTileChevron(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoListTileChevron");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoListTileChevron cupertinoListTileChevronCupertinoListTileChevron() {
-    int id = factories.cupertinoListTileChevronCupertinoListTileChevron();
+    int id = factories().cupertinoListTileChevronCupertinoListTileChevron();
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoListTileChevron");
     return new CupertinoListTileChevron(id);
   }

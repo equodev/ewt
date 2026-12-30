@@ -8,11 +8,11 @@ public class IconButtonTheme extends InheritedTheme implements IconButtonThemeI 
   IconButtonTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget IconButtonTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static IconButtonTheme iconButtonThemeIconButtonTheme(@Builder.Parameter IconButtonThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.iconButtonThemeIconButtonTheme(data.build(),
+    int id = factories().iconButtonThemeIconButtonTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget IconButtonTheme");
     return new IconButtonTheme(id);
@@ -21,17 +21,17 @@ public class IconButtonTheme extends InheritedTheme implements IconButtonThemeI 
     return IconButtonThemeIconButtonThemeBuilder.iconButtonThemeIconButtonTheme(data, child);
   }
   public static IconButtonThemeData of(BuildContextI context) {
-    int id = factories.iconButtonThemeOf(context.build());
+    int id = factories().iconButtonThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget IconButtonThemeData");
     return new IconButtonThemeData(id);
   }
   public IconButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("iconButtonThemeData", this);
       return new IconButtonThemeData(__nid);
     }
-    return factories.IconButtonTheme_readBack_data(nativeStruct);
+    return factories().IconButtonTheme_readBack_data(nativeStruct);
   }
   @Override
   public IconButtonTheme build() {

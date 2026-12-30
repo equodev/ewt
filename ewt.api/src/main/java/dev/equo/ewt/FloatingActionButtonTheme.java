@@ -8,11 +8,11 @@ public class FloatingActionButtonTheme extends InheritedTheme implements Floatin
   FloatingActionButtonTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget FloatingActionButtonTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static FloatingActionButtonTheme floatingActionButtonThemeFloatingActionButtonTheme(@Builder.Parameter FloatingActionButtonThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.floatingActionButtonThemeFloatingActionButtonTheme(data.build(),
+    int id = factories().floatingActionButtonThemeFloatingActionButtonTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget FloatingActionButtonTheme");
     return new FloatingActionButtonTheme(id);
@@ -21,17 +21,17 @@ public class FloatingActionButtonTheme extends InheritedTheme implements Floatin
     return FloatingActionButtonThemeFloatingActionButtonThemeBuilder.floatingActionButtonThemeFloatingActionButtonTheme(data, child);
   }
   public static FloatingActionButtonThemeData of(BuildContextI context) {
-    int id = factories.floatingActionButtonThemeOf(context.build());
+    int id = factories().floatingActionButtonThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget FloatingActionButtonThemeData");
     return new FloatingActionButtonThemeData(id);
   }
   public FloatingActionButtonThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("floatingActionButtonThemeData", this);
       return new FloatingActionButtonThemeData(__nid);
     }
-    return factories.FloatingActionButtonTheme_readBack_data(nativeStruct);
+    return factories().FloatingActionButtonTheme_readBack_data(nativeStruct);
   }
   @Override
   public FloatingActionButtonTheme build() {

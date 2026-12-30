@@ -10,7 +10,7 @@ public abstract class ImageFilter extends NativeObj.Base implements ImageFilterI
   }
   @Builder.Factory
   static ImageFilter imageFilterBlur(OptionalDouble sigmaX, OptionalDouble sigmaY, Optional<TileMode> tileMode) {
-    var id = factories.imageFilterBlur(sigmaX,
+    var id = factories().imageFilterBlur(sigmaX,
       sigmaY,
       tileMode);
     if (id <= 0) throw new RuntimeException("Failed to created widget ImageFilter");
@@ -21,7 +21,7 @@ public abstract class ImageFilter extends NativeObj.Base implements ImageFilterI
   }
   @Builder.Factory
   static ImageFilter imageFilterDilate(OptionalDouble radiusX, OptionalDouble radiusY) {
-    var id = factories.imageFilterDilate(radiusX,
+    var id = factories().imageFilterDilate(radiusX,
       radiusY);
     if (id <= 0) throw new RuntimeException("Failed to created widget ImageFilter");
     return new ImageFilter(id) {};
@@ -31,7 +31,7 @@ public abstract class ImageFilter extends NativeObj.Base implements ImageFilterI
   }
   @Builder.Factory
   static ImageFilter imageFilterErode(OptionalDouble radiusX, OptionalDouble radiusY) {
-    var id = factories.imageFilterErode(radiusX,
+    var id = factories().imageFilterErode(radiusX,
       radiusY);
     if (id <= 0) throw new RuntimeException("Failed to created widget ImageFilter");
     return new ImageFilter(id) {};
@@ -41,7 +41,7 @@ public abstract class ImageFilter extends NativeObj.Base implements ImageFilterI
   }
   @Builder.Factory
   static ImageFilter imageFilterCompose(@Builder.Parameter ImageFilterI outer, @Builder.Parameter ImageFilterI inner) {
-    var id = factories.imageFilterCompose(outer.build(),
+    var id = factories().imageFilterCompose(outer.build(),
       inner.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ImageFilter");
     return new ImageFilter(id) {};

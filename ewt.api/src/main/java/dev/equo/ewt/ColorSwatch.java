@@ -8,10 +8,10 @@ public class ColorSwatch<T> extends Color implements ColorSwatchI {
   ColorSwatch(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ColorSwatch");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   public static ColorSwatch lerp(ColorSwatchI a, ColorSwatchI b, double t) {
-    int id = factories.colorSwatchLerp(a.build(),
+    int id = factories().colorSwatchLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;

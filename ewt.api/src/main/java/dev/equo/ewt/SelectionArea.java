@@ -8,11 +8,11 @@ public class SelectionArea extends StatefulWidget implements SelectionAreaI {
   SelectionArea(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SelectionArea");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SelectionArea selectionAreaSelectionArea(@Builder.Parameter WidgetI child) {
-    int id = factories.selectionAreaSelectionArea(child.build());
+    int id = factories().selectionAreaSelectionArea(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SelectionArea");
     return new SelectionArea(id);
   }
@@ -21,7 +21,7 @@ public class SelectionArea extends StatefulWidget implements SelectionAreaI {
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("selectionAreaChild not supported on web");
-    return factories.SelectionArea_readBack_child(nativeStruct);
+    return factories().SelectionArea_readBack_child(nativeStruct);
   }
   @Override
   public SelectionArea build() {

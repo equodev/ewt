@@ -8,11 +8,11 @@ public class PositionedTransition extends AnimatedWidget implements PositionedTr
   PositionedTransition(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget PositionedTransition");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static PositionedTransition positionedTransitionPositionedTransition(@Builder.Parameter AnimationI rect, @Builder.Parameter WidgetI child) {
-    int id = factories.positionedTransitionPositionedTransition(rect.build(),
+    int id = factories().positionedTransitionPositionedTransition(rect.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget PositionedTransition");
     return new PositionedTransition(id);
@@ -22,11 +22,11 @@ public class PositionedTransition extends AnimatedWidget implements PositionedTr
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("positionedTransitionChild not supported on web");
-    return factories.PositionedTransition_readBack_child(nativeStruct);
+    return factories().PositionedTransition_readBack_child(nativeStruct);
   }
   public Animation rect() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("positionedTransitionRect not supported on web");
-    return factories.PositionedTransition_readBack_rect(nativeStruct);
+    return factories().PositionedTransition_readBack_rect(nativeStruct);
   }
   @Override
   public PositionedTransition build() {

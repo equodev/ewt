@@ -8,11 +8,11 @@ public class TextButton extends ButtonStyleButton implements TextButtonI {
   TextButton(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TextButton");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TextButton textButtonTextButton(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, Optional<Clip> clipBehavior, @dev.equo.ewt.util.DefaultWhenUnset Optional<Boolean> isSemanticButton, WidgetI child) {
-    int id = factories.textButtonTextButton(onPressed,
+    int id = factories().textButtonTextButton(onPressed,
       onLongPress,
       onHover,
       onFocusChange,
@@ -28,7 +28,7 @@ public class TextButton extends ButtonStyleButton implements TextButtonI {
   }
   @Builder.Factory
   static TextButton textButtonIcon(Optional<Runnable> onPressed, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHover, Optional<Consumer<Boolean>> onFocusChange, Optional<Boolean> autofocus, @dev.equo.ewt.util.DefaultWhenUnset Optional<Clip> clipBehavior, Optional<WidgetI> icon, WidgetI label, Optional<IconAlignment> iconAlignment) {
-    int id = factories.textButtonIcon(onPressed,
+    int id = factories().textButtonIcon(onPressed,
       onLongPress,
       onHover,
       onFocusChange,

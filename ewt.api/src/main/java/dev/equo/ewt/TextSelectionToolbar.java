@@ -8,11 +8,11 @@ public class TextSelectionToolbar extends StatelessWidget implements TextSelecti
   TextSelectionToolbar(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TextSelectionToolbar");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TextSelectionToolbar textSelectionToolbarTextSelectionToolbar(@Builder.Parameter OffsetI anchorAbove, @Builder.Parameter OffsetI anchorBelow, Optional<BiFunction<BuildContext, Widget, Widget>> toolbarBuilder, List<WidgetI> children) {
-    int id = factories.textSelectionToolbarTextSelectionToolbar(anchorAbove.build(),
+    int id = factories().textSelectionToolbarTextSelectionToolbar(anchorAbove.build(),
       anchorBelow.build(),
       toolbarBuilder,
       children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()));
@@ -24,19 +24,19 @@ public class TextSelectionToolbar extends StatelessWidget implements TextSelecti
   }
   public Offset anchorAbove() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("textSelectionToolbarAnchorAbove", this);
       return new Offset(__nid);
     }
-    return factories.TextSelectionToolbar_readBack_anchorAbove(nativeStruct);
+    return factories().TextSelectionToolbar_readBack_anchorAbove(nativeStruct);
   }
   public Offset anchorBelow() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("textSelectionToolbarAnchorBelow", this);
       return new Offset(__nid);
     }
-    return factories.TextSelectionToolbar_readBack_anchorBelow(nativeStruct);
+    return factories().TextSelectionToolbar_readBack_anchorBelow(nativeStruct);
   }
   public static double kHandleSize() {
     return 22.0;

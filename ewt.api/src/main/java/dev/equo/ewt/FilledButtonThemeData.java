@@ -8,11 +8,11 @@ public class FilledButtonThemeData extends NativeObj.Base implements FilledButto
   FilledButtonThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget FilledButtonThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static FilledButtonThemeData filledButtonThemeDataFilledButtonThemeData() {
-    int id = factories.filledButtonThemeDataFilledButtonThemeData();
+    int id = factories().filledButtonThemeDataFilledButtonThemeData();
     if (id <= 0) throw new RuntimeException("Failed to created widget FilledButtonThemeData");
     return new FilledButtonThemeData(id);
   }
@@ -20,7 +20,7 @@ public class FilledButtonThemeData extends NativeObj.Base implements FilledButto
     return FilledButtonThemeDataFilledButtonThemeDataBuilder.filledButtonThemeDataFilledButtonThemeData();
   }
   public static FilledButtonThemeData lerp(FilledButtonThemeDataI a, FilledButtonThemeDataI b, double t) {
-    int id = factories.filledButtonThemeDataLerp(a.build(),
+    int id = factories().filledButtonThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;

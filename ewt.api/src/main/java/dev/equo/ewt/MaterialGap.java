@@ -8,11 +8,11 @@ public class MaterialGap extends MergeableMaterialItem implements MaterialGapI {
   MaterialGap(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MaterialGap");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   public double size() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialGapSize not supported on web");
-    return factories.MaterialGap_readBack_size(nativeStruct);
+    return factories().MaterialGap_readBack_size(nativeStruct);
   }
   @Override
   public MaterialGap build() {

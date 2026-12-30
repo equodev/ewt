@@ -8,11 +8,11 @@ public class DesktopTextSelectionToolbarButton extends StatelessWidget implement
   DesktopTextSelectionToolbarButton(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DesktopTextSelectionToolbarButton");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DesktopTextSelectionToolbarButton desktopTextSelectionToolbarButtonDesktopTextSelectionToolbarButton(Optional<Runnable> onPressed, WidgetI child) {
-    int id = factories.desktopTextSelectionToolbarButtonDesktopTextSelectionToolbarButton(onPressed,
+    int id = factories().desktopTextSelectionToolbarButtonDesktopTextSelectionToolbarButton(onPressed,
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DesktopTextSelectionToolbarButton");
     return new DesktopTextSelectionToolbarButton(id);
@@ -22,7 +22,7 @@ public class DesktopTextSelectionToolbarButton extends StatelessWidget implement
   }
   @Builder.Factory
   static DesktopTextSelectionToolbarButton desktopTextSelectionToolbarButtonText(@Builder.Parameter BuildContextI context, Optional<Runnable> onPressed, String text) {
-    int id = factories.desktopTextSelectionToolbarButtonText(context.build(),
+    int id = factories().desktopTextSelectionToolbarButtonText(context.build(),
       onPressed,
       text);
     if (id <= 0) throw new RuntimeException("Failed to created widget DesktopTextSelectionToolbarButton");
@@ -33,7 +33,7 @@ public class DesktopTextSelectionToolbarButton extends StatelessWidget implement
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("desktopTextSelectionToolbarButtonChild not supported on web");
-    return factories.DesktopTextSelectionToolbarButton_readBack_child(nativeStruct);
+    return factories().DesktopTextSelectionToolbarButton_readBack_child(nativeStruct);
   }
   @Override
   public DesktopTextSelectionToolbarButton build() {

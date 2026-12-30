@@ -8,11 +8,11 @@ public class CupertinoMagnifier extends StatelessWidget implements CupertinoMagn
   CupertinoMagnifier(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoMagnifier");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoMagnifier cupertinoMagnifierCupertinoMagnifier(Optional<SizeI> size, Optional<BorderRadiusI> borderRadius, Optional<OffsetI> additionalFocalPointOffset, Optional<List<BoxShadowI>> shadows, Optional<Clip> clipBehavior, Optional<BorderSideI> borderSide, Optional<AnimationI> inOutAnimation, OptionalDouble magnificationScale) {
-    int id = factories.cupertinoMagnifierCupertinoMagnifier(size.map(SizeI::build),
+    int id = factories().cupertinoMagnifierCupertinoMagnifier(size.map(SizeI::build),
       borderRadius.map(BorderRadiusI::build),
       additionalFocalPointOffset.map(OffsetI::build),
       shadows.map(i -> i.stream().map(BoxShadowI::build).collect(java.util.stream.Collectors.toList())),
@@ -28,47 +28,47 @@ public class CupertinoMagnifier extends StatelessWidget implements CupertinoMagn
   }
   public Clip clipBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoMagnifierClipBehavior not supported on web");
-    return factories.CupertinoMagnifier_readBack_clipBehavior(nativeStruct);
+    return factories().CupertinoMagnifier_readBack_clipBehavior(nativeStruct);
   }
   public BorderSide borderSide() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoMagnifierBorderSide", this);
       return new BorderSide(__nid);
     }
-    return factories.CupertinoMagnifier_readBack_borderSide(nativeStruct);
+    return factories().CupertinoMagnifier_readBack_borderSide(nativeStruct);
   }
   public Size size() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoMagnifierSize", this);
       return new Size(__nid);
     }
-    return factories.CupertinoMagnifier_readBack_size(nativeStruct);
+    return factories().CupertinoMagnifier_readBack_size(nativeStruct);
   }
   public BorderRadius borderRadius() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoMagnifierBorderRadius", this);
       return new BorderRadius(__nid);
     }
-    return factories.CupertinoMagnifier_readBack_borderRadius(nativeStruct);
+    return factories().CupertinoMagnifier_readBack_borderRadius(nativeStruct);
   }
   public Animation inOutAnimation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoMagnifierInOutAnimation not supported on web");
-    return factories.CupertinoMagnifier_readBack_inOutAnimation(nativeStruct);
+    return factories().CupertinoMagnifier_readBack_inOutAnimation(nativeStruct);
   }
   public Offset additionalFocalPointOffset() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoMagnifierAdditionalFocalPointOffset", this);
       return new Offset(__nid);
     }
-    return factories.CupertinoMagnifier_readBack_additionalFocalPointOffset(nativeStruct);
+    return factories().CupertinoMagnifier_readBack_additionalFocalPointOffset(nativeStruct);
   }
   public double magnificationScale() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoMagnifierMagnificationScale not supported on web");
-    return factories.CupertinoMagnifier_readBack_magnificationScale(nativeStruct);
+    return factories().CupertinoMagnifier_readBack_magnificationScale(nativeStruct);
   }
   public static double kMagnifierAboveFocalPoint() {
     return -26;

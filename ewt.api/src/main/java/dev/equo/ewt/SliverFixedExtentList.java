@@ -8,11 +8,11 @@ public class SliverFixedExtentList extends SliverMultiBoxAdaptorWidget implement
   SliverFixedExtentList(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverFixedExtentList");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverFixedExtentList sliverFixedExtentListBuilder(@Builder.Parameter BiFunction<BuildContext, Integer, Widget> itemBuilder, @Builder.Parameter double itemExtent, OptionalInt itemCount, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes, OptionalInt semanticIndexOffset) {
-    int id = factories.sliverFixedExtentListBuilder(itemBuilder,
+    int id = factories().sliverFixedExtentListBuilder(itemBuilder,
       itemExtent,
       itemCount,
       addAutomaticKeepAlives,
@@ -27,7 +27,7 @@ public class SliverFixedExtentList extends SliverMultiBoxAdaptorWidget implement
   }
   @Builder.Factory
   static SliverFixedExtentList sliverFixedExtentListList(@Builder.Parameter List<WidgetI> children, @Builder.Parameter double itemExtent, Optional<Boolean> addAutomaticKeepAlives, Optional<Boolean> addRepaintBoundaries, Optional<Boolean> addSemanticIndexes) {
-    int id = factories.sliverFixedExtentListList(children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
+    int id = factories().sliverFixedExtentListList(children.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       itemExtent,
       addAutomaticKeepAlives,
       addRepaintBoundaries,
@@ -40,7 +40,7 @@ public class SliverFixedExtentList extends SliverMultiBoxAdaptorWidget implement
   }
   public double itemExtent() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sliverFixedExtentListItemExtent not supported on web");
-    return factories.SliverFixedExtentList_readBack_itemExtent(nativeStruct);
+    return factories().SliverFixedExtentList_readBack_itemExtent(nativeStruct);
   }
   @Override
   public SliverFixedExtentList build() {

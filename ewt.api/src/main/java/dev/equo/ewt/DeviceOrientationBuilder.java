@@ -8,11 +8,11 @@ public class DeviceOrientationBuilder extends StatelessWidget implements DeviceO
   DeviceOrientationBuilder(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DeviceOrientationBuilder");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DeviceOrientationBuilder deviceOrientationBuilderDeviceOrientationBuilder(@Builder.Parameter BiFunction<BuildContext, Orientation, Widget> builder) {
-    int id = factories.deviceOrientationBuilderDeviceOrientationBuilder(builder);
+    int id = factories().deviceOrientationBuilderDeviceOrientationBuilder(builder);
     if (id <= 0) throw new RuntimeException("Failed to created widget DeviceOrientationBuilder");
     return new DeviceOrientationBuilder(id);
   }

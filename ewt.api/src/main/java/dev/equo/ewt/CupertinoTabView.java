@@ -8,11 +8,11 @@ public class CupertinoTabView extends StatefulWidget implements CupertinoTabView
   CupertinoTabView(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoTabView");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoTabView cupertinoTabViewCupertinoTabView(Optional<Function<BuildContext, Widget>> builder, Optional<String> defaultTitle, Optional<String> restorationScopeId) {
-    int id = factories.cupertinoTabViewCupertinoTabView(builder,
+    int id = factories().cupertinoTabViewCupertinoTabView(builder,
       defaultTitle,
       restorationScopeId);
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoTabView");
@@ -23,11 +23,11 @@ public class CupertinoTabView extends StatefulWidget implements CupertinoTabView
   }
   public String defaultTitle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoTabViewDefaultTitle not supported on web");
-    return factories.CupertinoTabView_readBack_defaultTitle(nativeStruct);
+    return factories().CupertinoTabView_readBack_defaultTitle(nativeStruct);
   }
   public String restorationScopeId() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoTabViewRestorationScopeId not supported on web");
-    return factories.CupertinoTabView_readBack_restorationScopeId(nativeStruct);
+    return factories().CupertinoTabView_readBack_restorationScopeId(nativeStruct);
   }
   @Override
   public CupertinoTabView build() {

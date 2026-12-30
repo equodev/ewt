@@ -8,11 +8,11 @@ public class CupertinoAlertDialog extends StatefulWidget implements CupertinoAle
   CupertinoAlertDialog(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoAlertDialog");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoAlertDialog cupertinoAlertDialogCupertinoAlertDialog(Optional<WidgetI> title, Optional<WidgetI> content, Optional<List<WidgetI>> actions, Optional<DurationI> insetAnimationDuration, Optional<CurveI> insetAnimationCurve) {
-    int id = factories.cupertinoAlertDialogCupertinoAlertDialog(title.map(WidgetI::build),
+    int id = factories().cupertinoAlertDialogCupertinoAlertDialog(title.map(WidgetI::build),
       content.map(WidgetI::build),
       actions.map(i -> i.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList())),
       insetAnimationDuration.map(DurationI::build),
@@ -25,23 +25,23 @@ public class CupertinoAlertDialog extends StatefulWidget implements CupertinoAle
   }
   public Widget title() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoAlertDialogTitle not supported on web");
-    return factories.CupertinoAlertDialog_readBack_title(nativeStruct);
+    return factories().CupertinoAlertDialog_readBack_title(nativeStruct);
   }
   public Widget content() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoAlertDialogContent not supported on web");
-    return factories.CupertinoAlertDialog_readBack_content(nativeStruct);
+    return factories().CupertinoAlertDialog_readBack_content(nativeStruct);
   }
   public Duration insetAnimationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoAlertDialogInsetAnimationDuration", this);
       return new Duration(__nid);
     }
-    return factories.CupertinoAlertDialog_readBack_insetAnimationDuration(nativeStruct);
+    return factories().CupertinoAlertDialog_readBack_insetAnimationDuration(nativeStruct);
   }
   public Curve insetAnimationCurve() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoAlertDialogInsetAnimationCurve not supported on web");
-    return factories.CupertinoAlertDialog_readBack_insetAnimationCurve(nativeStruct);
+    return factories().CupertinoAlertDialog_readBack_insetAnimationCurve(nativeStruct);
   }
   @Override
   public CupertinoAlertDialog build() {

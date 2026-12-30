@@ -8,11 +8,11 @@ public class MaterialBanner extends StatefulWidget implements MaterialBannerI {
   MaterialBanner(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MaterialBanner");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static MaterialBanner materialBannerMaterialBanner(@Builder.Parameter WidgetI content, Optional<TextStyleI> contentTextStyle, List<WidgetI> actions, OptionalDouble elevation, Optional<WidgetI> leading, Optional<ColorI> backgroundColor, Optional<ColorI> surfaceTintColor, Optional<ColorI> shadowColor, Optional<ColorI> dividerColor, Optional<EdgeInsetsGeometryI> padding, Optional<EdgeInsetsGeometryI> margin, Optional<EdgeInsetsGeometryI> leadingPadding, Optional<Boolean> forceActionsBelow, Optional<OverflowBarAlignment> overflowAlignment, Optional<AnimationI> animation, Optional<Runnable> onVisible, OptionalDouble minActionBarHeight) {
-    int id = factories.materialBannerMaterialBanner(content.build(),
+    int id = factories().materialBannerMaterialBanner(content.build(),
       contentTextStyle.map(TextStyleI::build),
       actions.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()),
       elevation,
@@ -36,89 +36,89 @@ public class MaterialBanner extends StatefulWidget implements MaterialBannerI {
     return MaterialBannerMaterialBannerBuilder.materialBannerMaterialBanner(content);
   }
   public static AnimationController createAnimationController(TickerProviderI vsync) {
-    var id = factories.materialBannerCreateAnimationController(vsync.build());
+    var id = factories().materialBannerCreateAnimationController(vsync.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimationController");
     return new AnimationController(id);
   }
   public Widget content() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerContent not supported on web");
-    return factories.MaterialBanner_readBack_content(nativeStruct);
+    return factories().MaterialBanner_readBack_content(nativeStruct);
   }
   public TextStyle contentTextStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("materialBannerContentTextStyle", this);
       return new TextStyle(__nid);
     }
-    return factories.MaterialBanner_readBack_contentTextStyle(nativeStruct);
+    return factories().MaterialBanner_readBack_contentTextStyle(nativeStruct);
   }
   public double elevation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerElevation not supported on web");
-    return factories.MaterialBanner_readBack_elevation(nativeStruct);
+    return factories().MaterialBanner_readBack_elevation(nativeStruct);
   }
   public Widget leading() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerLeading not supported on web");
-    return factories.MaterialBanner_readBack_leading(nativeStruct);
+    return factories().MaterialBanner_readBack_leading(nativeStruct);
   }
   public double minActionBarHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerMinActionBarHeight not supported on web");
-    return factories.MaterialBanner_readBack_minActionBarHeight(nativeStruct);
+    return factories().MaterialBanner_readBack_minActionBarHeight(nativeStruct);
   }
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("materialBannerBackgroundColor", this);
       return new Color(__nid);
     }
-    return factories.MaterialBanner_readBack_backgroundColor(nativeStruct);
+    return factories().MaterialBanner_readBack_backgroundColor(nativeStruct);
   }
   public Color surfaceTintColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("materialBannerSurfaceTintColor", this);
       return new Color(__nid);
     }
-    return factories.MaterialBanner_readBack_surfaceTintColor(nativeStruct);
+    return factories().MaterialBanner_readBack_surfaceTintColor(nativeStruct);
   }
   public Color shadowColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("materialBannerShadowColor", this);
       return new Color(__nid);
     }
-    return factories.MaterialBanner_readBack_shadowColor(nativeStruct);
+    return factories().MaterialBanner_readBack_shadowColor(nativeStruct);
   }
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("materialBannerDividerColor", this);
       return new Color(__nid);
     }
-    return factories.MaterialBanner_readBack_dividerColor(nativeStruct);
+    return factories().MaterialBanner_readBack_dividerColor(nativeStruct);
   }
   public EdgeInsetsGeometry padding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerPadding not supported on web");
-    return factories.MaterialBanner_readBack_padding(nativeStruct);
+    return factories().MaterialBanner_readBack_padding(nativeStruct);
   }
   public EdgeInsetsGeometry margin() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerMargin not supported on web");
-    return factories.MaterialBanner_readBack_margin(nativeStruct);
+    return factories().MaterialBanner_readBack_margin(nativeStruct);
   }
   public EdgeInsetsGeometry leadingPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerLeadingPadding not supported on web");
-    return factories.MaterialBanner_readBack_leadingPadding(nativeStruct);
+    return factories().MaterialBanner_readBack_leadingPadding(nativeStruct);
   }
   public boolean forceActionsBelow() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerForceActionsBelow not supported on web");
-    return factories.MaterialBanner_readBack_forceActionsBelow(nativeStruct);
+    return factories().MaterialBanner_readBack_forceActionsBelow(nativeStruct);
   }
   public OverflowBarAlignment overflowAlignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerOverflowAlignment not supported on web");
-    return factories.MaterialBanner_readBack_overflowAlignment(nativeStruct);
+    return factories().MaterialBanner_readBack_overflowAlignment(nativeStruct);
   }
   public Animation animation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("materialBannerAnimation not supported on web");
-    return factories.MaterialBanner_readBack_animation(nativeStruct);
+    return factories().MaterialBanner_readBack_animation(nativeStruct);
   }
   @Override
   public MaterialBanner build() {

@@ -8,11 +8,11 @@ public class DrawerButtonIcon extends StatelessWidget implements DrawerButtonIco
   DrawerButtonIcon(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DrawerButtonIcon");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DrawerButtonIcon drawerButtonIconDrawerButtonIcon() {
-    int id = factories.drawerButtonIconDrawerButtonIcon();
+    int id = factories().drawerButtonIconDrawerButtonIcon();
     if (id <= 0) throw new RuntimeException("Failed to created widget DrawerButtonIcon");
     return new DrawerButtonIcon(id);
   }

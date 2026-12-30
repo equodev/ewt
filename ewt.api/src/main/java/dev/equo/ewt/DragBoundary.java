@@ -8,11 +8,11 @@ public class DragBoundary extends InheritedWidget implements DragBoundaryI {
   DragBoundary(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DragBoundary");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DragBoundary dragBoundaryDragBoundary(@Builder.Parameter WidgetI child) {
-    int id = factories.dragBoundaryDragBoundary(child.build());
+    int id = factories().dragBoundaryDragBoundary(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget DragBoundary");
     return new DragBoundary(id);
   }

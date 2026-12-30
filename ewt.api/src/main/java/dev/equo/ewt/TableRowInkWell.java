@@ -8,11 +8,11 @@ public class TableRowInkWell extends InkResponse implements TableRowInkWellI {
   TableRowInkWell(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TableRowInkWell");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TableRowInkWell tableRowInkWellTableRowInkWell(Optional<WidgetI> child, Optional<Runnable> onTap, Optional<Runnable> onDoubleTap, Optional<Runnable> onLongPress, Optional<Consumer<Boolean>> onHighlightChanged, Optional<Consumer<Boolean>> onHover, Optional<Runnable> onSecondaryTap, Optional<Consumer<TapDownDetails>> onSecondaryTapDown, Optional<ColorI> overlayColor) {
-    int id = factories.tableRowInkWellTableRowInkWell(child.map(WidgetI::build),
+    int id = factories().tableRowInkWellTableRowInkWell(child.map(WidgetI::build),
       onTap,
       onDoubleTap,
       onLongPress,

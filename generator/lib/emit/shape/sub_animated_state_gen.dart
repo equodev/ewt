@@ -32,7 +32,7 @@ class SubAnimatedStateGen extends SubclassGen {
       ..writeln('    }')
       // java-11 split: on FFM (java22) delegate to the impl, which reads the widget from the state's
       // struct via its id->struct map.
-      ..writeln('    return (T) (NativeObj) new NativeObj.Base() {{ this.id = factories.subAnimatedStateWidget(getId()); }};')
+      ..writeln('    return (T) (NativeObj) new NativeObj.Base() {{ this.id = factories().subAnimatedStateWidget(getId()); }};')
       ..writeln('  }');
   }
 
@@ -42,16 +42,67 @@ class SubAnimatedStateGen extends SubclassGen {
       ..writeln('  private SubStatefulWidget webWidget;')
       ..writeln('  void setWebWidget(SubStatefulWidget w) { this.webWidget = w; }')
       ..writeln('  private java.util.function.Consumer<String> webAnimCommandSink;')
+      ..writeln('  /** Commands issued before the first sink: a rebuild runs a nested state\'s initState before the')
+      ..writeln('   *  region gives that state its sink. Null once a sink was set. */')
+      ..writeln('  private java.util.List<String> webCommandsBeforeSink = new java.util.ArrayList<>();')
       ..writeln('  public void setWebAnimCommandSink(java.util.function.Consumer<String> sink) {')
       ..writeln('    this.webAnimCommandSink = sink;')
-      // Controllers created before the sink was installed also need the async
-      // path wired — EwtWebState.sendAsyncAnimCommand routes via ANIM_SINKS
-      // by ctrlId, so late binding of the sink must fan out to each of them.
-      ..writeln('    if (sink != null) for (AnimationController c : controllers) EwtWebState.registerAnimSink(c.getId(), sink);')
+      ..writeln('    if (sink == null || webCommandsBeforeSink == null) return;')
+      ..writeln('    java.util.List<String> held = webCommandsBeforeSink;')
+      ..writeln('    webCommandsBeforeSink = null;')
+      ..writeln('    held.forEach(sink);')
+      ..writeln('  }')
+      ..writeln('  /** The region that shows this state, whose client alone completes its futures. A reference of its')
+      ..writeln('   *  own, so that a pending future does not keep the state. */')
+      ..writeln('  private final java.util.concurrent.atomic.AtomicReference<Object> webRegion = new java.util.concurrent.atomic.AtomicReference<>();')
+      ..writeln('  /** Makes {@code region} the one that shows this state, and {@code sink} where its commands go. */')
+      ..writeln('  public void attachToWebRegion(Object region, java.util.function.Consumer<String> sink) {')
+      ..writeln('    webRegion.set(region);')
+      ..writeln('    setWebAnimCommandSink(sink);')
+      ..writeln('  }')
+      ..writeln('  /** As above, for a state that a rebuild created in place of one of {@code replaced}. The client keeps')
+      ..writeln('   *  controllers by id, so what the replaced state already set on them is not sent again: it would')
+      ..writeln('   *  take a running animation back to its start. A status listener stays the replaced state\'s. */')
+      ..writeln('  public void attachToWebRegion(Object region, java.util.function.Consumer<String> sink, java.util.List<?> replaced) {')
+      ..writeln('    for (Object r : replaced) {')
+      ..writeln('      if (r.getClass() != getClass() || ((SubAnimatedState<?>) r).webRegion.get() != region) continue;')
+      ..writeln('      SubAnimatedState<?> before = (SubAnimatedState<?>) r;')
+      ..writeln('      if (webCommandsBeforeSink != null) webCommandsBeforeSink.removeIf(before::alreadySetUp);')
+      ..writeln('    }')
+      ..writeln('    attachToWebRegion(region, sink);')
+      ..writeln('  }')
+      ..writeln('  /** The commands with no future that this state issued before a region showed it. */')
+      ..writeln('  private final java.util.List<String> webSetupCommands = new java.util.ArrayList<>();')
+      ..writeln('  private boolean alreadySetUp(String command) {')
+      ..writeln('    if (webSetupCommands.contains(command)) return true;')
+      ..writeln('    // Each listener has an id of its own, so the same one never repeats a command.')
+      ..writeln('    for (AnimationController c : controllers)')
+      ..writeln('      if (command.startsWith(webCommand(c.getId(), "addStatusListener:"))) return true;')
+      ..writeln('    return false;')
+      ..writeln('  }')
+      ..writeln('  private static String webCommand(int ctrlId, String action) {')
+      ..writeln('    return "{\\"ctrlId\\":" + ctrlId + ",\\"action\\":\\"" + action;')
+      ..writeln('  }')
+      ..writeln('  java.util.concurrent.CompletableFuture<Object> registerAsyncCallback(int callbackId) {')
+      ..writeln('    return EwtWebState.registerAsyncCallback(callbackId, webRegion::get);')
+      ..writeln('  }')
+      ..writeln('  void sendAsyncAnimCommand(int ctrlId, String action, int callbackId, java.util.List<Object> args) {')
+      ..writeln('    if (!sendWebCommand(EwtWebState.asyncAnimCommand(ctrlId, action, callbackId, args)))')
+      ..writeln('      EwtWebState.failAsyncCallback(callbackId, new IllegalStateException("no region shows this state"));')
       ..writeln('  }')
       ..writeln('  void sendAnimCommand(int ctrlId, String action) {')
-      ..writeln('    if (webAnimCommandSink != null) webAnimCommandSink.accept("{\\"ctrlId\\":" + ctrlId + ",\\"action\\":\\"" + action + "\\"}");')
-      ..writeln('    else System.out.println("EWT web: no anim sink on state for ctrl=" + ctrlId + " action=" + action);')
+      ..writeln('    String command = webCommand(ctrlId, action) + "\\"}";')
+      ..writeln('    if (webRegion.get() == null) webSetupCommands.add(command);')
+      ..writeln('    sendWebCommand(command);')
+      ..writeln('  }')
+      ..writeln('  private boolean sendWebCommand(String command) {')
+      ..writeln('    if (webAnimCommandSink != null) webAnimCommandSink.accept(command);')
+      ..writeln('    else if (webCommandsBeforeSink != null) webCommandsBeforeSink.add(command);')
+      ..writeln('    else {')
+      ..writeln('      System.out.println("EWT web: no anim sink on state for " + command);')
+      ..writeln('      return false;')
+      ..writeln('    }')
+      ..writeln('    return true;')
       ..writeln('  }')
       // Status-listener ids a controller registers must be reclaimed on teardown, else each full
       // setWidget re-publish (which rebuilds the state + re-runs initState) leaks a sink.
@@ -85,14 +136,7 @@ class SubAnimatedStateGen extends SubclassGen {
     if (factory != 'animationController') return false;
     ctx.javaFile
       ..writeln('    AnimationController ctrl = new AnimationController(id);')
-      ..writeln('    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {')
-      ..writeln('      ctrl.setWebOwner(this);')
-      // Register the ctrlId → sink mapping now that we know the id, so the
-      // async command path (webAsyncCommand → sendAsyncAnimCommand) can route.
-      // The retroactive loop in setWebAnimCommandSink covers the reverse
-      // ordering (controller-first, sink-second) — e.g. from initState.
-      ..writeln('      if (webAnimCommandSink != null) EwtWebState.registerAnimSink(id, webAnimCommandSink);')
-      ..writeln('    }')
+      ..writeln('    if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) ctrl.setWebOwner(this);')
       ..writeln('    controllers.add(ctrl);')
       ..writeln('    return ctrl;');
     return true;

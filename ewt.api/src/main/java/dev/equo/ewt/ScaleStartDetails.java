@@ -13,7 +13,7 @@ public class ScaleStartDetails extends NativeObj.Base implements ScaleStartDetai
   static { NativeObj.register("ScaleStartDetails", ScaleStartDetails::byId); }
   @Builder.Factory
   static ScaleStartDetails scaleStartDetailsScaleStartDetails(Optional<OffsetI> focalPoint, Optional<OffsetI> localFocalPoint, OptionalInt pointerCount, Optional<DurationI> sourceTimeStamp, Optional<PointerDeviceKind> kind) {
-    var id = factories.scaleStartDetailsScaleStartDetails(focalPoint.map(OffsetI::build),
+    var id = factories().scaleStartDetailsScaleStartDetails(focalPoint.map(OffsetI::build),
       localFocalPoint.map(OffsetI::build),
       pointerCount,
       sourceTimeStamp.map(DurationI::build),
@@ -25,17 +25,17 @@ public class ScaleStartDetails extends NativeObj.Base implements ScaleStartDetai
     return ScaleStartDetailsScaleStartDetailsBuilder.scaleStartDetailsScaleStartDetails();
   }
   public Offset focalPoint() {
-    var id = factories.scaleStartDetailsFocalPoint(this);
+    var id = factories().scaleStartDetailsFocalPoint(this);
     if (id <= 0) throw new RuntimeException("Failed to call focalPoint");
     return new Offset(id);
   }
   public Offset localFocalPoint() {
-    var id = factories.scaleStartDetailsLocalFocalPoint(this);
+    var id = factories().scaleStartDetailsLocalFocalPoint(this);
     if (id <= 0) throw new RuntimeException("Failed to call localFocalPoint");
     return new Offset(id);
   }
   public int pointerCount() {
-    var id = factories.scaleStartDetailsPointerCount(this);
+    var id = factories().scaleStartDetailsPointerCount(this);
     return id;
   }
   @Override

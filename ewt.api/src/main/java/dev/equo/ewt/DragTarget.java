@@ -8,11 +8,11 @@ public class DragTarget<T> extends StatefulWidget implements DragTargetI {
   DragTarget(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DragTarget");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static <T extends NativeObj> DragTarget<T> dragTargetDragTarget(@Builder.Parameter TriFunction<BuildContext, List<NativeObj>, List<NativeObj>, Widget> builder, Optional<Function<NativeObj, Boolean>> onWillAccept, Optional<Function<DragTargetDetails, Boolean>> onWillAcceptWithDetails, Optional<Consumer<NativeObj>> onAccept, Optional<Consumer<DragTargetDetails>> onAcceptWithDetails, Optional<Consumer<NativeObj>> onLeave, Optional<Consumer<DragTargetDetails>> onMove, Optional<HitTestBehavior> hitTestBehavior) {
-    int id = factories.dragTargetDragTarget(builder,
+    int id = factories().dragTargetDragTarget(builder,
       onWillAccept,
       onWillAcceptWithDetails,
       onAccept,
@@ -28,7 +28,7 @@ public class DragTarget<T> extends StatefulWidget implements DragTargetI {
   }
   public HitTestBehavior hitTestBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("dragTargetHitTestBehavior not supported on web");
-    return factories.DragTarget_readBack_hitTestBehavior(nativeStruct);
+    return factories().DragTarget_readBack_hitTestBehavior(nativeStruct);
   }
   @Override
   public DragTarget build() {

@@ -8,11 +8,11 @@ public class ButtonBarThemeData extends NativeObj.Base implements ButtonBarTheme
   ButtonBarThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ButtonBarThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ButtonBarThemeData buttonBarThemeDataButtonBarThemeData(Optional<MainAxisAlignment> alignment, Optional<MainAxisSize> mainAxisSize, Optional<ButtonTextTheme> buttonTextTheme, OptionalDouble buttonMinWidth, OptionalDouble buttonHeight, Optional<EdgeInsetsGeometryI> buttonPadding, Optional<Boolean> buttonAlignedDropdown, Optional<ButtonBarLayoutBehavior> layoutBehavior, Optional<VerticalDirection> overflowDirection) {
-    int id = factories.buttonBarThemeDataButtonBarThemeData(alignment,
+    int id = factories().buttonBarThemeDataButtonBarThemeData(alignment,
       mainAxisSize,
       buttonTextTheme,
       buttonMinWidth,
@@ -28,7 +28,7 @@ public class ButtonBarThemeData extends NativeObj.Base implements ButtonBarTheme
     return ButtonBarThemeDataButtonBarThemeDataBuilder.buttonBarThemeDataButtonBarThemeData();
   }
   public static ButtonBarThemeData lerp(ButtonBarThemeDataI a, ButtonBarThemeDataI b, double t) {
-    int id = factories.buttonBarThemeDataLerp(a.build(),
+    int id = factories().buttonBarThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;
@@ -37,39 +37,39 @@ public class ButtonBarThemeData extends NativeObj.Base implements ButtonBarTheme
   }
   public MainAxisAlignment alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("buttonBarThemeDataAlignment not supported on web");
-    return factories.ButtonBarThemeData_readBack_alignment(nativeStruct);
+    return factories().ButtonBarThemeData_readBack_alignment(nativeStruct);
   }
   public MainAxisSize mainAxisSize() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("buttonBarThemeDataMainAxisSize not supported on web");
-    return factories.ButtonBarThemeData_readBack_mainAxisSize(nativeStruct);
+    return factories().ButtonBarThemeData_readBack_mainAxisSize(nativeStruct);
   }
   public ButtonTextTheme buttonTextTheme() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("buttonBarThemeDataButtonTextTheme not supported on web");
-    return factories.ButtonBarThemeData_readBack_buttonTextTheme(nativeStruct);
+    return factories().ButtonBarThemeData_readBack_buttonTextTheme(nativeStruct);
   }
   public double buttonMinWidth() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("buttonBarThemeDataButtonMinWidth not supported on web");
-    return factories.ButtonBarThemeData_readBack_buttonMinWidth(nativeStruct);
+    return factories().ButtonBarThemeData_readBack_buttonMinWidth(nativeStruct);
   }
   public double buttonHeight() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("buttonBarThemeDataButtonHeight not supported on web");
-    return factories.ButtonBarThemeData_readBack_buttonHeight(nativeStruct);
+    return factories().ButtonBarThemeData_readBack_buttonHeight(nativeStruct);
   }
   public EdgeInsetsGeometry buttonPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("buttonBarThemeDataButtonPadding not supported on web");
-    return factories.ButtonBarThemeData_readBack_buttonPadding(nativeStruct);
+    return factories().ButtonBarThemeData_readBack_buttonPadding(nativeStruct);
   }
   public boolean buttonAlignedDropdown() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("buttonBarThemeDataButtonAlignedDropdown not supported on web");
-    return factories.ButtonBarThemeData_readBack_buttonAlignedDropdown(nativeStruct);
+    return factories().ButtonBarThemeData_readBack_buttonAlignedDropdown(nativeStruct);
   }
   public ButtonBarLayoutBehavior layoutBehavior() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("buttonBarThemeDataLayoutBehavior not supported on web");
-    return factories.ButtonBarThemeData_readBack_layoutBehavior(nativeStruct);
+    return factories().ButtonBarThemeData_readBack_layoutBehavior(nativeStruct);
   }
   public VerticalDirection overflowDirection() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("buttonBarThemeDataOverflowDirection not supported on web");
-    return factories.ButtonBarThemeData_readBack_overflowDirection(nativeStruct);
+    return factories().ButtonBarThemeData_readBack_overflowDirection(nativeStruct);
   }
   @Override
   public ButtonBarThemeData build() {

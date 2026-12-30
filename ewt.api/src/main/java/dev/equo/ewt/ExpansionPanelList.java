@@ -8,11 +8,11 @@ public class ExpansionPanelList extends StatefulWidget implements ExpansionPanel
   ExpansionPanelList(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ExpansionPanelList");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ExpansionPanelList expansionPanelListExpansionPanelList(Optional<List<ExpansionPanelI>> children, Optional<BiConsumer<Integer, Boolean>> expansionCallback, Optional<DurationI> animationDuration, Optional<ColorI> dividerColor, OptionalDouble elevation, Optional<ColorI> expandIconColor, OptionalDouble materialGapSize) {
-    int id = factories.expansionPanelListExpansionPanelList(children.map(i -> i.stream().map(ExpansionPanelI::build).collect(java.util.stream.Collectors.toList())),
+    int id = factories().expansionPanelListExpansionPanelList(children.map(i -> i.stream().map(ExpansionPanelI::build).collect(java.util.stream.Collectors.toList())),
       expansionCallback,
       animationDuration.map(DurationI::build),
       dividerColor.map(ColorI::build),
@@ -27,7 +27,7 @@ public class ExpansionPanelList extends StatefulWidget implements ExpansionPanel
   }
   @Builder.Factory
   static ExpansionPanelList expansionPanelListRadio(Optional<List<ExpansionPanelI>> children, Optional<BiConsumer<Integer, Boolean>> expansionCallback, Optional<DurationI> animationDuration, Optional<NativeObj.I> initialOpenPanelValue, Optional<ColorI> dividerColor, OptionalDouble elevation, Optional<ColorI> expandIconColor, OptionalDouble materialGapSize) {
-    int id = factories.expansionPanelListRadio(children.map(i -> i.stream().map(ExpansionPanelI::build).collect(java.util.stream.Collectors.toList())),
+    int id = factories().expansionPanelListRadio(children.map(i -> i.stream().map(ExpansionPanelI::build).collect(java.util.stream.Collectors.toList())),
       expansionCallback,
       animationDuration.map(DurationI::build),
       initialOpenPanelValue.map(NativeObj.I::build),
@@ -43,43 +43,43 @@ public class ExpansionPanelList extends StatefulWidget implements ExpansionPanel
   }
   public Duration animationDuration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("expansionPanelListAnimationDuration", this);
       return new Duration(__nid);
     }
-    return factories.ExpansionPanelList_readBack_animationDuration(nativeStruct);
+    return factories().ExpansionPanelList_readBack_animationDuration(nativeStruct);
   }
   public EdgeInsets expandedHeaderPadding() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("expansionPanelListExpandedHeaderPadding", this);
       return new EdgeInsets(__nid);
     }
-    return factories.ExpansionPanelList_readBack_expandedHeaderPadding(nativeStruct);
+    return factories().ExpansionPanelList_readBack_expandedHeaderPadding(nativeStruct);
   }
   public Color dividerColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("expansionPanelListDividerColor", this);
       return new Color(__nid);
     }
-    return factories.ExpansionPanelList_readBack_dividerColor(nativeStruct);
+    return factories().ExpansionPanelList_readBack_dividerColor(nativeStruct);
   }
   public double elevation() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("expansionPanelListElevation not supported on web");
-    return factories.ExpansionPanelList_readBack_elevation(nativeStruct);
+    return factories().ExpansionPanelList_readBack_elevation(nativeStruct);
   }
   public Color expandIconColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("expansionPanelListExpandIconColor", this);
       return new Color(__nid);
     }
-    return factories.ExpansionPanelList_readBack_expandIconColor(nativeStruct);
+    return factories().ExpansionPanelList_readBack_expandIconColor(nativeStruct);
   }
   public double materialGapSize() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("expansionPanelListMaterialGapSize not supported on web");
-    return factories.ExpansionPanelList_readBack_materialGapSize(nativeStruct);
+    return factories().ExpansionPanelList_readBack_materialGapSize(nativeStruct);
   }
   @Override
   public ExpansionPanelList build() {

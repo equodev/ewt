@@ -8,11 +8,11 @@ public class AnimatedList extends StatefulWidget implements AnimatedListI {
   AnimatedList(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget AnimatedList");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static AnimatedList animatedListAnimatedList(@Builder.Parameter TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometryI> padding, Optional<Clip> clipBehavior) {
-    int id = factories.animatedListAnimatedList(itemBuilder,
+    int id = factories().animatedListAnimatedList(itemBuilder,
       initialItemCount,
       scrollDirection,
       reverse,
@@ -28,7 +28,7 @@ public class AnimatedList extends StatefulWidget implements AnimatedListI {
   }
   @Builder.Factory
   static AnimatedList animatedListSeparated(@Builder.Parameter TriFunction<BuildContext, Integer, Animation, Widget> itemBuilder, @Builder.Parameter TriFunction<BuildContext, Integer, Animation, Widget> separatorBuilder, @Builder.Parameter TriFunction<BuildContext, Integer, Animation, Widget> removedSeparatorBuilder, OptionalInt initialItemCount, Optional<Axis> scrollDirection, Optional<Boolean> reverse, Optional<Boolean> primary, Optional<Boolean> shrinkWrap, Optional<EdgeInsetsGeometryI> padding, Optional<Clip> clipBehavior) {
-    int id = factories.animatedListSeparated(itemBuilder,
+    int id = factories().animatedListSeparated(itemBuilder,
       separatorBuilder,
       removedSeparatorBuilder,
       initialItemCount,

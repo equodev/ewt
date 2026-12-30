@@ -8,11 +8,11 @@ public class Expanded extends Flexible implements ExpandedI {
   Expanded(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Expanded");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Expanded expandedExpanded(OptionalInt flex, WidgetI child) {
-    int id = factories.expandedExpanded(flex,
+    int id = factories().expandedExpanded(flex,
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget Expanded");
     return new Expanded(id);

@@ -8,11 +8,11 @@ public class Alignment extends AlignmentGeometry implements AlignmentI {
   Alignment(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Alignment");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Alignment alignmentAlignment(@Builder.Parameter double x, @Builder.Parameter double y) {
-    int id = factories.alignmentAlignment(x,
+    int id = factories().alignmentAlignment(x,
       y);
     if (id <= 0) throw new RuntimeException("Failed to created widget Alignment");
     return new Alignment(id);
@@ -21,7 +21,7 @@ public class Alignment extends AlignmentGeometry implements AlignmentI {
     return AlignmentAlignmentBuilder.alignmentAlignment(x, y);
   }
   public static Alignment lerp(AlignmentI a, AlignmentI b, double t) {
-    int id = factories.alignmentLerp(a.build(),
+    int id = factories().alignmentLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;
@@ -30,11 +30,11 @@ public class Alignment extends AlignmentGeometry implements AlignmentI {
   }
   public double x() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("alignmentX not supported on web");
-    return factories.Alignment_readBack_x(nativeStruct);
+    return factories().Alignment_readBack_x(nativeStruct);
   }
   public double y() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("alignmentY not supported on web");
-    return factories.Alignment_readBack_y(nativeStruct);
+    return factories().Alignment_readBack_y(nativeStruct);
   }
   public static Alignment topLeft() {
     return Alignment.alignment(-1.0, -1.0).build();

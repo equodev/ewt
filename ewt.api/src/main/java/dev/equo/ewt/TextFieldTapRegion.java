@@ -8,11 +8,11 @@ public class TextFieldTapRegion extends TapRegion implements TextFieldTapRegionI
   TextFieldTapRegion(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TextFieldTapRegion");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TextFieldTapRegion textFieldTapRegionTextFieldTapRegion(Optional<WidgetI> child, Optional<Boolean> enabled, Optional<Consumer<PointerDownEvent>> onTapOutside, Optional<Consumer<PointerDownEvent>> onTapInside, Optional<Consumer<PointerUpEvent>> onTapUpOutside, Optional<Consumer<PointerUpEvent>> onTapUpInside, Optional<Boolean> consumeOutsideTaps, Optional<String> debugLabel, @dev.equo.ewt.util.DefaultWhenUnset Optional<NativeObj.I> groupId) {
-    int id = factories.textFieldTapRegionTextFieldTapRegion(child.map(WidgetI::build),
+    int id = factories().textFieldTapRegionTextFieldTapRegion(child.map(WidgetI::build),
       enabled,
       onTapOutside,
       onTapInside,

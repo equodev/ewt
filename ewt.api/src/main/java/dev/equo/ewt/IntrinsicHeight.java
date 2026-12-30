@@ -8,11 +8,11 @@ public class IntrinsicHeight extends SingleChildRenderObjectWidget implements In
   IntrinsicHeight(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget IntrinsicHeight");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static IntrinsicHeight intrinsicHeightIntrinsicHeight(Optional<WidgetI> child) {
-    int id = factories.intrinsicHeightIntrinsicHeight(child.map(WidgetI::build));
+    int id = factories().intrinsicHeightIntrinsicHeight(child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget IntrinsicHeight");
     return new IntrinsicHeight(id);
   }

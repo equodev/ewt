@@ -8,11 +8,11 @@ public class BackButtonIcon extends StatelessWidget implements BackButtonIconI {
   BackButtonIcon(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget BackButtonIcon");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static BackButtonIcon backButtonIconBackButtonIcon() {
-    int id = factories.backButtonIconBackButtonIcon();
+    int id = factories().backButtonIconBackButtonIcon();
     if (id <= 0) throw new RuntimeException("Failed to created widget BackButtonIcon");
     return new BackButtonIcon(id);
   }

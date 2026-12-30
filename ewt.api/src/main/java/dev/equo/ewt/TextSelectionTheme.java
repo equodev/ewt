@@ -8,11 +8,11 @@ public class TextSelectionTheme extends InheritedTheme implements TextSelectionT
   TextSelectionTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget TextSelectionTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static TextSelectionTheme textSelectionThemeTextSelectionTheme(@Builder.Parameter TextSelectionThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.textSelectionThemeTextSelectionTheme(data.build(),
+    int id = factories().textSelectionThemeTextSelectionTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget TextSelectionTheme");
     return new TextSelectionTheme(id);
@@ -21,17 +21,17 @@ public class TextSelectionTheme extends InheritedTheme implements TextSelectionT
     return TextSelectionThemeTextSelectionThemeBuilder.textSelectionThemeTextSelectionTheme(data, child);
   }
   public static TextSelectionThemeData of(BuildContextI context) {
-    int id = factories.textSelectionThemeOf(context.build());
+    int id = factories().textSelectionThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget TextSelectionThemeData");
     return new TextSelectionThemeData(id);
   }
   public TextSelectionThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("textSelectionThemeData", this);
       return new TextSelectionThemeData(__nid);
     }
-    return factories.TextSelectionTheme_readBack_data(nativeStruct);
+    return factories().TextSelectionTheme_readBack_data(nativeStruct);
   }
   @Override
   public TextSelectionTheme build() {

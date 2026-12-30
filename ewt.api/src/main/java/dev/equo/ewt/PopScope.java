@@ -8,11 +8,11 @@ public class PopScope<T> extends StatefulWidget implements PopScopeI {
   PopScope(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget PopScope");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static <T extends NativeObj> PopScope<T> popScopePopScope(@Builder.Parameter WidgetI child, Optional<Boolean> canPop, Optional<BiConsumer<Boolean, NativeObj>> onPopInvokedWithResult, Optional<Consumer<Boolean>> onPopInvoked) {
-    int id = factories.popScopePopScope(child.build(),
+    int id = factories().popScopePopScope(child.build(),
       canPop,
       onPopInvokedWithResult,
       onPopInvoked);
@@ -24,11 +24,11 @@ public class PopScope<T> extends StatefulWidget implements PopScopeI {
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("popScopeChild not supported on web");
-    return factories.PopScope_readBack_child(nativeStruct);
+    return factories().PopScope_readBack_child(nativeStruct);
   }
   public boolean canPop() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("popScopeCanPop not supported on web");
-    return factories.PopScope_readBack_canPop(nativeStruct);
+    return factories().PopScope_readBack_canPop(nativeStruct);
   }
   @Override
   public PopScope build() {

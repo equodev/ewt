@@ -8,11 +8,11 @@ public class CupertinoNavigationBar extends StatefulWidget implements Obstructin
   CupertinoNavigationBar(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoNavigationBar");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoNavigationBar cupertinoNavigationBarCupertinoNavigationBar(Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyMiddle, Optional<String> previousPageTitle, Optional<WidgetI> middle, Optional<WidgetI> trailing, @dev.equo.ewt.util.DefaultWhenUnset Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<PreferredSizeWidgetI> bottom) {
-    int id = factories.cupertinoNavigationBarCupertinoNavigationBar(leading.map(WidgetI::build),
+    int id = factories().cupertinoNavigationBarCupertinoNavigationBar(leading.map(WidgetI::build),
       automaticallyImplyLeading,
       automaticallyImplyMiddle,
       previousPageTitle,
@@ -33,7 +33,7 @@ public class CupertinoNavigationBar extends StatefulWidget implements Obstructin
   }
   @Builder.Factory
   static CupertinoNavigationBar cupertinoNavigationBarLarge(Optional<WidgetI> largeTitle, Optional<WidgetI> leading, Optional<Boolean> automaticallyImplyLeading, Optional<Boolean> automaticallyImplyTitle, Optional<String> previousPageTitle, Optional<WidgetI> trailing, @dev.equo.ewt.util.DefaultWhenUnset Optional<BorderI> border, Optional<ColorI> backgroundColor, Optional<Boolean> automaticBackgroundVisibility, Optional<Boolean> enableBackgroundFilterBlur, Optional<Brightness> brightness, Optional<Boolean> transitionBetweenRoutes, Optional<PreferredSizeWidgetI> bottom) {
-    int id = factories.cupertinoNavigationBarLarge(largeTitle.map(WidgetI::build),
+    int id = factories().cupertinoNavigationBarLarge(largeTitle.map(WidgetI::build),
       leading.map(WidgetI::build),
       automaticallyImplyLeading,
       automaticallyImplyTitle,
@@ -54,67 +54,67 @@ public class CupertinoNavigationBar extends StatefulWidget implements Obstructin
   }
   public Widget largeTitle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarLargeTitle not supported on web");
-    return factories.CupertinoNavigationBar_readBack_largeTitle(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_largeTitle(nativeStruct);
   }
   public Widget leading() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarLeading not supported on web");
-    return factories.CupertinoNavigationBar_readBack_leading(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_leading(nativeStruct);
   }
   public boolean automaticallyImplyLeading() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarAutomaticallyImplyLeading not supported on web");
-    return factories.CupertinoNavigationBar_readBack_automaticallyImplyLeading(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_automaticallyImplyLeading(nativeStruct);
   }
   public boolean automaticallyImplyMiddle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarAutomaticallyImplyMiddle not supported on web");
-    return factories.CupertinoNavigationBar_readBack_automaticallyImplyMiddle(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_automaticallyImplyMiddle(nativeStruct);
   }
   public String previousPageTitle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarPreviousPageTitle not supported on web");
-    return factories.CupertinoNavigationBar_readBack_previousPageTitle(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_previousPageTitle(nativeStruct);
   }
   public Widget middle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarMiddle not supported on web");
-    return factories.CupertinoNavigationBar_readBack_middle(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_middle(nativeStruct);
   }
   public Widget trailing() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarTrailing not supported on web");
-    return factories.CupertinoNavigationBar_readBack_trailing(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_trailing(nativeStruct);
   }
   public Color backgroundColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoNavigationBarBackgroundColor", this);
       return new Color(__nid);
     }
-    return factories.CupertinoNavigationBar_readBack_backgroundColor(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_backgroundColor(nativeStruct);
   }
   public boolean automaticBackgroundVisibility() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarAutomaticBackgroundVisibility not supported on web");
-    return factories.CupertinoNavigationBar_readBack_automaticBackgroundVisibility(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_automaticBackgroundVisibility(nativeStruct);
   }
   public Brightness brightness() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarBrightness not supported on web");
-    return factories.CupertinoNavigationBar_readBack_brightness(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_brightness(nativeStruct);
   }
   public Border border() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("cupertinoNavigationBarBorder", this);
       return new Border(__nid);
     }
-    return factories.CupertinoNavigationBar_readBack_border(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_border(nativeStruct);
   }
   public boolean transitionBetweenRoutes() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarTransitionBetweenRoutes not supported on web");
-    return factories.CupertinoNavigationBar_readBack_transitionBetweenRoutes(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_transitionBetweenRoutes(nativeStruct);
   }
   public boolean enableBackgroundFilterBlur() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarEnableBackgroundFilterBlur not supported on web");
-    return factories.CupertinoNavigationBar_readBack_enableBackgroundFilterBlur(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_enableBackgroundFilterBlur(nativeStruct);
   }
   public PreferredSizeWidget bottom() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("cupertinoNavigationBarBottom not supported on web");
-    return factories.CupertinoNavigationBar_readBack_bottom(nativeStruct);
+    return factories().CupertinoNavigationBar_readBack_bottom(nativeStruct);
   }
   @Override
   public CupertinoNavigationBar build() {

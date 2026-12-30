@@ -8,11 +8,11 @@ public class SnackBarTheme extends InheritedTheme implements SnackBarThemeI {
   SnackBarTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SnackBarTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SnackBarTheme snackBarThemeSnackBarTheme(@Builder.Parameter SnackBarThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.snackBarThemeSnackBarTheme(data.build(),
+    int id = factories().snackBarThemeSnackBarTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SnackBarTheme");
     return new SnackBarTheme(id);
@@ -21,17 +21,17 @@ public class SnackBarTheme extends InheritedTheme implements SnackBarThemeI {
     return SnackBarThemeSnackBarThemeBuilder.snackBarThemeSnackBarTheme(data, child);
   }
   public static SnackBarThemeData of(BuildContextI context) {
-    int id = factories.snackBarThemeOf(context.build());
+    int id = factories().snackBarThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SnackBarThemeData");
     return new SnackBarThemeData(id);
   }
   public SnackBarThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("snackBarThemeData", this);
       return new SnackBarThemeData(__nid);
     }
-    return factories.SnackBarTheme_readBack_data(nativeStruct);
+    return factories().SnackBarTheme_readBack_data(nativeStruct);
   }
   @Override
   public SnackBarTheme build() {

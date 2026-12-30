@@ -8,11 +8,11 @@ public class CupertinoThemeData extends NoDefaultCupertinoThemeData implements C
   CupertinoThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget CupertinoThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static CupertinoThemeData cupertinoThemeDataCupertinoThemeData(Optional<Brightness> brightness, Optional<ColorI> primaryColor, Optional<ColorI> primaryContrastingColor, Optional<CupertinoTextThemeDataI> textTheme, Optional<ColorI> barBackgroundColor, Optional<ColorI> scaffoldBackgroundColor, Optional<ColorI> selectionHandleColor, Optional<Boolean> applyThemeToAll) {
-    int id = factories.cupertinoThemeDataCupertinoThemeData(brightness,
+    int id = factories().cupertinoThemeDataCupertinoThemeData(brightness,
       primaryColor.map(ColorI::build),
       primaryContrastingColor.map(ColorI::build),
       textTheme.map(CupertinoTextThemeDataI::build),
@@ -28,7 +28,7 @@ public class CupertinoThemeData extends NoDefaultCupertinoThemeData implements C
   }
   @Builder.Factory
   static CupertinoThemeData cupertinoThemeDataRaw(@Builder.Parameter Brightness brightness, @Builder.Parameter ColorI primaryColor, @Builder.Parameter ColorI primaryContrastingColor, @Builder.Parameter CupertinoTextThemeDataI textTheme, @Builder.Parameter ColorI barBackgroundColor, @Builder.Parameter ColorI scaffoldBackgroundColor, @Builder.Parameter ColorI selectionHandleColor, @Builder.Parameter boolean applyThemeToAll) {
-    int id = factories.cupertinoThemeDataRaw(brightness,
+    int id = factories().cupertinoThemeDataRaw(brightness,
       primaryColor.build(),
       primaryContrastingColor.build(),
       textTheme.build(),

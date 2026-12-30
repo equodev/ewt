@@ -8,11 +8,11 @@ public class ToggleButtonsTheme extends InheritedTheme implements ToggleButtonsT
   ToggleButtonsTheme(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget ToggleButtonsTheme");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static ToggleButtonsTheme toggleButtonsThemeToggleButtonsTheme(@Builder.Parameter ToggleButtonsThemeDataI data, @Builder.Parameter WidgetI child) {
-    int id = factories.toggleButtonsThemeToggleButtonsTheme(data.build(),
+    int id = factories().toggleButtonsThemeToggleButtonsTheme(data.build(),
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ToggleButtonsTheme");
     return new ToggleButtonsTheme(id);
@@ -21,17 +21,17 @@ public class ToggleButtonsTheme extends InheritedTheme implements ToggleButtonsT
     return ToggleButtonsThemeToggleButtonsThemeBuilder.toggleButtonsThemeToggleButtonsTheme(data, child);
   }
   public static ToggleButtonsThemeData of(BuildContextI context) {
-    int id = factories.toggleButtonsThemeOf(context.build());
+    int id = factories().toggleButtonsThemeOf(context.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget ToggleButtonsThemeData");
     return new ToggleButtonsThemeData(id);
   }
   public ToggleButtonsThemeData data() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("toggleButtonsThemeData", this);
       return new ToggleButtonsThemeData(__nid);
     }
-    return factories.ToggleButtonsTheme_readBack_data(nativeStruct);
+    return factories().ToggleButtonsTheme_readBack_data(nativeStruct);
   }
   @Override
   public ToggleButtonsTheme build() {

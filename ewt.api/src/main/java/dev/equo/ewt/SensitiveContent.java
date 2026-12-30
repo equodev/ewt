@@ -8,11 +8,11 @@ public class SensitiveContent extends StatefulWidget implements SensitiveContent
   SensitiveContent(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SensitiveContent");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SensitiveContent sensitiveContentSensitiveContent(@Builder.Parameter ContentSensitivity sensitivity, @Builder.Parameter WidgetI child) {
-    int id = factories.sensitiveContentSensitiveContent(sensitivity,
+    int id = factories().sensitiveContentSensitiveContent(sensitivity,
       child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget SensitiveContent");
     return new SensitiveContent(id);
@@ -22,11 +22,11 @@ public class SensitiveContent extends StatefulWidget implements SensitiveContent
   }
   public ContentSensitivity sensitivity() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sensitiveContentSensitivity not supported on web");
-    return factories.SensitiveContent_readBack_sensitivity(nativeStruct);
+    return factories().SensitiveContent_readBack_sensitivity(nativeStruct);
   }
   public Widget child() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sensitiveContentChild not supported on web");
-    return factories.SensitiveContent_readBack_child(nativeStruct);
+    return factories().SensitiveContent_readBack_child(nativeStruct);
   }
   @Override
   public SensitiveContent build() {

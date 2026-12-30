@@ -8,11 +8,11 @@ public class Velocity extends NativeObj.Base implements VelocityI {
   Velocity(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Velocity");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Velocity velocityVelocity(@Builder.Parameter OffsetI pixelsPerSecond) {
-    int id = factories.velocityVelocity(pixelsPerSecond.build());
+    int id = factories().velocityVelocity(pixelsPerSecond.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget Velocity");
     return new Velocity(id);
   }
@@ -21,11 +21,11 @@ public class Velocity extends NativeObj.Base implements VelocityI {
   }
   public Offset pixelsPerSecond() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("velocityPixelsPerSecond", this);
       return new Offset(__nid);
     }
-    return factories.Velocity_readBack_pixelsPerSecond(nativeStruct);
+    return factories().Velocity_readBack_pixelsPerSecond(nativeStruct);
   }
   public static Velocity zero() {
     return Velocity.velocity(Offset.zero()).build();

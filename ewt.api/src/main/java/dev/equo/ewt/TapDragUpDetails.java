@@ -12,7 +12,7 @@ public class TapDragUpDetails extends NativeObj.Base implements TapDragUpDetails
   static { NativeObj.register("TapDragUpDetails", TapDragUpDetails::byId); }
   @Builder.Factory
   static TapDragUpDetails tapDragUpDetailsTapDragUpDetails(@Builder.Parameter OffsetI globalPosition, @Builder.Parameter OffsetI localPosition, @Builder.Parameter PointerDeviceKind kind, @Builder.Parameter int consecutiveTapCount) {
-    var id = factories.tapDragUpDetailsTapDragUpDetails(globalPosition.build(),
+    var id = factories().tapDragUpDetailsTapDragUpDetails(globalPosition.build(),
       localPosition.build(),
       kind,
       consecutiveTapCount);

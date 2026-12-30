@@ -8,11 +8,11 @@ public class SizedOverflowBox extends SingleChildRenderObjectWidget implements S
   SizedOverflowBox(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SizedOverflowBox");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SizedOverflowBox sizedOverflowBoxSizedOverflowBox(@Builder.Parameter SizeI size, Optional<AlignmentGeometryI> alignment, Optional<WidgetI> child) {
-    int id = factories.sizedOverflowBoxSizedOverflowBox(size.build(),
+    int id = factories().sizedOverflowBoxSizedOverflowBox(size.build(),
       alignment.map(AlignmentGeometryI::build),
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget SizedOverflowBox");
@@ -23,15 +23,15 @@ public class SizedOverflowBox extends SingleChildRenderObjectWidget implements S
   }
   public AlignmentGeometry alignment() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("sizedOverflowBoxAlignment not supported on web");
-    return factories.SizedOverflowBox_readBack_alignment(nativeStruct);
+    return factories().SizedOverflowBox_readBack_alignment(nativeStruct);
   }
   public Size size() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("sizedOverflowBoxSize", this);
       return new Size(__nid);
     }
-    return factories.SizedOverflowBox_readBack_size(nativeStruct);
+    return factories().SizedOverflowBox_readBack_size(nativeStruct);
   }
   @Override
   public SizedOverflowBox build() {

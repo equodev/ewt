@@ -4,17 +4,18 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
 
 /**
  * Correlates Java-side {@link CompletableFuture} instances with async web commands issued
  * to the Dart side of the transport. The caller allocates an id via {@link #nextCallbackId()},
- * encodes it in the outbound command, then {@link #register(int, int)}s the future. When the
- * Dart side reports completion for that id via {@link #complete(int, Object)}, the future
+ * encodes it in the outbound command, then {@link #register(int, Supplier)}s the future. When the
+ * Dart side reports completion for that id via {@link #complete(Object, int, Object)}, the future
  * resolves.
  *
- * <p>The controller id kept alongside each pending future lets
- * {@link #cancelAllForController(int)} fail every in-flight future for a controller whose
- * transport is going away (e.g., its owning {@code SubAnimatedState} is disposing).
+ * <p>The region kept alongside each pending future is the only one that completes it, since the
+ * regions of several users share this table, and lets {@link #cancelAll(Object)} fail every
+ * in-flight future of a region that is going away.
  *
  * <p>Thread-safe: uses a {@link ConcurrentHashMap} for the pending table and
  * {@link AtomicInteger} for the id counter, so multiple threads may issue commands
@@ -41,19 +42,22 @@ public final class WebAsyncCallbackBroker {
 
     /**
      * Registers a callback id previously obtained via {@link #nextCallbackId()} against
-     * a controller and returns the future that will resolve when
-     * {@link #complete(int, Object)} is invoked for that id.
+     * a region and returns the future that will resolve when
+     * {@link #complete(Object, int, Object)} is invoked by it for that id.
+     *
+     * @param region gives the region, or null while there is none: a state's initState issues
+     *     commands before a region shows it
      */
-    public CompletableFuture<Object> register(int callbackId, int ctrlId) {
+    public CompletableFuture<Object> register(int callbackId, Supplier<?> region) {
         CompletableFuture<Object> future = new CompletableFuture<>();
-        pending.put(callbackId, new PendingCallback(ctrlId, future));
+        pending.put(callbackId, new PendingCallback(region, future));
         return future;
     }
 
-    /** Resolves the future registered under {@code callbackId}. No-op if unknown. */
-    public void complete(int callbackId, Object value) {
-        PendingCallback pc = pending.remove(callbackId);
-        if (pc != null) pc.future.complete(value);
+    /** Resolves the future registered under {@code callbackId}. No-op if unknown or another region's. */
+    public void complete(Object region, int callbackId, Object value) {
+        PendingCallback pc = pending.get(callbackId);
+        if (pc != null && pc.region.get() == region && pending.remove(callbackId, pc)) pc.future.complete(value);
     }
 
     /** Fails the future registered under {@code callbackId}. No-op if unknown. */
@@ -62,29 +66,22 @@ public final class WebAsyncCallbackBroker {
         if (pc != null) pc.future.completeExceptionally(cause);
     }
 
-    /**
-     * Fails every in-flight future belonging to the given controller. Called when the
-     * controller's transport is torn down so downstream Java callers never wait forever.
-     */
-    public void cancelAllForController(int ctrlId) {
-        pending.entrySet().removeIf(entry -> {
-            if (entry.getValue().ctrlId == ctrlId) {
-                entry.getValue().future.completeExceptionally(
-                    new IllegalStateException("Controller " + ctrlId + " disposed before web callback resolved"));
-                return true;
-            }
-            return false;
+    /** Fails every in-flight future of {@code region}, so downstream Java callers never wait forever. */
+    public void cancelAll(Object region) {
+        pending.forEach((id, pc) -> {
+            if (pc.region.get() == region)
+                completeExceptionally(id, new IllegalStateException("Region closed before web callback resolved"));
         });
     }
 
     // Plain class (not a record) to keep bytecode --release 11-compatible per the
     // java-11 split (MR !98 / ewt#58) — this file does not touch java.lang.foreign.
     private static final class PendingCallback {
-        final int ctrlId;
+        final Supplier<?> region;
         final CompletableFuture<Object> future;
 
-        PendingCallback(int ctrlId, CompletableFuture<Object> future) {
-            this.ctrlId = ctrlId;
+        PendingCallback(Supplier<?> region, CompletableFuture<Object> future) {
+            this.region = region;
             this.future = future;
         }
     }

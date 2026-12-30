@@ -8,11 +8,11 @@ public class Column extends Flex implements ColumnI {
   Column(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget Column");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static Column columnColumn(Optional<MainAxisAlignment> mainAxisAlignment, Optional<MainAxisSize> mainAxisSize, Optional<CrossAxisAlignment> crossAxisAlignment, Optional<TextDirection> textDirection, Optional<VerticalDirection> verticalDirection, Optional<TextBaseline> textBaseline, OptionalDouble spacing, Optional<List<WidgetI>> children) {
-    int id = factories.columnColumn(mainAxisAlignment,
+    int id = factories().columnColumn(mainAxisAlignment,
       mainAxisSize,
       crossAxisAlignment,
       textDirection,

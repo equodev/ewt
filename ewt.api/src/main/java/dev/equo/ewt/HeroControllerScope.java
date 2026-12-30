@@ -8,11 +8,11 @@ public class HeroControllerScope extends InheritedWidget implements HeroControll
   HeroControllerScope(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget HeroControllerScope");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static HeroControllerScope heroControllerScopeNone(@Builder.Parameter WidgetI child) {
-    int id = factories.heroControllerScopeNone(child.build());
+    int id = factories().heroControllerScopeNone(child.build());
     if (id <= 0) throw new RuntimeException("Failed to created widget HeroControllerScope");
     return new HeroControllerScope(id);
   }

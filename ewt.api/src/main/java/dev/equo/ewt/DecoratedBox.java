@@ -8,11 +8,11 @@ public class DecoratedBox extends SingleChildRenderObjectWidget implements Decor
   DecoratedBox(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DecoratedBox");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DecoratedBox decoratedBoxDecoratedBox(@Builder.Parameter DecorationI decoration, Optional<DecorationPosition> position, Optional<WidgetI> child) {
-    int id = factories.decoratedBoxDecoratedBox(decoration.build(),
+    int id = factories().decoratedBoxDecoratedBox(decoration.build(),
       position,
       child.map(WidgetI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget DecoratedBox");
@@ -23,11 +23,11 @@ public class DecoratedBox extends SingleChildRenderObjectWidget implements Decor
   }
   public Decoration decoration() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("decoratedBoxDecoration not supported on web");
-    return factories.DecoratedBox_readBack_decoration(nativeStruct);
+    return factories().DecoratedBox_readBack_decoration(nativeStruct);
   }
   public DecorationPosition position() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) throw new UnsupportedOperationException("decoratedBoxPosition not supported on web");
-    return factories.DecoratedBox_readBack_position(nativeStruct);
+    return factories().DecoratedBox_readBack_position(nativeStruct);
   }
   @Override
   public DecoratedBox build() {

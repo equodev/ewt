@@ -8,11 +8,11 @@ public class DropdownMenuThemeData extends NativeObj.Base implements DropdownMen
   DropdownMenuThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget DropdownMenuThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static DropdownMenuThemeData dropdownMenuThemeDataDropdownMenuThemeData(Optional<TextStyleI> textStyle, Optional<NativeObj.I> inputDecorationTheme, Optional<ColorI> disabledColor) {
-    int id = factories.dropdownMenuThemeDataDropdownMenuThemeData(textStyle.map(TextStyleI::build),
+    int id = factories().dropdownMenuThemeDataDropdownMenuThemeData(textStyle.map(TextStyleI::build),
       inputDecorationTheme.map(NativeObj.I::build),
       disabledColor.map(ColorI::build));
     if (id <= 0) throw new RuntimeException("Failed to created widget DropdownMenuThemeData");
@@ -22,7 +22,7 @@ public class DropdownMenuThemeData extends NativeObj.Base implements DropdownMen
     return DropdownMenuThemeDataDropdownMenuThemeDataBuilder.dropdownMenuThemeDataDropdownMenuThemeData();
   }
   public static DropdownMenuThemeData lerp(DropdownMenuThemeDataI a, DropdownMenuThemeDataI b, double t) {
-    int id = factories.dropdownMenuThemeDataLerp(a.build(),
+    int id = factories().dropdownMenuThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id <= 0) throw new RuntimeException("Failed to created widget DropdownMenuThemeData");
@@ -30,19 +30,19 @@ public class DropdownMenuThemeData extends NativeObj.Base implements DropdownMen
   }
   public TextStyle textStyle() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("dropdownMenuThemeDataTextStyle", this);
       return new TextStyle(__nid);
     }
-    return factories.DropdownMenuThemeData_readBack_textStyle(nativeStruct);
+    return factories().DropdownMenuThemeData_readBack_textStyle(nativeStruct);
   }
   public Color disabledColor() {
     if (dev.equo.ewt.web.EwtWebTransport.isWebMode()) {
-      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories;
+      SerializingWidgetConstructors __s = (SerializingWidgetConstructors) factories();
       int __nid = __s.recordAccessor("dropdownMenuThemeDataDisabledColor", this);
       return new Color(__nid);
     }
-    return factories.DropdownMenuThemeData_readBack_disabledColor(nativeStruct);
+    return factories().DropdownMenuThemeData_readBack_disabledColor(nativeStruct);
   }
   @Override
   public DropdownMenuThemeData build() {

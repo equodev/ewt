@@ -8,11 +8,11 @@ public class BackButton extends IconButton implements BackButtonI {
   BackButton(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget BackButton");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static BackButton backButtonBackButton(Optional<ColorI> color, Optional<Runnable> onPressed) {
-    int id = factories.backButtonBackButton(color.map(ColorI::build),
+    int id = factories().backButtonBackButton(color.map(ColorI::build),
       onPressed);
     if (id <= 0) throw new RuntimeException("Failed to created widget BackButton");
     return new BackButton(id);

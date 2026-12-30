@@ -8,11 +8,11 @@ public class MenuButtonThemeData extends NativeObj.Base implements MenuButtonThe
   MenuButtonThemeData(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuButtonThemeData");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static MenuButtonThemeData menuButtonThemeDataMenuButtonThemeData() {
-    int id = factories.menuButtonThemeDataMenuButtonThemeData();
+    int id = factories().menuButtonThemeDataMenuButtonThemeData();
     if (id <= 0) throw new RuntimeException("Failed to created widget MenuButtonThemeData");
     return new MenuButtonThemeData(id);
   }
@@ -20,7 +20,7 @@ public class MenuButtonThemeData extends NativeObj.Base implements MenuButtonThe
     return MenuButtonThemeDataMenuButtonThemeDataBuilder.menuButtonThemeDataMenuButtonThemeData();
   }
   public static MenuButtonThemeData lerp(MenuButtonThemeDataI a, MenuButtonThemeDataI b, double t) {
-    int id = factories.menuButtonThemeDataLerp(a.build(),
+    int id = factories().menuButtonThemeDataLerp(a.build(),
       b.build(),
       t);
     if (id == 0) return null;

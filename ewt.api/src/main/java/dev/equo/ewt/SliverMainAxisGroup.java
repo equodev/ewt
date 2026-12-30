@@ -8,11 +8,11 @@ public class SliverMainAxisGroup extends MultiChildRenderObjectWidget implements
   SliverMainAxisGroup(int id) {
     this.id = id;
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverMainAxisGroup");
-    this.nativeStruct = factories.takeLastStruct();
+    this.nativeStruct = factories().takeLastStruct();
   }
   @Builder.Factory
   static SliverMainAxisGroup sliverMainAxisGroupSliverMainAxisGroup(@Builder.Parameter List<WidgetI> slivers) {
-    int id = factories.sliverMainAxisGroupSliverMainAxisGroup(slivers.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()));
+    int id = factories().sliverMainAxisGroupSliverMainAxisGroup(slivers.stream().map(WidgetI::build).collect(java.util.stream.Collectors.toList()));
     if (id <= 0) throw new RuntimeException("Failed to created widget SliverMainAxisGroup");
     return new SliverMainAxisGroup(id);
   }
